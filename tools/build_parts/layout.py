@@ -141,7 +141,7 @@ def header(current):
             </ul>
           </li>
           <li><a href="index.html#project" class="gnav__link">実績</a></li>
-          <li><a href="media.html" class="gnav__link"{cur("media")}>メディア</a></li>
+          <li><a href="media.html" class="gnav__link"{cur("media")}>アキヤド</a></li>
           <li><a href="careers.html" class="gnav__link"{cur("careers")}>採用情報</a></li>
           <li><a href="contact.html{"?category=" + current if current in SERVICE_NAMES else ""}" class="gnav__link"{cur("contact")}>お問い合わせ</a></li>
         </ul>
@@ -155,9 +155,10 @@ def header(current):
 def footer():
     # 文字を詰め込まず、ロゴ・相談ボタン・主要リンクだけのシンプルな構成にする
     links = [("about.html", "私たちについて"), ("services.html", "事業内容"), ("index.html#project", "実績"),
-             ("media.html", "メディア"), ("careers.html", "採用情報"), ("contact.html", "お問い合わせ")]
+             ("media.html", "アキヤド"), ("careers.html", "採用情報"), ("contact.html", "お問い合わせ")]
     nav = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links)
-    # 海外向けの英語メディア Noki（tools/okaeri/ が /noki に作る。作業用のフォルダ名は旧名のまま）。同じドメインの中からの入口
+    # 海外向けの英語メディア Noki（tools/okaeri/ が /noki に作る。作業用のフォルダ名は旧名のまま）。同じドメインの中からの入口。
+    # アキヤドも Noki もメディアなので、「メディア」という種類の名前ではなく、どちらもメディアの名前で並べる（人の指摘 2026-11-28）
     nav += '<li><a href="/noki" hreflang="en" lang="en">Noki (English)</a></li>'
     # 目的・お悩みから探す（Serviceメニューと同じ「〜したい」の一覧）
     # 各サービスの案内（サービス名の下に、ページ内の主な項目へのリンク）
@@ -391,12 +392,23 @@ def relative_to_root(html, filename):
 OPEN_MSG = "観光地でなくても、収益物件になり得ます。お気軽にお問い合わせください。"
 
 
-def cta(category="", title="まずは、現状をお聞かせください。", text=""):
+def cta(category="", title="まずは、現状をお聞かせください。", text="", stream=""):
     q = f"?category={category}" if category else ""
     # 見出しは読点の後で改行（スマホ）。一言は文ごとに改行して、変な位置で折り返さないようにする
     head_, sep_, rest_ = e(title).partition("、")
     title_html = f'{head_}{sep_}<br class="sp-only"><n-b>{rest_}</n-b>' if sep_ else e(title)
     sub = ("\n        " + f'<p class="cta__text">{"<br>".join(e(t) + "。" for t in text.split("。") if t)}</p>') if text else ""
+    if stream:
+        # 写真が上下に流れる帯を右（スマホは上）に置く形（ホームページの最後。人の参考 2026-11-28：SANU）
+        return f"""    <section class="section cta cta--stream">
+      <div class="container cta__grid">
+{stream}
+        <div class="cta__body reveal">
+          <h2 class="cta__title">{f'{head_}{sep_}<br><n-b>{rest_}</n-b>' if sep_ else e(title)}</h2>
+          <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">ご相談はこちらから {ARROW}</a></div>{sub}
+        </div>
+      </div>
+    </section>"""
     return f"""    <section class="section cta cta--photo">
       <img class="cta__bg" src="images/photos/garden-boat.jpg" alt="" width="1617" height="1079" loading="lazy" decoding="async">
       <div class="container reveal">
