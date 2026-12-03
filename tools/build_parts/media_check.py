@@ -176,10 +176,6 @@ def media_check_page():
 
             <div class="mchk-card mchk-nums">
               <p class="mchk-card__label">売上のシミュレーション</p>
-              <div class="mchk-adr">
-                <label class="mchk-adr__label" for="mchk-adr">1泊の料金<small>（家まるごと1泊。近くの宿の料金に合わせて動かせます）</small></label>
-                <div class="mchk-adr__row"><input type="range" id="mchk-adr" data-out="adr" min="1" max="8" step="0.1" value="{CHECK_ADR}"><output data-out="adrVal" for="mchk-adr">{CHECK_ADR}万円</output></div>
-              </div>
               <div class="mchk-nums__grid">
                 <dl class="mchk-stats">
                   <div class="mchk-stat"><dt>泊まりが入る日</dt><dd data-out="nights"></dd><p data-out="nightsNote"></p></div>

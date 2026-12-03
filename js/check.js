@@ -132,7 +132,6 @@
   back.addEventListener('click', function () { if (cur > 1) show(cur - 1); });
   root.querySelector('.mchk__retry').addEventListener('click', function () {
     root.querySelector('.mchk__form').reset();
-    adrIn.value = D.adr;
     result.hidden = true; panel.hidden = false; root.classList.remove('is-done'); show(1); scrollTop();
   });
 
@@ -151,7 +150,7 @@
   // 判定の印は文字ではなく図形で描く（docs/design-guide.md 6章）
   var svg = function (d) { return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
   var MARK = { ok: svg('<circle cx="10" cy="10" r="7"/>'), consult: svg('<path d="M10 3.5 17 16H3z"/>'), hold: svg('<circle cx="10" cy="10" r="7" stroke-dasharray="3 3"/>'), hard: svg('<path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>') };
-  var last = null, adrIn = result.querySelector('[data-out="adr"]');
+  var last = null;
   var yen = function (y) { return y[0] === y[1] ? '年 約' + y[1] + '万円' : '年 約' + y[0] + '万〜' + y[1] + '万円'; };
   function drawChart(o) {
     out('chartTitle').textContent = o.pref + 'の宿、泊まりが入った日の割合（' + D.year + '年）';
@@ -167,22 +166,20 @@
     out('chart').setAttribute('role', 'img');
     out('chart').setAttribute('aria-label', o.pref + 'の簡易宿所の月別の客室稼働率。' + o.monthly.map(function (v, i) { return (i + 1) + '月 ' + v + '%'; }).join('、') + '。年の平均は' + o.avg + '%。');
   }
-  // 1泊の料金を動かすたびに、売上の数字だけを計算し直す
   var span = function (y) {
     var f = function (v) { return Math.max(0.5, v); };
     return y[1] > 20 ? '20年より長く' : f(y[0]) === f(y[1]) ? '約' + f(y[1]) + '年' : '約' + f(y[0]) + '〜' + f(y[1]) + '年';
   };
   function renderMoney() {
     if (!last) return;
-    var a = last.a, r = last.r, o = last.o, adr = parseFloat(adrIn.value) || D.adr;
+    var a = last.a, r = last.r, o = last.o, adr = D.adr;
     var onlyMinpaku = r.seido === 'minpaku';
     var m = money(o, adr, onlyMinpaku);
-    out('adrVal').textContent = adr.toFixed(1) + '万円';
     out('law').querySelectorAll('[data-yen]').forEach(function (el) { el.textContent = yen(m[el.getAttribute('data-yen')]); });
     out('nights').innerHTML = '<small>年 約</small>' + r10(onlyMinpaku ? Math.min(180, o.nGood) : o.nGood) + '<small>泊</small>';
     out('nightsNote').textContent = 'うまく運営できた場合（稼働率 約' + Math.round(o.good) + '%）。' + o.pref + 'の簡易宿所の平均なら 年 約' + r10(onlyMinpaku ? Math.min(180, o.nAvg) : o.nAvg) + '泊' + (onlyMinpaku ? '。民泊新法なので180泊まで' : '');
     out('sales').innerHTML = '<small>年 約</small>' + m.sales[1] + '万<small>円</small>';
-    out('salesNote').textContent = '平均の埋まり方なら 年 約' + m.sales[0] + '万円。オーナーの事例は 月 約' + D.caseMonthly[0] + '万〜' + D.caseMonthly[1] + '万円';
+    out('salesNote').textContent = '1泊 約' + adr + '万円として計算。平均の埋まり方なら 年 約' + m.sales[0] + '万円。オーナーの事例は 月 約' + D.caseMonthly[0] + '万〜' + D.caseMonthly[1] + '万円';
     out('keep').innerHTML = '<small>年 約</small>' + m.keep + '万<small>円</small>';
     out('cost').innerHTML = a.state === 'major'
       ? '<dt>はじめにかかる費用</dt><dd class="is-text">見積が必要</dd><p>大きな修繕は、事例の範囲を超えることがあります</p>'
@@ -195,7 +192,6 @@
       ? '民泊新法は年180日までです。' + o.pref + 'でうまく運営できると年 約' + r10(o.nGood) + '泊入る計算です。民泊新法では180泊で頭打ちになるため、売上は旅館業なら 年 約' + m.ryokan[1] + '万円、民泊新法なら 年 約' + m.minpaku[1] + '万円です（うまく運営できた場合）。'
       : '民泊新法は年180日までですが、' + o.pref + 'では、うまく運営できても年 約' + r10(o.nGood) + '泊の計算です。180日の上限には届かないので、民泊新法でも売上はほとんど変わりません。';
   }
-  adrIn.addEventListener('input', renderMoney);
   function render(a, r) {
     out('score').textContent = r.score;
     out('band').textContent = BAND[r.band];

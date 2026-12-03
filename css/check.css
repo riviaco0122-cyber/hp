@@ -98,12 +98,6 @@
 .mchk-law__note { margin-top: 4px; color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.8; }
 
 /* 事例の数字 */
-.mchk-adr { margin-top: 12px; padding: 14px 18px; border-radius: var(--m-r-s); background: var(--m-green-soft); }
-.mchk-adr__label { display: block; font-family: var(--font-round); font-weight: 700; color: var(--m-ink); }
-.mchk-adr__label small { display: block; margin-top: 2px; color: var(--m-sub); font-family: inherit; font-weight: 400; font-size: 12px; }
-.mchk-adr__row { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
-.mchk-adr__row input { flex: 1; min-width: 0; height: 32px; accent-color: var(--m-green); }
-.mchk-adr__row output { flex: none; min-width: 5.5em; text-align: right; font-family: var(--font-round); font-weight: 700; font-size: 22px; color: var(--m-ink); }
 .mchk-nums__grid { display: grid; grid-template-columns: 5fr 7fr; gap: calc(var(--m-gap) * 1.5); align-items: start; margin-top: 12px; }
 .mchk-stat { padding: 14px 0; }
 .mchk-stat + .mchk-stat { border-top: 1px solid var(--m-line); }
