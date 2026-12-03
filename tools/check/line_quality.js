@@ -69,15 +69,21 @@ function inspect() {
   // 見出しの最後の行に1〜2文字だけ落ちているもの（「…プラン／例」。design-guide 1章）
   document.querySelectorAll('main h1, main h2, main h3').forEach(el => {
     if (el.offsetParent === null) return;
-    const rg = document.createRange(); rg.selectNodeContents(el);
-    const rects = [...rg.getClientRects()].filter(q => q.width > 1);
-    const tops = [...new Set(rects.map(q => Math.round(q.top)))];
+    // 文字のかたまりごとに行の位置と文字の大きさを取る（見出しの中に小さい添え書きがあっても、その行の文字の大きさで測る）
+    const rects = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.textContent.trim()) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n); const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
+      [...rg.getClientRects()].filter(q => q.width > 1).forEach(q => rects.push({ top: q.top, width: q.width, fs }));
+    }
+    const tops = [...new Set(rects.map(q => Math.round(q.top)))].sort((x, y) => x - y);
     if (tops.length < 2) return;
     const last = tops[tops.length - 1];
     const chars = [...el.textContent.replace(/\s/g, '')].length;
     // 最後の行の幅が2文字ぶん以下なら、1〜2文字だけ落ちている（Safari と Chrome で1文字ずれるため2文字まで見る）
-    const lastW = rects.filter(q => Math.round(q.top) === last).reduce((s, q) => s + q.width, 0);
-    const em = parseFloat(getComputedStyle(el).fontSize);
+    const lastRects = rects.filter(q => Math.round(q.top) === last);
+    const lastW = lastRects.reduce((s, q) => s + q.width, 0);
+    const em = Math.max(...lastRects.map(q => q.fs));
     if (chars > 2 && lastW < em * 2.4) out.orphan.push(el.textContent.trim().slice(0, 30) + '\t' + desc(el));
   });
   return out;
