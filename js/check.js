@@ -32,7 +32,7 @@
     var ryokan, minpaku;
     // 用途地域（わかれば）で、旅館業と民泊新法のそれぞれが使えるかを決める。わからなければ両方を保留にし、両方の結果を出す
     var C = function (n) { return { s: 'consult', t: '個別の相談が必要', n: n }; };
-    var big = a.area === 'gt200' ? 'とても大きい家は、建物の用途を変える手続き（確認申請）が要ります。' : '';
+    var big = a.area === 'gt200' ? '約200㎡より広い家は、建物の用途を変える手続き（確認申請）が要ります。' : '';
     if (condo) ryokan = { s: 'hard', t: '難しい', n: 'マンション・アパートの1室は、旅館業の許可は現実的に難しいです。' };
     else if (z === 'unknown') ryokan = { s: 'hold', t: '用途地域で決まります', n: '旅館業ができる用途地域なら、この結果になります。' + big };
     else if (z === 'both') ryokan = { s: 'ok', t: 'できそう', n: '第一種住居地域は、床面積3,000㎡以下の建物です。' + big };
@@ -214,15 +214,13 @@
     var o = occOf(a.place);
     last = { a: a, r: r, o: o };
     drawChart(o);
-    out('place').textContent = '稼働率は、観光庁「宿泊旅行統計調査」' + D.year + '年の' + o.pref + 'の数字（簡易宿所の平均 ' + o.avg + '%、すべての宿 ' + o.all +
-      '%）と、創業メンバーが下田で開業した宿の1年目（約' + D.occAvg + '%）から計算しています。' + (o.pref === D.base ? '' : 'うまく運営できた場合は、下田の宿の稼働率を、' + o.pref + 'と' + D.base + 'の宿の埋まり方の差で調整しています。');
     renderMoney();
     var law = { ryokan: '旅館業（簡易宿所）で、通年で営業できそうです。', minpaku: '民泊新法なら、届出できそうです（年180日まで）。',
       unknown: '旅館業と民泊新法のどちらが使えるかは、用途地域で決まります。両方の場合の結果を出しました。',
       consult: '市街化調整区域は、保健所・市町村への事前の相談で決まります。',
       hard: 'この場所では、宿として営業するのは難しそうです。売る・任せるなど、ほかの道を比べるのがおすすめです。' }[r.seido];
     var haz = { none: 'ハザードマップで、浸水・土砂災害などの色が付いていません。', colored: '浸水・土砂災害などの色が付いている場所です。', unknown: 'ハザードマップは、まだ確かめていません。' }[a.hazard];
-    out('found').innerHTML = [law, haz, '広さは「' + L('area', a.area) + '」、状態は「' + L('state', a.state) + '」の' + L('type', a.type) + 'です。'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    out('found').innerHTML = [law, haz, '間取りは「' + L('area', a.area) + '」、状態は「' + L('state', a.state) + '」の' + L('type', a.type) + 'です。'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     var unk = ['建物の傷みと、直すのにかかる費用（現地を見ないとわかりません）', '市町村の決まり（営業できる日数など）と、保健所・消防への事前の相談', 'その場所で1泊いくらにできるか、どれくらい予約が入るか'];
     if (a.zone === 'unknown') unk.unshift('用途地域（旅館業と民泊新法のどちらが使えるかが決まります）。私たちが無料で調べます');
     if (a.type === 'condo') unk.push('マンションの管理規約');

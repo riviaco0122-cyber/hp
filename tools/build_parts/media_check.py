@@ -19,8 +19,8 @@ CHECK_QUESTIONS = [
        ("chosei", "個別の相談が必要な地域｜市街化調整区域")])],
     [("hazard", "大雨のときの水や、がけ崩れの心配はありますか？", 'hazard',
       [("none", "ハザードマップで確かめて、色は付いていなかった"), ("colored", "川・海・がけの近くで心配がある（色が付いていた）"), ("unknown", "わからない")])],
-    [("area", "家の広さは、どれくらいですか？", "",
-      [("lt60", "小さめ（2DKくらいまで）"), ("m60", "ふつうの一戸建て（3〜5LDKくらい）"), ("m150", "大きめの家・古民家"), ("gt200", "とても大きい（部屋が10以上など）")]),
+    [("area", "家の間取りは？", "",
+      [("lt60", "1R〜2DK｜約60㎡まで"), ("m60", "2LDK〜4LDK｜約60〜150㎡"), ("m150", "5LDK〜7LDK｜約150〜200㎡"), ("gt200", "8LDK以上｜約200㎡より広い")]),
      ("state", "建物の状態は？", "",
       [("ready", "今すぐ住める"), ("care", "掃除や小さな修理が必要"), ("major", "雨もり・傾きなど、大きな修理が必要")])],
     [("goal", "この家を、どうしたいですか？", "",
@@ -58,7 +58,6 @@ CHECK_ADR = 2.1             # 1泊の料金の初期値（万円）。下田の�
 CHECK_MARGIN = 45           # 手元に残る割合（%）。下田の宿の試験営業 営業利益 約45万円 ÷ 売上 約100万円（家賃を含む）
 CHECK_START_COST = [350, 450]  # はじめにかかる費用（万円。オーナーの事例の総予算）
 CHECK_CASE_MONTHLY = [40, 55]  # オーナーの事例の月の売上（万円。docs/brand/experience.md・サービスページと同じ出典）
-CHECK_CASE_SRCS = ["case-rental-house-inn-first-year", "case-owner-setouchi-cycling", "case-owner-castle-town-nagaya", "case-owner-satoyama-airdna"]
 
 CHECK_FAQ = [
     ("用途地域がわからなくても、診断できますか？",
@@ -100,7 +99,7 @@ def _check_step(i, groups):
                 f'<p class="mchk__subq" id="{qid}">{e(q)}</p>')
         inner.append(f"""<div class="mchk__group" role="radiogroup" aria-labelledby="{qid}">{head}{help_html}
             <div class="mchk__opts mchk__opts--{len(opts)}">{items}</div></div>""")
-    title = (f'<h2 class="mchk__q" tabindex="-1">広さと状態は？</h2>' if multi else "")
+    title = (f'<h2 class="mchk__q" tabindex="-1">間取りと状態は？</h2>' if multi else "")
     return f"""          <section class="mchk__step" data-step="{i}" data-multi="{1 if multi else 0}"{"" if i == 1 else " hidden"} aria-label="質問 {i} / {n}">
             {title}{"".join(inner)}
           </section>"""
@@ -109,7 +108,7 @@ def _check_step(i, groups):
 def _check_chart():
     """選んだ都道府県の、簡易宿所の月ごとの客室稼働率（棒は js/check.js が描く）"""
     return """<figure class="mchk-chart" data-out="chart">
-              <figcaption class="mchk-chart__cap"><b data-out="chartTitle"></b><span>簡易宿所の客室稼働率・月別</span><span class="mchk-chart__avg" aria-hidden="true" data-out="chartAvg"></span></figcaption>
+              <figcaption class="mchk-chart__cap"><b data-out="chartTitle"></b><span>簡易宿所の客室稼働率・月別（観光庁の統計）</span><span class="mchk-chart__avg" aria-hidden="true" data-out="chartAvg"></span></figcaption>
               <div class="mchk-bars" aria-hidden="true">
                 <span class="mchk-bars__avg"></span>
                 <ol data-out="bars"></ol>
@@ -123,19 +122,13 @@ def media_check_page():
     labels = {name: ({p: p for p in CHECK_PREFS} if opts == "select" else {v: t.partition("｜")[0] for v, t in opts})
               for groups in CHECK_QUESTIONS for name, _, _, opts in groups}
     order = [name for groups in CHECK_QUESTIONS for name, _, _, _ in groups]
-    short = dict(place="場所", type="建物", zone="用途地域", hazard="災害の心配", area="広さ", state="建物の状態", goal="ご希望")  # 相談のメッセージ欄に入れる見出し
+    short = dict(place="場所", type="建物", zone="用途地域", hazard="災害の心配", area="間取り", state="建物の状態", goal="ご希望")  # 相談のメッセージ欄に入れる見出し
     plans = {sv["key"]: dict(name=sv["name"], who=sv["eyebrow"], title=sv["title"].replace("\n", ""), href=f"{sv['slug']}.html")
              for sv in MEDIA_SERVICES}
     data = dict(n=n, labels=labels, order=order, short=short, plans=plans, occAvg=CHECK_OCC_AVG, caseMonthly=CHECK_CASE_MONTHLY,
                 base=CHECK_BASE_PREF, adr=CHECK_ADR, margin=CHECK_MARGIN, cost=CHECK_START_COST, year=CHECK_LODGING["year"],
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
-    srcs = "".join(f'<li><a href="media/{sl}.html">{e(ARTICLE_BY_SLUG[sl]["title"])}</a></li>' for sl in CHECK_CASE_SRCS if sl in ARTICLE_BY_SLUG)
     crumbs = media_crumbs([("アキヤド", "media.html"), ("民泊できる？1分診断", "")])
-    score_rows = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{p}点</td><td>{e(d)}</td></tr>" for k, p, d in [
-        ("宿にできるか", 40, "旅館業できそう 40／民泊新法のみ 25／わからない・要相談 20／難しい 0"),
-        ("災害", 20, "色なし 20／わからない 10／色あり 5"),
-        ("建物の状態", 25, "すぐ住める 25／手入れが必要 15／大きな修繕が必要 5"),
-        ("広さ", 15, "60〜150㎡ 15／150〜200㎡ 12／60㎡未満 8／200㎡超 8")])
     body = f"""    <section class="mhero mchk-hero">
       <div class="container">{crumbs}
         <p class="mhero__en">Check</p>
@@ -197,7 +190,6 @@ def media_check_page():
                 {_check_chart()}
               </div>
               <p class="mchk-nums__note" data-out="note180" hidden></p>
-              <p class="mchk-nums__note" data-out="place"></p>
             </div>
 
             <div class="mchk-res__grid mchk-know">
@@ -218,34 +210,6 @@ def media_check_page():
 
     <section class="mchk-doc">
       <div class="container mchk-doc__wrap">
-        <h2 class="mchk-doc__title">判定のしくみ</h2>
-        <p>用途地域がわからない方には、旅館業の許可がとれた場合と、民泊新法で届け出た場合の、両方の結果を出します。</p>
-        <p>売上は「泊まりが入る日 × 1泊の料金」で計算します。泊まりが入る日は、2つの場合を出します。1つは、選んだ都道府県の簡易宿所の平均の客室稼働率（観光庁の統計）。もう1つは「うまく運営できた場合」で、創業メンバーが下田で開業した宿の1年目の稼働率（約{CHECK_OCC_AVG}%）を、その都道府県と静岡県の宿の埋まり方の差（すべての宿の客室稼働率の比）で調整したものです（上限80%）。月ごとの波は、その都道府県の簡易宿所の月別の数字を使います。</p>
-        <p>民泊新法は年180日までなので、泊まりが入る日を180泊で止めて計算します。1泊の料金は、下田の宿の試験営業の実績（約{CHECK_ADR}万円）を初めの値にしていますが、場所と家の広さで大きく変わるため、結果の画面で動かせます。手元に残る目安は、下田の宿の試験営業で、営業利益が売上の約{CHECK_MARGIN}%だったことから計算しています（家賃を含むため、持ち家なら、もう少し残ります）。</p>
-        <p>制度は、用途地域と建物の種類・広さで判定します。旅館業（簡易宿所）は、建築基準法の別表第二で、第一種住居・第二種住居・準住居地域と、近隣商業・商業・準工業地域で営業できそうと判定します（第一種住居地域は3,000㎡以下）。民泊新法（住宅宿泊事業）は住居専用地域でも届出ができますが、年180日までで、条例で日数・区域が制限されることがあります（住宅宿泊事業法 第18条）。工業専用地域は住宅が建てられないため対象外です。</p>
-        <p>市街化調整区域は、旅館業では用途の変更に許可が要り、難しいことが多く、民泊新法は自治体の判断によるため、保健所・市町村への事前の相談が必要と出します。マンション・アパートの1室は、管理規約で民泊が禁止されていないことが必要で、旅館業は現実的に難しい扱いにしています。200㎡を超える建物を旅館業にするには、用途変更の確認申請が要ります（2019年の建築基準法の改正で、200㎡以下は不要になりました）。</p>
-        <div class="mchk-doc__table"><table>
-          <caption>点数の決め方（100点満点・目安）</caption>
-          <thead><tr><th scope="col">項目</th><th scope="col">配点</th><th scope="col">決め方</th></tr></thead>
-          <tbody>{score_rows}</tbody>
-        </table></div>
-        <p class="mchk-doc__note">※ 70点以上は「宿として有望」、45〜69点は「条件しだいで有望」、44点以下は「宿以外の道も比べたい」と表示します。</p>
-
-        <h2 class="mchk-doc__title">前提と出典</h2>
-        <ul class="mchk-doc__list">
-          <li>一棟貸しの宿の売上（月 約40万〜55万円）と初期費用（総予算 約350万〜450万円）は、オーナーの事例です。</li>
-          <li>稼働率と初期費用（改修 約410万円＋家具・家電・備品 約240万円）は、創業メンバーが静岡県下田市で開業した宿（賃貸・家具家電込み）の1年目の実績です。</li>
-          <li>稼働率（都道府県別・月別）は、観光庁「宿泊旅行統計調査」{CHECK_LODGING["year"]}年（年確定値）の第8表、客室稼働率（施設所在地・宿泊施設タイプ別）です。</li>
-          <li>1泊の料金の初めの値（約{CHECK_ADR}万円）と手元に残る割合（約{CHECK_MARGIN}%）は、下田の宿の試験営業（3か月。売上 約100万円・営業利益 約45万円・稼働率 約52%）から計算しています。</li>
-        </ul>
-        <ul class="mchk-doc__srcs">
-          <li><a href="https://laws.e-gov.go.jp/law/325AC0000000201" target="_blank" rel="noopener">建築基準法（別表第二）｜e-Gov 法令検索</a></li>
-          <li><a href="https://laws.e-gov.go.jp/law/429AC0000000065" target="_blank" rel="noopener">住宅宿泊事業法（第18条）｜e-Gov 法令検索</a></li>
-          <li><a href="{CHECK_LODGING["url"]}" target="_blank" rel="noopener">宿泊旅行統計調査 {CHECK_LODGING["year"]}年 年確定値｜観光庁（e-Stat）</a></li>
-          <li><a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">ハザードマップポータルサイト｜国土交通省</a></li>
-          {srcs}
-        </ul>
-
         <h2 class="mchk-doc__title">よくある質問</h2>
         <div class="faq">
 {faq_html(CHECK_FAQ)}

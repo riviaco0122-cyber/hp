@@ -160,22 +160,8 @@
 .mchk-doc__wrap { max-width: calc(860px + var(--gutter) * 2); }
 .mchk-doc__title { margin: var(--m-head) 0 16px; font-family: var(--font-round); font-weight: 700; font-size: var(--m-fs-h2); color: var(--m-ink); }
 .mchk-doc__title:first-child { margin-top: 0; }
-.mchk-doc p, .mchk-doc__list li { font-size: var(--m-fs-body); color: var(--m-ink); }
+.mchk-doc p { font-size: var(--m-fs-body); color: var(--m-ink); }
 .mchk-doc p + p { margin-top: 12px; }
-.mchk-doc__table { margin-top: 24px; overflow-x: auto; border-radius: var(--m-r-s); background: var(--m-card); }
-.mchk-doc__table table { width: 100%; border-collapse: collapse; font-size: var(--m-fs-small); }
-.mchk-doc__table caption { padding: 14px 16px 0; text-align: left; font-family: var(--font-round); font-weight: 700; color: var(--m-ink); }
-.mchk-doc__table th, .mchk-doc__table td { padding: 10px 16px; border-bottom: 1px solid var(--m-line); text-align: left; vertical-align: top; }
-.mchk-doc__table thead th { color: var(--m-mute); font-weight: 400; }
-.mchk-doc__table tbody th { white-space: nowrap; font-weight: 700; }
-.mchk-doc__table td:nth-child(2) { white-space: nowrap; }
-.mchk-doc__table tbody tr:last-child > * { border-bottom: 0; }
-.mchk-doc .mchk-doc__note { margin-top: 10px; color: var(--m-mute); font-size: 12px; }
-.mchk-doc__list { padding-left: 1.2em; list-style: disc; }
-.mchk-doc__list li + li { margin-top: 6px; }
-.mchk-doc__srcs { margin-top: 16px; font-size: var(--m-fs-small); }
-.mchk-doc__srcs li + li { margin-top: 4px; }
-.mchk-doc__srcs a { color: var(--m-green); text-decoration: underline; text-underline-offset: 3px; }
 .mchk-doc .faq { margin-top: 8px; }
 .mchk-doc .mchk-doc__disclaim { margin-top: var(--m-head); padding: 16px 20px; border-radius: var(--m-r-s); background: var(--m-card); color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.9; }
 
@@ -188,7 +174,6 @@
   .mchk__panel { padding: var(--m-pad); }
   .mchk__step { margin-top: 20px; }
   .mchk__opts, .mchk__opts--6 { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
-  .mchk__opts--4:has(input[name="area"]) { grid-template-columns: 1fr 1fr; }
   .mchk__opt > span { min-height: 52px; padding: 10px 14px; }
   .mchk__nav { margin-top: 24px; }
   .mchk__next { width: 100%; }
@@ -200,7 +185,6 @@
   .mchk-bars ol { gap: 2px; }
   .mchk-plan__btns .mbtn { width: 100%; }
   .mchk-plan__more { margin: 0 auto; }
-  .mchk-doc__table td:nth-child(2) { white-space: normal; }
 }
 
 /* このページでは診断そのものが相談の入口。画面下の固定ボタンは「次へ」に重なるので出さない */
