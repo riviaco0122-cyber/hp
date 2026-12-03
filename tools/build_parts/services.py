@@ -159,7 +159,7 @@ def service_page(key, name):
         issues.append(f"""          <article class="issue reveal">
             <header class="issue__head">
               <p class="issue__meta"><span class="issue__num">{i:02d}</span><span class="issue__label">{lbl["label"]}</span></p>
-              <h3 class="issue__title">{e(it["title"])}</h3>
+              <h3 class="issue__title">{lines_html(it["title"])}</h3>
             </header>
             <div class="issue__scene">
               <p class="issue__sub">{lbl["scene"]}</p>

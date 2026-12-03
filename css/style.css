@@ -3245,6 +3245,7 @@ body.is-media .guide-stage__head { padding: 12px 16px; }
 .issue__num { font-family: var(--font-en); font-weight: 300; font-size: 48px; line-height: 1; color: var(--c-shu); }
 .issue__label { font-size: 12px; color: var(--c-muted); letter-spacing: 0.14em; }
 .issue__title { margin-top: 20px; font-family: var(--font-serif); font-weight: 400; font-size: 21px; line-height: 1.7; letter-spacing: 0.06em; }
+.issue__title .ml-s > span { display: inline-block; } /* 題は読点・「|」の区切りで折り、語の途中で折らない（lines_html） */
 .issue__sub { margin-bottom: 12px; font-size: 12px; color: var(--c-muted); letter-spacing: 0.14em; }
 .issue__sub--accent { color: var(--c-forest); font-weight: 500; }
 .issue__voice { padding-left: 18px; border-left: 2px solid var(--c-shu); font-family: var(--font-serif); font-size: 15.5px; line-height: 2; letter-spacing: 0.04em; }
@@ -3259,14 +3260,14 @@ body.is-media .guide-stage__head { padding: 12px 16px; }
 @media (max-width: 899px) {
   .issues__hint { display: block; margin: -20px 0 14px; font-size: 12px; color: var(--c-muted); letter-spacing: 0.06em; text-align: right; }
   .issues {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-rows: repeat(3, auto); column-gap: 12px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 88%; grid-template-rows: repeat(3, auto); column-gap: 12px;
     margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scroll-padding-inline: var(--gutter); border-top: 0;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
   }
   .issues::-webkit-scrollbar { display: none; }
-  .issue { grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 26px 20px 24px; border: 0; background: #fff; scroll-snap-align: start; }
+  .issue { grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 26px 16px 24px; border: 0; background: #fff; scroll-snap-align: start; }
   .issue__num { font-size: 36px; }
-  .issue__title { margin-top: 12px; font-size: 17px; line-height: 1.65; }
+  .issue__title { margin-top: 12px; font-size: 16px; line-height: 1.65; letter-spacing: 0.01em; }
   .issue__scene { margin-top: 20px; }
   .issue__voice { padding-left: 14px; font-size: 14px; line-height: 1.9; }
   .issue__answer { margin-top: 22px; }
