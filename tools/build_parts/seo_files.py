@@ -9,7 +9,7 @@ def not_found_page():
     import re as _re
     body = f"""    <section class="page-hero">
       <div class="container">
-        <p class="page-hero__en">404</p>
+        <p class="eyebrow page-hero__en">404</p>
         <h1 class="page-hero__ja">お探しのページが見つかりませんでした</h1>
         <p class="page-hero__lead">URLが変わったか、ページが削除された可能性があります。トップページや記事一覧からお探しください。</p>
         <div class="hero__actions" style="margin-top:40px">

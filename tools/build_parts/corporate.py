@@ -59,34 +59,31 @@ def media_pair():
 
 # ---------------------------------------------------------------- index
 def service_groups_html():
-    """事業の一覧（左に届ける価値、右に事業のカード）。事業内容のページで使う（ホームページは biz_html()）"""
+    """事業内容のページの一覧（2026-12-03 作り直し。design-guide 10章）。軸ごとに、写真1枚と届ける価値を左に、
+    事業を番号つきの行（目次）で右に並べる。ホームページの「1事業＝大きな写真1枚」とは形を変え、名前と説明を読ませる。
+    スマホは写真を端まで出し、その下に行を並べる"""
     names = dict(SERVICES)
     num = 0
     groups_html = []
-    # どんな価値を届けるために、どの事業をしているか（左に価値、右に事業。スマホは事業を横スワイプ）
     for g in GROUPS:
         v = TOP_VALUES[g["key"]]
-        cards = []
-        for i, k in enumerate(g["services"]):
+        rows = []
+        for k in g["services"]:
             num += 1
-            en, summary, ic = SERVICE_INTRO[k]
-            cards.append(f"""            <a href="service-{k}.html" class="vsvc">
-              <span class="vsvc__num" aria-hidden="true">{num:02d}</span>
-              <span class="vsvc__catch">{e(SERVICE_CATCH[k])}</span>
-              <h3 class="vsvc__name">{e(names[k])}</h3>
-              <p class="vsvc__text">{lines_html(summary)}</p>
-              <span class="vsvc__go" aria-hidden="true"></span>
-            </a>""")
-        groups_html.append(f"""        <div class="vrow vrow--{len(g["services"])} reveal">
-          <div class="vrow__head">
-            {photo(v["photo"], cls="vrow__bg", width=v["w"], height=v["h"], sizes="(max-width: 899px) 100vw, 420px")}
-            <span class="vrow__en">{e(v["en"])}</span>
-            <p class="vrow__value">{v["value"]}</p>
-            <p class="vrow__name">{e(g["name"])}</p>
+            rows.append(f"""            <li><a href="service-{k}.html" class="sidx__item">
+              <span class="sidx__num" aria-hidden="true">{num:02d}</span>
+              <div class="sidx__body"><p class="sidx__catch">{e(SERVICE_CATCH[k])}</p><h3 class="sidx__name">{e(names[k])}</h3><p class="sidx__text">{lines_html(SERVICE_INTRO[k][1])}</p></div>
+              {ARROW}
+            </a></li>""")
+        groups_html.append(f"""        <div class="sidx reveal">
+          <div class="sidx__head">
+            <span class="sidx__ph">{photo(v["photo"], alt="", width=v["w"], height=v["h"], sizes="(max-width: 899px) 100vw, 440px")}</span>
+            <p class="sidx__group"><span class="eyebrow">{e(v["en"])}</span>{e(g["name"])}</p>
+            <p class="sidx__value">{v["value"]}</p>
           </div>
-          <div class="vrow__list">
-{chr(10).join(cards)}
-          </div>
+          <ol class="sidx__list">
+{chr(10).join(rows)}
+          </ol>
         </div>""")
     return "\n".join(groups_html)
 
@@ -488,10 +485,11 @@ def about_page():
         f"""          <li class="reveal" data-delay="{(i - 1) % 2}"><span class="about-value__num">{i:02d}</span><div><h3>{e(t)}</h3><p class="about-value__text">{e(d)}</p></div></li>"""
         for i, (t, d) in enumerate(VALUES, 1))
     import japan_map
-    body = f"""    <section class="page-hero page-hero--about page-hero--map">
+    # 地は 濃い緑（地図）→ 白（ミッション）→ 生成り（ビジョン）→ 白（バリュー）→ 生成り（創業者）→ 白（会社概要）。design-guide 10章
+    body = f"""    <section class="page-hero page-hero--map">
       <div class="container about-hero">
         <div class="about-hero__text">
-          <p class="page-hero__en ttl-x reveal"><span class="ln"><span>About Us</span></span></p>
+          <p class="eyebrow page-hero__en reveal">About Us</p>
           <h1 class="page-hero__ja reveal" data-delay="1">私たちについて</h1>
           <p class="about-hero__lead reveal" data-delay="2">東京と静岡を拠点に、<br>全国のまちづくり・地方創生へ。</p>
         </div>
@@ -503,38 +501,44 @@ def about_page():
     </section>
 
     <section class="section about-sec">
-      <div class="container container--narrow">
-        <p class="about-big reveal" aria-hidden="true">Mission</p>
-        <h2 class="about-copy reveal">{e(MISSION["copy"]).replace("、", "、<br>", 1).replace("日本の活力", "日本の<em>活力</em>", 1)}</h2>
+      <div class="container about-sec__grid">
+        <div class="about-sec__head reveal">
+          <span class="eyebrow">Mission</span>
+          <h2 class="about-copy">{e(MISSION["copy"]).replace("、", "、<br>", 1).replace("日本の活力", "日本の<em>活力</em>", 1)}</h2>
+        </div>
         <div class="about-prose">
 {prose}
         </div>
       </div>
     </section>
 
-    <section class="section about-sec about-sec--dark">
+    <section class="section section--soft about-sec">
       <div class="container">
-        <p class="about-big reveal" aria-hidden="true">Vision</p>
-        <h2 class="about-copy reveal">{e(VISION["copy"]).replace("滞在を、", "滞在を、<br>", 1).replace("全国のまち", "<em>全国のまち</em>", 1)}</h2>
-        <p class="about-note reveal">{e(VISION["lead"])}</p>
+        <div class="about-sec__head reveal">
+          <span class="eyebrow">Vision</span>
+          <h2 class="about-copy">{e(VISION["copy"]).replace("滞在を、", "滞在を、<br>", 1).replace("全国のまち", "<em>全国のまち</em>", 1)}</h2>
+          <p class="about-note">{e(VISION["lead"])}</p>
+        </div>
         <ol class="about-pillars reveal">
 {pillars}
         </ol>
-        <ul class="vision__outcomes about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
+        <ul class="about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
       </div>
     </section>
 
     <section class="section about-sec">
       <div class="container">
-        <p class="about-big reveal" aria-hidden="true">Values</p>
-        <h2 class="about-copy reveal">私たちが大切にすること</h2>
+        <div class="about-sec__head reveal">
+          <span class="eyebrow">Values</span>
+          <h2 class="about-copy">私たちが大切にすること</h2>
+        </div>
         <ul class="about-values">
 {values}
         </ul>
       </div>
     </section>
 
-    <section class="section" id="founders">
+    <section class="section section--soft" id="founders">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Founders</span>
@@ -616,20 +620,16 @@ def careers_page():
     def career_file(name, title):
         return file_box(name, title, "クリックまたはドラッグ&amp;ドロップでファイルを選択", ".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png", attrs="required")
 
-    body = f"""    <section class="page-hero page-hero--contact">
-      <div class="container">
-        <p class="page-hero__en ttl-x reveal"><span class="ln"><span>Careers</span></span></p>
-        <h1 class="page-hero__ja reveal" data-delay="1">採用情報</h1>
-        <p class="page-hero__lead reveal" data-delay="2">一緒に働く仲間を募集しています。<br>年齢・経験は問いません。お気軽にご連絡ください。</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container container--narrow">
-        <div class="section-head reveal">
-          <span class="eyebrow">Entry</span>
-          <h2 class="section-title">エントリーフォーム</h2>
+    # PC は左に見出し（追いかける）、右にフォーム。スマホは見出しの下にフォーム（お問い合わせと同じ形。design-guide 10章）
+    body = f"""    <section class="cpage">
+      <div class="container cpage__grid">
+        <div class="cpage__head">
+          <p class="eyebrow page-hero__en reveal">Careers</p>
+          <h1 class="page-hero__ja reveal" data-delay="1">採用情報</h1>
+          <p class="page-hero__lead reveal" data-delay="2">一緒に働く仲間を募集しています。<br>年齢・経験は問いません。お気軽にご連絡ください。</p>
         </div>
+        <div class="cpage__body">
+          <h2 class="cpage__title reveal"><span class="eyebrow">Entry</span>エントリーフォーム</h2>
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=careers">
           <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
           <input type="hidden" name="_subject" value="【RIVIA&amp;CO.】採用エントリー">
@@ -656,6 +656,7 @@ def careers_page():
 {consent("c-agree")}
           <div class="form__submit"><button type="submit" class="btn btn--lg">送信する {ARROW}</button></div>
         </form>
+        </div>
       </div>
     </section>"""
     page("careers.html", "採用情報", "合同会社RIVIA&CO.の採用情報です。年齢・経験は問いません。空き家の再生や宿の運営に、一緒に関わる仲間を募集しています。", body, current="careers")
@@ -695,22 +696,21 @@ def contact_page():
             <p class="catpick__more-label">ほかのご用件</p>
             <div class="catpick__more">{more}</div>
           </fieldset>"""
-    body = f"""    <section class="page-hero page-hero--contact">
-      <div class="container">
-        <p class="page-hero__en ttl-x reveal"><span class="ln"><span>Contact</span></span></p>
-        <h1 class="page-hero__ja reveal" data-delay="1">お問い合わせ</h1>
-        <p class="page-hero__lead reveal" data-delay="2">観光地でなくても、収益物件になり得ます。<br>お気軽にお問い合わせください。</p>
-        <p class="page-hero__area reveal" data-delay="2"><span>対応エリア</span>全国可</p>
-        <ul class="assure reveal" data-delay="3">
-          <li>ご相談・お見積りは無料</li>
-          <li>無理な営業は一切なし</li>
-          <li>2営業日以内にご連絡</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container container--narrow">
+    # PC は左に見出しと安心材料（追いかける）、右にフォーム。最初の画面からフォームが見える形（design-guide 10章）
+    body = f"""    <section class="cpage">
+      <div class="container cpage__grid">
+        <div class="cpage__head">
+          <p class="eyebrow page-hero__en reveal">Contact</p>
+          <h1 class="page-hero__ja reveal" data-delay="1">お問い合わせ</h1>
+          <p class="page-hero__lead reveal" data-delay="2">観光地でなくても、収益物件になり得ます。<br>お気軽にお問い合わせください。</p>
+          <ul class="assure reveal" data-delay="2">
+            <li>ご相談・お見積りは無料</li>
+            <li>無理な営業は一切なし</li>
+            <li>2営業日以内にご連絡</li>
+          </ul>
+          <p class="page-hero__area reveal" data-delay="3"><span>対応エリア</span>全国可</p>
+        </div>
+        <div class="cpage__body">
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
           <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
           <input type="hidden" name="_subject" value="【RIVIA&amp;CO.】Webサイトからのお問い合わせ">
@@ -759,10 +759,11 @@ def contact_page():
           </div>
           <div class="form__submit"><button type="submit" class="btn btn--lg">送信する {ARROW}</button></div>
         </form>
+        </div>
       </div>
     </section>
 
-{flow_section()}"""
+{flow_section(soft=False)}"""
     page("contact.html", "お問い合わせ", "合同会社RIVIA&CO.へのお問い合わせはこちらから。ご相談は無料です。2営業日以内に担当者よりご連絡いたします。", body, current="contact")
 
 
@@ -788,12 +789,7 @@ def privacy_page():
           </section>"""
         for i, (t, b) in enumerate(PRIVACY, 1)
     )
-    body = f"""    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__en reveal">Privacy Policy</p>
-        <h1 class="page-hero__ja reveal" data-delay="1">プライバシーポリシー</h1>
-      </div>
-    </section>
+    body = f"""{page_head("Privacy Policy", "プライバシーポリシー")}
 
     <section class="section">
       <div class="container container--narrow">
@@ -809,12 +805,7 @@ def privacy_page():
 
 def thanks_page():
     """フォーム送信後の完了ページ。GA4 では generate_lead イベントを「キーイベント（コンバージョン）」に設定して計測する"""
-    body = f"""    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__en reveal">Thank you</p>
-        <h1 class="page-hero__ja reveal" data-delay="1">送信が完了しました</h1>
-      </div>
-    </section>
+    body = f"""{page_head("Thank you", "送信が完了しました", cls="page-hero--center")}
 
     <section class="section">
       <div class="container container--narrow thanks">

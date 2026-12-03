@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=fc9defa2">
+  <link rel="stylesheet" href="../css/style.css?v=9d172f88">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -81,20 +81,15 @@
   </header>
 
   <main>
-    <section class="page-hero page-hero--contact">
-      <div class="container">
-        <p class="page-hero__en ttl-x reveal"><span class="ln"><span>Careers</span></span></p>
-        <h1 class="page-hero__ja reveal" data-delay="1"><n-w class="h">採用情報</n-w></h1>
-        <p class="page-hero__lead reveal" data-delay="2"><n-w class="h">一緒に<wbr>働く<wbr>仲間を<wbr>募集して<n-b>い<n-b>ます。</n-b></n-b></n-w><br><n-w class="h"><n-b><n-b>年齢・経験</n-b>は</n-b><wbr>問い<n-b>ま<n-b>せん。</n-b></n-b><br class="sb">お気軽に<wbr>ご連絡く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container container--narrow">
-        <div class="section-head reveal">
-          <span class="eyebrow">Entry</span>
-          <h2 class="section-title"><n-w class="h">エ<n-b>ントリーフォーム</n-b></n-w></h2>
+    <section class="cpage">
+      <div class="container cpage__grid">
+        <div class="cpage__head">
+          <p class="eyebrow page-hero__en reveal">Careers</p>
+          <h1 class="page-hero__ja reveal" data-delay="1"><n-w class="h">採用情報</n-w></h1>
+          <p class="page-hero__lead reveal" data-delay="2"><n-w class="h">一緒に<wbr>働く<wbr>仲間を<wbr>募集して<n-b>い<n-b>ます。</n-b></n-b></n-w><br><n-w class="h"><n-b><n-b>年齢・経験</n-b>は</n-b><wbr>問い<n-b>ま<n-b>せん。</n-b></n-b><br class="sb">お気軽に<wbr>ご連絡く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p>
         </div>
+        <div class="cpage__body">
+          <h2 class="cpage__title reveal"><span class="eyebrow">Entry</span><n-w class="h">エ<n-b>ントリーフォーム</n-b></n-w></h2>
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=careers">
           <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
           <input type="hidden" name="_subject" value="【RIVIA&amp;CO.】採用エントリー">
@@ -136,6 +131,7 @@
           </div>
           <div class="form__submit"><button type="submit" class="btn btn--lg"><n-w class="h">送信する</n-w> <span class="arrow" aria-hidden="true"></span></button></div>
         </form>
+        </div>
       </div>
     </section>
   </main>

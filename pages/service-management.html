@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=fc9defa2">
+  <link rel="stylesheet" href="../css/style.css?v=9d172f88">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -82,14 +82,17 @@
   </header>
 
   <main>
-    <section class="page-hero page-hero--collage">
-      <div class="container svc-hero">
-        <div class="collage reveal" aria-hidden="true"><img style="object-position:50% 55%" class="collage__img collage__img--0" src="../images/photos/irori-room.jpg" srcset="../images/photos/w/irori-room-800.webp 800w, ../images/photos/irori-room.jpg 1623w" sizes="(max-width: 899px) 60vw, 420px" alt="" width="1623" height="1079" fetchpriority="high" decoding="async"><img style="object-position:50% 50%" class="collage__img collage__img--1" src="../images/photos/scene-stay.jpg" srcset="../images/photos/w/scene-stay-800.webp 800w, ../images/photos/scene-stay.jpg 1080w" sizes="(max-width: 899px) 60vw, 420px" alt="" width="1080" height="1350" decoding="async"><img style="object-position:50% 50%" class="collage__img collage__img--2" src="../images/photos/pillow.jpg" srcset="../images/photos/w/pillow-800.webp 800w, ../images/photos/pillow.jpg 1619w" sizes="(max-width: 899px) 60vw, 420px" alt="" width="1619" height="1079" decoding="async"><p class="collage__v"><n-w class="h">宿を、<wbr><n-b>事業に。</n-b></n-w></p></div>
-        <div class="svc-hero__text" data-no="02">
-          <div class="svc-name reveal"><span class="svc-name__no">Service 02</span><h1 class="svc-name__ja"><span class="nw"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w></span></h1></div>
-          <p class="page-hero__lead svc-hero__lead reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">宿の<wbr>開業から<wbr><n-b>運営まで、</n-b></n-w></span><span><n-w class="h">オーナー様と<wbr>一緒に<wbr>育<n-b>て<n-b>ます。</n-b></n-b></n-w></span></span></p>
-          <p class="page-hero__target reveal" data-delay="2"><span><n-w class="h">こんな方へ</n-w></span><n-w class="h"><n-b><n-b><n-b class="num">民泊・</n-b><n-b class="num">小規模宿</n-b></n-b>を、</n-b><wbr>プロと<wbr><n-b>始めたい</n-b></n-w></p>
-          <p class="area-note reveal" data-delay="2"><n-b><span><n-w class="h">対応エリア</n-w></span>全国可</n-b></p>
+    <section class="svc-hero">
+      <div class="container svc-hero__grid">
+        <div class="svc-hero__photos reveal" aria-hidden="true"><img style="object-position:50% 55%" class="svc-hero__ph svc-hero__ph--0" src="../images/photos/irori-room.jpg" srcset="../images/photos/w/irori-room-800.webp 800w, ../images/photos/irori-room.jpg 1623w" sizes="(max-width: 899px) 64vw, 420px" alt="" width="1623" height="1079" fetchpriority="high" decoding="async"><img style="object-position:50% 50%" class="svc-hero__ph svc-hero__ph--1" src="../images/photos/scene-stay.jpg" srcset="../images/photos/w/scene-stay-800.webp 800w, ../images/photos/scene-stay.jpg 1080w" sizes="(max-width: 899px) 36vw, 240px" alt="" width="1080" height="1350" decoding="async"><img style="object-position:50% 50%" class="svc-hero__ph svc-hero__ph--2" src="../images/photos/pillow.jpg" srcset="../images/photos/w/pillow-800.webp 800w, ../images/photos/pillow.jpg 1619w" sizes="(max-width: 899px) 36vw, 240px" alt="" width="1619" height="1079" decoding="async"><p class="svc-hero__v"><n-w class="h">宿を、<wbr><n-b>事業に。</n-b></n-w></p></div>
+        <div class="svc-hero__text">
+          <p class="eyebrow svc-hero__no reveal">Service 02</p>
+          <h1 class="svc-hero__name reveal" data-delay="1"><span class="nw"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w></span></h1>
+          <p class="svc-hero__lead reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">宿の<wbr>開業から<wbr><n-b>運営まで、</n-b></n-w></span><span><n-w class="h">オーナー様と<wbr>一緒に<wbr>育<n-b>て<n-b>ます。</n-b></n-b></n-w></span></span></p>
+          <dl class="svc-hero__facts reveal" data-delay="2">
+            <div><dt><n-w class="h">こんな方へ</n-w></dt><dd><n-w class="h"><n-b><n-b><n-b class="num">民泊・</n-b><n-b class="num">小規模宿</n-b></n-b>を、</n-b><wbr>プロと<wbr><n-b>始めたい</n-b></n-w></dd></div>
+            <div><dt><n-w class="h">対応エリア</n-w></dt><dd><n-w class="h">全国可</n-w></dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -101,105 +104,66 @@
           <h2 class="section-title"><n-w class="h">こんな<wbr>お悩みは<wbr>ありま<n-b>せ<n-b>んか？</n-b></n-b></n-w></h2>
           <p class="section-lead"><n-w class="h">開業前の<wbr>不安から、<wbr>開業後の<wbr>運営の<wbr><n-b>負担<n-b>まで。</n-b></n-b><br class="sb">一つの<wbr>窓口で<wbr>解決<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
         </div>
+        <p class="issues__hint" aria-hidden="true"><n-w class="h"><n-b>全4<n-b>件・横</n-b>に</n-b><wbr>スワイプで<wbr><n-b>続きへ →</n-b></n-w></p>
         <div class="issues">
           <article class="issue reveal">
-            <div class="issue__problem">
-              <div class="issue__head">
-                <span class="issue__mark" aria-hidden="true">01</span>
-                <p class="issue__meta"><span class="issue__num">ISSUE<span class="issue__n"> 01</span></span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
-              </div>
+            <header class="issue__head">
+              <p class="issue__meta"><span class="issue__num">01</span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
               <h3 class="issue__title"><n-w class="h">許可が<wbr>取れるか<wbr>分か<n-b>らず不安</n-b></n-w></h3>
-            </div>
+            </header>
             <div class="issue__scene">
-                <span class="issue__avatar issue__avatar--guest" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/></svg></span>
-                <span class="issue__sublabel"><n-w class="h">よくあるお声</n-w></span>
-                <p class="issue__voice"><n-w class="h">民泊を<wbr>始めたいと<wbr>考え<n-b>て<n-b>いる。</n-b></n-b><br class="sb">何から<wbr>手を<wbr>付けるか<wbr>分か<n-b>ら<n-b>ない。</n-b></n-b></n-w></p>
+              <p class="issue__sub"><n-w class="h">よくあるお声</n-w></p>
+              <p class="issue__voice"><n-w class="h">民泊を<wbr>始めたいと<wbr>考え<n-b>て<n-b>いる。</n-b></n-b><br class="sb">何から<wbr>手を<wbr>付けるか<wbr>分か<n-b>ら<n-b>ない。</n-b></n-b></n-w></p>
             </div>
             <div class="issue__answer">
-              <span class="issue__avatar issue__avatar--rivia" aria-hidden="true">R</span>
-              <span class="issue__sublabel issue__sublabel--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></span>
-              <div class="issue__reply">
-                <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h">物件が<wbr>法令の<wbr>要件を<wbr>満<n-b>たすか、</n-b></n-w><n-b><strong class="hl"><n-w class="h">契約前に確認</n-w></strong>し<n-b>ます。</n-b></n-b></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">行政に<wbr>事前に<wbr>相談し、<wbr>許可が<wbr>下りないリスクを<wbr>防<n-b>ぎ<n-b>ます。</n-b></n-b></n-w></p></li></ol>
-              </div>
-              <div class="issue__kpi">
-                <span class="issue__sublabel"><n-w class="h">変わること</n-w></span>
-                <ul><li><n-w class="h">開業ま<n-b>での期間</n-b></n-w></li><li><n-w class="h">投資の手戻り</n-w></li><li><n-w class="h">許可取得<n-b>の確実性</n-b></n-w></li></ul>
-              </div>
+              <p class="issue__sub issue__sub--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></p>
+              <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h">物件が<wbr>法令の<wbr>要件を<wbr>満<n-b>たすか、</n-b></n-w><n-b><strong class="hl"><n-w class="h">契約前に確認</n-w></strong>し<n-b>ます。</n-b></n-b></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">行政に<wbr>事前に<wbr>相談し、<wbr>許可が<wbr>下りないリスクを<wbr>防<n-b>ぎ<n-b>ます。</n-b></n-b></n-w></p></li></ol>
+              <div class="issue__kpi"><p class="issue__sub"><n-w class="h">変わること</n-w></p><ul><li><n-w class="h">開業ま<n-b>での期間</n-b></n-w></li><li><n-w class="h">投資の手戻り</n-w></li><li><n-w class="h">許可取得<n-b>の確実性</n-b></n-w></li></ul></div>
             </div>
           </article>
           <article class="issue reveal">
-            <div class="issue__problem">
-              <div class="issue__head">
-                <span class="issue__mark" aria-hidden="true">02</span>
-                <p class="issue__meta"><span class="issue__num">ISSUE<span class="issue__n"> 02</span></span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
-              </div>
+            <header class="issue__head">
+              <p class="issue__meta"><span class="issue__num">02</span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
               <h3 class="issue__title"><n-w class="h">いくらかかり、<wbr>いつ回収できるか<wbr>分<n-b>からない</n-b></n-w></h3>
-            </div>
+            </header>
             <div class="issue__scene">
-                <span class="issue__avatar issue__avatar--guest" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/></svg></span>
-                <span class="issue__sublabel"><n-w class="h">よくあるお声</n-w></span>
-                <p class="issue__voice"><n-w class="h">必要な<wbr>資金が<wbr>まだ<wbr>見<n-b>え<n-b>ない。</n-b></n-b><br class="sb">何年で<wbr>回収できるか<n-b>も不安。</n-b></n-w></p>
+              <p class="issue__sub"><n-w class="h">よくあるお声</n-w></p>
+              <p class="issue__voice"><n-w class="h">必要な<wbr>資金が<wbr>まだ<wbr>見<n-b>え<n-b>ない。</n-b></n-b><br class="sb">何年で<wbr>回収できるか<n-b>も不安。</n-b></n-w></p>
             </div>
             <div class="issue__answer">
-              <span class="issue__avatar issue__avatar--rivia" aria-hidden="true">R</span>
-              <span class="issue__sublabel issue__sublabel--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></span>
-              <div class="issue__reply">
-                <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h">買う<n-b>・借りるの</n-b><wbr>資金と<wbr>回収期間<n-b>を比べ、</n-b></n-w><n-b><strong class="hl"><n-w class="h">無理の<wbr><n-b>ない計画</n-b></n-w></strong>に。</n-b></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">自社で<wbr>運営する<wbr>宿の<wbr>実データで、<wbr>収支を<wbr>試算<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li></ol>
-              </div>
-              <div class="issue__kpi">
-                <span class="issue__sublabel"><n-w class="h">変わること</n-w></span>
-                <ul><li><n-w class="h">必要な資金</n-w></li><li><n-w class="h">想定利回り</n-w></li><li><n-w class="h">回収ま<n-b>での期間</n-b></n-w></li></ul>
-              </div>
+              <p class="issue__sub issue__sub--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></p>
+              <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h">買う<n-b>・借りるの</n-b><wbr>資金と<wbr>回収期間<n-b>を比べ、</n-b></n-w><n-b><strong class="hl"><n-w class="h">無理の<wbr><n-b>ない計画</n-b></n-w></strong>に。</n-b></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">自社で<wbr>運営する<wbr>宿の<wbr>実データで、<wbr>収支を<wbr>試算<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li></ol>
+              <div class="issue__kpi"><p class="issue__sub"><n-w class="h">変わること</n-w></p><ul><li><n-w class="h">必要な資金</n-w></li><li><n-w class="h">想定利回り</n-w></li><li><n-w class="h">回収ま<n-b>での期間</n-b></n-w></li></ul></div>
             </div>
           </article>
           <article class="issue reveal">
-            <div class="issue__problem">
-              <div class="issue__head">
-                <span class="issue__mark" aria-hidden="true">03</span>
-                <p class="issue__meta"><span class="issue__num">ISSUE<span class="issue__n"> 03</span></span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
-              </div>
+            <header class="issue__head">
+              <p class="issue__meta"><span class="issue__num">03</span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
               <h3 class="issue__title"><n-w class="h">開業後の<wbr>運営まで<wbr>手が<wbr>回<n-b>るか不安</n-b></n-w></h3>
-            </div>
+            </header>
             <div class="issue__scene">
-                <span class="issue__avatar issue__avatar--guest" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/></svg></span>
-                <span class="issue__sublabel"><n-w class="h">よくあるお声</n-w></span>
-                <p class="issue__voice"><n-w class="h">本業が<wbr>あり、<wbr>宿に<wbr>手が<wbr>回<n-b>ら<n-b>ない。</n-b></n-b><br class="sb">深夜の<wbr>対応や<wbr>清掃<n-b>が不安。</n-b></n-w></p>
+              <p class="issue__sub"><n-w class="h">よくあるお声</n-w></p>
+              <p class="issue__voice"><n-w class="h">本業が<wbr>あり、<wbr>宿に<wbr>手が<wbr>回<n-b>ら<n-b>ない。</n-b></n-b><br class="sb">深夜の<wbr>対応や<wbr>清掃<n-b>が不安。</n-b></n-w></p>
             </div>
             <div class="issue__answer">
-              <span class="issue__avatar issue__avatar--rivia" aria-hidden="true">R</span>
-              <span class="issue__sublabel issue__sublabel--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></span>
-              <div class="issue__reply">
-                <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h">AIチャットと<wbr>24時間対応で、<wbr>問い合わせを<wbr>仕組み化<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">清掃や<wbr>予約対応ま<n-b>で担い、</n-b></n-w><strong class="hl"><n-w class="h">運営の<wbr>手間を<wbr>な<n-b>くします</n-b></n-w></strong>。</p></li></ol>
-              </div>
-              <div class="issue__kpi">
-                <span class="issue__sublabel"><n-w class="h">変わること</n-w></span>
-                <ul><li><n-w class="h">対応に<wbr>か<n-b>かる時間</n-b></n-w></li><li><n-w class="h">対応品質</n-w></li><li><n-w class="h">レビュー評価</n-w></li></ul>
-              </div>
+              <p class="issue__sub issue__sub--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></p>
+              <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h">AIチャットと<wbr>24時間対応で、<wbr>問い合わせを<wbr>仕組み化<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">清掃や<wbr>予約対応ま<n-b>で担い、</n-b></n-w><strong class="hl"><n-w class="h">運営の<wbr>手間を<wbr>な<n-b>くします</n-b></n-w></strong>。</p></li></ol>
+              <div class="issue__kpi"><p class="issue__sub"><n-w class="h">変わること</n-w></p><ul><li><n-w class="h">対応に<wbr>か<n-b>かる時間</n-b></n-w></li><li><n-w class="h">対応品質</n-w></li><li><n-w class="h">レビュー評価</n-w></li></ul></div>
             </div>
           </article>
           <article class="issue reveal">
-            <div class="issue__problem">
-              <div class="issue__head">
-                <span class="issue__mark" aria-hidden="true">04</span>
-                <p class="issue__meta"><span class="issue__num">ISSUE<span class="issue__n"> 04</span></span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
-              </div>
+            <header class="issue__head">
+              <p class="issue__meta"><span class="issue__num">04</span><span class="issue__label"><n-w class="h">お悩み</n-w></span></p>
               <h3 class="issue__title"><n-w class="h">始めても<wbr>利益が<wbr>残るか<wbr>分<n-b>からない</n-b></n-w></h3>
-            </div>
+            </header>
             <div class="issue__scene">
-                <span class="issue__avatar issue__avatar--guest" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/></svg></span>
-                <span class="issue__sublabel"><n-w class="h">よくあるお声</n-w></span>
-                <p class="issue__voice"><n-w class="h">手数<wbr>料や<wbr>清掃費が<wbr>引<n-b>か<n-b>れる。</n-b></n-b><br class="sb">手元に<wbr>残る<wbr>額が<wbr>見<n-b>え<n-b>ない。</n-b></n-b></n-w></p>
+              <p class="issue__sub"><n-w class="h">よくあるお声</n-w></p>
+              <p class="issue__voice"><n-w class="h">手数<wbr>料や<wbr>清掃費が<wbr>引<n-b>か<n-b>れる。</n-b></n-b><br class="sb">手元に<wbr>残る<wbr>額が<wbr>見<n-b>え<n-b>ない。</n-b></n-b></n-w></p>
             </div>
             <div class="issue__answer">
-              <span class="issue__avatar issue__avatar--rivia" aria-hidden="true">R</span>
-              <span class="issue__sublabel issue__sublabel--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></span>
-              <div class="issue__reply">
-                <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h"><n-b><n-b class="num">稼働率・</n-b><n-b class="num">単価・</n-b><n-b class="num">コスト</n-b></n-b>から、<wbr>利益を<wbr>削る<wbr>原因を<wbr>特定<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">価格の<wbr>自動調整と<wbr><n-b>直接予約で、</n-b></n-w><strong class="hl"><n-w class="h">手元の<wbr>利益を<wbr>増<n-b>やします</n-b></n-w></strong>。</p></li></ol>
-              </div>
-              <div class="issue__kpi">
-                <span class="issue__sublabel"><n-w class="h">変わること</n-w></span>
-                <ul><li><n-w class="h">客単価<n-b>・稼働率</n-b></n-w></li><li><n-w class="h">予約サイト<n-b>の手数料</n-b></n-w></li><li><n-w class="h">手元に<wbr><n-b>残る利益</n-b></n-w></li></ul>
-              </div>
+              <p class="issue__sub issue__sub--accent"><n-w class="h">RIVIA<n-b>の打ち手</n-b></n-w></p>
+              <ol class="issue__steps"><li><span class="issue__step-num">1</span><p><n-w class="h"><n-b><n-b class="num">稼働率・</n-b><n-b class="num">単価・</n-b><n-b class="num">コスト</n-b></n-b>から、<wbr>利益を<wbr>削る<wbr>原因を<wbr>特定<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li><li><span class="issue__step-num">2</span><p><n-w class="h">価格の<wbr>自動調整と<wbr><n-b>直接予約で、</n-b></n-w><strong class="hl"><n-w class="h">手元の<wbr>利益を<wbr>増<n-b>やします</n-b></n-w></strong>。</p></li></ol>
+              <div class="issue__kpi"><p class="issue__sub"><n-w class="h">変わること</n-w></p><ul><li><n-w class="h">客単価<n-b>・稼働率</n-b></n-w></li><li><n-w class="h">予約サイト<n-b>の手数料</n-b></n-w></li><li><n-w class="h">手元に<wbr><n-b>残る利益</n-b></n-w></li></ul></div>
             </div>
           </article>
         </div>
@@ -1020,7 +984,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--soft">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Other Services</span>
@@ -1031,11 +995,11 @@
           <div class="related">
             <a href="service-operation.html" class="related__card reveal">
               <span class="related__worry"><n-w class="h"><n-b><n-b>実家・空</n-b>き家の</n-b><wbr>処分や<wbr>利活用に<wbr>悩<n-b>んでいる</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">空き<n-b>家再生事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></span>
+              <span class="related__name"><n-w class="h">空き<n-b>家再生事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
             </a>
             <a href="service-partnership.html" class="related__card reveal">
               <span class="related__worry"><n-w class="h">保有物件を、<wbr>民泊用に<wbr><n-b>販売したい</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">不動産事業者様<n-b>との協業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></span>
+              <span class="related__name"><n-w class="h">不動産事業者様<n-b>との協業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
@@ -1044,11 +1008,11 @@
           <div class="related">
             <a href="service-marketing.html" class="related__card reveal">
               <span class="related__worry"><n-w class="h">集客を<wbr>強化して、<wbr>売上を<wbr>伸<n-b>ばしたい</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">WEB<n-b>集客支援事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></span>
+              <span class="related__name"><n-w class="h">WEB<n-b>集客支援事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
             </a>
             <a href="service-recruit.html" class="related__card reveal">
               <span class="related__worry"><n-w class="h">人手が<wbr>足りず、<wbr>採用に<wbr>悩<n-b>んでいる</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></span>
+              <span class="related__name"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
