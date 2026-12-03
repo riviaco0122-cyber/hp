@@ -965,6 +965,9 @@
     var cur = 0, ms = 6000;
     slides[0].classList.add('is-active');
     if (!reduce && slides.length > 1) {
+      // 2枚目以降の写真は、ページを読み終えてから読む（最初の表示を速くする。画質はそのまま）
+      var later = function () { slides.forEach(function (im) { var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); } }); };
+      if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
       var num = count && count.querySelector('.hero__count-n');
       var run = function () {
         if (!count) return;
@@ -978,7 +981,7 @@
         if (document.hidden) return;
         var next = (cur + 1) % slides.length;
         var img = slides[next];
-        if (!img.complete) return;  // 次の写真が読み込めるまで待つ
+        if (!img.getAttribute('src') || !img.complete) return;  // 次の写真が読み込めるまで待つ
         slides[cur].classList.remove('is-active');
         img.classList.add('is-active');
         cur = next;
