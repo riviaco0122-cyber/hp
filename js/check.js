@@ -59,22 +59,42 @@
     else if (a.goal === 'lend') { p1 = ['use']; p2 = ['sell']; }
     else if (a.goal === 'start') { p1 = ['side']; p2 = ['use']; }
     else { p1 = band === 'high' ? ['use', 'side'] : band === 'mid' ? ['use'] : ['sell']; p2 = []; }
-    return { ryokan: ryokan, minpaku: minpaku, seido: seido, pts: pts, score: score, band: band, primary: p1, secondary: p2,
-             nights: Math.round(365 * D.occAvg / 100 / 10) * 10,
-             // 売上の目安（万円/年）。旅館業＝事例の月の売上×12。民泊新法＝下田の宿と同じくらい埋まるとして、180泊に減らす
-             yearRyokan: D.caseMonthly.map(function (m) { return m * 12; }),
-             yearMinpaku: D.caseMonthly.map(function (m) { return Math.round(m * 12 * Math.min(1, 180 / (365 * D.occAvg / 100)) / 10) * 10; }) };
+    return { ryokan: ryokan, minpaku: minpaku, seido: seido, pts: pts, score: score, band: band, primary: p1, secondary: p2 };
+  }
+
+  // ------------------------------------------------------------ 売上のシミュレーション（仕様 3-3。計算はここだけ）
+  // 埋まり方は2つ: 平均＝その県の簡易宿所の客室稼働率（統計）。うまく運営できた場合＝下田の宿の1年目（約53%）を、
+  // その県と静岡県の宿の需要の差（すべての宿の客室稼働率の比）で調整したもの（上限80%）。月ごとの波は、その県の簡易宿所の月別の数字を使う
+  var DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var r10 = function (x) { return Math.round(x / 10) * 10; };
+  function occOf(pref) {
+    var o = D.occ[pref] || D.occ['全国'], base = D.occ[D.base];
+    var avg = o.kani != null ? o.kani : D.occ['全国'].kani;
+    var good = Math.max(avg, Math.min(80, D.occAvg * o.all / base.all));
+    var mAvg = o.kaniMonthly.map(function (v) { return v != null ? v : avg; });
+    var mGood = mAvg.map(function (v) { return Math.min(95, v * good / avg); });
+    var nights = function (m) { return m.reduce(function (s, v, i) { return s + DAYS[i] * v / 100; }, 0); };
+    return { pref: pref, avg: avg, all: o.all, good: good, monthly: mAvg, nAvg: nights(mAvg), nGood: nights(mGood) };
+  }
+  // 1泊の料金 adr（万円）で、売上・手元に残る目安・回収の年数を出す。民泊新法は年180泊まで
+  function money(o, adr, minpakuOnly) {
+    var cap = function (n) { return minpakuOnly ? Math.min(180, n) : n; };
+    var sales = [cap(o.nAvg) * adr, cap(o.nGood) * adr];
+    var keep = sales[1] * D.margin / 100;
+    return { sales: sales.map(r10), keep: r10(keep),
+             years: keep > 0 ? D.cost.map(function (c) { return Math.round(c / keep * 2) / 2; }) : null,
+             ryokan: [o.nAvg * adr, o.nGood * adr].map(r10), minpaku: [Math.min(180, o.nAvg) * adr, Math.min(180, o.nGood) * adr].map(r10) };
   }
 
   // ------------------------------------------------------------ 画面の切り替え
   var answers = function () {
     var a = {};
-    root.querySelectorAll('.mchk__form input:checked').forEach(function (i) { a[i.name] = i.value; });
+    root.querySelectorAll('.mchk__form input:checked, .mchk__form select').forEach(function (i) { if (i.value) a[i.name] = i.value; });
     return a;
   };
   var stepDone = function (n) {
     var groups = steps[n - 1].querySelectorAll('.mchk__group');
-    return Array.prototype.every.call(groups, function (g) { return g.querySelector('input:checked'); });
+    return Array.prototype.every.call(groups, function (g) { var sel = g.querySelector('select'); return sel ? !!sel.value : g.querySelector('input:checked'); });
   };
   function show(n, quiet) {
     cur = n;
@@ -105,13 +125,14 @@
     if (!started) { started = true; send('tool_start'); }
     next.disabled = !stepDone(cur);
     // 指やマウスで選んだときは、1つだけ聞く画面なら次へ進む（キーボードの矢印では進めない。「次へ」で進む）
-    if (pointer && steps[cur - 1].getAttribute('data-multi') === '0' && ev.target.type === 'radio') setTimeout(go, 220);
+    if (pointer && steps[cur - 1].getAttribute('data-multi') === '0' && (ev.target.type === 'radio' || ev.target.tagName === 'SELECT')) setTimeout(go, 220);
     else if (pointer && stepDone(cur) && steps[cur - 1].getAttribute('data-multi') === '1') setTimeout(go, 220);
   });
   next.addEventListener('click', go);
   back.addEventListener('click', function () { if (cur > 1) show(cur - 1); });
   root.querySelector('.mchk__retry').addEventListener('click', function () {
     root.querySelector('.mchk__form').reset();
+    adrIn.value = D.adr;
     result.hidden = true; panel.hidden = false; root.classList.remove('is-done'); show(1); scrollTop();
   });
 
@@ -130,6 +151,51 @@
   // 判定の印は文字ではなく図形で描く（docs/design-guide.md 6章）
   var svg = function (d) { return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
   var MARK = { ok: svg('<circle cx="10" cy="10" r="7"/>'), consult: svg('<path d="M10 3.5 17 16H3z"/>'), hold: svg('<circle cx="10" cy="10" r="7" stroke-dasharray="3 3"/>'), hard: svg('<path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>') };
+  var last = null, adrIn = result.querySelector('[data-out="adr"]');
+  var yen = function (y) { return y[0] === y[1] ? '年 約' + y[1] + '万円' : '年 約' + y[0] + '万〜' + y[1] + '万円'; };
+  function drawChart(o) {
+    out('chartTitle').textContent = o.pref + 'の宿、泊まりが入った日の割合（' + D.year + '年）';
+    out('chartAvg').textContent = '年の平均 ' + o.avg + '%';
+    out('chart').querySelector('.mchk-bars').style.setProperty('--avg', o.avg);
+    var top = Math.max.apply(null, o.monthly.concat([o.avg]));
+    var scale = top > 0 ? 100 / Math.max(top, 40) : 1;  // 低い県でも棒が見えるよう、縦の目盛りを合わせる（上は40%以上）
+    out('chart').querySelector('.mchk-bars').style.setProperty('--k', scale);
+    out('bars').innerHTML = o.monthly.map(function (v, i) {
+      return '<li class="mchk-bars__item" style="--v:' + v + '"><span class="mchk-bars__v">' + Math.round(v) + '</span>' +
+        '<span class="mchk-bars__bar"></span><span class="mchk-bars__m">' + (i + 1) + '月</span></li>';
+    }).join('');
+    out('chart').setAttribute('role', 'img');
+    out('chart').setAttribute('aria-label', o.pref + 'の簡易宿所の月別の客室稼働率。' + o.monthly.map(function (v, i) { return (i + 1) + '月 ' + v + '%'; }).join('、') + '。年の平均は' + o.avg + '%。');
+  }
+  // 1泊の料金を動かすたびに、売上の数字だけを計算し直す
+  var span = function (y) {
+    var f = function (v) { return Math.max(0.5, v); };
+    return y[1] > 20 ? '20年より長く' : f(y[0]) === f(y[1]) ? '約' + f(y[1]) + '年' : '約' + f(y[0]) + '〜' + f(y[1]) + '年';
+  };
+  function renderMoney() {
+    if (!last) return;
+    var a = last.a, r = last.r, o = last.o, adr = parseFloat(adrIn.value) || D.adr;
+    var onlyMinpaku = r.seido === 'minpaku';
+    var m = money(o, adr, onlyMinpaku);
+    out('adrVal').textContent = adr.toFixed(1) + '万円';
+    out('law').querySelectorAll('[data-yen]').forEach(function (el) { el.textContent = yen(m[el.getAttribute('data-yen')]); });
+    out('nights').innerHTML = '<small>年 約</small>' + r10(onlyMinpaku ? Math.min(180, o.nGood) : o.nGood) + '<small>泊</small>';
+    out('nightsNote').textContent = 'うまく運営できた場合（稼働率 約' + Math.round(o.good) + '%）。' + o.pref + 'の簡易宿所の平均なら 年 約' + r10(onlyMinpaku ? Math.min(180, o.nAvg) : o.nAvg) + '泊' + (onlyMinpaku ? '。民泊新法なので180泊まで' : '');
+    out('sales').innerHTML = '<small>年 約</small>' + m.sales[1] + '万<small>円</small>';
+    out('salesNote').textContent = '平均の埋まり方なら 年 約' + m.sales[0] + '万円。オーナーの事例は 月 約' + D.caseMonthly[0] + '万〜' + D.caseMonthly[1] + '万円';
+    out('keep').innerHTML = '<small>年 約</small>' + m.keep + '万<small>円</small>';
+    out('cost').innerHTML = a.state === 'major'
+      ? '<dt>はじめにかかる費用</dt><dd class="is-text">見積が必要</dd><p>大きな修繕は、事例の範囲を超えることがあります</p>'
+      : '<dt>はじめにかかる費用と、取り戻すまでの年数</dt><dd><small>約</small>' + D.cost[0] + '万〜' + D.cost[1] + '万<small>円</small></dd><p>' +
+        (m.years ? 'うまく運営できた場合の手元に残る目安で割ると、' + span(m.years) + 'で取り戻す計算です。' : '') +
+        '費用はオーナーの事例（下田の宿は、改修 約410万円＋家具・家電・備品 約240万円）</p>';
+    var n180 = out('note180');
+    n180.hidden = r.minpaku.s === 'hard';
+    n180.textContent = o.nGood >= 180
+      ? '民泊新法は年180日までです。' + o.pref + 'でうまく運営できると年 約' + r10(o.nGood) + '泊入る計算です。民泊新法では180泊で頭打ちになるため、売上は旅館業なら 年 約' + m.ryokan[1] + '万円、民泊新法なら 年 約' + m.minpaku[1] + '万円です（うまく運営できた場合）。'
+      : '民泊新法は年180日までですが、' + o.pref + 'では、うまく運営できても年 約' + r10(o.nGood) + '泊の計算です。180日の上限には届かないので、民泊新法でも売上はほとんど変わりません。';
+  }
+  adrIn.addEventListener('input', renderMoney);
   function render(a, r) {
     out('score').textContent = r.score;
     out('band').textContent = BAND[r.band];
@@ -138,22 +204,19 @@
     out('break').innerHTML = [['宿にできるか', r.pts.seido, 40], ['災害', r.pts.hazard, 20], ['建物の状態', r.pts.state, 25], ['広さ', r.pts.area, 15]].map(function (x) {
       return '<li><span>' + x[0] + '</span><i style="--p:' + (x[1] / x[2] * 100) + '%" aria-hidden="true"></i><b>' + x[1] + '<small>/' + x[2] + '</small></b></li>';
     }).join('');
-    var yen = function (y) { return '年 約' + y[0] + '万〜' + y[1] + '万円'; };
-    out('law').innerHTML = [['旅館業の許可がとれた場合', '1年中営業できる（簡易宿所）', r.ryokan, yen(r.yearRyokan)],
-                            ['民泊新法で届け出た場合', '届出で始められる。年180日まで（住宅宿泊事業）', r.minpaku, yen(r.yearMinpaku)]].map(function (x) {
+    out('law').innerHTML = [['旅館業の許可がとれた場合', '1年中営業できる（簡易宿所）', r.ryokan, 'ryokan'],
+                            ['民泊新法で届け出た場合', '届出で始められる。年180日まで（住宅宿泊事業）', r.minpaku, 'minpaku']].map(function (x) {
       return '<li class="mchk-law__item is-' + x[2].s + '"><span class="mchk-law__mark" aria-hidden="true">' + MARK[x[2].s] + '</span>' +
         '<div><p class="mchk-law__name">' + x[0] + '<small>' + x[1] + '</small></p><p class="mchk-law__res">' + x[2].t + '</p>' +
-        (x[2].s === 'hard' ? '' : '<p class="mchk-law__yen">売上の目安 <b>' + x[3] + '</b></p>') +
+        (x[2].s === 'hard' ? '' : '<p class="mchk-law__yen">売上の目安 <b data-yen="' + x[3] + '"></b></p>') +
         '<p class="mchk-law__note">' + x[2].n + '</p></div></li>';
     }).join('');
-    out('cost').innerHTML = a.state === 'major'
-      ? '<dt>初期費用</dt><dd class="is-text">見積が必要</dd><p>大きな修繕は、事例の範囲を超えることがあります</p>'
-      : '<dt>はじめにかかる費用（総額）</dt><dd><small>約</small>350万〜450万<small>円</small></dd><p>オーナーの事例。下田の宿（賃貸・家具家電込み）は、改修 約410万円＋家具・家電・備品 約240万円</p>';
-    var n180 = out('note180');
-    n180.hidden = r.minpaku.s === 'hard';
-    n180.innerHTML = '売上の目安は、オーナーの事例の月の売上（約' + D.caseMonthly[0] + '万〜' + D.caseMonthly[1] + '万円）を1年分にした計算です。民泊新法は年180日までなので、下田の宿の1年目と同じくらい（泊まりが入った日 約' + D.occAvg + '%＝年 約' + r.nights + '泊）埋まるとして、180泊に減らしています。将来の売上をお約束するものではありません。';
-    out('place').textContent = a.place === 'izu' ? '泊まりが入った日の割合（稼働率）は、同じ伊豆半島の下田の宿の数字です。' : '泊まりが入った日の割合（稼働率）は、静岡県下田市の宿の数字です。場所によって、数字は変わります。';
-
+    var o = occOf(a.place);
+    last = { a: a, r: r, o: o };
+    drawChart(o);
+    out('place').textContent = '稼働率は、観光庁「宿泊旅行統計調査」' + D.year + '年の' + o.pref + 'の数字（簡易宿所の平均 ' + o.avg + '%、すべての宿 ' + o.all +
+      '%）と、創業メンバーが下田で開業した宿の1年目（約' + D.occAvg + '%）から計算しています。' + (o.pref === D.base ? '' : 'うまく運営できた場合は、下田の宿の稼働率を、' + o.pref + 'と' + D.base + 'の宿の埋まり方の差で調整しています。');
+    renderMoney();
     var law = { ryokan: '旅館業（簡易宿所）で、通年で営業できそうです。', minpaku: '民泊新法なら、届出できそうです（年180日まで）。',
       unknown: '旅館業と民泊新法のどちらが使えるかは、用途地域で決まります。両方の場合の結果を出しました。',
       consult: '市街化調整区域は、保健所・市町村への事前の相談で決まります。',
