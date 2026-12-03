@@ -181,11 +181,13 @@
     out('sales').innerHTML = '<small>年 約</small>' + m.sales[1] + '万<small>円</small>';
     out('salesNote').textContent = '1泊 約' + adr + '万円として計算。平均の埋まり方なら 年 約' + m.sales[0] + '万円。オーナーの事例は 月 約' + D.caseMonthly[0] + '万〜' + D.caseMonthly[1] + '万円';
     out('keep').innerHTML = '<small>年 約</small>' + m.keep + '万<small>円</small>';
-    out('cost').innerHTML = a.state === 'major'
-      ? '<dt>はじめにかかる費用</dt><dd class="is-text">見積が必要</dd><p>大きな修繕は、事例の範囲を超えることがあります</p>'
-      : '<dt>はじめにかかる費用と、取り戻すまでの年数</dt><dd><small>約</small>' + D.cost[0] + '万〜' + D.cost[1] + '万<small>円</small></dd><p>' +
-        (m.years ? 'うまく運営できた場合の手元に残る目安で割ると、' + span(m.years) + 'で取り戻す計算です。' : '') +
-        '費用はオーナーの事例（下田の宿は、改修 約410万円＋家具・家電・備品 約240万円）</p>';
+    var major = a.state === 'major';
+    out('cost').innerHTML = major
+      ? '<dt>はじめにかかる費用の目安</dt><dd class="is-text">見積が必要</dd><p>大きな修繕は、事例の範囲を超えることがあります</p>'
+      : '<dt>はじめにかかる費用の目安</dt><dd><small>約</small>' + D.cost[0] + '万〜' + D.cost[1] + '万<small>円</small></dd><p>改修・家具・家電など。オーナーの事例（下田の宿は、改修 約410万円＋家具・家電・備品 約240万円）</p>';
+    out('payback').innerHTML = major || !m.years
+      ? '<dt>投資回収期間の目安</dt><dd class="is-text">見積のあとに計算</dd><p>修繕の費用がわかってから計算します</p>'
+      : '<dt>投資回収期間の目安</dt><dd>' + span(m.years).replace(/(約|年)/g, '<small>$1</small>') + '</dd><p>はじめにかかる費用を、手元に残る目安（うまく運営できた場合 年 約' + m.keep + '万円）で割った年数</p>';
     var n180 = out('note180');
     n180.hidden = r.minpaku.s === 'hard';
     n180.textContent = o.nGood >= 180

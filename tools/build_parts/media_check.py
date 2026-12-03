@@ -182,6 +182,7 @@ def media_check_page():
                   <div class="mchk-stat"><dt>売上</dt><dd data-out="sales"></dd><p data-out="salesNote"></p></div>
                   <div class="mchk-stat"><dt>手元に残る目安</dt><dd data-out="keep"></dd><p>うまく運営できた場合の売上の約{CHECK_MARGIN}%（下田の宿の試験営業の割合。家賃・清掃・システム・光熱費などを引いたあと）</p></div>
                   <div class="mchk-stat" data-out="cost"></div>
+                  <div class="mchk-stat" data-out="payback"></div>
                 </dl>
                 {_check_chart()}
               </div>
