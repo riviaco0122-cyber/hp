@@ -764,7 +764,6 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 .stream__track { display: flex; flex-direction: column; animation: stream 70s linear infinite; animation-play-state: paused; }
 .stream__col--rev .stream__track { animation-direction: reverse; animation-duration: 80s; }
 .stream.is-on .stream__track { animation-play-state: running; }
-.stream.is-on:hover .stream__track { animation-play-state: paused; }
 @keyframes stream { to { transform: translateY(-50%); } }
 .stream__set { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; }
 .stream__ph { display: block; overflow: hidden; background: var(--c-line); }
@@ -3985,7 +3984,8 @@ body.is-media .mindex__title { font-family: var(--font-round); font-weight: 700;
 .reel__view:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 .reel__track { display: flex; width: max-content; animation: reel 90s linear infinite; animation-play-state: paused; }
 .reel.is-on .reel__track { animation-play-state: running; }
-.reel.is-on :is(.reel__view:hover, .reel__view:focus-within, .reel__view.is-held) .reel__track { animation-play-state: paused; }
+/* 止めるのは、指で横に送ったとき（is-held）とキーボードで選んだときだけ。乗っただけ・触れただけでは止めない（スクロール中に止まって見えるため。人の指摘 2026-12-03） */
+.reel.is-on :is(.reel__view:focus-visible, .reel__view.is-held) .reel__track { animation-play-state: paused; }
 @keyframes reel { to { transform: translateX(-50%); } }
 .reel__set { display: flex; gap: 4px; padding-right: 4px; }
 .reel__col { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; width: 280px; height: 400px; }

@@ -267,23 +267,18 @@
       list.after(btn);
     });
   }
-  // 流れる写真の帯（ホームページ）：画面に入っているときだけ流す。指で触れたら止め、離して4秒たったら流しなおす
-  document.querySelectorAll('.reel').forEach(function (reel) {
+  // 流れる写真の帯（ホームページ。横の .reel と上下の .stream）：画面に入っているときだけ流す。
+  // ページのスクロール中に止まらないよう、マウスが乗った・指が触れただけでは止めない。止めるのは、横の帯を指で送ったとき（送り終えて2秒で流しなおす）だけ（人の指摘 2026-12-03）
+  document.querySelectorAll('.reel, .stream').forEach(function (band) {
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (en) { reel.classList.toggle('is-on', en.isIntersecting); }); }).observe(reel);
-    } else reel.classList.add('is-on');
-    var view = reel.querySelector('.reel__view'), t;
-    var hold = function () { clearTimeout(t); view.classList.add('is-held'); };
-    var release = function () { clearTimeout(t); t = setTimeout(function () { view.classList.remove('is-held'); }, 4000); };
-    view.addEventListener('touchstart', hold, { passive: true });
-    view.addEventListener('touchend', release, { passive: true });
-    view.addEventListener('scroll', function () { hold(); release(); }, { passive: true });
-  });
-  // 上下に流れる写真の帯（ホームページの最後）：画面に入っているときだけ流す
-  document.querySelectorAll('.stream').forEach(function (st) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (en) { st.classList.toggle('is-on', en.isIntersecting); }); }).observe(st);
-    } else st.classList.add('is-on');
+      new IntersectionObserver(function (es) { es.forEach(function (en) { band.classList.toggle('is-on', en.isIntersecting); }); }).observe(band);
+    } else band.classList.add('is-on');
+    var view = band.querySelector('.reel__view'), t;
+    if (!view) return;
+    view.addEventListener('scroll', function () {
+      view.classList.add('is-held'); clearTimeout(t);
+      t = setTimeout(function () { view.classList.remove('is-held'); }, 2000);
+    }, { passive: true });
   });
   // ガイド：公開前の記事は「公開予定」として表示し、リンクにしない
   document.querySelectorAll('.guide-step[data-date]').forEach(function (li) {
