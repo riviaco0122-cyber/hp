@@ -942,11 +942,24 @@
     document.querySelectorAll('main :is(h1, h2, h3, .media-card__title)').forEach(function (h) {
       if (h.offsetParent === null) return;
       var lines = lineBoxes(h); if (lines.length < 2) return;
-      var lastN = lines[lines.length - 1].n, total = h.textContent.replace(/\s/g, '').length;
-      if (lastN > 2 || total < 8) return;
-      var need = lastN + 2, end = null, tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t, nodes = [];
+      // 最後の行の幅で判定する（数字・英字は全角より細いので、文字数ではなく幅で見る。点検 line_quality.js と同じ基準：文字2.6個分未満）
+      var last = lines[lines.length - 1], fs = parseFloat(getComputedStyle(h).fontSize), total = h.textContent.replace(/\s/g, '').length;
+      if (last.right - last.left >= fs * 2.6 || total < 8) return;
+      var end = null, tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t, nodes = [];
       while ((t = tw.nextNode())) if (t.data.trim()) nodes.push(t);
       if (!nodes.length) return;
+      // 最後の行にある文字を、末尾から1文字ずつ実際の位置で数える（細い数字・英字が混ざっても正しく数えるため）
+      var onLast = 0, cr = document.createRange();
+      outer: for (var j = nodes.length - 1; j >= 0; j--) {
+        var dd = nodes[j].data.replace(/\s+$/, '');
+        for (var c = dd.length - 1; c >= 0; c--) {
+          cr.setStart(nodes[j], c); cr.setEnd(nodes[j], c + 1);
+          var q = cr.getClientRects()[0];
+          if (q && Math.abs(q.top - last.top) > fs * 0.6) break outer;
+          onLast++;
+        }
+      }
+      var need = onLast + 2;
       end = nodes[nodes.length - 1];
       // 末尾から need 文字ぶんさかのぼった位置を探す
       var left = need, i = nodes.length - 1, startNode = end, startOff = 0;
