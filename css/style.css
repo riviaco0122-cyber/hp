@@ -3610,6 +3610,8 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
    トップ・記事ページと同じ型：表紙（小さな英字 → 大きな見出し → リード）／目次の行／線と余白で区切る／1節1役割／相談は朱の丸いボタン。
    値は body.is-media の変数（--m-*）だけを使う。決まりは docs/design-guide.md 9章「アキヤドのほかのページ」 */
 
+/* 見出しは文節で折り返す（語の途中で折らない。design-guide 3章） */
+:is(.mlp-title, .gstage__title, .lcourse__title, .mpl__name, .gtoc__title, .mpoint__title, .lchap__title, .mflow__title, .mcomp-svc__name, .mrisk__label) { word-break: auto-phrase; text-wrap: pretty; }
 /* 表紙（media_hero）：写真があるページ（ガイド）は、PC は左に見出し・右に写真、スマホは見出しの下に端までの写真。写真がないページは見出しの下を線で区切る */
 .mhead { padding: 28px 0 0; }
 .mhead .crumbs { margin-bottom: 40px; }
