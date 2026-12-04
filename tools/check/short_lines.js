@@ -4,6 +4,7 @@
 // 使い方: node tools/check/short_lines.js [--all] [--max 3] [--widths 375,390] [--only ページ名の一部,...] [--out ファイル]
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
+const scrollThrough = require('./scroll_through');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const ALL = process.argv.includes('--all'), MAX = +arg('--max', 3), WIDTHS = arg('--widths', '375,390').split(',').map(Number);
 const ONLY = (arg('--only', '') || '').split(',').filter(Boolean), OUT = arg('--out', '');
@@ -20,6 +21,7 @@ if (ONLY.length) files = files.filter(f => ONLY.some(o => f.includes(o)));
       await p.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important}' });
       await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 5000))])); // Webフォントで組んだ改行で数える
       await p.waitForTimeout(300); // js/main.js の改行の調整を待つ
+      await scrollThrough(p);
       const found = await p.evaluate(([MAX, ALL]) => {
         const out = [];
         const blocks = document.querySelectorAll('main p, main li, main dd, main dt, main h1, main h2, main h3, main h4, main figcaption, main blockquote, main [class*="__lead"], main [class*="__text"], main [class*="__desc"], main [class*="__sub"]');

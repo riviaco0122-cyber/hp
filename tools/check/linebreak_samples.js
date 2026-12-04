@@ -19,6 +19,7 @@
  */
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const fs = require('fs'), path = require('path');
+const scrollThrough = require('./scroll_through');
 
 const ROOT = path.resolve(__dirname, '../..');
 const FILE = path.join(__dirname, 'linebreak_samples.json');
@@ -67,6 +68,7 @@ async function open(browser, width, page) {
     return [...document.fonts].some(f => /Noto (Sans|Serif) JP/.test(f.family) && f.status === 'loaded');
   });
   await p.waitForTimeout(400); // js/main.js の改行の調整（fonts.ready のあと）を待つ
+  await scrollThrough(p);
   return { ctx, p, fontsOk };
 }
 

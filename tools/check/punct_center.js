@@ -6,6 +6,7 @@
 // あわせて、句読点だけが1行に取り残されている所（p-e の中に display: block が効いている）も数える。
 // 使い方: node tools/check/punct_center.js [--widths 390,1280] [--only media,index]
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const scrollThrough = require('./scroll_through');
 const root = path.resolve(__dirname, '..', '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const widths = arg('--widths', '390,1280').split(',').map(Number);
@@ -24,7 +25,7 @@ if (only.length) pages = pages.filter(p => only.some(o => p.endsWith('/' + o + '
       return r.fulfill({ status: 404, body: '' });
     });
     for (const pg of pages) {
-      await p.goto('http://site.local/' + pg, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200);
+      await p.goto('http://site.local/' + pg, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200); await scrollThrough(p);
       const found = await p.evaluate(() => {
         const res = [];
         // 文字を直接もつ、中央揃え・右揃えの要素（見えているもの）
