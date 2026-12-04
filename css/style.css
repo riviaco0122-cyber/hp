@@ -1169,13 +1169,15 @@ strong.hl { font-weight: 600; color: var(--c-text); background: linear-gradient(
 .psim__badge { padding: 3px 12px; border: 1px solid var(--c-text); border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; }
 .psim__model ul { display: flex; flex-wrap: wrap; gap: 4px 0; }
 .psim__model li + li::before { content: "／"; margin: 0 6px; color: var(--c-line-strong); }
-.psim__c { padding: 20px 12px; text-align: center; vertical-align: bottom; }
+.psim__c { padding: 20px 12px; text-align: center; vertical-align: top; }
+/* 列ごとに上下をそろえる：棒は決まった高さの枠に下そろえ、数字・言葉も同じ高さの枠に下そろえ、説明はその下から（人の指摘 2026-12-04） */
+.psim__barbox { display: flex; align-items: flex-end; justify-content: center; height: 154px; margin-bottom: 14px; }
+.psim__vbox { display: flex; align-items: flex-end; justify-content: center; min-height: 49px; }
 .psim__v { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; letter-spacing: 0.04em; }
 .psim__v.is-num { font-size: 44px; line-height: 1.1; letter-spacing: 0; }
 .psim__v small { margin: 0 2px; font-size: 13px; letter-spacing: 0.04em; }
-.psim__bar { display: block; width: 64px; height: calc(4px + 150px * var(--r)); margin: 0 auto 14px; border-radius: 2px 2px 0 0; background: var(--c-rivia); }
+.psim__bar { display: block; width: 64px; height: calc(4px + 150px * var(--r)); border-radius: 2px 2px 0 0; background: var(--c-rivia); }
 .psim__tag { display: inline-block; margin-top: 8px; padding: 2px 12px; border: 1px solid var(--c-shu); border-radius: 999px; font-size: 12px; color: var(--c-shu); letter-spacing: 0.04em; }
-.psim__bar--none { height: 0; }
 .psim__row--future .psim__v.is-num { color: var(--c-rivia); }
 .psim__ref { margin-top: 22px; font-size: 13px; line-height: 1.9; color: var(--c-sub); }
 .psim__ref b { font-weight: 500; color: var(--c-text); }
@@ -1229,13 +1231,14 @@ strong.hl { font-weight: 600; color: var(--c-text); background: linear-gradient(
   .psim__coln { display: none; }
   .psim__row th { grid-column: 1 / -1; padding: 16px 0 6px; border-bottom: 0; font-size: 12px; font-weight: 500; color: var(--c-rivia); letter-spacing: 0.1em; }
   .psim__c { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 6px 4px 14px; }
-  .psim__c--bar { justify-content: flex-end; }
   .psim__v { font-size: 15px; }
   .psim__v.is-num { font-size: 30px; }
   .psim__tag { padding: 1px 8px; font-size: 10.5px; letter-spacing: 0; }
   .psim__v small { margin: 0 1px; font-size: 11px; }
   .psim__note { font-size: 11px; line-height: 1.6; }
-  .psim__bar { width: 40px; height: calc(4px + 96px * var(--r)); margin-bottom: 10px; }
+  .psim__bar { width: 40px; height: calc(4px + 96px * var(--r)); }
+  .psim__barbox { height: 100px; margin-bottom: 10px; }
+  .psim__vbox { min-height: 33px; }
   .psim__ref { font-size: 12.5px; }
 }
 /* フッター：目的・お悩みから探す */
