@@ -322,7 +322,8 @@ def plan_sim_html(key):
 
     def val(pre, num, unit, note):
         big = num[0].isdigit()
-        return (f'<p class="psim__v{" is-num" if big else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p>'
+        # 数字・言葉は同じ高さの枠（psim__vbox）に下そろえで入れ、説明はその下から始める（列ごとに上下がずれないように。人の指摘 2026-12-04）
+        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
                 + (f'<p class="psim__note">{e(note)}</p>' if note else ""))
     rows = []
     for label, cells in PLAN_SIM_ROWS[key]:
@@ -333,9 +334,9 @@ def plan_sim_html(key):
                 if n in SIM_FUTURE_NAME:
                     v, nt = fut[SIM_FUTURE_NAME[n]]
                     tag = f'<span class="psim__tag">{e(nt)}</span>' if nt in mark.values() else f'<p class="psim__note">{e(nt)}</p>'
-                    tds.append(f'<td class="psim__c psim__c--bar{rec}"><span class="psim__bar" style="--r:{v / top:.2f}" aria-hidden="true"></span>{val("＋", f"{v:,}", "万円", "")}{tag}</td>')
+                    tds.append(f'<td class="psim__c{rec}"><span class="psim__barbox" aria-hidden="true"><span class="psim__bar" style="--r:{v / top:.2f}"></span></span>{val("＋", f"{v:,}", "万円", "")}{tag}</td>')
                 else:
-                    tds.append(f'<td class="psim__c psim__c--bar{rec}"><span class="psim__bar psim__bar--none" aria-hidden="true"></span>{val("", SIM_SELL_NOTE[0], "", SIM_SELL_NOTE[1])}</td>')
+                    tds.append(f'<td class="psim__c{rec}"><span class="psim__barbox" aria-hidden="true"></span>{val("", SIM_SELL_NOTE[0], "", SIM_SELL_NOTE[1])}</td>')
             else:
                 tds.append(f'<td class="psim__c{rec}">{val(*cells[n])}</td>')
         rows.append(f'<tr class="psim__row{" psim__row--future" if cells == "future" else ""}"><th scope="row">{e(label)}</th>{"".join(tds)}</tr>')
