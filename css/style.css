@@ -3972,11 +3972,8 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
   .mpoint__title { margin-top: 0; }
   .mletter__head { margin-bottom: 28px; }
   .mletter__faces { margin-top: 20px; }
-  .mprice__facts li { padding: 14px 10px; }
-  .msv-stats li { padding: 16px 10px 14px; }
   .mlp-worries { padding: 4px 18px; }
   .mlp-worries li { padding: 15px 0 15px 36px; font-size: 15px; }
-  .mprice__card { padding: 22px 18px; }
   .mprice__formula { gap: 6px; margin-top: 28px; } /* 式は横並びのまま（縦に積むと式に見えない） */
   .mprice__term { min-width: 0; padding: 18px 4px; border-radius: 14px; display: grid; place-items: center; }
   .mprice__term-t { font-size: 16px; line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
@@ -4008,7 +4005,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 
 .mrisk__num small.mrisk__pre { margin: 0 2px 0 0; }
 .msv-stats__num small.msv-stats__pre { margin: 0 2px 0 0; }
-@media (max-width: 374px) { .msv-stats { gap: 6px; } .msv-stats li { padding: 16px 4px; } .msv-stats__label { font-size: 11px; letter-spacing: 0; } }
+@media (max-width: 374px) { .msv-stats li { padding: 16px 4px; } .msv-stats__label { font-size: 11px; letter-spacing: 0; } }
 .mlp-sec .msv-compare { margin-top: 36px; }
 @media (max-width: 899px) { .mlp-sec .msv-compare { margin-top: 28px; } }
 .msv-compare th, .msv-compare td { overflow-wrap: normal; }
