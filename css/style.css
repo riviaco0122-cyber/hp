@@ -1654,7 +1654,7 @@ body.is-media .media-more__btn:hover { border-color: var(--m-green); color: var(
    句読点の字の送りを半分にし（点は字の左半分に収まる）、直前の字と離れて改行しないよう、直前の1字とまとめる。
    .pe--c は build が付ける（行が決まっている中央揃えの見出し）。lines_html の文など、自然に折れる中央揃えの文は js/main.js が p-e を付ける。
    p-e は js/main.js が中央揃え・右揃えの行末に付ける */
-.pe, p-e { white-space: nowrap; }
+.pe, p-e, h-t { white-space: nowrap; } /* h-t：見出しの末尾の数文字を一緒に次の行へ送る（js/main.js の heads。最後の行を1〜2文字にしない） */
 p-e > span, .pe--c > span { letter-spacing: -0.5em; } /* 字の送りだけを半分にする（点は字の左半分にあるので見た目は変わらず、はみ出しも出ない） */
 @media (min-width: 900px) { .pe--sp > span { letter-spacing: inherit; } }
 .ml-flow { text-align: justify; text-justify: inter-character; } /* 短い最後の行が2文続くリードは、文をつなげて流し、本文と同じく右端をそろえる（js/main.js） */
