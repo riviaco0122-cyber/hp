@@ -1,4 +1,4 @@
-# 順位の見張り（2026-10-16〜2026-11-12）
+# 順位の見張り（2026-11-04〜2026-12-01）
 
 `python3 tools/rank_watch.py` で自動生成。毎週、上から順に、title・見出し・表・内部リンクの施策（PDCA）を1つ選ぶ。
 
@@ -6,46 +6,43 @@
 
 | ページ | 検索語 | 順位 | 表示 | クリック |
 |---|---|---|---|---|
-| akiya-bank-guide | 空き家バンク | 14.6 | 13 | 0 |
-| rivia-co.com | りびあ | 9.4 | 11 | 0 |
-| accommodation-tax | 民泊 宿泊税 | 19.4 | 11 | 0 |
-| learn | 空き家 旅館 | 16.8 | 11 | 0 |
-| airdna-revenue-simulation | airdnaとは | 10.7 | 10 | 0 |
-| small-inn-subsidies | 空き家 民泊 補助金 | 18.3 | 6 | 0 |
-| minpaku-vs-ryokan-law | 旅館業 簡易宿所 違い | 11 | 4 | 0 |
-| minpaku-vs-ryokan-law | 民泊 簡易宿所 違い | 10 | 4 | 0 |
+| rivia-co.com | りびあ | 8.1 | 13 | 0 |
+| kominka-renovation-points | 住宅宿泊事業 耐震 | 10 | 12 | 0 |
+| small-inn-subsidies | 空き家 民泊 補助金 | 17.1 | 9 | 0 |
+| learn | 民泊 空き家 | 20 | 7 | 0 |
+| airdna-revenue-simulation | airdna 料金 | 8 | 5 | 0 |
 | airdna-revenue-simulation | airdna 日本 | 10.3 | 3 | 0 |
+| airdna-revenue-simulation | airdnaとは | 10.7 | 3 | 0 |
+| minpaku-vs-ryokan-law | 旅館業 簡易宿所 違い | 11 | 3 | 0 |
 | minpaku-vs-ryokan-law | 簡易 宿所 民泊 違い | 11 | 3 | 0 |
-| minpaku-vs-ryokan-law | 簡易宿所 民泊 違い | 11 | 3 | 0 |
 
 ## 順位は高いのにクリックされない検索語（順位8位より上・表示5以上・CTR3%未満）：title・description の見直し候補
 
 | ページ | 検索語 | 順位 | 表示 | CTR |
 |---|---|---|---|---|
-| rivia-co.com | rivia | 4.6 | 16 | 0.0% |
-| airdna-revenue-simulation | airdna 料金 | 7.9 | 13 | 0.0% |
+| rivia-co.com | rivia | 3.5 | 31 | 0.0% |
 
 ## 表示はあるのにクリックが0のページ（表示5以上）
 
 | ページ | 表示 | 平均順位 |
 |---|---|---|
-| kani-shukusho-kyoka-guide | 66 | 8.4 |
-| akiya-bank-guide | 62 | 11.0 |
-| minpaku-investment-yield | 48 | 39.0 |
-| minpaku-vs-ryokan-law | 42 | 17.6 |
-| service-marketing | 37 | 1.5 |
-| contact | 26 | 1.8 |
-| minpaku-hard-truth | 26 | 23.6 |
-| akiya-inherited-house-to-inn | 25 | 8.6 |
-| minpaku-remote-operation | 19 | 5.9 |
-| new-build-vs-used-house-inn | 18 | 5.4 |
-| ota-vs-direct-booking | 17 | 28.2 |
-| minpaku-off-season | 15 | 9 |
-| akiya-law-kanri-fuzen | 13 | 48.8 |
-| guide-use | 12 | 21.9 |
-| careers | 11 | 3.1 |
-| akiya-minpaku-suitability | 9 | 51.2 |
-| japan-tourism-market-data | 8 | 20 |
-| service-operation | 8 | 2.9 |
-| services | 8 | 3.2 |
-| case-owner-setouchi-cycling | 7 | 3.1 |
+| minpaku-180days-rule | 160 | 16.7 |
+| long-stay-travel-demand | 68 | 17.8 |
+| kominka-renovation-points | 64 | 7.0 |
+| service-operation | 35 | 3.4 |
+| kani-shukusho-kyoka-guide | 33 | 9.0 |
+| airdna-revenue-simulation | 31 | 9.2 |
+| services | 31 | 3.5 |
+| service-management | 27 | 4 |
+| minpaku-vs-ryokan-law | 25 | 24.5 |
+| minpaku-house-guide | 24 | 7.7 |
+| minpaku-hard-truth | 21 | 21.0 |
+| contact | 20 | 2.2 |
+| guide-use | 20 | 39.8 |
+| new-build-vs-used-house-inn | 13 | 4.8 |
+| akiya-inherited-house-to-inn | 12 | 10.4 |
+| minpaku-remote-operation | 12 | 7.2 |
+| minpaku-neighbor-rules | 9 | 8.7 |
+| akiya-bank-guide | 8 | 6.2 |
+| listing-photo-tips | 7 | 16.7 |
+| minpaku-bihin-priority | 7 | 4 |
