@@ -59,12 +59,15 @@ def br(lines):
     return "<br>".join(e(l) for l in lines)
 
 
-# TOPのファーストビュー：写真を切り替えながら、ゆっくり寄っていく（ファイル名, 幅, 高さ, 見せる位置）
+# TOPのファーストビュー：写真を切り替えながら、ゆっくり寄っていく（ファイル名, 幅, 高さ, 見せる位置）。
+# 写真は社長が提供したブランドの写真（b-。RIVIA の実際の宿ではない。docs/photo-credits.md・docs/brand/design-system.md 2章）。
+# 「その家で過ごす時間」を見せる。見せる位置は、スマホの縦長の切り取りで主役（窓の先の海・灯り・庭）が残る所。
+# 人が写った写真は表紙に使わない（PC で左下の2行の言葉が人に重なるため）
 HERO_SLIDES = [
-    ("autumn-garden", 1616, 1079, "50% 45%"),
-    ("thatched-house", 1920, 1080, "50% 60%"),
-    ("riverside-town", 1620, 1080, "50% 55%"),
-    ("fuji-lake", 1620, 1080, "50% 40%"),
+    ("b-sea-view-living", 1672, 941, "60% 50%"),
+    ("b-dusk-engawa-house", 1672, 941, "52% 50%"),
+    ("b-rain-garden-living", 1672, 941, "58% 50%"),
+    ("b-rain-window-dining", 1672, 941, "52% 50%"),
 ]
 
 

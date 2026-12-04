@@ -5,30 +5,30 @@
 
 # ---------------------------------------------------------------- メディア（アキヤド・Noki）の紹介
 # ホームページでは、2つのメディアを1つの節に並べる（人の参考 2026-11-28：同じ長い形を2回くり返さない）。
-# Noki は tools/okaeri/ が /noki に作る。入り口（状況別のページ）は「|」の位置で折る（lines_html）
-NOKI_INTRO = [("/noki/stay.html", "ゆっくり|旅したい方へ", "伊豆・下田への行き方、|旬の食べもの"),
-              ("/noki/live.html", "日本で|暮らしたい方へ", "部屋の借り方、|ビザのこと"),
-              ("/noki/own.html", "日本で|家を持ちたい方へ", "空き家を買う前に|知っておきたいこと")]
+# Noki は tools/okaeri/ が /noki に作る。入り口（状況別のページ）は「|」の位置で折る（lines_html）。
+# 入り口は「だれ向けか」の1行だけにする（中身の説明は各ページに任せる。言葉は1節1メッセージ：docs/brand/design-system.md 7章）
+NOKI_INTRO = [("/noki/stay.html", "ゆっくり|旅したい方へ"),
+              ("/noki/live.html", "日本で|暮らしたい方へ"),
+              ("/noki/own.html", "日本で|家を持ちたい方へ")]
 
 
 def media_col(key):
-    """メディア1つぶんの列（画面の見本・名前・ひとこと・状況別の入り口・ボタン）"""
+    """メディア1つぶんの列（画面の見本・名前・ひとこと・状況別の入り口・ボタン）。説明の文は置かない（名前の横の一言で足りる）"""
     if key == "akiyado":
         href, en = "media.html", ""
         logo = f'<a href="{href}" class="tlogo" aria-label="アキヤド（空き家と民泊のメディア）">{AKIYADO_MARK}<span class="tlogo__ja" translate="no">アキヤド</span></a><span class="tlogo__sub">空き家と民泊のメディア</span>'
-        copy, lead = "空き家を売る。活かす。<br>民泊をはじめる。", "自ら宿を運営する私たちが、空き家と民泊の悩みに順を追ってお答えするメディアです。"
+        copy = "空き家を売る。活かす。<br>民泊をはじめる。"
         img, name, btn = "media", "アキヤド", "アキヤドを見る"
-        rows = [(f"media/guide-{g['key']}.html", MEDIA_INTRO_WHO[g["key"]], MEDIA_INTRO_DESC[g["key"]]) for g in MEDIA_GUIDES]
+        rows = [(f"media/guide-{g['key']}.html", MEDIA_INTRO_WHO[g["key"]]) for g in MEDIA_GUIDES]
     else:
         href, en = "/noki", ' hreflang="en"'
         logo = f'<a href="{href}" class="tlogo" hreflang="en" aria-label="Noki（海外の方向けの英語メディア）"><img class="tlogo__mark" src="/noki/assets/favicon.svg" alt="" width="40" height="40"><span class="tlogo__ja" translate="no" lang="en">Noki</span></a><span class="tlogo__sub">海外の方向けの英語メディア</span>'
-        copy, lead = "日本を旅する。暮らす。<br>家を持つ。", "自ら宿を運営する私たちが、日本の地方での旅や暮らしについて、海外の方に英語でお伝えするメディアです。"
+        copy = "日本を旅する。暮らす。<br>家を持つ。"
         img, name, btn = "noki", "Noki", "Noki を見る（英語）"
         rows = NOKI_INTRO
     entries = "".join(
-        f'<li><a href="{u}" class="mcol__entry"{en}><span class="mcol__who">{lines_html(w)}</span>'
-        f'<span class="mcol__desc">{lines_html(d)}</span><span class="mcol__arrow">{ARROW}</span></a></li>'
-        for u, w, d in rows)
+        f'<li><a href="{u}" class="mcol__entry"{en}><span class="mcol__who">{lines_html(w)}</span>{ARROW}</a></li>'
+        for u, w in rows)
     return f"""          <div class="mcol reveal">
             <a href="{href}" class="mcol__shots" aria-label="{btn}"{en} tabindex="-1">
               <span class="mcol__pc"><img src="images/{img}-preview-pc.webp?v={asset_version(f"images/{img}-preview-pc.webp")}" alt="{name} のトップページ（パソコン表示）" width="1440" height="900" loading="lazy" decoding="async"></span>
@@ -36,7 +36,6 @@ def media_col(key):
             </a>
             <h3 class="mcol__name">{logo}</h3>
             <p class="mcol__copy">{copy}</p>
-            <p class="mcol__lead">{lead}</p>
             <ul class="mcol__entries">{entries}</ul>
             <a href="{href}" class="btn btn--ghost mcol__btn"{en}>{btn} {ARROW}</a>
           </div>"""
@@ -118,7 +117,6 @@ def biz_html():
               <span class="biz__ph">{photo(ph, alt=alt, width=1600, height=1067, sizes=f"(max-width: 899px) {sp}, {pc}")}</span>
               <span class="biz__catch"><span class="biz__num">{num:02d}</span>{e(SERVICE_CATCH[k])}</span>
               <div class="biz__row"><h3 class="biz__name">{lines_html(brk)}</h3>{ARROW}</div>
-              <p class="biz__text">{e(SERVICE_INTRO[k][1])}</p>
             </a></li>""")
         out.append(f"""        <div class="biz reveal">
           <div class="biz__head">
@@ -178,10 +176,11 @@ def reel_set(hidden=False):
     return f'<div class="reel__set"{" aria-hidden=\"true\"" if hidden else ""}>{"".join(cols)}</div>'
 
 
-# 上下に流れる写真の帯（ホームページの最後の相談の節。2列を逆向きに、ゆっくり流す）。写真は Unsplash（docs/photo-credits.md）
+# 上下に流れる写真の帯（ホームページの最後の相談の節。2列を逆向きに、ゆっくり流す）。出典は docs/photo-credits.md
+# 緑に面した部屋で過ごす人（ブランドの写真 b-）と、森・里を歩く人（Unsplash）を交互に。建物より「そこで過ごす時間」
 STREAM = [
-    [("u-woods-path", "木漏れ日の小道を歩く人"), ("u-mountain-house", "山の斜面に建つ古い家"), ("u-hearth-window", "囲炉裏と障子の窓のある部屋"), ("u-forest-road", "森の中の道を歩く二人")],
-    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("u-forest-couple", "森の小道を歩く二人"), ("u-miyama-walk", "山あいの集落を歩く人")],
+    [("b-morning-tea-engawa", "朝、庭を眺めてお茶を飲む人"), ("u-woods-path", "木漏れ日の小道を歩く人"), ("b-forest-window-rest", "森の窓辺の椅子でくつろぐ人"), ("u-forest-road", "森の中の道を歩く二人")],
+    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("b-forest-sofa-tea", "木漏れ日の居間のソファで、お茶を飲む人"), ("u-forest-couple", "森の小道を歩く二人")],
 ]
 
 
@@ -194,6 +193,37 @@ def stream_html():
             return f'<div class="stream__set"{" aria-hidden=\"true\"" if hidden else ""}>{imgs}</div>'
         cols.append(f'<div class="stream__col{" stream__col--rev" if i else ""}"><div class="stream__track">{one(False)}{one(True)}</div></div>')
     return f'        <div class="stream" role="group" aria-label="地方の暮らしと、宿のまわりの写真">{"".join(cols)}</div>'
+
+
+# 写真の1枚（ホームページの中ほど。人の参考 2026-11-28：SANU の「写真に短い言葉を重ねた大きな1枚」）。
+# 言葉は私たちについての「ビジョン」をそのまま短くしたもの（新しい主張を足さない）。写真はブランドの写真（b-。実際の宿ではない）。
+# 人が右に、言葉は左下の暗い壁の上に来る写真を選ぶ（言葉を人に重ねない）。pos はスマホの縦長の切り取りで人が残る位置
+STILL = dict(photo="b-forest-room-tea", alt="森に面した部屋で、お茶を手にくつろぐ人", pos="72% 50%", en="Vision",
+             lines=["暮らすように旅する", "滞在を、全国のまちへ。"])
+# ホームページの最後の相談の一言（OPEN_MSG の前半だけ。ボタンが「ご相談はこちらから」なので、呼びかけの文は重ねない）
+TOP_CTA_MSG = OPEN_MSG.split("。")[0] + "。"
+
+
+def still_html():
+    """画面の幅いっぱいの写真1枚に、白い2行の言葉だけを重ねる（説明・ボタンは置かない。前後の節との息つぎ）"""
+    lines = "".join(f'<span class="ln"><span>{e(x)}</span></span>' for x in STILL["lines"])
+    return f"""    <section class="still" aria-label="{e("".join(STILL["lines"]))}">
+      {photo(STILL["photo"], cls="still__img", alt=STILL["alt"], width=1536, height=1024, sizes="100vw").replace("<img ", f'<img style="object-position:{STILL["pos"]}" ', 1)}
+      <div class="container still__inner reveal">
+        <p class="eyebrow still__en">{STILL["en"]}</p>
+        <p class="still__copy">{lines}</p>
+      </div>
+    </section>"""
+
+
+def careers_entry():
+    """採用の入り口（ページの最後、お知らせの右）。写真1枚と1行の呼びかけ。写真はブランドの写真（b-）"""
+    return f"""        <a href="careers.html" class="careers reveal" data-delay="1">
+          <span class="careers__ph">{photo("b-forest-living-friends", alt="森に面した居間で語り合う人たち", width=1536, height=1024, sizes="(max-width: 899px) 100vw, 560px")}</span>
+          <span class="eyebrow careers__en">Careers</span>
+          <span class="careers__row"><span class="careers__title">仲間を募集中です。</span>{ARROW}</span>
+          <span class="careers__note">年齢・経験は問いません</span>
+        </a>"""
 
 
 def index_page():
@@ -222,8 +252,7 @@ def index_page():
               <span class="eyebrow">Concept</span>
               <h2 class="vision__copy">{e(TOP_CONCEPT["copy"]).replace("、", "、<br>", 1)}</h2>
             </div>
-            <p class="vision__lead vision__lead--pc reveal" data-delay="1">{lines_html(TOP_CONCEPT["lead"])}</p>
-            <p class="vision__lead vision__lead--sp reveal" data-delay="1">{lines_html(TOP_CONCEPT["lead_sp"])}</p>
+            <p class="vision__lead reveal" data-delay="1">{lines_html(TOP_CONCEPT["lead"])}</p>
           </div>
           <div class="cycle reveal" data-delay="1" role="img" aria-label="空き家を宿に再生し、旅行者がまちを訪れ、まちで食べて買い、ファンになって再び訪れる。その収益で次の空き家を再生する、地域の経済循環">
             <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/>{arrows}</svg>
@@ -242,15 +271,14 @@ def index_page():
         f"""          <li class="why reveal" data-delay="{(i - 1) % 2}">
             <p class="why__head"><span class="why__num">{i:02d}</span><span class="why__en">{en}</span></p>
             <h3 class="why__title">{e(t)}</h3>
-            <p class="why__text">{e(d)}</p>
             <ul class="why__tags">{"".join(f"<li>{e(x)}</li>" for x in tags)}</ul>
           </li>"""
-        for i, (en, t, d, tags) in enumerate(REASONS, 1)
+        for i, (en, t, tags) in enumerate(REASONS, 1)
     )
-    # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。
+    # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。原寸の WebP（webp_full）。
     # 画質は変えずに、最初に読む量を減らす（人の方針 2026-12-03：画質が変わらないなら軽くしてよい）
     slides = "\n".join(
-        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="images/photos/{n}.jpg" alt="" width="{w}" height="{h}" style="object-position:{pos}"'
+        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="object-position:{pos}"'
         + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async">'
         for i, (n, w, h, pos) in enumerate(HERO_SLIDES))
     body = f"""    <section class="hero hero--photo hero--x">
@@ -258,7 +286,7 @@ def index_page():
 {slides}
       </div>
       <div class="container hero__inner">
-        <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>地域に眠る</span></span><span class="ln"><span>価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
+        <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>地域に眠る価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
         <div class="hero__actions reveal" data-delay="3">
           <a href="#service" class="btn">事業紹介を見る {ARROW}</a>
           <a href="about.html" class="btn btn--ghost btn--on-photo">私たちについて</a>
@@ -292,6 +320,8 @@ def index_page():
       </div>
     </section>
 
+{still_html()}
+
     <section class="section section--soft reasons-sec">
       <div class="container">
         <div class="why-grid">
@@ -315,7 +345,7 @@ def index_page():
 
 {media_pair()}
 
-{cta(text=OPEN_MSG, stream=stream_html())}
+{cta(text=TOP_CTA_MSG, stream=stream_html())}
 
     <section class="section info">
       <div class="container info__grid">
@@ -329,16 +359,7 @@ def index_page():
             </li>
           </ul>
         </div>
-        <a href="careers.html" class="careers-cta reveal" data-delay="1">
-          <div class="careers-cta__body">
-            <p class="careers-cta__title">CAREERS</p>
-            <div class="careers-cta__row">
-              <span class="pill">年齢・経験は問いません！</span>
-              <p class="careers-cta__text">仲間を募集中です。</p>
-            </div>
-          </div>
-          <span class="careers-cta__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 5l7 7-7 7"/></svg></span>
-        </a>
+{careers_entry()}
       </div>
     </section>"""
     org_ld = org_entity()
