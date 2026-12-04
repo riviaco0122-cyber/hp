@@ -187,7 +187,7 @@ def scheme_html(key):
         return (f'<figure class="mscheme__photo">{tag}<picture><source srcset="images/photos/w/{ph}-800.webp" type="image/webp"><img src="images/photos/{ph}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"></picture><figcaption>{"<br>".join(e(c) for c in cap.split("|"))}</figcaption></figure>')
     photos = "".join(photo(ph, cap) for ph, cap in sc["photos"])
     return f"""    <section class="mlp-sec mlp-sec--scheme">
-      <div class="container mlp-narrow">
+      <div class="container">
         <p class="mlp-en reveal">How it works</p>
         <h2 class="mlp-title reveal">{e(sc["title"])}</h2>
         <div class="mscheme reveal" role="img" aria-label="{e(alt)}"><div class="mscheme__row">{"".join(parts)}</div>{ret}</div>
@@ -688,7 +688,7 @@ def media_service_page(sv):
     </section>
 
     <section class="mlp-sec">
-      <div class="container mlp-narrow">
+      <div class="container">
         <p class="mlp-en reveal">FAQ</p>
         <h2 class="mlp-title reveal">よくある質問</h2>
         <div class="faq reveal">

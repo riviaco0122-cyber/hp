@@ -3964,7 +3964,16 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
   .mform2 { padding: 22px 18px 16px; }
   .mlp-sec { padding: 64px 0; }
   .mlp-sec--worry { padding: 44px 0 48px; }
-  .mprice__cards--2, .mprice__cards--3, .mrisks, .mpoints { grid-template-columns: 1fr; gap: 12px; }
+  .mprice__cards--2, .mprice__cards--3, .mrisks, .mpoints { grid-template-columns: 1fr; }
+  .mprice__card + .mprice__card, .mpoint + .mpoint { border-left: 0; border-top: 1px solid var(--m-line); }
+  .mprice__card, .mprice__card:first-child, .mprice__card:last-child { padding: 22px 0; }
+  .mpoint, .mpoint:first-child, .mpoint:last-child { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 12px; padding: 20px 0; }
+  .mpoint__no { grid-row: 1 / span 2; font-size: 30px; }
+  .mpoint__title { margin-top: 0; }
+  .mletter__head { margin-bottom: 28px; }
+  .mletter__faces { margin-top: 20px; }
+  .mprice__facts li { padding: 14px 10px; }
+  .msv-stats li { padding: 16px 10px 14px; }
   .mlp-worries { padding: 4px 18px; }
   .mlp-worries li { padding: 15px 0 15px 36px; font-size: 15px; }
   .mprice__card { padding: 22px 18px; }
@@ -3977,10 +3986,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
   .mprice__facts li { padding: 14px 6px; }
   .mprice__fact-big { font-size: 20px; }
   .mprice__fact-l { font-size: 11px; }
-  .mrisk { padding: 20px 18px 16px; }
   .mrisk__num { font-size: 40px; }
-  .mpoint { padding: 18px; }
-  .mletter { padding: 28px 20px; border-radius: 20px; }
   .mletter__body p { font-size: 14.5px; line-height: 2; }
   .mlp-ctarow .mbtn { width: 100%; }
 }
@@ -4283,7 +4289,8 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 @media (max-width: 899px) {
   .mlp-sec .mrisks { display: flex; gap: 12px; margin: 28px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .mlp-sec .mrisks::-webkit-scrollbar { display: none; }
-  .mlp-sec .mrisk { flex: 0 0 84%; scroll-snap-align: start; }
+  .mlp-sec .mrisks { border: 0; }
+  .mlp-sec .mrisk, .mlp-sec .mrisk:first-child, .mlp-sec .mrisk:last-child { flex: 0 0 84%; padding: 20px 18px 16px; border: 1px solid var(--m-line); border-radius: var(--m-r); background: var(--m-card); scroll-snap-align: start; } /* スマホは横に送る札（指で送れることが分かるように面を付ける） */
   .mrisks__hint { display: block; margin-top: 12px; font-size: 12px; color: var(--m-sub); text-align: right; }
 }
 /* サービスページのプラン：スマホは横にスワイプ（縦に3枚積むと長い文字が続く。見比べは比較表で） */
