@@ -600,6 +600,22 @@
   });
 
   /**
+   * 送信完了ページ（thanks.html・media/thanks.html）：GA4 の generate_lead を送る
+   * フォームを送った直後（main.js が sessionStorage に印を付けたとき）だけ1回送る。
+   * 再読み込み・ページへの直接の訪問・メールのリンクからの訪問では数えない（2026-12-04：完了ページの表示13回に対し26件と数えていた）
+   * form_type はどのフォームからか（contact / careers / akiyado）、lead_type は相談か資料請求か（document / consult / careers）
+   */
+  (function () {
+    var mark = document.querySelector('[data-lead-form]');
+    if (!mark || typeof gtag !== 'function') return;
+    var sent = false;
+    try { sent = sessionStorage.getItem('rv_lead_sent') === '1'; sessionStorage.removeItem('rv_lead_sent'); } catch (e) { sent = false; }
+    if (!sent) return;
+    var q = new URLSearchParams(location.search), form = q.get('form') || mark.getAttribute('data-lead-form');
+    gtag('event', 'generate_lead', { form_type: form, lead_type: q.get('lead') || (form === 'careers' ? 'careers' : 'consult') });
+  })();
+
+  /**
    * フォーム送信：画面を移動せずに送信し、成功したら送信完了ページ（thanks.html）へ移動する
    * （JS が使えない環境では、通常の送信にそのまま切り替わる）
    */
@@ -658,6 +674,8 @@
             if (data && data.error === 'rate_limit') throw new Error('rate');
             throw new Error('send failed');
           }
+          // 送信完了ページは、この印があるときだけ generate_lead を送る（再読み込み・直接の訪問では数えない）
+          try { sessionStorage.setItem('rv_lead_sent', '1'); } catch (e2) {}
           window.location.href = thanks + (thanks.indexOf('?') >= 0 ? '&' : '?') + 'lead=' + leadType;
         })
         .catch(function (e) {

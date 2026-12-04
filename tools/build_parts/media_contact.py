@@ -118,8 +118,5 @@ def media_thanks_page():
         </div>
       </div>
     </section>
-    <script>
-      // 相談か資料請求かを lead_type で区別（lead は js/main.js が付ける）
-      if (typeof gtag === 'function') {{ gtag('event', 'generate_lead', {{ form_type: 'akiyado', lead_type: new URLSearchParams(location.search).get('lead') || 'consult' }}); }}
-    </script>"""
+    <span hidden data-lead-form="akiyado"></span>"""
     page("media/thanks.html", "送信完了｜アキヤド", "アキヤドへのお問い合わせを受け付けました。", body, current="media", noindex=True)
