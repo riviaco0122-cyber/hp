@@ -93,10 +93,10 @@ def service_groups_html():
 # 事業内容のページ（services.html）は service_groups_html() の形のまま
 BIZ_PHOTOS = {
     "operation": ("u-old-house-hall", "庭に面した古い木造の家の縁側", "空き家|再生事業"),
-    "management": ("u-tatami-hall-light", "障子から光が入る広い和室", "開業・運営|支援事業"),
-    "partnership": ("u-old-house-city", "ビルの間に残る古い木造の家", "不動産事業者様|との協業"),
-    "marketing": ("u-town-farmland", "山のふもとに広がる町と畑", "WEB集客|支援事業"),
-    "recruit": ("u-mountain-town", "緑の山に囲まれた町", "WEB採用|支援事業"),
+    "management": ("u-room-key", "宿の部屋の鍵を手に持つ", "開業・運営|支援事業"),
+    "partnership": ("u-floorplan-drawing", "建物の間取り図を描く手元", "不動産事業者様|との協業"),
+    "marketing": ("u-room-shooting", "撮影用の三脚とライトを置いた客室", "WEB集客|支援事業"),
+    "recruit": ("u-documents-review", "机の上で書類を一緒に確かめる二人の手元", "WEB採用|支援事業"),
 }
 
 
