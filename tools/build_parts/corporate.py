@@ -277,10 +277,16 @@ def index_page():
     )
     # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。原寸の WebP（webp_full）。
     # 画質は変えずに、最初に読む量を減らす（人の方針 2026-12-03：画質が変わらないなら軽くしてよい）
-    slides = "\n".join(
-        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="object-position:{pos}"'
-        + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async">'
-        for i, (n, w, h, pos) in enumerate(HERO_SLIDES))
+    # PC は社長提供の写真、スマホ（〜899px）は元の風景の写真（HERO_SLIDES_SP）。<picture> でブラウザが画面の幅で選ぶ。
+    # 2枚目以降は、ページを読み終えてから js/main.js が読む（data-src・data-srcset）
+    def slide(i, pc, sp):
+        n, w, h, pos = pc
+        sn, sw, sh, spos = sp
+        src = "srcset" if i == 0 else "data-srcset"
+        return (f'        <picture><source media="(max-width: 899px)" {src}="{webp_full(sn)}" width="{sw}" height="{sh}">'
+                f'<img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" '
+                f'style="--pos:{pos};--pos-sp:{spos}"' + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async"></picture>')
+    slides = "\n".join(slide(i, pc, sp) for i, (pc, sp) in enumerate(zip(HERO_SLIDES, HERO_SLIDES_SP)))
     body = f"""    <section class="hero hero--photo hero--x">
       <div class="hero__slides" aria-hidden="true">
 {slides}

@@ -1042,7 +1042,7 @@
     slides[0].classList.add('is-active');
     if (!reduce && slides.length > 1) {
       // 2枚目以降の写真は、ページを読み終えてから読む（最初の表示を速くする。画質はそのまま）
-      var later = function () { slides.forEach(function (im) { var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); } }); };
+      var later = function () { slides.forEach(function (im) { var so = im.parentNode.querySelector('source[data-srcset]'); if (so) { so.srcset = so.getAttribute('data-srcset'); so.removeAttribute('data-srcset'); } var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); } }); };
       if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
       var num = count && count.querySelector('.hero__count-n');
       var run = function () {

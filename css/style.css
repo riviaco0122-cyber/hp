@@ -593,7 +593,7 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 
 /* TOPのヒーロー：写真の上に白文字。左側と下側を暗くして文字を読みやすくする */
 .hero--photo { min-height: max(620px, calc(100vh - var(--header-h))); color: #fff; background: #1b1f1a; }
-.hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 45%); }
 .hero--photo::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -609,7 +609,7 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 @media (max-width: 899px) {
   .hero--photo { min-height: calc(100svh - var(--header-h)); }
   .hero--photo::before { background: linear-gradient(0deg, rgba(12, 14, 12, 0.72) 0%, rgba(12, 14, 12, 0.5) 55%, rgba(12, 14, 12, 0.35) 100%); }
-  .hero__bg { object-position: 40% 50%; }
+  .hero__bg { object-position: var(--pos-sp, 40% 50%); } /* スマホは別の写真（HERO_SLIDES_SP）とその位置 */
 }
 
 /* 相談CTA：写真の上に白文字 */
@@ -2615,8 +2615,8 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .hero__slides { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #1b1f1a; }
 .hero--x .hero__bg { opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 9s linear; }
 .hero--x .hero__bg.is-active { opacity: 1; transform: scale(1); }
-.hero--x .hero__bg:first-child { opacity: 1; } /* JS が動く前・動かないときは1枚目を表示 */
-.js .hero--x .hero__bg:first-child:not(.is-active) { opacity: 0; }
+.hero--x picture:first-child > .hero__bg { opacity: 1; } /* JS が動く前・動かないときは1枚目を表示（写真は <picture> の中） */
+.js .hero--x picture:first-child > .hero__bg:not(.is-active) { opacity: 0; }
 /* 表紙：写真が主役（ブランドの写真。design-system.md 2章）。言葉は2行だけ置き、暗くするのは文字の下だけ */
 .hero--x::before {
   background:
