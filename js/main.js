@@ -935,13 +935,49 @@
       return cs.display === 'block' && /center|right|end/.test(cs.textAlign) && !b.querySelector('p, li, div, h2, h3, h4, .ml-s') && b.textContent.trim().length > 0 && blocks.indexOf(b) < 0;
     })));
   };
+  // 見出しの最後の行に1〜2文字だけ落ちたら、末尾の数文字をひとまとまり（h-t）にして、一緒に次の行へ送る（最後の行を3文字以上にする）。
+  // 見出しは行末まで詰めて折り返す（右詰め。人の方針 2026-11-13）ので、ブラウザの text-wrap: pretty（行全体を早めに折る）は使わず、末尾だけを動かす
+  var heads = function () {
+    document.querySelectorAll('main h-t').forEach(function (t) { var p = t.parentNode; while (t.firstChild) p.insertBefore(t.firstChild, t); p.removeChild(t); p.normalize(); });
+    document.querySelectorAll('main :is(h1, h2, h3, .media-card__title)').forEach(function (h) {
+      if (h.offsetParent === null) return;
+      var lines = lineBoxes(h); if (lines.length < 2) return;
+      // 最後の行の幅で判定する（数字・英字は全角より細いので、文字数ではなく幅で見る。点検 line_quality.js と同じ基準：文字2.6個分未満）
+      var last = lines[lines.length - 1], fs = parseFloat(getComputedStyle(h).fontSize), total = h.textContent.replace(/\s/g, '').length;
+      if (last.right - last.left >= fs * 2.6 || total < 8) return;
+      var end = null, tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t, nodes = [];
+      while ((t = tw.nextNode())) if (t.data.trim()) nodes.push(t);
+      if (!nodes.length) return;
+      // 最後の行にある文字を、末尾から1文字ずつ実際の位置で数える（細い数字・英字が混ざっても正しく数えるため）
+      var onLast = 0, cr = document.createRange();
+      outer: for (var j = nodes.length - 1; j >= 0; j--) {
+        var dd = nodes[j].data.replace(/\s+$/, '');
+        for (var c = dd.length - 1; c >= 0; c--) {
+          cr.setStart(nodes[j], c); cr.setEnd(nodes[j], c + 1);
+          var q = cr.getClientRects()[0];
+          if (q && Math.abs(q.top - last.top) > fs * 0.6) break outer;
+          onLast++;
+        }
+      }
+      var need = onLast + 2;
+      end = nodes[nodes.length - 1];
+      // 末尾から need 文字ぶんさかのぼった位置を探す
+      var left = need, i = nodes.length - 1, startNode = end, startOff = 0;
+      for (; i >= 0; i--) { var d = nodes[i].data.replace(/\s+$/, ''); if (d.length >= left) { startNode = nodes[i]; startOff = d.length - left; break; } left -= d.length; }
+      if (i < 0) return;
+      var r = document.createRange(); r.setStart(startNode, startOff); r.setEnd(end, end.data.length);
+      var w = document.createElement('h-t'); w.appendChild(r.extractContents()); r.insertNode(w);
+      h.querySelectorAll('n-b:empty').forEach(function (x) { x.parentNode.removeChild(x); }); // 切り出したあとに残る空の箱を消す
+    });
+  };
   if (document.querySelector('main')) {
     var fitTimer, fitW = window.innerWidth;
-    fitLines();
-    window.addEventListener('load', fitLines);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
+    var fitAll = function () { fitLines(); heads(); };
+    fitAll();
+    window.addEventListener('load', fitAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
     // 幅が変わったときだけ組み直す（スマホはスクロールでアドレスバーが出入りし、高さだけが変わる resize が続くため）
-    window.addEventListener('resize', function () { if (window.innerWidth === fitW) return; fitW = window.innerWidth; clearTimeout(fitTimer); fitTimer = setTimeout(fitLines, 150); });
+    window.addEventListener('resize', function () { if (window.innerWidth === fitW) return; fitW = window.innerWidth; clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 150); });
   }
 
   // 横にスライドする表の案内（「表は左右にスライドできます →」）は、表が枠からはみ出すときだけ出す
