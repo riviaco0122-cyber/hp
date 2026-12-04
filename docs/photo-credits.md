@@ -46,12 +46,12 @@
 | `u-ryokan-table.jpg` | ホームページ（横に流れる写真の帯） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | ホームページ（横に流れる写真の帯） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | ホームページ（横に流れる写真の帯） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
-| `u-mountain-house.jpg` | ホームページ（上下に流れる写真の帯） | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
+| `u-mountain-house.jpg` | （未使用。2026-12-04 にホームページの帯をブランドの写真に替えた） | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
 | `u-thatched-field.jpg` | ホームページ（上下に流れる写真の帯） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
-| `u-miyama-walk.jpg` | ホームページ（上下に流れる写真の帯） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
+| `u-miyama-walk.jpg` | （未使用。2026-12-04 にホームページの帯をブランドの写真に替えた） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | ホームページ（上下に流れる写真の帯） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-forest-couple.jpg` | ホームページ（上下に流れる写真の帯） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
-| `u-hearth-window.jpg` | ホームページ（上下に流れる写真の帯） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
+| `u-hearth-window.jpg` | （未使用。2026-12-04 にホームページの帯をブランドの写真に替えた） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | ホームページ（上下に流れる写真の帯） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | ホームページ（横に流れる写真の帯） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
@@ -64,16 +64,16 @@
 | `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
 
 ## ブランドの写真（社長の提供 2026-12-04）
-社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。
+社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。使い方の決まりは `docs/brand/design-system.md` 2章。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。
 
-| ファイル | 内容 |
-|---|---|
-| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） |
-| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 |
-| `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 |
-| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 |
-| `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） |
-| `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 |
-| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 |
-| `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 |
-| `b-forest-living-friends.jpg` | 森に面した居間で語り合う人たち |
+| ファイル | 内容 | 使う場所（2026-12-04） |
+|---|---|---|
+| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） | ホームページの表紙（スライド3枚目） |
+| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | ホームページの表紙（スライド2枚目） |
+| `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 | ホームページの表紙（スライド4枚目） |
+| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | ホームページの表紙（スライド1枚目） |
+| `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） | ホームページの最後の相談（上下に流れる写真の帯） |
+| `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 | ホームページの写真の1枚（ビジョンの言葉） |
+| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | ホームページの最後の相談（上下に流れる写真の帯） |
+| `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 | ホームページの最後の相談（上下に流れる写真の帯） |
+| `b-forest-living-friends.jpg` | 森に面した居間で語り合う人たち | ホームページの採用の入り口 |
