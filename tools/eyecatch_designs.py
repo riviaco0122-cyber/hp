@@ -108,4 +108,5 @@ DESIGNS = {
     "minpaku-kotei-shisanzei": dict(layout="boxes", lines=["民泊にすると", "[固定資産税]は", "上がる？"]),
     "minpaku-mujin-checkin": dict(layout="boxes", lines=["民泊のチェックインは", "[無人]で", "できる？"]),
     "minpaku-google-map": dict(layout="boxes", lines=["民泊は", "[Googleマップ]に", "載せられる？"]),
+    "minpaku-haigyo-todoke": dict(layout="number", big="30", unit="日以内", lines=["民泊をやめるときの", "[廃業届]と税務署の届出"], color="deep"),
 }
