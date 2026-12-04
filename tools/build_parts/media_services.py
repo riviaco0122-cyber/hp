@@ -477,7 +477,6 @@ def media_form(sv):
 
 
 def media_service_page(sv):
-    from figures import icon
     key = sv["key"]
     lp = MEDIA_SERVICE_LP[key]
     more = MEDIA_SERVICE_MORE[key]
@@ -524,10 +523,11 @@ def media_service_page(sv):
             <a class="mrisk__link" href="media/{sl}.html">くわしく {ARROW}</a>
           </li>""" for r in lp["risk"] for n, u, l, t, sl in [r[:5]])
 
+    # 記号のアイコンは使わず、英字の番号と言葉で見せる（design-guide 9章）
     points = "\n".join(f"""          <li class="mpoint reveal">
-            <span class="mpoint__icon" aria-hidden="true">{icon(ic)}</span>
-            <div><h3 class="mpoint__title">{e(t)}</h3><p class="mpoint__text">{e(d)}</p></div>
-          </li>""" for ic, t, d in sv["strengths"])
+            <span class="mpoint__no" aria-hidden="true">{i:02d}</span>
+            <h3 class="mpoint__title">{e(t)}</h3><p class="mpoint__text">{e(d)}</p>
+          </li>""" for i, (ic, t, d) in enumerate(sv["strengths"], 1))
 
     founders = "".join(f'<figure class="mletter__face"><img src="images/{f["photo"]}" alt="{e(f["name"])}" width="96" height="96" loading="lazy" decoding="async"><figcaption>{e(f["name"])}<small>代表社員</small></figcaption></figure>'
                        for f in FOUNDERS)
@@ -573,7 +573,7 @@ def media_service_page(sv):
     </section>
 
     <section class="mlp-sec mlp-sec--worry">
-      <div class="container mlp-narrow">
+      <div class="container">
         <h2 class="mlp-title reveal">{e(lp["worries_title"])}</h2>
         <div class="mlp-worry reveal">
           <picture class="mlp-worry__photo pc-only"><source srcset="images/photos/w/{lp["worries_photo"]}-800.webp" type="image/webp"><img src="images/photos/{lp["worries_photo"]}.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></picture>
@@ -606,9 +606,10 @@ def media_service_page(sv):
       </div>
     </section>
 
-    <section class="mlp-sec mlp-sec--green">
+    <section class="mlp-sec mlp-sec--soft">
       <div class="container">
-        <h2 class="mlp-title mlp-title--light reveal">{e(lp["points_title"])}</h2>
+        <p class="mlp-en reveal">Our approach</p>
+        <h2 class="mlp-title reveal">{e(lp["points_title"])}</h2>
         <ol class="mpoints">
 {points}
         </ol>
@@ -618,10 +619,13 @@ def media_service_page(sv):
 
     <section class="mlp-sec">
       <div class="container">
-        <div class="mletter reveal">
-          <p class="mlp-en">Message</p>
-          <h2 class="mletter__title">会社員から宿を始めた私たちが、<br class="pc-only">ご相談をお受けします</h2>
-          <div class="mletter__faces">{founders}</div>
+        <div class="mletter">
+          <div class="mletter__head reveal">
+            <p class="mlp-en">Message</p>
+            <h2 class="mletter__title">{lines_html("会社員から宿を始めた私たちが、|ご相談をお受けします")}</h2>
+            <div class="mletter__faces">{founders}</div>
+          </div>
+          <div class="mletter__main reveal">
           <div class="mletter__body">
             <p>はじめまして。アキヤドを運営する合同会社RIVIA&amp;CO.の、石原と片井です。</p>
             <p>私たちは宿泊業の経験がない会社員として、住まいから離れた静岡県下田市で、借りた家を宿にしました。準備に約7か月。法人での融資の相談が見送られたこと、工事のあとの想定外の請求、古い配線で家電が同時に使えないこと。つまずきは、ひと通り経験しました。</p>
@@ -637,6 +641,7 @@ def media_service_page(sv):
           </ul>
           <figure class="mletter__voice"><blockquote><p class="mletter__q">{e(review["text"])}</p></blockquote><figcaption>NODE Shimoda のゲスト<br>{e(review["who"])}・{e(review["date"])}</figcaption></figure>
           <p class="mletter__more"><a href="media/case-rental-house-inn-first-year.html">下田の宿の運営データを見る {ARROW}</a><a href="{NOTE_STORY_URL}" target="_blank" rel="noopener" data-cta="note-story">開業の体験記（note） {ARROW}</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -692,6 +697,18 @@ def media_service_page(sv):
       </div>
     </section>
 
+    <section class="section section--soft msec mcases">
+      <div class="container">
+        {msec_head("Cases", more["cases_title"])}
+        <div class="mcases__grid{" mcases__grid--solo" if len(cases) == 1 else ""}">
+        {mcase_item(cases[0], lead=True)}{f"""
+        <ul class="mcases__list reveal">
+{chr(10).join(mcase_item(a) for a in cases[1:])}
+        </ul>""" if len(cases) > 1 else ""}
+        </div>
+      </div>
+    </section>
+
     <section class="mlp-sec mlp-sec--final">
       <div class="container mlp-narrow">
         <h2 class="mlp-title reveal">{e(closing_t)}</h2>
@@ -700,8 +717,7 @@ def media_service_page(sv):
         <ul class="mcta__points mlp-final__points reveal"><li>相談・試算は無料</li><li>しつこい営業はしません</li></ul>
       </div>
     </section>
-
-{media_section(cases, eyebrow="Cases", title=more["cases_title"], more=False, keep_order=True)}"""
+"""
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": sv["name"], "provider": org_ref(),
            "areaServed": "JP", "description": sv["lead"]},
           {"@context": "https://schema.org", "@type": "FAQPage",
