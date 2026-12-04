@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&family=Zen+Maru+Gothic:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&family=Zen+Maru+Gothic:wght@500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=e675c680">
+  <link rel="stylesheet" href="../../css/style.css?v=9ffe276c">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -80,59 +80,72 @@
   </header>
 
   <main>
-    <section class="mhero">
+    <section class="mhead">
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="../media.html"><n-w class="h">アキヤド</n-w></a><span class="crumbs__sep">/</span><span aria-current="page"><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></span></nav>
-        <p class="mhero__en reveal">Services</p>
-        <h1 class="mhero__title reveal" data-delay="1"><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></h1>
-        <p class="mhero__lead reveal" data-delay="2"><span class="ml-s"><span><n-w class="h">記事を<wbr><n-b>読んで、</n-b></n-w></span><span><n-w class="h">具体的に<wbr>考えたくな<n-b>っ<n-b>たら。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h"><n-b>買取・借</n-b>り上<n-b>げから、</n-b></n-w></span><span><n-w class="h">宿の<wbr>開業・<n-b>運営<n-b>まで。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">宿を<wbr>運営する<wbr><n-b>アキヤドに、</n-b></n-w></span><span><n-w class="h">ご相談く<n-b>だ<n-b>さい。</n-b></n-b></n-w></span></span></p>
+        <div class="mhead__grid">
+          <div class="mhead__text">
+            <div class="mhead__main"><p class="mhead__en reveal">Services</p>
+            <h1 class="mhead__title reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></span></span></h1></div>
+            <div class="mhead__side"><p class="mhead__lead reveal" data-delay="2"><span class="ml-s"><span><n-w class="h">記事を<wbr><n-b>読んで、</n-b></n-w></span><span><n-w class="h">具体的に<wbr>考えたくな<n-b>っ<n-b>たら。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h"><n-b>買取・借</n-b>り上<n-b>げから、</n-b></n-w></span><span><n-w class="h">宿の<wbr>開業・<n-b>運営<n-b>まで。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">宿を<wbr>運営する<wbr><n-b>アキヤドに、</n-b></n-w></span><span><n-w class="h">ご相談く<n-b>だ<n-b>さい。</n-b></n-b></n-w></span></span></p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section msec msec--first">
       <div class="container">
-        <div class="mvideo reveal"><div class="mvideo__text"><p class="msec__en">Movie</p><h2 class="msec__title"><n-w class="h">1分半で<wbr>わかる、<wbr>アキヤドへ<n-b>のご相談</n-b></n-w></h2><p class="mvideo__lead"><n-w>空き家を<wbr>放っておくと、<wbr>何が<wbr>起きる<n-b>のか。</n-b><wbr>売<n-b>る・貸</n-b><n-b>す・宿</n-b>を<wbr>はじめる、<wbr>どの<wbr>道が<wbr>ある<n-b>のか。</n-b><wbr>無料相談で<wbr>分かる<wbr>ことまで、<wbr>アニメで<wbr>紹介<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div><div class="mvideo__frame"><video class="mvideo__player" controls playsinline preload="none" poster="../../images/video/akiyado-guide-poster.jpg" width="1920" height="1080" data-video="akiyado-guide"><source src="../../videos/akiyado-guide.mp4" type="video/mp4"></video></div></div>
-        <p class="mjump__label reveal"><n-w class="h">こんな<wbr>お<n-b>悩みなら</n-b></n-w></p>
-        <ul class="mjump reveal"><li><a href="#sell" class="mjump__item"><span class="mjump__who"><n-w class="h">空き家を<wbr>手放し<n-b>たい方へ</n-b></n-w></span><span class="mjump__worry"><n-w class="h">相続した<wbr>実家を、<wbr>どうしたら<wbr>いいか<wbr>決め<n-b>られない</n-b></n-w></span><span class="mjump__worry"><n-w class="h">遠方に<wbr>住んでいて、<wbr>管理や<wbr>草刈りに<wbr>通う<n-b>のが負担</n-b></n-w></span><span class="mjump__name"><n-w class="h">→ アキヤド<n-b>買取プラン</n-b></n-w></span></a></li><li><a href="#use" class="mjump__item"><span class="mjump__who"><n-w class="h">空き家を<wbr>任せ<n-b>たい方へ</n-b></n-w></span><span class="mjump__worry"><n-w class="h">思い出の<wbr>ある<wbr>家を、<wbr>手放した<n-b>くはない</n-b></n-w></span><span class="mjump__worry"><n-w class="h">空き家の<wbr>まま<wbr>傷んでいく<n-b>のが心配</n-b></n-w></span><span class="mjump__name"><n-w class="h">→ アキヤド借り上<n-b>げプラン</n-b></n-w></span></a></li><li><a href="#side" class="mjump__item"><span class="mjump__who"><n-w class="h">宿を<wbr>はじめ<n-b>たい方へ</n-b></n-w></span><span class="mjump__worry"><n-w class="h">何から<wbr>始めればいいか<wbr>分<n-b>からない</n-b></n-w></span><span class="mjump__worry"><n-w class="h">民泊と<wbr>旅館業、<wbr>どちらで<wbr>始めるべきか<wbr>迷<n-b>っている</n-b></n-w></span><span class="mjump__name"><n-w class="h">→ アキヤド開業・<n-b>運営プラン</n-b></n-w></span></a></li></ul>
-        <div class="msvcs">
-        <article class="msvc reveal" id="sell">
-          <div class="msvc__visual"><img src="../../images/photos/old-town-street.jpg" srcset="../../images/photos/w/old-town-street-800.webp 800w, ../../images/photos/old-town-street.jpg 918w" sizes="(max-width: 899px) 100vw, 360px" alt="" width="720" height="540" loading="lazy" decoding="async"><p class="msvc__who"><n-w class="h">空き家を<wbr>手放し<n-b>たい方へ</n-b></n-w></p></div>
-          <div class="msvc__body">
-            <h2 class="msvc__name"><n-w class="h">アキヤド<n-b>買取プラン</n-b></n-w></h2>
-            <p class="msvc__summary"><n-w class="h">宿として<wbr>活かせるかと<wbr>いう<wbr>目線で、<wbr>相続した<wbr>家や<wbr>使っていない<wbr>家を<wbr>買い取<n-b>り<n-b>ます。</n-b></n-b><br class="sb">貸した<wbr>場合との<wbr>比較も<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-            <dl class="msvc__spec"><div><dt><n-w class="h">受け取り方</n-w></dt><dd><n-w class="h">売却代金<n-b>を一括で</n-b></n-w></dd></div><div><dt><n-w class="h">費用</n-w></dt><dd><n-w class="h">相談・<n-b>査定は無料</n-b></n-w></dd></div></dl>
-            <p class="msvc__plans-label"><n-w class="h">選べるプラン</n-w></p>
-            <ul class="msvc__plans"><li><n-w class="h">アキヤド<n-b>買取プラン</n-b></n-w></li></ul>
-            <a href="../media/service-kaitori.html" class="mbtn mbtn--sub msvc__more" data-cta="media-service-card"><n-w class="h">サービスの<wbr><n-b>詳細を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+        <div class="mpls">
+        <article class="mpl reveal" id="sell">
+          <a href="../media/service-kaitori.html" class="mpl__photo" tabindex="-1" aria-hidden="true"><img src="../../images/photos/old-town-street.jpg" srcset="../../images/photos/w/old-town-street-800.webp 800w, ../../images/photos/old-town-street.jpg 918w" sizes="(max-width: 899px) 100vw, 480px" alt="" width="720" height="540" loading="lazy" decoding="async"></a>
+          <div class="mpl__body">
+            <p class="mpl__who"><span class="mpl__no">01</span><n-w class="h">空き家を<wbr>手放し<n-b>たい方へ</n-b></n-w></p>
+            <h2 class="mpl__name"><n-w class="h">アキヤド<n-b>買取プラン</n-b></n-w></h2>
+            <p class="mpl__summary"><n-w class="h">宿として<wbr>活かせるかと<wbr>いう<wbr>目線で、<wbr>相続した<wbr>家や<wbr>使っていない<wbr>家を<wbr>買い取<n-b>り<n-b>ます。</n-b></n-b><br class="sb">貸した<wbr>場合との<wbr>比較も<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+            <div class="mpl__worries"><p class="mpl__label"><n-w class="h">こんな<wbr>お<n-b>悩みなら</n-b></n-w></p><ul><li><n-w class="h">相続した<wbr>実家を、<wbr>どうしたら<wbr>いいか<wbr>決め<n-b>られない</n-b></n-w></li><li><n-w class="h">遠方に<wbr>住んでいて、<wbr>管理や<wbr>草刈りに<wbr>通う<n-b>のが負担</n-b></n-w></li></ul></div>
+            <dl class="mpl__spec"><div><dt><n-w class="h">受け取り方</n-w></dt><dd><n-w class="h">売却代金<n-b>を一括で</n-b></n-w></dd></div><div><dt><n-w class="h">費用</n-w></dt><dd><n-w class="h">相談・<n-b>査定は無料</n-b></n-w></dd></div></dl>
+            <p class="mpl__label"><n-w class="h">選べるプラン</n-w></p>
+            <ul class="mpl__plans"><li><n-w class="h">アキヤド<n-b>買取プラン</n-b></n-w></li></ul>
+            <a href="../media/service-kaitori.html" class="mbtn mbtn--sub mpl__more" data-cta="media-service-card"><n-w class="h">サービスの<wbr><n-b>詳細を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </article>
-        <article class="msvc reveal" id="use">
-          <div class="msvc__visual"><img src="../../images/photos/irori-room.jpg" srcset="../../images/photos/w/irori-room-800.webp 800w, ../../images/photos/irori-room.jpg 1623w" sizes="(max-width: 899px) 100vw, 360px" alt="" width="720" height="540" loading="lazy" decoding="async"><p class="msvc__who"><n-w class="h">空き家を<wbr>任せ<n-b>たい方へ</n-b></n-w></p></div>
-          <div class="msvc__body">
-            <h2 class="msvc__name"><n-w class="h">アキヤド借り上<n-b>げプラン</n-b></n-w></h2>
-            <p class="msvc__summary"><n-w class="h">家は<wbr>持っ<n-b>た<n-b>まま。</n-b></n-b><br class="sb">アキヤドが<wbr>借り上げて<wbr>宿に<wbr><n-b><n-b>改修・運営</n-b>し、</n-b><wbr>オーナー様に<wbr>家賃を<wbr>お支払い<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-            <dl class="msvc__spec"><div><dt><n-w class="h">初期費用</n-w></dt><dd><n-w class="h">ほぼなし<wbr><n-b>（ア</n-b>キヤドおまかせ<n-b>プラン）</n-b></n-w></dd></div><div><dt><n-w class="h">受け取り方</n-w></dt><dd><n-w class="h">毎月の家賃</n-w></dd></div></dl>
-            <p class="msvc__plans-label"><n-w class="h">選べるプラン</n-w></p>
-            <ul class="msvc__plans"><li><n-w class="h">アキヤドおまか<n-b>せプラン</n-b></n-w></li><li><n-w class="h">アキヤド売上<n-b>シェアプラン</n-b></n-w></li></ul>
-            <a href="../media/service-kariage.html" class="mbtn mbtn--sub msvc__more" data-cta="media-service-card"><n-w class="h">サービスの<wbr><n-b>詳細を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+        <article class="mpl reveal" id="use">
+          <a href="../media/service-kariage.html" class="mpl__photo" tabindex="-1" aria-hidden="true"><img src="../../images/photos/irori-room.jpg" srcset="../../images/photos/w/irori-room-800.webp 800w, ../../images/photos/irori-room.jpg 1623w" sizes="(max-width: 899px) 100vw, 480px" alt="" width="720" height="540" loading="lazy" decoding="async"></a>
+          <div class="mpl__body">
+            <p class="mpl__who"><span class="mpl__no">02</span><n-w class="h">空き家を<wbr>任せ<n-b>たい方へ</n-b></n-w></p>
+            <h2 class="mpl__name"><n-w class="h">アキヤド借り上<n-b>げプラン</n-b></n-w></h2>
+            <p class="mpl__summary"><n-w class="h">家は<wbr>持っ<n-b>た<n-b>まま。</n-b></n-b><br class="sb">アキヤドが<wbr>借り上げて<wbr>宿に<wbr><n-b><n-b>改修・運営</n-b>し、</n-b><wbr>オーナー様に<wbr>家賃を<wbr>お支払い<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+            <div class="mpl__worries"><p class="mpl__label"><n-w class="h">こんな<wbr>お<n-b>悩みなら</n-b></n-w></p><ul><li><n-w class="h">思い出の<wbr>ある<wbr>家を、<wbr>手放した<n-b>くはない</n-b></n-w></li><li><n-w class="h">空き家の<wbr>まま<wbr>傷んでいく<n-b>のが心配</n-b></n-w></li></ul></div>
+            <dl class="mpl__spec"><div><dt><n-w class="h">初期費用</n-w></dt><dd><n-w class="h">ほぼなし<wbr><n-b>（ア</n-b>キヤドおまかせ<n-b>プラン）</n-b></n-w></dd></div><div><dt><n-w class="h">受け取り方</n-w></dt><dd><n-w class="h">毎月の家賃</n-w></dd></div></dl>
+            <p class="mpl__label"><n-w class="h">選べるプラン</n-w></p>
+            <ul class="mpl__plans"><li><n-w class="h">アキヤドおまか<n-b>せプラン</n-b></n-w></li><li><n-w class="h">アキヤド売上<n-b>シェアプラン</n-b></n-w></li></ul>
+            <a href="../media/service-kariage.html" class="mbtn mbtn--sub mpl__more" data-cta="media-service-card"><n-w class="h">サービスの<wbr><n-b>詳細を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </article>
-        <article class="msvc reveal" id="side">
-          <div class="msvc__visual"><img src="../../images/photos/scene-stay.jpg" srcset="../../images/photos/w/scene-stay-800.webp 800w, ../../images/photos/scene-stay.jpg 1080w" sizes="(max-width: 899px) 100vw, 360px" alt="" width="720" height="540" loading="lazy" decoding="async"><p class="msvc__who"><n-w class="h">宿を<wbr>はじめ<n-b>たい方へ</n-b></n-w></p></div>
-          <div class="msvc__body">
-            <h2 class="msvc__name"><n-w class="h">アキヤド開業・<n-b>運営プラン</n-b></n-w></h2>
-            <p class="msvc__summary"><n-w class="h"><n-b>物件選<n-b>び・届出</n-b>から、</n-b><wbr>開業後の<wbr>集客と<wbr><n-b>運営<n-b>まで。</n-b></n-b><br class="sb">任せたい<wbr>範囲に<wbr>合わせて<wbr>伴走<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-            <dl class="msvc__spec"><div><dt><n-w class="h">費用</n-w></dt><dd><n-w class="h">手数<wbr>料：売上の<wbr>10%〜<wbr><n-b>（伴</n-b>走<n-b>コース）</n-b></n-w></dd></div><div><dt><n-w class="h">任せる範囲</n-w></dt><dd><n-w class="h">開業準備のみ〜<n-b>運営まで</n-b></n-w></dd></div></dl>
-            <p class="msvc__plans-label"><n-w class="h">選べるプラン</n-w></p>
-            <ul class="msvc__plans"><li><n-w class="h">伴走コース</n-w></li><li><n-w class="h"><n-b>運営代行コース</n-b></n-w></li><li><n-w class="h"><n-b>共同出資コース</n-b></n-w></li></ul>
-            <a href="../media/service-kaigyo.html" class="mbtn mbtn--sub msvc__more" data-cta="media-service-card"><n-w class="h">サービスの<wbr><n-b>詳細を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+        <article class="mpl reveal" id="side">
+          <a href="../media/service-kaigyo.html" class="mpl__photo" tabindex="-1" aria-hidden="true"><img src="../../images/photos/scene-stay.jpg" srcset="../../images/photos/w/scene-stay-800.webp 800w, ../../images/photos/scene-stay.jpg 1080w" sizes="(max-width: 899px) 100vw, 480px" alt="" width="720" height="540" loading="lazy" decoding="async"></a>
+          <div class="mpl__body">
+            <p class="mpl__who"><span class="mpl__no">03</span><n-w class="h">宿を<wbr>はじめ<n-b>たい方へ</n-b></n-w></p>
+            <h2 class="mpl__name"><n-w class="h">アキヤド開業・<n-b>運営プラン</n-b></n-w></h2>
+            <p class="mpl__summary"><n-w class="h"><n-b>物件選<n-b>び・届出</n-b>から、</n-b><wbr>開業後の<wbr>集客と<wbr><n-b>運営<n-b>まで。</n-b></n-b><br class="sb">任せたい<wbr>範囲に<wbr>合わせて<wbr>伴走<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+            <div class="mpl__worries"><p class="mpl__label"><n-w class="h">こんな<wbr>お<n-b>悩みなら</n-b></n-w></p><ul><li><n-w class="h">何から<wbr>始めればいいか<wbr>分<n-b>からない</n-b></n-w></li><li><n-w class="h">民泊と<wbr>旅館業、<wbr>どちらで<wbr>始めるべきか<wbr>迷<n-b>っている</n-b></n-w></li></ul></div>
+            <dl class="mpl__spec"><div><dt><n-w class="h">費用</n-w></dt><dd><n-w class="h">手数<wbr>料：売上の<wbr>10%〜<wbr><n-b>（伴</n-b>走<n-b>コース）</n-b></n-w></dd></div><div><dt><n-w class="h">任せる範囲</n-w></dt><dd><n-w class="h">開業準備のみ〜<n-b>運営まで</n-b></n-w></dd></div></dl>
+            <p class="mpl__label"><n-w class="h">選べるプラン</n-w></p>
+            <ul class="mpl__plans"><li><n-w class="h">伴走コース</n-w></li><li><n-w class="h"><n-b>運営代行コース</n-b></n-w></li><li><n-w class="h"><n-b>共同出資コース</n-b></n-w></li></ul>
+            <a href="../media/service-kaigyo.html" class="mbtn mbtn--sub mpl__more" data-cta="media-service-card"><n-w class="h">サービスの<wbr><n-b>詳細を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--soft msec" id="flow">
+    <section class="section section--soft msec" id="movie">
+      <div class="container">
+        <div class="mvideo reveal"><div class="mvideo__text"><p class="msec__en">Movie</p><h2 class="msec__title"><n-w class="h">1分半で<wbr>わかる、<wbr>アキヤドへ<n-b>のご相談</n-b></n-w></h2><p class="mvideo__lead"><n-w>空き家を<wbr>放っておくと、<wbr>何が<wbr>起きる<n-b>のか。</n-b><wbr>売<n-b>る・貸</n-b><n-b>す・宿</n-b>を<wbr>はじめる、<wbr>どの<wbr>道が<wbr>ある<n-b>のか。</n-b><wbr>無料相談で<wbr>分かる<wbr>ことまで、<wbr>アニメで<wbr>紹介<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div><div class="mvideo__frame"><video class="mvideo__player" controls playsinline preload="none" poster="../../images/video/akiyado-guide-poster.jpg" width="1920" height="1080" data-video="akiyado-guide"><source src="../../videos/akiyado-guide.mp4" type="video/mp4"></video></div></div>
+      </div>
+    </section>
+
+    <section class="section msec" id="flow">
       <div class="container">
         <div class="msec__head reveal"><div><p class="msec__en">Flow</p><h2 class="msec__title"><n-w class="h">ご相談から<wbr><n-b>開業まで</n-b></n-w></h2></div></div>
         <ol class="mflow">
@@ -148,7 +161,7 @@
       </div>
     </section>
 
-    <section class="section msec">
+    <section class="section section--soft msec">
       <div class="container">
         <div class="msec__head reveal"><div><p class="msec__en">FAQ</p><h2 class="msec__title"><n-w class="h">よくある質問</n-w></h2></div></div>
         <div class="faq reveal">
@@ -219,6 +232,6 @@
     </div>
   </footer>
   <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=operation&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=c53b09c3"></script>
+  <script src="../../js/main.js?v=8b7cbc5c"></script>
 </body>
 </html>

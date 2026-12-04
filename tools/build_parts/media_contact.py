@@ -37,11 +37,17 @@ def media_contact_page():
     contact_ways = "".join(f'<label class="mform__radio"><input type="radio" name="ご希望の連絡方法" value="{w}"{" checked" if i == 0 else ""}><span>{w}</span></label>' for i, w in enumerate(["メール", "電話", "オンライン面談"]))
     sources = "".join(f'<option value="{e(x)}">{e(x)}</option>' for x in MEDIA_CONTACT_SOURCES)
     crumbs = media_crumbs([("アキヤド", "media.html"), ("無料相談・お問い合わせ", "")])
-    body = f"""{media_hero("Contact", "無料相談・お問い合わせ", "空き家の売却・活用、民泊の開業について、アキヤドが無料でご相談に乗ります。まだ決めていない段階でも大丈夫です。2営業日以内に、メールでご連絡します。", crumbs)}
-
-    <section class="section msec msec--first">
-      <div class="container mform-wrap">
-        <ul class="mcta__points mform__points reveal"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
+    # お問い合わせ：フォームを最初の画面から見せる。PC は左に見出しと安心材料（画面に合わせて追いかける）、右に白いフォーム。スマホは見出しの下にフォーム
+    body = f"""    <section class="mcontact">
+      <div class="container">{crumbs}
+        <div class="mcontact__grid">
+          <div class="mcontact__side">
+            <p class="mhead__en reveal">Contact</p>
+            <h1 class="mhead__title reveal" data-delay="1">{lines_html("無料相談・|お問い合わせ")}</h1>
+            <p class="mhead__lead reveal" data-delay="2">{lines_html("空き家の売却・活用、民泊の開業について、アキヤドが無料でご相談に乗ります。まだ決めていない段階でも大丈夫です。2営業日以内に、メールでご連絡します。")}</p>
+            <ul class="mcontact__points reveal" data-delay="2"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
+            <p class="mform__corp reveal">アキヤドは、合同会社RIVIA&amp;CO.が運営しています。不動産会社様との協業や、WEB集客・採用のご相談は<a href="CORP_CONTACT">RIVIA&amp;CO.のお問い合わせ</a>からお願いします。</p>
+          </div>
         <form class="mform reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html">
           <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
           <input type="hidden" name="_subject" value="【アキヤド】無料相談・お問い合わせ">
@@ -98,7 +104,7 @@ def media_contact_page():
           <button type="submit" class="mbtn mform__submit">【無料】相談・お問い合わせをする {ARROW}</button>
           <p class="mform__note">ご提案まではすべて無料です。内容を見てから、進めるかどうかを決めていただけます。</p>
         </form>
-        <p class="mform__corp reveal">アキヤドは、合同会社RIVIA&amp;CO.が運営しています。不動産会社様との協業や、WEB集客・採用のご相談は<a href="CORP_CONTACT">RIVIA&amp;CO.のお問い合わせ</a>からお願いします。</p>
+        </div>
       </div>
     </section>"""
     page("media/contact.html", "無料相談・お問い合わせ｜アキヤド",
@@ -107,17 +113,14 @@ def media_contact_page():
 
 
 def media_thanks_page():
-    body = f"""{media_hero("Thank you", "送信が完了しました", "お問い合わせいただき、ありがとうございます。内容を確認のうえ、2営業日以内にメールでご連絡します。")}
-
-    <section class="section msec msec--first">
-      <div class="container mform-wrap">
-        <p class="mform__help mthanks__note">連絡が届かない場合は、迷惑メールフォルダもご確認ください。</p>
-        <div class="msv-band__btns mthanks__btns">
-          <a href="media.html" class="mbtn">アキヤドのトップへ {ARROW}</a>
-          <a href="media/learn.html" class="mbtn mbtn--sub">基礎から学ぶ {ARROW}</a>
-        </div>
-      </div>
-    </section>
+    # 送信完了：見出しの右（スマホは下）に、届かないときの案内と次の行き先を置く（1画面で終わる）
+    aside = f"""
+            <p class="mform__help mthanks__note reveal" data-delay="2">連絡が届かない場合は、迷惑メールフォルダもご確認ください。</p>
+            <div class="msv-band__btns mthanks__btns reveal" data-delay="2">
+              <a href="media.html" class="mbtn">アキヤドのトップへ {ARROW}</a>
+              <a href="media/learn.html" class="mbtn mbtn--sub">基礎から学ぶ {ARROW}</a>
+            </div>"""
+    body = f"""{media_hero("Thank you", "送信が完了しました", "お問い合わせいただき、ありがとうございます。内容を確認のうえ、2営業日以内にメールでご連絡します。", aside=aside)}
     <script>
       // 相談か資料請求かを lead_type で区別（lead は js/main.js が付ける）
       if (typeof gtag === 'function') {{ gtag('event', 'generate_lead', {{ form_type: 'akiyado', lead_type: new URLSearchParams(location.search).get('lead') || 'consult' }}); }}

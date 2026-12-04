@@ -54,22 +54,25 @@ def media_plan_card(p, key, money_label="受け取り方"):
 
 
 def media_plans_page():
-    """アキヤドのプラン一覧。まずカードで端的に紹介し、詳しくは各サービスのページへ"""
-    from figures import icon
+    """アキヤドのプラン一覧。読み手は、記事を読んで具体的に考えはじめた方。3つのプランを「1件＝写真1枚と名前・条件の目安」で見比べ、
+    詳しくは各サービスのページへ。プラン → 解説動画 → 相談から開業までの流れ → よくある質問 → 相談"""
     groups = []
-    for sv in MEDIA_SERVICES:
+    for i, sv in enumerate(MEDIA_SERVICES, 1):
         c = MEDIA_SERVICE_CARDS[sv["key"]]
         spec = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in c["spec"])
         tags = "".join(f'<li>{e(n)}</li>' for n in c["plans"])
-        groups.append(f"""        <article class="msvc reveal" id="{sv["key"]}">
-          <div class="msvc__visual">{photo(c["photo"], width=720, height=540, sizes="(max-width: 899px) 100vw, 360px")}<p class="msvc__who">{e(sv["eyebrow"])}</p></div>
-          <div class="msvc__body">
-            <h2 class="msvc__name">{e(sv["name"])}</h2>
-            <p class="msvc__summary">{e(c["summary"])}</p>
-            <dl class="msvc__spec">{spec}</dl>
-            <p class="msvc__plans-label">選べるプラン</p>
-            <ul class="msvc__plans">{tags}</ul>
-            <a href="media/{sv["slug"]}.html" class="mbtn mbtn--sub msvc__more" data-cta="media-service-card">サービスの詳細を見る {ARROW}</a>
+        worries = "".join(f'<li>{e(w)}</li>' for w in sv["worries"][:2])
+        groups.append(f"""        <article class="mpl reveal" id="{sv["key"]}">
+          <a href="media/{sv["slug"]}.html" class="mpl__photo" tabindex="-1" aria-hidden="true">{photo(c["photo"], width=720, height=540, sizes="(max-width: 899px) 100vw, 480px")}</a>
+          <div class="mpl__body">
+            <p class="mpl__who"><span class="mpl__no">{i:02d}</span>{e(sv["eyebrow"])}</p>
+            <h2 class="mpl__name">{e(sv["name"])}</h2>
+            <p class="mpl__summary">{e(c["summary"])}</p>
+            <div class="mpl__worries"><p class="mpl__label">こんなお悩みなら</p><ul>{worries}</ul></div>
+            <dl class="mpl__spec">{spec}</dl>
+            <p class="mpl__label">選べるプラン</p>
+            <ul class="mpl__plans">{tags}</ul>
+            <a href="media/{sv["slug"]}.html" class="mbtn mbtn--sub mpl__more" data-cta="media-service-card">サービスの詳細を見る {ARROW}</a>
           </div>
         </article>""")
     voices = ""
@@ -90,26 +93,24 @@ def media_plans_page():
 """
     flow = "\n".join(f"""          <li class="mflow__step reveal"><span class="mflow__no">{i:02d}</span><h3 class="mflow__title">{e(t)}</h3><p class="mflow__text">{e(d)}</p></li>"""
                      for i, (t, d) in enumerate(PLAN_FLOW, 1))
-    def jump_item(sv):
-        worries = "".join(f'<span class="mjump__worry">{e(w)}</span>' for w in sv["worries"][:2])
-        return (f'<li><a href="#{sv["key"]}" class="mjump__item"><span class="mjump__who">{e(sv["eyebrow"])}</span>'
-                f'{worries}<span class="mjump__name">→ {e(sv["name"])}</span></a></li>')
-    jump = "".join(jump_item(sv) for sv in MEDIA_SERVICES)
     crumbs = media_crumbs([("アキヤド", "media.html"), ("アキヤドのプラン", "")])
     body = f"""{media_hero("Services", "アキヤドのプラン", "記事を読んで、具体的に考えたくなったら。買取・借り上げから、宿の開業・運営まで。宿を運営するアキヤドに、ご相談ください。", crumbs)}
 
     <section class="section msec msec--first">
       <div class="container">
-        {guide_video()}
-        <p class="mjump__label reveal">こんなお悩みなら</p>
-        <ul class="mjump reveal">{jump}</ul>
-        <div class="msvcs">
+        <div class="mpls">
 {chr(10).join(groups)}
         </div>
       </div>
     </section>
 {voices}
-    <section class="section section--soft msec" id="flow">
+    <section class="section section--soft msec" id="movie">
+      <div class="container">
+        {guide_video()}
+      </div>
+    </section>
+
+    <section class="section msec" id="flow">
       <div class="container">
         <div class="msec__head reveal"><div><p class="msec__en">Flow</p><h2 class="msec__title">ご相談から開業まで</h2></div></div>
         <ol class="mflow">
@@ -122,7 +123,7 @@ def media_plans_page():
       </div>
     </section>
 
-    <section class="section msec">
+    <section class="section section--soft msec">
       <div class="container">
         <div class="msec__head reveal"><div><p class="msec__en">FAQ</p><h2 class="msec__title">よくある質問</h2></div></div>
         <div class="faq reveal">

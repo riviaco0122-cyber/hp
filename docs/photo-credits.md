@@ -46,18 +46,19 @@
 | `u-ryokan-table.jpg` | ホームページ（横に流れる写真の帯） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | ホームページ（横に流れる写真の帯） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | ホームページ（横に流れる写真の帯） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
-| `u-mountain-house.jpg` | （未使用。2026-12-04 にホームページの帯をブランドの写真に替えた） | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
+| `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
 | `u-thatched-field.jpg` | ホームページ（上下に流れる写真の帯） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
-| `u-miyama-walk.jpg` | （未使用。2026-12-04 にホームページの帯をブランドの写真に替えた） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
+| `u-miyama-walk.jpg` | アキヤド：ガイド「空き家を任せたい方へ」の表紙 | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | ホームページ（上下に流れる写真の帯） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-forest-couple.jpg` | ホームページ（上下に流れる写真の帯） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
-| `u-hearth-window.jpg` | （未使用。2026-12-04 にホームページの帯をブランドの写真に替えた） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
+| `u-hearth-window.jpg` | アキヤド：ガイド「宿をはじめたい方へ」の表紙 | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | ホームページ（上下に流れる写真の帯） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | ホームページ（横に流れる写真の帯） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | ホームページ（横に流れる写真の帯） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
+| `u-guest-room-beds.jpg` | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙 | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |

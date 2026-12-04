@@ -259,7 +259,8 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'mfold__more';
-      btn.textContent = 'ほかの' + (list.classList.contains('mq') ? '悩み' : '事例') + 'も見る（' + rest.length + '件）';
+      var label = list.getAttribute('data-fold-text'); // 例：「残りの{n}本を見る ＋」（基礎から学ぶの章）
+      btn.textContent = label ? label.replace('{n}', rest.length) : 'ほかの' + (list.classList.contains('mq') ? '悩み' : '事例') + 'も見る（' + rest.length + '件）';
       btn.addEventListener('click', function () {
         rest.forEach(function (li) { li.hidden = false; });
         btn.remove();
@@ -281,31 +282,31 @@
     }, { passive: true });
   });
   // ガイド：公開前の記事は「公開予定」として表示し、リンクにしない
-  document.querySelectorAll('.guide-step[data-date]').forEach(function (li) {
+  document.querySelectorAll('.gitem[data-date]').forEach(function (li) {
     var d = li.getAttribute('data-date');
     if (d <= today) return;
     var link = li.querySelector('a');
     var box = document.createElement('div');
     box.className = link.className;
     box.innerHTML = link.innerHTML;
-    var more = box.querySelector('.guide-step__more');
-    if (more) {
-      more.className = 'guide-step__soon';
-      more.textContent = Number(d.slice(5, 7)) + '月' + Number(d.slice(8, 10)) + '日 公開予定';
+    var meta = box.querySelector('.gitem__meta');
+    if (meta) {
+      meta.className = 'gitem__soon';
+      meta.textContent = Number(d.slice(5, 7)) + '月' + Number(d.slice(8, 10)) + '日 公開予定';
     }
     li.replaceChild(box, link);
     li.classList.add('is-upcoming');
   });
-  // ガイド：1つの Step に記事が多いときは、先頭の3件だけ見せて「残りを見る」で開く
-  document.querySelectorAll('.guide-steps[data-fold]').forEach(function (list) {
+  // ガイド：1つの Step に記事が多いときは、先頭の3件だけ見せて「残りを見る」で開く（ボタンはトップの「ほかの事例も見る」と同じ形）
+  document.querySelectorAll('.gsteps[data-fold]').forEach(function (list) {
     var keep = parseInt(list.getAttribute('data-fold'), 10) || 3;
-    var items = Array.prototype.slice.call(list.querySelectorAll('.guide-step')).slice();
+    var items = Array.prototype.slice.call(list.querySelectorAll('.gitem'));
     if (items.length <= keep + 1) return;
     var rest = items.slice(keep);
     rest.forEach(function (li) { li.hidden = true; });
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'guide-steps__more';
+    btn.className = 'mfold__more';
     btn.setAttribute('aria-expanded', 'false');
     btn.textContent = '残りの' + rest.length + '本を見る ＋';
     btn.addEventListener('click', function () {

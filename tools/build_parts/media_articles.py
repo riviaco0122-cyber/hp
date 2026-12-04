@@ -277,6 +277,17 @@ def list_name(a):
     return out
 
 
+def list_name_html(a):
+    """一覧の表示名を、短い名前の行（short の1行）ごとの折り返さないかたまりにする。狭い列でも、行の途中（＝語の途中）では折れず、
+    入る限りは前の行に詰める（「見回|りの金額」「残して直す|か」にしない。design-guide 3章）。かたまりの区切り方は list_name と同じ"""
+    segs = []
+    for l in (x.strip() for x in a["short"].split("\n") if x.strip()):
+        if segs and not re.search(r"[ぁ-ゖ。、！？」』）]$", segs[-1]):
+            segs[-1] += "｜"
+        segs.append(l)
+    return "".join(f'<span class="nobr">{e(x)}</span>' for x in segs)
+
+
 def article_card(a, extra_class=""):
     return f"""          <a href="media/{a["slug"]}.html" class="media-card reveal{extra_class}" data-category="{a["category"]}" data-date="{a["date"]}">
             {thumb(a)}
@@ -335,7 +346,7 @@ MEDIA_CAT_TITLE = {
 MEDIA_GUIDES = [
     # 4つのガイドは「宿を誰が運営するか」で分ける（人の方針 2026-11-01。重なり・漏れのない分け方）。
     # 運営しない持ち主＝手放す（sell）／任せる（use）、自分で運営する人＝はじめる（side）／伸ばす（run）。プラン（買取・借り上げ・開業運営・WEB集客）と1対1
-    dict(key="sell", label="空き家を手放したい", title="空き家を手放したい方へ", service="operation", photo="old-town-street",
+    dict(key="sell", label="空き家を手放したい", title="空き家を手放したい方へ", service="operation", photo="u-mountain-house", photo_alt="山あいの斜面に建つ、瓦屋根の古い家（イメージ）",
          who="相続した実家や使っていない家を、売ることも含めて手放したい方",
          worries=["放っておくとどうなる？", "売るときの税金は？", "売る前に比べる道は？"],
          lead="相続した実家や、使っていない家を手放したい。そう考えたときに知っておきたいことを、悩みが生まれる順に並べました。",
@@ -344,7 +355,7 @@ MEDIA_GUIDES = [
              ("売る前に、ほかの道と比べる", "売る・壊す・貸す・宿にする。手取りと、家が残るかを比べて判断します。", ["akiya-utilization-options", "akiya-demolish-or-renovate", "akiya-lease-types", "why-akiya-utilization-now"]),
              ("売るときのお金と相談先", "売却の税金の特例と、空き家バンク、買取の相談。", ["akiya-3000man-deduction", "akiya-bank-guide", "akiyado-what-we-do"]),
          ]),
-    dict(key="use", label="空き家を任せたい", title="空き家を任せたい方へ", service="operation", photo="thatched-house",
+    dict(key="use", label="空き家を任せたい", title="空き家を任せたい方へ", service="operation", photo="u-miyama-walk", photo_alt="山のふもとに古い家が並ぶ里の道（イメージ）",
          who="家は手放さず、自分では運営せずに、貸す・任せる形で活かしたい方",
          worries=["古い家でも宿に向く？", "貸す？借り上げ？何が違う？", "賃貸と宿、収入はどう違う？"],
          lead="思い出のある家は残したい。でも、自分で宿を運営するのは難しい。貸す・任せる形で活かす道を、比べ方から順番に。",
@@ -353,7 +364,7 @@ MEDIA_GUIDES = [
              ("宿に向く家か、確かめる", "立地・建物・法令で、宿に向くかを見るところ。", ["akiya-minpaku-suitability", "shizuoka-yaizu-akiya-inn", "kominka-renovation-points"]),
              ("貸し方と収入を比べる", "普通の賃貸・定期借家・借り上げの違いと、収入の比べ方、相談の流れ。", ["akiya-lease-types", "minpaku-vs-rental-income", "akiyado-what-we-do", "akiyado-consultation-flow"]),
          ]),
-    dict(key="side", label="宿をはじめたい", title="宿をはじめたい方へ", service="management", photo="white-bedroom",
+    dict(key="side", label="宿をはじめたい", title="宿をはじめたい方へ", service="management", photo="u-hearth-window", photo_alt="囲炉裏のある古い家の座敷と、障子の窓（イメージ）",
          who="持ち家でも借りた家でも、副業でも本業でも、自分で民泊や小さな宿を始めたい方",
          worries=["本当に始めて大丈夫？", "資金はいくら必要？", "許可や準備は何から？"],
          lead="自分で民泊や小さな宿を始めたい。始めるかどうかの判断から、物件とお金、家の整え方、許可と開業、先に始めた人の事例までを順番に。",
@@ -365,7 +376,7 @@ MEDIA_GUIDES = [
              ("先に始めた人に学ぶ", "空き家や借りた家で宿を始めた人の、費用・収支・つまずき。", ["case-rental-house-inn-first-year", "case-owner-subsidy-akiya", "case-owner-diy-cottage", "case-owner-fishing-port", "case-owner-rental-side-business", "case-owner-licensed-akiya", "case-owner-setouchi-cycling", "case-owner-castle-town-nagaya", "case-owner-satoyama-airdna"]),
          ]),
     # すでに宿を運営している方向け。集客・採用の記事の受け皿（記事データに guides=[("run", 2)] のように書く）
-    dict(key="run", label="宿の運営を伸ばしたい", title="宿の運営を伸ばしたい方へ", service="marketing", photo="laptop-dashboard",
+    dict(key="run", label="宿の運営を伸ばしたい", title="宿の運営を伸ばしたい方へ", service="marketing", photo="u-guest-room-beds", photo_alt="朝の光が入る、2台のベッドを整えた客室（イメージ）",
          who="すでに民泊や小さな宿を運営していて、予約や人手に悩んでいる方",
          worries=["予約がなかなか増えない", "予約サイトの手数料が重い", "清掃や運営の人手が足りない"],
          lead="民泊や小さな宿を運営していて、予約や人手に悩んでいる。数字の見方から、予約の増やし方、人手と運営の整え方までを順番に。",

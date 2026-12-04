@@ -67,12 +67,21 @@ def search_form(action, value=""):
         </form>"""
 
 
-def media_hero(en, title, lead, crumbs="", search=""):
-    return f"""    <section class="mhero">
+def media_hero(en, title, lead, crumbs="", search="", photo_name="", photo_alt="", aside=""):
+    """アキヤドのページの表紙（記事ページ・トップと同じ型：小さな英字 → 大きな見出し → リード）。写真がないページの PC は、左に見出し・右にリードと検索。
+    title は「|」で折ってよい位置を決める（lines_html。語の途中で折らない）。photo_name があれば、PC は右に写真、スマホは見出しの下に端までの写真。
+    aside は見出しの下に置く短い補足（ガイドの「こんな悩みに答えます」など）"""
+    figure = (f'\n          <figure class="mhead__photo reveal" data-delay="2">{photo(photo_name, alt=photo_alt, width=1600, height=1067, sizes="(max-width: 899px) 100vw, 560px", lazy=False, priority=True)}</figure>'
+              if photo_name else "")
+    return f"""    <section class="mhead{" mhead--photo" if photo_name else ""}">
       <div class="container">{crumbs}
-        <p class="mhero__en reveal">{e(en)}</p>
-        <h1 class="mhero__title reveal" data-delay="1">{title}</h1>
-        <p class="mhero__lead reveal" data-delay="2">{lines_html(lead)}</p>{search}
+        <div class="mhead__grid">
+          <div class="mhead__text">
+            <div class="mhead__main"><p class="mhead__en reveal">{e(en)}</p>
+            <h1 class="mhead__title reveal" data-delay="1">{lines_html(title)}</h1></div>
+            <div class="mhead__side"><p class="mhead__lead reveal" data-delay="2">{lines_html(lead)}</p>{aside}{search}</div>
+          </div>{figure}
+        </div>
       </div>
     </section>"""
 
@@ -293,20 +302,21 @@ def theme_tags(current=None, all_href="media.html#all"):
 
 
 def media_category_page(k, n):
+    """テーマ別の一覧。読み手は、テーマで記事を探す人。表紙（テーマ名と検索）→ ほかのテーマ → はじめての方へのガイド（1行）→ 記事の格子"""
     ordered = sorted((a for a in ARTICLES if k in a["topics"]), key=lambda a: a["date"], reverse=True)
     cards = "\n".join(article_card(a) for a in ordered)
     g = next((x for x in MEDIA_GUIDES if x["key"] == MEDIA_GUIDE_FOR_CAT.get(k)), None)
     guide_html = f"""
-        <a href="media/guide-{g["key"]}.html" class="guide-link reveal">
-          <span class="guide-link__label">はじめての方は、ガイドから</span>
-          <span class="guide-link__title">{e(g["title"])} {ARROW}</span>
+        <a href="media/guide-{g["key"]}.html" class="mguide-row reveal">
+          <span class="mguide-row__label">はじめての方は、ガイドから</span>
+          <span class="mguide-row__title">{e(g["title"])}</span><span class="mguide-row__go">{ARROW}</span>
         </a>""" if g else ""
     crumbs = media_crumbs([("アキヤド", "media.html"), (n, "")])
-    body = f"""{media_hero(MEDIA_CAT_INFO[k][0], e(n), MEDIA_CAT_INFO[k][1], crumbs, search_form("search.html"))}
+    body = f"""{media_hero(MEDIA_CAT_INFO[k][0], n, MEDIA_CAT_INFO[k][1], crumbs, search_form("search.html"))}
 
     <section class="section msec msec--first">
       <div class="container">
-        {theme_tags(k)}{guide_html}
+        <div class="mthemes reveal"><p class="mthemes__label">テーマ</p>{theme_tags(k)}</div>{guide_html}
         <h2 class="visually-hidden">{e(n)}の記事</h2>
         <div class="media-grid" id="media-list" data-page-size="12">
 {cards}
@@ -328,42 +338,59 @@ def media_category_page(k, n):
 
 
 def media_guide_page(g):
-    stages, no = [], 0
+    """状況別のガイド。読み手は、自分の状況に近いガイドを選んだ初心者。悩みが生まれる順に、Step ごとに記事を読み進める。
+    表紙（写真・こんな悩みに答えます）→ Step の目次 → Step（PC は左に Step の見出しを追いかけ、右に記事の行）→ 近い事例 → 相談"""
+    stages, toc, no = [], [], 0
     for si, (label, desc, slugs) in enumerate(g["stages"], 1):
         items = []
         for slug in slugs:
             no += 1
             a = ARTICLE_BY_SLUG[slug]
             pn = ARTICLE_PHOTOS[slug][0]
-            items.append(f"""            <li class="guide-step reveal" data-date="{a["date"]}">
-              <a href="media/{slug}.html" class="guide-step__body" title="{e(a["title"])}">
-                <span class="guide-step__no">{no:02d}</span>
-                <span class="guide-step__thumb">{photo(pn, alt="", width=720, height=450, sizes="64px")}</span>
-                <span class="guide-step__text">
-                  <span class="guide-step__title">{e(list_name(a))}</span>
-                  <span class="guide-step__more">{e(MEDIA_CAT_NAMES[a["category"]])} ・ 約{read_minutes(a)}分</span>
-                </span>
-                <span class="guide-step__go" aria-hidden="true">›</span>
+            items.append(f"""            <li class="gitem" data-date="{a["date"]}">
+              <a href="media/{slug}.html" class="gitem__link" title="{e(a["title"])}">
+                <span class="gitem__no">{no:02d}</span>
+                <span class="gitem__photo">{photo(pn, alt="", width=720, height=450, sizes="120px")}</span>
+                <span class="gitem__body"><span class="gitem__title">{list_name_html(a)}</span><span class="gitem__meta">{e(MEDIA_CAT_NAMES[a["category"]])} ・ 約{read_minutes(a)}分</span></span>
+                <span class="gitem__go" aria-hidden="true">{ARROW}</span>
               </a>
             </li>""")
-        stages.append(f"""        <section class="guide-stage">
-          <div class="guide-stage__head reveal"><span class="guide-stage__no">Step {si}</span><h2 class="guide-stage__title">{e(label)}</h2><p class="guide-stage__desc">{e(desc)}</p></div>
-          <ol class="guide-steps" data-fold="3">
+        toc.append(f"""<li><a href="#step-{si}" class="gtoc__item"><span class="gtoc__no">Step {si:02d}</span><span class="gtoc__title">{e(label)}</span><span class="gtoc__count">{len(slugs)}本</span></a></li>""")
+        stages.append(f"""        <section class="gstage" id="step-{si}">
+          <div class="gstage__head reveal"><div class="gstage__no"><span class="gstage__step">Step</span><span class="gstage__num">{si:02d}</span></div><h2 class="gstage__title">{e(label)}</h2><p class="gstage__desc">{e(desc)}</p></div>
+          <div class="gstage__list reveal"><ol class="gsteps" data-fold="3">
 {chr(10).join(items)}
-          </ol>
+          </ol></div>
         </section>""")
     crumbs = media_crumbs([("アキヤド", "media.html"), (g["title"], "")])
     worries = "".join(f"<li>{e(w)}</li>" for w in g["worries"])
+    aside = f"""
+            <div class="gworries reveal" data-delay="2"><p class="gworries__label">こんな悩みに答えます</p><ul>{worries}</ul></div>"""
     _gc = {"use": ["case-owner-diy-cottage", "case-owner-subsidy-akiya", "case-owner-fishing-port", "case-owner-licensed-akiya"],
            "side": ["case-owner-pricing-mistake", "case-owner-rental-side-business", "case-owner-licensed-akiya", "case-owner-subsidy-akiya"],
            "sell": ["case-owner-diy-cottage"],
            "run": ["case-owner-pricing-mistake", "case-owner-rental-side-business"]}.get(g["key"], [])
-    guide_cases = media_section([ARTICLE_BY_SLUG[x] for x in _gc if x in ARTICLE_BY_SLUG], eyebrow="Cases", title="近い事例を読む", lead="実際に民泊を運営しているオーナーへの取材です。", more=False, limit=4, keep_order=True) if _gc else ""
-    body = f"""{media_hero("Guide", e(g["title"]), g["lead"], crumbs)}
+    gcases = [ARTICLE_BY_SLUG[x] for x in _gc if x in ARTICLE_BY_SLUG]
+    guide_cases = f"""    <section class="section section--soft msec mcases" id="cases">
+      <div class="container">
+        {msec_head("Cases", "近い事例を読む")}
+        <p class="msec__lead">実際に民泊を運営しているオーナーへの取材です。</p>
+        <div class="mcases__grid{" mcases__grid--solo" if len(gcases) == 1 else ""}">
+        {mcase_item(gcases[0], lead=True)}{f"""
+        <ul class="mcases__list reveal">
+{chr(10).join(mcase_item(a) for a in gcases[1:])}
+        </ul>""" if len(gcases) > 1 else ""}
+        </div>
+      </div>
+    </section>""" if gcases else ""
+    body = f"""{media_hero("Guide", MEDIA_INTRO_WHO[g["key"]], g["lead"], crumbs, photo_name=g["photo"], photo_alt=g["photo_alt"], aside=aside)}
 
-    <section class="section msec msec--first">
-      <div class="container container--article">
-        <div class="guide-worries reveal"><p class="guide-worries__label">こんな悩みに答えます</p><ul>{worries}</ul></div>
+    <nav class="gtoc-wrap" aria-label="このガイドの Step">
+      <div class="container"><ol class="gtoc gtoc--{len(toc)} reveal">{"".join(toc)}</ol></div>
+    </nav>
+
+    <section class="section msec gstages">
+      <div class="container">
 {chr(10).join(stages)}
       </div>
     </section>

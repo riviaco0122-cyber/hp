@@ -718,13 +718,14 @@ def media_company_page():
     """アキヤドの運営会社。誰が書いているか・何を頼めるかを1ページで伝える（会社概要はコーポレートと共通）"""
     rows = company_profile() + [("運営メディア", "アキヤド（空き家と民泊のメディア）"), ("運営している宿", "NODE Shimoda（静岡県下田市・アパートの一室を貸切）ほか")]
     profile = "\n".join(f'          <div class="mprofile__row"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-    services = "\n".join(f"""          <a href="media/{sv['slug']}.html" class="mcomp-svc reveal">
-            <span class="mcomp-svc__who">{e(sv['eyebrow'])}</span>
+    services = "\n".join(f"""          <li><a href="media/{sv['slug']}.html" class="mcomp-svc">
+            <span class="mcomp-svc__no" aria-hidden="true">{i:02d}</span><span class="mcomp-svc__who">{e(sv['eyebrow'])}</span>
             <span class="mcomp-svc__name">{e(sv['name'])}</span>
             <span class="mcomp-svc__more">詳しく見る {ARROW}</span>
-          </a>""" for sv in MEDIA_SERVICES)
+          </a></li>""" for i, sv in enumerate(MEDIA_SERVICES, 1))
     reviews = "\n".join(f"""            <figure class="mvoice reveal"><blockquote class="mvoice__text">{e(r["text"])}</blockquote>
               <figcaption class="mvoice__who"><span class="mvoice__plan">NODE Shimoda</span>{e(r["who"])}・{e(r["date"])}</figcaption></figure>""" for r in NODE_REVIEWS)
+    # 資料と相談の案内は、ページの終わりの1か所だけにする（同じ帯を2度出さない）
     band = f"""        <div class="msv-band reveal">
           <p class="msv-band__text">サービスの内容や条件の考え方は、資料にまとめています。<br class="pc-only">ご相談・資料のお届けは無料です。</p>
           <div class="msv-band__btns">
@@ -733,43 +734,48 @@ def media_company_page():
           </div>
         </div>"""
     crumbs = media_crumbs([("アキヤド", "media.html"), ("運営者情報", "")])
+    # 運営者情報：読み手は「だれが書いているのか」を確かめたい人。表紙 → 会社概要 → 運営する理由と監修者 → 相談できること → 運営している宿の一例。
+    # 節はどれも「左に見出し・右に中身」の同じ組み方（ガイドの Step と同じ）
     body = f"""{media_hero("About us", "運営者情報", "アキヤドは、宿泊施設の運営と空き家の再生を行う、合同会社RIVIA&CO.が運営しています。", crumbs)}
 
-    <section class="section msec msec--first">
-      <div class="container">
-{band}
+    <section class="section msec mcomp" id="company">
+      <div class="container mcomp__grid">
         <div class="msec__head reveal"><div><p class="msec__en">Company</p><h2 class="msec__title">会社概要</h2></div></div>
-        <dl class="mprofile reveal">
+        <div class="mcomp__body">
+          <dl class="mprofile reveal">
 {profile}
-        </dl>
-        <p class="mcta__plans"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
+          </dl>
+          <p class="mcta__plans"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--soft msec">
-      <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Why we write</p><h2 class="msec__title">アキヤドを運営する理由</h2></div></div>
-        <div class="mcomp-why reveal">
-          <p>私たちは、自ら宿を運営する「当事者」です。空き家を宿として再生し、旅行者を迎え、地域のお店や人とつながる。その現場で確かめたことを、空き家に悩む方や、宿をはじめたい方に届けたいと考えています。</p>
-          <p>記事は、公的な資料と、私たちの運営の経験をもとに書いています。読んで終わりではなく、具体的に考えたくなったときには、私たちが直接ご相談に乗ります。</p>
-        </div>
-        <aside class="supervisor mcomp-sup reveal">
-          <figure class="supervisor__photo"><img src="images/{SUPERVISOR["photo"]}" alt="{e(SUPERVISOR["name"])}の写真" width="600" height="600" loading="lazy" decoding="async"></figure>
-          <div>
-            <p class="author__label">記事の監修</p>
-            <p class="author__name">{e(SUPERVISOR["name"])}<span class="supervisor__role">{e(SUPERVISOR["role"])}</span></p>
-            <p class="author__text">{e(SUPERVISOR["bio"])}</p>
+    <section class="section section--soft msec mcomp">
+      <div class="container mcomp__grid">
+        <div class="msec__head reveal"><div><p class="msec__en">Why we write</p><h2 class="msec__title">{lines_html("アキヤドを|運営する理由")}</h2></div></div>
+        <div class="mcomp__body">
+          <div class="mcomp-why reveal">
+            <p>私たちは、自ら宿を運営する「当事者」です。空き家を宿として再生し、旅行者を迎え、地域のお店や人とつながる。その現場で確かめたことを、空き家に悩む方や、宿をはじめたい方に届けたいと考えています。</p>
+            <p>記事は、公的な資料と、私たちの運営の経験をもとに書いています。読んで終わりではなく、具体的に考えたくなったときには、私たちが直接ご相談に乗ります。</p>
           </div>
-        </aside>
+          <aside class="supervisor mcomp-sup reveal">
+            <figure class="supervisor__photo"><img src="images/{SUPERVISOR["photo"]}" alt="{e(SUPERVISOR["name"])}の写真" width="600" height="600" loading="lazy" decoding="async"></figure>
+            <div>
+              <p class="author__label">記事の監修</p>
+              <p class="author__name">{e(SUPERVISOR["name"])}<span class="supervisor__role">{e(SUPERVISOR["role"])}</span></p>
+              <p class="author__text">{e(SUPERVISOR["bio"])}</p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section class="section msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Services</p><h2 class="msec__title">アキヤドにご相談いただけること</h2></div></div>
-        <div class="mcomp-svcs">
+        <div class="msec__head reveal"><div><p class="msec__en">Services</p><h2 class="msec__title">{lines_html("アキヤドに|ご相談いただけること")}</h2></div></div>
+        <ul class="mcomp-svcs reveal">
 {services}
-        </div>
+        </ul>
       </div>
     </section>
 
