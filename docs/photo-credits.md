@@ -62,3 +62,18 @@
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
 | `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
+
+## ブランドの写真（社長の提供 2026-12-04）
+社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。
+
+| ファイル | 内容 |
+|---|---|
+| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） |
+| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 |
+| `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 |
+| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 |
+| `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） |
+| `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 |
+| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 |
+| `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 |
+| `b-forest-living-friends.jpg` | 森に面した居間で語り合う人たち |
