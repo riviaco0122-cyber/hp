@@ -275,10 +275,10 @@ def index_page():
           </li>"""
         for i, (en, t, tags) in enumerate(REASONS, 1)
     )
-    # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。
+    # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。原寸の WebP（webp_full）。
     # 画質は変えずに、最初に読む量を減らす（人の方針 2026-12-03：画質が変わらないなら軽くしてよい）
     slides = "\n".join(
-        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="images/photos/{n}.jpg" alt="" width="{w}" height="{h}" style="object-position:{pos}"'
+        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="object-position:{pos}"'
         + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async">'
         for i, (n, w, h, pos) in enumerate(HERO_SLIDES))
     body = f"""    <section class="hero hero--photo hero--x">

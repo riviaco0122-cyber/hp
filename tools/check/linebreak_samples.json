@@ -5,7 +5,7 @@
       "id": "top-concept-sp",
       "status": "approved",
       "page": "index.html",
-      "selector": ".vision__lead--sp",
+      "selector": ".vision__lead",
       "note": "お手本（人の評価 2026-11-07「めっちゃ綺麗、お手本」）",
       "expect": {
         "390": [
@@ -26,7 +26,7 @@
       "id": "top-concept-sp-375",
       "status": "baseline",
       "page": "index.html",
-      "selector": ".vision__lead--sp",
+      "selector": ".vision__lead",
       "note": "お手本の 375px（最後の文が2行に分かれる。人の確認待ち）",
       "expect": {
         "375": [

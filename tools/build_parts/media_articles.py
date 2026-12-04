@@ -172,6 +172,20 @@ def webp_variants(name):
     return ow
 
 
+def webp_full(name):
+    """写真の原寸の WebP（幅も高さも元のまま）を images/photos/w/ に作り、その URL を返す。
+    画面いっぱいに出す表紙の写真用（幅800の軽量版では粗く見える）。見た目を変えずに JPEG の約半分以下になる
+    （人の方針 2026-12-03：画質が変わらないなら軽くしてよい）。元の写真はそのまま残す"""
+    from PIL import Image
+    src = os.path.join(OUT, "images", "photos", f"{name}.jpg")
+    rel = f"images/photos/w/{name}-full.webp"
+    dst = os.path.join(OUT, rel)
+    if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        Image.open(src).convert("RGB").save(dst, "WEBP", quality=80, method=6)
+    return rel
+
+
 def photo(name, cls="", alt="", width=1600, height=1000, sizes="100vw", lazy=True, priority=False):
     """写真を表示する。スマホなど小さい表示では軽量版（WebP・幅800）、大きい表示では元の写真を、ブラウザが自動で選ぶ"""
     ow = webp_variants(name)
