@@ -182,7 +182,7 @@ def webp_full(name):
     dst = os.path.join(OUT, rel)
     if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        Image.open(src).convert("RGB").save(dst, "WEBP", quality=80, method=6)
+        Image.open(src).convert("RGB").save(dst, "WEBP", quality=74, method=6)
     return rel
 
 
