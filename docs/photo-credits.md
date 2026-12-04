@@ -54,11 +54,11 @@
 | `u-hearth-window.jpg` | ホームページ（上下に流れる写真の帯） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | ホームページ（上下に流れる写真の帯） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
-| `u-tatami-hall-light.jpg` | ホームページ（事業紹介：開業・運営支援） | Yosuke Ota（@yosuke_ota） | https://unsplash.com/photos/TeNtfZuCWe8 |
-| `u-old-house-city.jpg` | ホームページ（事業紹介：不動産事業者様との協業） | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/cfr_63V5FQE |
-| `u-town-farmland.jpg` | ホームページ（事業紹介：WEB集客支援） | Zion C（@jcs_chen） | https://unsplash.com/photos/EQKxtvaXz8o |
-| `u-mountain-town.jpg` | ホームページ（事業紹介：WEB採用支援） | Vinh Nguyen（@vinhttn） | https://unsplash.com/photos/H2h6PgAttYo |
 | `u-round-window.jpg` | ホームページ（横に流れる写真の帯） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | ホームページ（横に流れる写真の帯） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
+| `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
+| `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
+| `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
+| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
