@@ -229,6 +229,17 @@ PLAN_ROLES = {
                   "アキヤドおまかせプラン": ("家を貸す", "賃貸借契約を結ぶ"),
                   "アキヤド売上シェアプラン": ("家を貸す", "賃貸借契約＋補修・内装の共同出資")},
     ),
+    # 開業・運営支援（人の依頼 2026-12-03：空き家再生と同じ分担の表を）。中身は SPLIT_ITEMS["management"] と各コースの split・monthly だけ
+    "management": dict(
+        title="開業準備と集客はRIVIA。|違うのは、現場とお金の分け方です",
+        groups=[("費用の負担", [0, 1]),
+                ("業務の分担", [2, 3, 4]),
+                ("RIVIAへのお支払い", "pay")],
+        pay={"伴走コース": ("売上の10%", "例：売上30万円なら3万円"),
+             "運営代行コース": ("売上の20%", "例：売上30万円なら6万円"),
+             "共同出資コース": ("利益を分配", "出資の割合で分け合う")},
+        pay_label="手数料",
+    ),
 }
 # 試算の表：(行の名前, {プラン名: (前置き, 数字・言葉, 単位, 添え書き)})。10年の手元は MEDIA_SIM["use"] から引く
 PLAN_SIM_ROWS = {
@@ -270,10 +281,10 @@ def plan_roles_html(key):
     body = []
     for g, rows in r["groups"]:
         body.append(f'<tr class="role__group"><th scope="rowgroup" colspan="4">{e(g)}</th></tr>')
-        if rows == "owner_do":
-            cells = "".join(f'<td class="role__c role__c--{i}{" is-rec" if p["rec"] else ""}"><b class="role__do">{e(r["owner_do"][n][0])}</b><span class="role__note">{e(r["owner_do"][n][1])}</span></td>'
+        if isinstance(rows, str):  # 文字で書く行（オーナー様の手続き・RIVIAへのお支払い）：{プラン名: (大きく書く言葉, 添え書き)}
+            cells = "".join(f'<td class="role__c role__c--{i}{" is-rec" if p["rec"] else ""}"><b class="role__do">{e(r[rows][n][0])}</b><span class="role__note">{e(r[rows][n][1])}</span></td>'
                             for i, (n, _, p) in enumerate(order, 1))
-            body.append(f'<tr class="role__row role__row--do"><th scope="row">手続き</th>{cells}</tr>')
+            body.append(f'<tr class="role__row role__row--do"><th scope="row">{e(r.get(rows + "_label", "手続き"))}</th>{cells}</tr>')
             continue
         for item in rows:
             name, spec = (split_items[item], None) if isinstance(item, int) else item

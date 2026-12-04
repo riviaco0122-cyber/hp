@@ -76,12 +76,14 @@ function inspect() {
       const rg = document.createRange(); rg.selectNodeContents(n); const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
       [...rg.getClientRects()].filter(q => q.width > 1).forEach(q => rects.push({ top: q.top, width: q.width, fs }));
     }
-    const tops = [...new Set(rects.map(q => Math.round(q.top)))].sort((x, y) => x - y);
-    if (tops.length < 2) return;
-    const last = tops[tops.length - 1];
+    // 行にまとめる（同じ行でも、文字のかたまりごとに上端が少しずれるので、文字の大きさの半分以内は同じ行とみなす）
+    rects.sort((x, y) => x.top - y.top);
+    const lines = [];
+    rects.forEach(q => { const ln = lines[lines.length - 1]; if (ln && q.top - ln[0].top < Math.min(ln[0].fs, q.fs) * 0.5) ln.push(q); else lines.push([q]); });
+    if (lines.length < 2) return;
     const chars = [...el.textContent.replace(/\s/g, '')].length;
     // 最後の行の幅が2文字ぶん以下なら、1〜2文字だけ落ちている（Safari と Chrome で1文字ずれるため2文字まで見る）
-    const lastRects = rects.filter(q => Math.round(q.top) === last);
+    const lastRects = lines[lines.length - 1];
     const lastW = lastRects.reduce((s, q) => s + q.width, 0);
     const em = Math.max(...lastRects.map(q => q.fs));
     if (chars > 2 && lastW < em * 2.4) out.orphan.push(el.textContent.trim().slice(0, 30) + '\t' + desc(el));
