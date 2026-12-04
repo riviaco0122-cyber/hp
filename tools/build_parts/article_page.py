@@ -314,6 +314,7 @@ def article_page(a):
           <p class="inline-cta__text">{e(cv_text)}</p>
           <div class="inline-cta__actions">
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
+            <a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="media-inline-doc">資料をもらう（無料） {ARROW}</a>
             <a href="{cv_href}" class="inline-cta__plan">サービスとプランを見る {ARROW}</a>
           </div>
         </aside>
@@ -373,7 +374,10 @@ def article_page(a):
           <p class="mcta__en">Consultation</p>
           <p class="mcta__title">{media_cta_title("marketing" if svc in ("marketing", "recruit") else "")}</p>
           <ul class="mcta__points"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
-          <a href="contact.html?category={svc}&amp;from=akiyado" class="mbtn" data-cta="media-article-bottom">無料で相談する {ARROW}</a>
+          <div class="article-cta__actions">
+            <a href="contact.html?category={svc}&amp;from=akiyado" class="mbtn" data-cta="media-article-bottom">無料で相談する {ARROW}</a>
+            <a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="media-article-bottom-doc">資料をもらう（無料） {ARROW}</a>
+          </div>
           <div class="article-cta__svc">
             <p class="article-cta__title">この記事に関連するサービス</p>
             <ul class="article-cta__links">{svc_links}</ul>
