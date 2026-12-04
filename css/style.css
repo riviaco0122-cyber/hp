@@ -3834,7 +3834,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 .mlp-hero__promise li:first-child { padding-left: 0; }
 .mlp-hero__promise li + li { border-left: 1px solid var(--m-line); }
 .mlp-hero__promise strong { display: block; font-family: var(--font-round); font-size: 20px; color: var(--m-green); }
-.mlp-hero__photo { display: block; margin-top: 28px; border-radius: var(--m-r); overflow: hidden; }
+.mlp-hero__photo { display: block; margin: 28px 0 0; border-radius: var(--m-r); overflow: hidden; }
 .mlp-hero__photo img { width: 100%; height: 260px; object-fit: cover; }
 /* サービスページのフォーム：最初に「相談／資料」を選ぶ */
 .mform2 { position: relative; scroll-margin-top: calc(var(--header-h) + 12px); padding: 26px 24px 18px; border-radius: 22px; background: #fff; box-shadow: 0 20px 48px rgba(38, 42, 39, 0.14); }
@@ -3855,6 +3855,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 .mlp-narrow { max-width: calc(860px + var(--gutter) * 2); } /* 最後の相談（中央揃えの相談ブロック）だけ */
 .mlp-en { font-family: var(--font-en); font-size: var(--m-fs-en); letter-spacing: 0.24em; text-transform: uppercase; color: var(--m-green); }
 .mlp-title { margin-top: 6px; font-family: var(--font-round); font-weight: 700; font-size: var(--m-fs-h2); line-height: 1.45; letter-spacing: 0.04em; font-feature-settings: "palt"; }
+.mlp-sec .faq { margin-top: 36px; }
 .mlp-lead { max-width: 40em; margin-top: 16px; font-size: var(--m-fs-body); line-height: 2; color: var(--m-sub); }
 .mlp-sec--final :is(.mlp-title, .mlp-lead) { margin-left: auto; margin-right: auto; text-align: center; }
 /* 悩みのリスト：1枚の白い枠に、区切り線で並べる（項目ごとの枠をやめ、線より文字が目立つように。チェックは塗りの丸。人の指摘 2026-11-07） */
@@ -3972,7 +3973,6 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
   .mpoint__title { margin-top: 0; }
   .mletter__head { margin-bottom: 28px; }
   .mletter__faces { margin-top: 20px; }
-  .mlp-worries { padding: 4px 18px; }
   .mlp-worries li { padding: 15px 0 15px 36px; font-size: 15px; }
   .mprice__formula { gap: 6px; margin-top: 28px; } /* 式は横並びのまま（縦に積むと式に見えない） */
   .mprice__term { min-width: 0; padding: 18px 4px; border-radius: 14px; display: grid; place-items: center; }
@@ -3988,8 +3988,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
   .mlp-ctarow .mbtn { width: 100%; }
 }
 .mlp-sec .mplans__cards { margin-top: 40px; }
-.mlp-sec .mplans__cards--1 { grid-template-columns: minmax(0, 600px); justify-content: center; }
-.mlp-sec .mplans__cards--1 ~ .mplans__note { text-align: center; }
+.mlp-sec .mplans__cards--1 { grid-template-columns: minmax(0, 600px); }
 /* サービスページ：改行と字間の整え */
 .mletter__body p { text-align: left !important; }
 .mletter__more { display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -4070,10 +4069,10 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 /* サービスページ：しくみの図（誰が何をして、お金がどう流れるか）と写真 */
 .mlp-sec--worry + .mlp-sec--scheme { padding-top: 0; }
 /* お悩み：PCは写真とリストを横に並べる（スマホはリストだけ） */
-.mlp-worry { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; margin-top: 36px; align-items: stretch; }
+.mlp-worry { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; margin-top: 36px; align-items: center; }
 .mlp-worry .mlp-worries { max-width: none; margin: 0; }
 .mlp-worry__photo { display: block; }
-.mlp-worry__photo img { display: block; width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: var(--m-r); }
+.mlp-worry__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: var(--m-r); }
 .mlp-worry__body { display: flex; flex-direction: column; justify-content: center; }
 .mlp-worry__cta { margin-top: 16px; font-size: 14px; font-weight: 700; }
 .mlp-worry__cta a { color: var(--m-green); }

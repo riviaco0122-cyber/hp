@@ -58,6 +58,7 @@
 | `u-sunlit-house.jpg` | ホームページ（横に流れる写真の帯） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
+| `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
 | `u-guest-room-beds.jpg` | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙 | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |

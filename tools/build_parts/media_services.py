@@ -344,7 +344,7 @@ def sim_html(key):
 # letter：創業者からの一言の、サービスごとの最後の一文
 MEDIA_SERVICE_LP = {
     "sell": dict(
-        photo="old-town-street",
+        photo="u-empty-tatami-garden",
         hero="古くて売れない家も、<br><em>宿として活かせるなら</em><br>買い取ります。",
         hero_sub="相続した家、遠方で管理できない家。住まいとしては値段がつきにくい家も、宿として活かせるなら買い取れます。",
         hero_sub_sp="値段がつきにくい家も、|宿として活かせるなら買い取れます。",
@@ -565,7 +565,7 @@ def media_service_page(sv):
             <p class="mlp-hero__sub pc-only reveal" data-delay="2">{lines_html(lp["hero_sub"])}</p>
             <p class="mlp-hero__sub mlp-hero__sub--sp sp-only reveal" data-delay="2">{lines_html(lp["hero_sub_sp"])}</p>
             <ul class="mlp-hero__promise reveal" data-delay="2"><li><strong>無料</strong>相談・試算</li><li><strong>2営業日</strong>以内にご連絡</li><li><strong>全国</strong>オンライン可</li></ul>
-            <picture class="mlp-hero__photo reveal" data-delay="3"><source srcset="images/photos/w/{lp["photo"]}-800.webp" type="image/webp"><img src="images/photos/{lp["photo"]}.jpg" alt="" width="800" height="533" loading="eager" decoding="async"></picture>
+            <figure class="mlp-hero__photo reveal" data-delay="3">{photo(lp["photo"], alt="", width=800, height=533, sizes="(max-width: 899px) 100vw, 700px", lazy=False)}</figure>
           </div>
 {media_form(sv)}
         </div>
@@ -622,7 +622,7 @@ def media_service_page(sv):
         <div class="mletter">
           <div class="mletter__head reveal">
             <p class="mlp-en">Message</p>
-            <h2 class="mletter__title">{lines_html("会社員から宿を始めた私たちが、|ご相談をお受けします")}</h2>
+            <h2 class="mletter__title">{lines_html("会社員から|宿を始めた私たちが、|ご相談をお受けします")}</h2>
             <div class="mletter__faces">{founders}</div>
           </div>
           <div class="mletter__main reveal">
@@ -637,7 +637,7 @@ def media_service_page(sv):
           <ul class="msv-stats">
             <li><p class="msv-stats__num"><small class="msv-stats__pre">約</small>14<small>か月</small></p><p class="msv-stats__label">初期投資を回収</p><p class="msv-stats__note">購入費の約98%</p></li>
             <li><p class="msv-stats__num"><small class="msv-stats__pre">約</small>53<small>%</small></p><p class="msv-stats__label">1年目の稼働率</p><p class="msv-stats__note">計画の約1.3倍</p></li>
-            <li><p class="msv-stats__num">★4.88</p><p class="msv-stats__label">Airbnb の評価</p><p class="msv-stats__note">51件・掲載時点</p></li>
+            <li><p class="msv-stats__num"><small class="msv-stats__pre">★</small>4.88</p><p class="msv-stats__label">Airbnb の評価</p><p class="msv-stats__note">51件・掲載時点</p></li>
           </ul>
           <figure class="mletter__voice"><blockquote><p class="mletter__q">{e(review["text"])}</p></blockquote><figcaption>NODE Shimoda のゲスト<br>{e(review["who"])}・{e(review["date"])}</figcaption></figure>
           <p class="mletter__more"><a href="media/case-rental-house-inn-first-year.html">下田の宿の運営データを見る {ARROW}</a><a href="{NOTE_STORY_URL}" target="_blank" rel="noopener" data-cta="note-story">開業の体験記（note） {ARROW}</a></p>
