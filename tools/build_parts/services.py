@@ -95,10 +95,10 @@ AREA_NOTE = {
 }
 
 
-def area_html(key):
+def area_text(key):
     g = next(g["key"] for g in GROUPS if key in g["services"])
     note = AREA_NOTE.get(g)
-    return f'<p class="area-note reveal" data-delay="2"><span>対応エリア</span>全国可{"・" + e(note) if note else ""}</p>'
+    return f'全国可{"・" + e(note) if note else ""}'
 
 
 def quick_form(key, name):
@@ -123,13 +123,7 @@ def quick_form(key, name):
 
 def services_page():
     """事業内容の一覧ページ。メニューの「事業内容」と同じ名前の1ページを置き、5つの事業をその下の階層として見せる"""
-    body = f"""    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__en ttl-x reveal"><span class="ln"><span>Service</span></span></p>
-        <h1 class="page-hero__ja reveal" data-delay="1">事業内容</h1>
-        <p class="page-hero__lead reveal" data-delay="2"><span class="pc-only">宿泊施設の運営・開業と、WEBマーケティング支援。<br>2つの軸で、5つの事業を行っています。</span><span class="sp-only">宿の運営・開業と、WEBマーケティング支援。2つの軸で、5つの事業を行っています。</span></p>
-      </div>
-    </section>
+    body = f"""{page_head("Service", "事業内容", '<span class="pc-only">宿泊施設の運営・開業と、WEBマーケティング支援。<br>2つの軸で、5つの事業を行っています。</span><span class="sp-only">宿の運営・開業と、WEBマーケティング支援。2つの軸で、5つの事業を行っています。</span>')}
 
     <section class="section">
       <div class="container">
@@ -161,29 +155,20 @@ def service_page(key, name):
     for i, it in enumerate(d["issues"], 1):
         solve = "".join(f'<li><span class="issue__step-num">{n}</span><p>{e(p)}</p></li>' for n, p in enumerate(it["solve"], 1))
         kpi = "".join(f"<li>{e(k)}</li>" for k in it["kpi"])
+        # 1件＝線で区切った1行（PC：悩み｜お声｜打ち手。スマホ：横にスワイプする白い面）。箱・影・顔のアイコンは使わない（design-guide 10章）
         issues.append(f"""          <article class="issue reveal">
-            <div class="issue__problem">
-              <div class="issue__head">
-                <span class="issue__mark" aria-hidden="true">{i:02d}</span>
-                <p class="issue__meta"><span class="issue__num">ISSUE<span class="issue__n"> {i:02d}</span></span><span class="issue__label">{lbl["label"]}</span></p>
-              </div>
-              <h3 class="issue__title">{e(it["title"])}</h3>
-            </div>
+            <header class="issue__head">
+              <p class="issue__meta"><span class="issue__num">{i:02d}</span><span class="issue__label">{lbl["label"]}</span></p>
+              <h3 class="issue__title">{lines_html(it["title"])}</h3>
+            </header>
             <div class="issue__scene">
-                <span class="issue__avatar issue__avatar--guest" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6"/></svg></span>
-                <span class="issue__sublabel">{lbl["scene"]}</span>
-                <p class="issue__voice">{e(it["voice"])}</p>
+              <p class="issue__sub">{lbl["scene"]}</p>
+              <p class="issue__voice">{e(it["voice"])}</p>
             </div>
             <div class="issue__answer">
-              <span class="issue__avatar issue__avatar--rivia" aria-hidden="true">R</span>
-              <span class="issue__sublabel issue__sublabel--accent">RIVIAの打ち手</span>
-              <div class="issue__reply">
-                <ol class="issue__steps">{solve}</ol>
-              </div>
-              <div class="issue__kpi">
-                <span class="issue__sublabel">{lbl["kpi"]}</span>
-                <ul>{kpi}</ul>
-              </div>
+              <p class="issue__sub issue__sub--accent">RIVIAの打ち手</p>
+              <ol class="issue__steps">{solve}</ol>
+              <div class="issue__kpi"><p class="issue__sub">{lbl["kpi"]}</p><ul>{kpi}</ul></div>
             </div>
           </article>""")
     issues_html = "\n".join(issues)
@@ -204,7 +189,7 @@ def service_page(key, name):
         cards = "\n".join(
             f"""            <a href="service-{k}.html" class="related__card reveal">
               <span class="related__worry">{e(PERSONAS[k])}</span>
-              <span class="related__name">{e(names[k])} {ARROW}</span>
+              <span class="related__name">{e(names[k])}</span>{ARROW}
             </a>"""
             for k in g["services"] if k != key
         )
@@ -224,17 +209,21 @@ def service_page(key, name):
 
     shots = SERVICE_COLLAGE[key]
     collage = "".join(
-        photo(n, cls=f"collage__img collage__img--{i}", width=w, height=h, sizes="(max-width: 899px) 60vw, 420px",
+        photo(n, cls=f"svc-hero__ph svc-hero__ph--{i}", width=w, height=h, sizes=("(max-width: 899px) 64vw, 420px" if i == 0 else "(max-width: 899px) 36vw, 240px"),
               lazy=False, priority=(i == 0)).replace("<img ", f'<img style="object-position:{pos}" ', 1)
         for i, (n, w, h, pos) in enumerate(shots))
-    body = f"""    <section class="page-hero page-hero--collage">
-      <div class="container svc-hero">
-        <div class="collage reveal" aria-hidden="true">{collage}<p class="collage__v">{e(SERVICE_VERTICAL[key])}</p></div>
-        <div class="svc-hero__text" data-no="{[k for k, _ in SERVICES].index(key) + 1:02d}">
-          <div class="svc-name reveal"><span class="svc-name__no">Service {[k for k, _ in SERVICES].index(key) + 1:02d}</span><h1 class="svc-name__ja">{" ".join(f'<span class="nw">{e(w)}</span>' for w in name.split(" "))}</h1></div>
-          <p class="page-hero__lead svc-hero__lead reveal" data-delay="1">{lines_html(d["overview"])}</p>
-          <p class="page-hero__target reveal" data-delay="2"><span>こんな方へ</span>{e(PERSONAS[key])}</p>
-          {area_html(key)}
+    no = [k for k, _ in SERVICES].index(key) + 1
+    body = f"""    <section class="svc-hero">
+      <div class="container svc-hero__grid">
+        <div class="svc-hero__photos reveal" aria-hidden="true">{collage}<p class="svc-hero__v">{e(SERVICE_VERTICAL[key])}</p></div>
+        <div class="svc-hero__text">
+          <p class="eyebrow svc-hero__no reveal">Service {no:02d}</p>
+          <h1 class="svc-hero__name reveal" data-delay="1">{" ".join(f'<span class="nw">{e(w)}</span>' for w in name.split(" "))}</h1>
+          <p class="svc-hero__lead reveal" data-delay="1">{lines_html(d["overview"])}</p>
+          <dl class="svc-hero__facts reveal" data-delay="2">
+            <div><dt>こんな方へ</dt><dd>{e(PERSONAS[key])}</dd></div>
+            <div><dt>対応エリア</dt><dd>{area_text(key)}</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -246,6 +235,7 @@ def service_page(key, name):
           <h2 class="section-title">こんなお悩みはありませんか？</h2>
           <p class="section-lead">{e(d["issues_lead"])}</p>
         </div>
+        <p class="issues__hint" aria-hidden="true">全{len(d["issues"])}件・横にスワイプで続きへ →</p>
         <div class="issues">
 {issues_html}
         </div>
@@ -291,7 +281,7 @@ def service_page(key, name):
 
 {media_section([a for a in ARTICLES if key in a["services"]], eyebrow="Media", title="関連する記事", lead="このサービスに関連するテーマを、「アキヤド」で詳しく解説しています。") if any(key in a["services"] for a in ARTICLES) else ""}
 
-    <section class="section">
+    <section class="section section--soft">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Other Services</span>

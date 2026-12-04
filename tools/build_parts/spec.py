@@ -217,7 +217,7 @@ def spec_md():
         w(f"* 導入文: {d['issues_lead']}")
         w("")
         for i, it in enumerate(d["issues"], 1):
-            w(f"{i}. **{it['title']}**")
+            w(f"{i}. **{it['title'].replace('|', '')}**")
             w(f"    * 現場で起きていること: {it['voice']}")
             w(f"    * RIVIAの打ち手: {' '.join(it['solve'])}")
             w(f"    * 改善する経営指標: {' ／ '.join(it['kpi'])}")

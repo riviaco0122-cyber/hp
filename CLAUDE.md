@@ -68,6 +68,7 @@ YouTube 班（`.claude/agents/yt-analyst.md`・`yt-planner.md`・`yt-scriptwrite
   - 共通の見た目・動き: `css/style.css`・`js/main.js`（手で直す。版番号は build.py が自動で付ける）
 - **技術負債をためない書き方**（人の方針 2026-10-29）: ①CSS は、後ろに上書きのルールや `!important` を足して押し切らず、元のルールを直す ②使わなくなったクラス・ルール・関数は、その場で消す ③似た処理・似た部品が2つ目になったら、共通の関数・部品にまとめる ④記事データは `tools/articles_*.py`、図は `tools/figures.py` に置き、`tools/build_parts/` にはページの組み立てと設定だけを書く。1つのファイルが800行を超えたら、役割で分けて `BUILD_PARTS` に足す。月1回、`/seo-daily` で見た目を変えずに片付ける（「月1回のコードの点検」）。
 - 作り直したら必ず `python3 tools/seo_check.py`（エラー0）と `node tools/check/site_check.js`（**サイト全体の点検**。全ページをスマホ幅・PC幅で開き、JSエラー・読み込み失敗・リンク切れ・横はみ出し・画像の欠けを点検し、本番ブランチとの見た目の差分も比べる。重大0）を通す。
+- **ブランチを合わせるときの衝突**（2026-12-03 の失敗から）：`git checkout --ours/--theirs` で丸ごと片方を取ってよいのは生成物（`pages/`・`404.html`・`seo/`・`js/media-index.js`・`docs/site-spec.md`）だけで、取ったあと必ず `python3 tools/build.py` で作り直す。ソース（`tools/`・`css/`・`js/`・`docs/`）は衝突の印を手で直して両方の中身を残し、衝突のないファイルも含めて、両側で足した規則・関数・章が残っているかを Grep で確かめてからコミットする（ホームページの CSS 約200行とデザインの決まり10章が消え、本番のホームページが崩れたまま5日間出ていた）。
 - HTML は `pages/` にある（例外: `404.html` はリポジトリ直下）。公開URLは `vercel.json` の rewrites で対応づける: `/` → `pages/index.html`、`/xxx.html` → `pages/xxx.html`、`/media/xxx.html` → `pages/media/xxx.html`、`/robots.txt`・`/sitemap.xml`・`/llms.txt` → `seo/`。
 - `docs/`・`tools/`・`.claude/`・`CLAUDE.md` は `.vercelignore` で公開対象外。
 - メディア「アキヤド（空き家と民泊のメディア）」は `/media.html`（トップ）と `/media/` 配下。

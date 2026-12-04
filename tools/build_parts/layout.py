@@ -418,7 +418,19 @@ def cta(category="", title="まずは、現状をお聞かせください。", t
     </section>"""
 
 
-def flow_section():
+def page_head(en, ja, lead="", extra="", cls=""):
+    """会社のページの見出し（ホームページ以外で共通。design-guide 10章）。生成りの地に、朱の小さな英字・大きな日本語の見出し・リード"""
+    lead_html = f'\n        <p class="page-hero__lead reveal" data-delay="2">{lead}</p>' if lead else ""
+    return f"""    <section class="page-hero{(" " + cls) if cls else ""}">
+      <div class="container">
+        <p class="eyebrow page-hero__en reveal">{en}</p>
+        <h1 class="page-hero__ja reveal" data-delay="1">{ja}</h1>{lead_html}{extra}
+      </div>
+    </section>"""
+
+
+def flow_section(soft=True):
+    """ご相談の流れ。前の節と同じ地が続かないよう、soft で生成りか白かを選ぶ"""
     steps = "\n".join(
         f"""          <li class="flow__step reveal" data-delay="{i - 1}">
             <span class="flow__num">{i:02d}</span>
@@ -427,7 +439,7 @@ def flow_section():
           </li>"""
         for i, (t, d) in enumerate(FLOW, 1)
     )
-    return f"""    <section class="section section--soft">
+    return f"""    <section class="section{" section--soft" if soft else ""}">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Flow</span>
@@ -521,7 +533,7 @@ SERVICE_DATA = {
                  voice="集客は予約サイトに頼りきり。手数料が重く、利益が残らない。",
                  solve=["自社サイトで直接予約を受け、外部は集客の入口にします。", "メールやLINEでつながり、リピートを自社に集めます。"],
                  kpi=["直接の問い合わせ比率", "販売手数料額", "営業利益率"]),
-            dict(icon="compass", title="売上目標と集客施策がつながっていない",
+            dict(icon="compass", title="売上目標と|集客施策がつながっていない",
                  voice="HPもSNSも広告も手を付けた。何に力を入れるか分からない。",
                  solve=["目標から逆算し、「どこで何件獲るか」を設計します。", "チャネルの役割と予算を決め、優先順位をつけて実行します。"],
                  kpi=["チャネル別売上", "集客コスト比率", "問い合わせ・予約件数"]),
