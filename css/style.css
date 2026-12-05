@@ -2555,9 +2555,9 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .entry__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 64px; padding: 8px 20px; transition: background .3s; }
 .entry__item:hover { background: var(--c-bg-soft); }
 .entry__who { grid-column: 1; font-size: 11.5px; letter-spacing: 0.08em; color: var(--brand-shu); }
-.entry__what { grid-column: 1; font-size: 14px; font-weight: 500; line-height: 1.6; letter-spacing: 0.04em; }
+.entry__what { grid-column: 1; font-family: var(--font-serif); font-size: 15px; font-weight: 400; line-height: 1.6; letter-spacing: 0.04em; } /* 名前はホームページの主体（明朝 400）にそろえる。人の指摘 2026-12-05 */
 .entry__item .arrow { grid-column: 2; grid-row: 1 / span 2; width: 18px; }
-@media (min-width: 1100px) { .entry__what { white-space: nowrap; letter-spacing: 0.02em; } .entry__what wbr { display: none; } .entry__item { padding: 8px 16px; } } /* 1行に収める（「売り／たい」と折らない） */
+@media (min-width: 1100px) { .entry__what { word-break: keep-all; letter-spacing: 0.02em; } .entry__item { padding: 8px 16px; } } /* 入りきらないときは言葉の切れ目（<wbr>）でだけ折る（「売り／たい」と折らない） */
 @media (max-width: 1099px) { .entry__inner { grid-template-columns: 1fr; gap: 12px; } }
 @media (max-width: 899px) {
   .entry__inner { padding-top: 24px; padding-bottom: 8px; }
