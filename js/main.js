@@ -840,6 +840,7 @@
   // 中央揃えの文は、About us の紹介文のように「キリの良いところ」で改行する（人の方針 2026-11-26）。
   // 「、」「。」などで区切った節を1つのかたまり（n-c、inline-block）にまとめ、改行は節と節の間でだけ起こす。
   // 1行に入らない長い節だけは、節の中の言葉の切れ目（<wbr>）で折れる。一度まとめたら、やり直さない
+  var CORP = document.body.classList.contains('is-corp');
   var CLAUSE_END = /[、。！？!?」』）]$/;
   var clauseChunks = function (n) {
     if (n.dataset.cl) return;
@@ -918,6 +919,9 @@
       var c = getComputedStyle(p).textAlign === 'center';
       n.classList.toggle('c', c);
       if (c) clauseChunks(n);
+      // ホームページ（会社のページ）の見出し・説明文は、左揃えでも言葉の切れ目でだけ改行する（右詰めにしない）。
+      // 記事・アキヤドは、これまでどおり行末まで詰める（人の方針 2026-12-05）
+      n.classList.toggle('p', !c && CORP);
     });
     document.querySelectorAll('.ml-s').forEach(function (m) { m.classList.toggle('ml-c', getComputedStyle(m).textAlign === 'center'); });
     // 1文ごとに改行するリード（.ml-s）で、短い最後の行（4文字以下。「す。」「います。」）が2文続くときは、
@@ -959,7 +963,7 @@
         short = lines.length > 1 && lines[lines.length - 1].n <= 3;
       }
       // 左揃えの本文・項目・表のマスは、両端揃えにして右端をそろえる（見出し・大きな文字・中央揃えは対象外。最後の行は左揃えのまま）
-      if (fsz < 20 && !/^H[1-6]$/.test(blk.tagName) && cs.textAlign !== 'center' && cs.textAlign !== 'right' && !blk.querySelector('.ml-s') &&
+      if (fsz < 20 && !/^H[1-6]$/.test(blk.tagName) && cs.textAlign !== 'center' && cs.textAlign !== 'right' && !blk.querySelector('.ml-s, n-w.p') &&
           lines.length > 1 && maxGap(blk) <= 1.2) blk.classList.add('jfy'); // 1文字分を超える空きを両端揃えで埋めると、字間が目立って開くため
     })();
     trimLineEnds([blk]);
