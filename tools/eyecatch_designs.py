@@ -1,17 +1,21 @@
-"""記事ごとのアイキャッチのデザイン（tools/eyecatch.py が読む）
+"""記事ごとのアイキャッチの中身（tools/eyecatch.py が読む）
 
-型を決めて機械的に並べるのではなく、記事ごとに「何を一番大きく見せるか」を決めて組む。
-新しい記事を足すときも、ここに1件ずつデザインを書く（書かなければ eyecatch.py の標準デザインになる）。
+組み方・色・書体は eyecatch.py の1つにそろえてある（会社とアキヤドの統一 2026-12-05）。
+ここには記事ごとに「何を一番大きく見せるか」だけを書く。新しい記事も1件ずつ書く
+（書かなければ、記事の short を見出しにした標準になる）。
 
 各項目:
-  layout : 組み方（eyecatch.py の LAYOUTS を参照）
-  lines  : 見出しの行。[ ] で囲んだ部分を強調する
+  layout : 大きく見せるものの種類。number（big を朱の数字に）／duo（a と b を並べる）／case（オーナーの事例：
+           右に顔のイラストと名前、下に数字の欄）／それ以外（poster・giant・boxes・mincho・frame・marker・type・quote）は
+           big があれば大きな言葉、なければ見出しだけ。旧デザインの名残の名前で、見た目は変わらない
+  lines  : 見出しの行。[ ] で囲んだ部分を朱の文字で強調する
   sub    : 小さな補足（任意）
-  big    : 大きく見せる言葉・数字（giant / number / poster で使う）
-  a, b   : 対比の左右（duo で使う）
-  color  : 地の色（green / deep / terra / sand / navy / mustard / ink）
+  big    : 大きく見せる言葉・数字（任意）。unit は数字の単位
+  a, b   : 対比の左右（duo）
+  who, avatar(s), chips : オーナーの事例の名前・顔・数字
   photo  : 写真を記事の写真から変えたいとき（images/photos の名前）
   pos    : 写真の見せる位置（CSS の background-position。例 "30% 50%"）
+  color  : 旧デザインの地の色。いまは使わない（残っていても無視する）
 
 体験談・数字は記事本文にあるものだけを使う（事実を作らない）。
 """
