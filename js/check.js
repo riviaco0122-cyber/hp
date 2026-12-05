@@ -393,8 +393,17 @@
     out('verdict').innerHTML = hasMoney
       ? '<span class="mchk-top__pre">' + lead + '</span>' + amount + '<span class="mchk-top__post">' + (r.seido === 'consult' ? 'の宿にできる計算です' : 'の宿にできそうです') + '</span>'
       : '<span class="mchk-top__pre is-only">' + clauses('この場所で宿にするのは、難しそうです') + '</span>';
+    // 売上の幅は、0から始まる2本の棒で見せる（少ない方＝県の宿の平均の埋まり方、多い方＝うまく運営できた場合）
+    var showRange = hasMoney && rg[0] !== rg[1];
+    out('range').hidden = !showRange;
+    out('range').innerHTML = !showRange ? '' : [['is-avg', '県の宿の平均の埋まり方', rg[0]], ['is-good', 'うまく運営できた場合', rg[1]]].map(function (x) {
+      return '<div class="mchk-range__row ' + x[0] + '"><p class="mchk-range__label"><span>' + x[1] + '</span><b>約' + x[2] + '<small>万円</small></b></p>' +
+        '<span class="mchk-range__bar" aria-hidden="true"><i style="width:' + Math.round(x[2] / rg[1] * 100) + '%"></i></span></div>';
+    }).join('');
+    out('range').setAttribute('aria-label', '年の売上の目安：県の宿の平均の埋まり方なら約' + rg[0] + '万円、うまく運営できた場合は約' + rg[1] + '万円');
+    out('range').setAttribute('role', 'img');
     out('verdictNote').textContent = !hasMoney ? '売る・任せるなど、ほかの道を下で比べられます。'
-      : (rg[0] === rg[1] ? '民泊新法の上限の年180泊まで埋まる計算です。' : '少ない方は県の宿の平均の埋まり方、多い方はうまく運営できた場合の、年の売上の目安です。') +
+      : (rg[0] === rg[1] ? '民泊新法の上限の年180泊まで埋まる計算です。' : '') +
         (minpakuOnly ? '民泊新法は年180日までで計算しました。' : '') + '将来の売上を約束するものではありません。';
     var mu = mainUnknown(a, r);
     out('unc').innerHTML = '<span class="mchk-unc__mark" aria-hidden="true">' + MARK.consult + '</span><div><p class="mchk-unc__t">' + clauses(mu.t) + '</p><p class="mchk-unc__d">' + esc(mu.d) + '</p></div>';
@@ -434,7 +443,7 @@
       var w = D.ways[k], off = k === 'side' && !hasMoney;
       // 「おすすめ」の札の行は、どの列にも同じ高さでとり、道の名前の高さをそろえる
       return '<th scope="col" class="mchk-ways__col' + cls(k) + '"><span class="mchk-ways__tag' + (rec.indexOf(k) >= 0 ? '' : ' is-empty') + '"' + (rec.indexOf(k) >= 0 ? '' : ' aria-hidden="true"') + '>おすすめ</span>' +
-        '<span class="mchk-ways__name">' + segs(w.name) + '</span><span class="mchk-ways__plan">' + (off ? segs('この場所では|難しい') : esc(w.plan)) + '</span></th>';
+        '<span class="mchk-ways__ico" aria-hidden="true">' + w.icon + '</span><span class="mchk-ways__name">' + segs(w.name) + '</span><span class="mchk-ways__plan">' + (off ? segs('この場所では|難しい') : esc(w.plan)) + '</span></th>';
     }).join('') + '</tr></thead>';
     // 任せる＝この県で同じくらいの広さの家を貸したときの家賃の平均、売る＝この県の一戸建ての土地の値段の目安（マンションは出さない）
     var val = D.val[a.place], rent = val.rent[a.type][a.area].slice().sort(function (x, y) { return x - y; });
@@ -468,6 +477,18 @@
       '借り上げの家賃と買取の価格は、場所と建物の状態で大きく変わるため、現地を見て試算・査定します。';
     out('waysNote').textContent = hasMoney ? '' : '借り上げも、宿として営業できることが前提です。できる道があるかを、現地を見て確かめます。';
     out('ways').setAttribute('aria-label', '3つの道の比べ（' + rec.map(function (k) { return NAME[k]; }).join('・') + 'がおすすめ）');
+
+    // ご相談からの流れ（おすすめの道の手順。無料の手順を緑で示し、提案のあとに「決める」を置く）
+    var fk = rec[0], steps = D.flows[fk], lastFree = -1;
+    steps.forEach(function (st, i) { if (st.free) lastFree = i; });
+    out('flowSub').textContent = NAME[fk] + '場合の流れです。';
+    out('flow').style.setProperty('--n', steps.length);
+    out('flow').innerHTML = steps.map(function (st, i) {
+      return '<li class="mchk-flow__step' + (st.free ? ' is-free' : '') + '"><span class="mchk-flow__no" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div class="mchk-flow__body"><p class="mchk-flow__t">' + segs(st.t.replace(/・/g, '・|')) + '</p><p class="mchk-flow__p">' + esc(st.p) + '</p>' +
+        (st.free ? '<span class="mchk-flow__free">無料</span>' : '') + '</div></li>' +
+        (i === lastFree ? '<li class="mchk-flow__decide" style="--span:' + (i + 1) + '">' + clauses(D.decide) + '</li>' : '');
+    }).join('');
 
     // ③ くわしい数字（宿にするのが難しいときは出さない）
     out('more').hidden = !hasMoney;

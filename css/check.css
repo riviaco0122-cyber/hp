@@ -63,7 +63,7 @@
 
 /* ① まとめ（PC：左に結論と相談、右に不確かさとわかったこと。スマホは1列で、結論・不確かさ・相談を1画面目に） */
 .mchk-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 56px; align-items: start; margin-top: 12px; padding: 44px 48px 28px;
-  grid-template-areas: "meta unc" "verdict unc" "verdict know" "note know" "cta know" "foot foot" "msg msg"; }
+  grid-template-areas: "meta unc" "verdict unc" "verdict know" "range know" "note know" "cta know" "foot foot" "msg msg"; }
 .mchk-top__meta { grid-area: meta; color: var(--m-mute); font-size: var(--m-fs-small); }
 .mchk-top__verdict { grid-area: verdict; margin-top: 8px; font-family: var(--font-round); font-weight: 700; color: var(--m-ink); }
 .mchk-top__pre, .mchk-top__post { display: block; font-size: 24px; line-height: 1.5; }
@@ -71,6 +71,16 @@
 .mchk-top__num { display: block; margin: 4px 0 2px; color: var(--m-green); line-height: 1.1; white-space: nowrap; }
 .mchk-top__num b { font-family: var(--font-en); font-weight: 600; font-size: 76px; letter-spacing: 0.01em; }
 .mchk-top__num small { color: var(--m-ink); font-size: 18px; }
+/* 売上の幅：0から始まる2本の棒（県の宿の平均の埋まり方／うまく運営できた場合）。数字は棒の上に、言葉と並べる */
+.mchk-range { grid-area: range; display: grid; gap: 12px; max-width: 440px; margin-top: 20px; }
+.mchk-range[hidden] { display: none; }
+.mchk-range__label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--m-sub); font-size: 12.5px; line-height: 1.5; }
+.mchk-range__label b { color: var(--m-ink); font-family: var(--font-en); font-weight: 600; font-size: 20px; white-space: nowrap; }
+.mchk-range__label small { margin-left: 1px; font-family: var(--font-round); font-weight: 700; font-size: 11px; }
+.is-good .mchk-range__label b { color: var(--m-green); }
+.mchk-range__bar { display: block; height: 8px; margin-top: 4px; border-radius: 999px; background: var(--m-sand); overflow: hidden; }
+.mchk-range__bar i { display: block; height: 100%; border-radius: 999px; background: var(--m-green-light); }
+.is-good .mchk-range__bar i { background: var(--m-green); }
 .mchk-top__note { grid-area: note; margin-top: 12px; color: var(--m-mute); font-size: 12px; line-height: 1.8; }
 .mchk-top__cta { grid-area: cta; justify-self: start; min-width: 300px; margin-top: 24px; }
 .mchk-unc { grid-area: unc; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 18px 20px; border: 1.5px dashed var(--m-green); border-radius: var(--m-r-s); background: var(--m-sand); }
@@ -113,6 +123,9 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mchk-ways__col.is-off { opacity: 0.55; }
 .mchk-ways__tag.is-empty { visibility: hidden; }
 .mchk-ways__tag { display: inline-block; margin-bottom: 8px; padding: 2px 12px; border-radius: 999px; background: var(--m-green); color: var(--m-card); font-family: var(--font-round); font-weight: 700; font-size: 12px; }
+.mchk-ways__ico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; background: var(--m-green-soft); color: var(--m-green); }
+.mchk-ways__col.is-rec .mchk-ways__ico { background: var(--m-card); }
+.mchk-ways__ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .mchk-ways__name { display: block; font-family: var(--font-round); font-weight: 700; font-size: 20px; line-height: 1.4; color: var(--m-ink); }
 .mchk-ways__plan { display: block; margin-top: 2px; color: var(--m-mute); font-size: 12px; font-weight: 400; line-height: 1.5; }
 .mchk-ways__table tr.is-who td { color: var(--m-sub); font-size: 13px; }
@@ -127,6 +140,22 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mchk-mk.is-good { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232e6b47' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3C/svg%3E"); }
 .mchk-mk.is-warn { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23555950' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M10 3 17.6 16.5H2.4z'/%3E%3C/svg%3E"); }
 .mchk-mk.is-none { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b6e65' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 10h10'/%3E%3C/svg%3E"); }
+
+/* ご相談からの流れ（おすすめの道の手順。PC は横の段で、無料の手順の下に「決める」の括りを置く。スマホは縦の段） */
+.mchk-flow { margin-top: calc(var(--m-head) * 1.5); }
+.mchk-flow__title { margin-top: 4px; font-family: var(--font-round); font-weight: 700; font-size: 22px; line-height: 1.5; color: var(--m-ink); }
+.mchk-flow__sub { margin-top: 4px; color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.7; }
+.mchk-flow__steps { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); margin-top: 24px; }
+.mchk-flow__step { grid-row: 1; position: relative; padding-right: 16px; }
+.mchk-flow__step:not(:last-of-type)::after { content: ""; position: absolute; top: 17px; left: 44px; right: 8px; height: 2px; border-radius: 1px; background: var(--m-line); }
+.mchk-flow__step.is-free:not(:last-of-type)::after { background: var(--m-green); }
+.mchk-flow__no { display: grid; place-items: center; width: 36px; height: 36px; border: 1.5px solid var(--m-green); border-radius: 50%; background: var(--m-card); color: var(--m-green); font-family: var(--font-en); font-weight: 600; font-size: 18px; line-height: 1; }
+.is-free .mchk-flow__no { background: var(--m-green); color: var(--m-card); }
+.mchk-flow__body { margin-top: 12px; }
+.mchk-flow__t { font-family: var(--font-round); font-weight: 700; font-size: 15px; line-height: 1.5; color: var(--m-ink); }
+.mchk-flow__p { margin-top: 2px; color: var(--m-mute); font-size: 12.5px; line-height: 1.6; }
+.mchk-flow__free { display: inline-block; margin-top: 8px; padding: 1px 10px; border-radius: 999px; background: var(--m-green-soft); color: var(--m-green); font-family: var(--font-round); font-weight: 700; font-size: 12px; }
+.mchk-flow__decide { grid-row: 2; grid-column: 1 / span var(--span, 3); margin: 20px 16px 0 0; padding: 12px 18px; border-top: 2px solid var(--m-green); border-radius: 0 0 var(--m-r-s) var(--m-r-s); background: var(--m-sand); color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.7; }
 
 /* ③ くわしい数字（タブ） */
 .mchk-more { margin-top: calc(var(--m-head) * 1.5); }
@@ -231,7 +260,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk__nav { margin-top: 24px; }
   .mchk__next { width: 100%; }
   /* 結果：1画面目に、結論・いちばん大事な不確かさ・相談のボタンを収める。わかったことなどは、その下に */
-  .mchk-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "verdict" "unc" "cta" "note" "know" "foot" "msg"; margin-top: 4px; padding: 20px 18px 8px; }
+  .mchk-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "verdict" "range" "unc" "cta" "note" "know" "foot" "msg"; margin-top: 4px; padding: 20px 18px 8px; }
   .mchk-top__verdict { margin-top: 4px; }
   .mchk-top__pre, .mchk-top__post { font-size: 18px; }
   .mchk-top__pre.is-only { font-size: 22px; }
@@ -241,6 +270,10 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk-unc__t { font-size: 15px; }
   .mchk-top__cta { justify-self: stretch; min-width: 0; margin-top: 14px; }
   .mchk-top__note { margin-top: 10px; }
+  .mchk-range { max-width: none; gap: 8px; margin-top: 10px; }
+  .mchk-range__label { font-size: 11.5px; }
+  .mchk-range__label b { font-size: 17px; }
+  .mchk-range__bar { height: 6px; margin-top: 2px; }
   .mchk-know { grid-template-columns: minmax(0, 1fr); margin-top: 14px; gap: 10px; }
   .mchk-know__list li { font-size: 12.5px; }
   .mchk-top__foot { margin-top: 14px; padding-top: 4px; }
@@ -249,6 +282,8 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk-ways__legend { gap: 4px 14px; font-size: 11.5px; }
   .mchk-ways__corner { width: 54px; }
   .mchk-ways__table th[scope="col"] { padding: 12px 3px 10px; }
+  .mchk-ways__ico { width: 40px; height: 40px; margin-bottom: 6px; }
+  .mchk-ways__ico svg { width: 22px; height: 22px; }
   .mchk-ways__name { font-size: 15px; }
   .mchk-ways__plan { font-size: 10.5px; }
   .mchk-ways__tag { margin-bottom: 6px; padding: 1px 8px; font-size: 11px; }
@@ -260,6 +295,18 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk-ways__table tfoot td { padding: 10px 4px 12px; }
   .mchk-ways__table .mbtn { padding: 8px 4px; font-size: 12.5px; letter-spacing: 0.02em; }
   .mchk-ways__more { font-size: 11.5px; }
+  /* ご相談からの流れ：縦の段。番号の丸を縦の線でつなぎ、「決める」の括りは無料の手順のすぐ後ろに */
+  .mchk-flow__title { font-size: 18px; }
+  .mchk-flow__steps { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+  .mchk-flow__step { grid-row: auto; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; padding: 0 0 16px; }
+  .mchk-flow__step:not(:last-of-type)::after { top: 34px; bottom: 2px; left: 15px; right: auto; width: 2px; height: auto; }
+  .mchk-flow__no { width: 32px; height: 32px; font-size: 17px; }
+  .mchk-flow__body { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-top: 4px; }
+  .mchk-flow__t { flex: 1 1 100%; font-size: 14px; }
+  .mchk-flow__p { font-size: 12px; }
+  .mchk-flow__free { margin-top: 0; padding: 0 8px; font-size: 11px; }
+  .mchk-flow__decide { grid-row: auto; grid-column: auto; margin: 0 0 16px 15px; padding: 10px 14px 10px 29px; border-top: 0; border-left: 2px solid var(--m-green); border-radius: 0 var(--m-r-s) var(--m-r-s) 0; font-size: 12.5px; }
+
   /* くわしい数字：タブは1行に3つ並べる */
   .mchk-more__title { font-size: 18px; }
   .mchk-tabs { display: flex; }

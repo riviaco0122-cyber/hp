@@ -68,6 +68,7 @@ CHECK_OPEX = [("rent", "家賃", 5), ("system", "予約サイトの手数料な�
 # MEDIA_SERVICE_MORE の比較表・MEDIA_FLOWS）にあることだけを使う。金額は JS が添える（自分で宿にする＝売上の試算、
 # 任せる＝県の同じ広さの家賃の平均、売る＝県の土地の値段の目安。どちらも公的な統計の平均で、借り上げの家賃・買取の価格そのものではない）。
 # 記号：best とてもよい／good よい／warn 負担・注意／none 比べない。「|」は改行してよい位置（スマホの狭い列で語の途中で折らない）
+CHECK_WAY_ICONS = dict(side="bed", use="key", sell="yen")
 CHECK_WAY_ROWS = [("effort", "手間"), ("cost", "はじめの|費用"), ("income", "収入"), ("house", "家"), ("who", "向いて|いる人"), ("money", "お金の|目安")]
 CHECK_WAYS = {
     "side": dict(name="自分で|宿にする", effort=("warn", "清掃・|ゲスト対応など"), cost=("warn", "自分で|用意"),
@@ -133,8 +134,12 @@ def media_check_page():
     short = dict(place="場所", type="建物", zone="用途地域", hazard="災害の心配", area="間取り", state="建物の状態", goal="ご希望")  # 相談のメッセージ欄に入れる見出し
     plans = {sv["key"]: dict(name=sv["name"], who=sv["eyebrow"], title=sv["title"].replace("\n", ""), href=f"{sv['slug']}.html")
              for sv in MEDIA_SERVICES}
-    ways = {k: dict(v, plan=plans[k]["name"].replace("アキヤド", "")) for k, v in CHECK_WAYS.items()}
-    data = dict(n=n, labels=labels, order=order, short=short, plans=plans, ways=ways, wayRows=CHECK_WAY_ROWS, occAvg=CHECK_OCC_AVG,
+    # 道の列の頭の絵は、サイト共通の線のアイコン（自分で宿にする＝ベッド、任せる＝鍵、売る＝代金）
+    ways = {k: dict(v, plan=plans[k]["name"].replace("アキヤド", ""), icon=icon(CHECK_WAY_ICONS[k])) for k, v in CHECK_WAYS.items()}
+    # おすすめの道の「ご相談からの流れ」の図。手順の見出し・期間・無料かどうかは、サービスページの MEDIA_FLOWS だけから取る
+    flows = {k: [dict(t=st[0], p=st[1], free=st[5].startswith("無料")) for st in steps] for k, steps in MEDIA_FLOWS.items()}
+    decide = next(st[5] for st in MEDIA_FLOWS["sell"] if st[5].startswith("無料（")).removeprefix("無料（").removesuffix("）")
+    data = dict(n=n, labels=labels, order=order, short=short, plans=plans, ways=ways, wayRows=CHECK_WAY_ROWS, flows=flows, decide=decide, occAvg=CHECK_OCC_AVG,
                 base=CHECK_BASE_PREF, adr=CHECK_ADR, margin=CHECK_MARGIN, cost=CHECK_START_COST, year=CHECK_LODGING["year"],
                 opex=[dict(k=k, name=nm, v=v) for k, nm, v in CHECK_OPEX],
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]},
@@ -175,6 +180,7 @@ def media_check_page():
             <section class="mchk-card mchk-top" aria-label="結果のまとめ">
               <p class="mchk-top__meta" data-out="meta"></p>
               <p class="mchk-top__verdict" data-out="verdict"></p>
+              <div class="mchk-range" data-out="range" hidden></div>
               <p class="mchk-top__note" data-out="verdictNote"></p>
               <div class="mchk-unc" data-out="unc"></div>
               <a class="mbtn mchk-top__cta" data-out="topCta" href="contact.html">この結果で無料相談する</a>
@@ -195,6 +201,13 @@ def media_check_page():
               <ul class="mchk-ways__legend" aria-label="記号の意味"><li><i class="mchk-mk is-best" aria-hidden="true"></i>とてもよい</li><li><i class="mchk-mk is-good" aria-hidden="true"></i>よい</li><li><i class="mchk-mk is-warn" aria-hidden="true"></i>負担・注意</li><li><i class="mchk-mk is-none" aria-hidden="true"></i>比べない</li></ul>
               <table class="mchk-ways__table" data-out="ways"></table>
               <p class="mchk-ways__note">記号は、持ち主から見た目安です。借り上げは、おまかせプランの場合です。<span data-out="valNote"></span><span data-out="waysNote"></span></p>
+            </section>
+
+            <section class="mchk-card mchk-flow" aria-labelledby="mchk-flow-title">
+              <p class="mchk-ways__en">How it works</p>
+              <h3 class="mchk-flow__title" id="mchk-flow-title"><span class="mchk-nw">ご相談からの流れ。</span><span class="mchk-nw">ご提案までは無料です</span></h3>
+              <p class="mchk-flow__sub" data-out="flowSub"></p>
+              <ol class="mchk-flow__steps" data-out="flow"></ol>
             </section>
 
             <section class="mchk-card mchk-more" data-out="more" aria-labelledby="mchk-more-title">
