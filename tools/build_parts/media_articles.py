@@ -186,6 +186,37 @@ def webp_full(name):
     return rel
 
 
+def webp_cover(name, width, box=None, tag=""):
+    """表紙（画面いっぱいの写真）用の WebP を images/photos/w/ に作り、(URL, 幅, 高さ) を返す。
+    box=(左, 上, 右, 下) は元の写真に対する割合での切り取り（縦長のスマホ画面に、横長の写真の一部を原寸のまま出すとき。
+    文字の読める札・ラベルを外すときにも使う）。width より小さい写真は拡大しない（スマホで粗くしない。人の指摘 2026-12-04）。
+    元の写真はそのまま残す（再圧縮しない）"""
+    from PIL import Image
+    src = os.path.join(OUT, "images", "photos", f"{name}.jpg")
+    rel = f"images/photos/w/{name}-{tag or width}.webp"
+    dst = os.path.join(OUT, rel)
+    im = Image.open(src)
+    if box:
+        W, H = im.size
+        im = im.crop((round(box[0] * W), round(box[1] * H), round(box[2] * W), round(box[3] * H)))
+    tw = min(width, im.size[0])
+    th = round(im.size[1] * tw / im.size[0])
+    if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        # 粒子（ノイズ）をごく弱くならしてから書き出す（画面での見た目はほぼ同じで、2〜3割軽くなる。最初の画面の表示を遅くしない）
+        from PIL import ImageFilter
+        im.convert("RGB").resize((tw, th), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.4)).save(dst, "WEBP", quality=66, method=6)
+    return rel, tw, th
+
+
+def cover_picture(pc, sp, alt="", pos="50% 50%", sp_box=None, cls="hero__bg"):
+    """表紙の写真1枚（PC は横長、スマホは縦長の写真を出し分ける。どちらも原寸以下で、拡大しない）。最初の画面なので遅延読み込みにしない"""
+    pc_url, pw, ph = webp_cover(pc, 1920)
+    sp_url = webp_cover(sp, 1080, box=sp_box, tag="sp" if sp_box else "")[0]
+    return (f'<picture><source media="(max-width: 899px)" srcset="{sp_url}">'
+            f'<img class="{cls}" src="{pc_url}" alt="{e(alt)}" width="{pw}" height="{ph}" style="--pos:{pos}" fetchpriority="high" decoding="async"></picture>')
+
+
 def photo(name, cls="", alt="", width=1600, height=1000, sizes="100vw", lazy=True, priority=False):
     """写真を表示する。スマホなど小さい表示では軽量版（WebP・幅800）、大きい表示では元の写真を、ブラウザが自動で選ぶ"""
     ow = webp_variants(name)
@@ -281,21 +312,17 @@ def article_card(a, extra_class=""):
           </a>"""
 
 
-def media_section(articles, eyebrow="Media", title="アキヤド", lead="", more=True, limit=3, keep_order=False):
+def media_section(articles, eyebrow="Media", title="関連する記事", lead="", more=True, limit=3, keep_order=False):
     if keep_order is False:
         articles = sorted(articles, key=lambda a: a["date"], reverse=True)
     cards = "\n".join(article_card(a) for a in articles)
     more_html = f'\n        <div class="media-more reveal"><a href="media.html" class="btn btn--ghost">記事一覧を見る {ARROW}</a></div>' if more else ""
     lead_html = f'\n          <p class="section-lead">{e(lead)}</p>' if lead else ""
-    # 見出しが「アキヤド」のとき（コーポレートTOP）は、メディアのロゴを見せる
-    title_html = (f'<a href="media.html" class="tlogo" aria-label="アキヤド（空き家と民泊のメディア）">{AKIYADO_MARK}'
-                  f'<span class="tlogo__ja" translate="no">アキヤド</span></a><span class="tlogo__sub">空き家と民泊のメディア</span>'
-                  if title == "アキヤド" else e(title))
     return f"""    <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">{e(eyebrow)}</span>
-          <h2 class="section-title{" section-title--logo" if title == "アキヤド" else ""}">{title_html}</h2>{lead_html}
+          <h2 class="section-title">{e(title)}</h2>{lead_html}
         </div>
         <div class="media-grid media-grid--scroll" data-limit="{limit}">
 {cards}
@@ -431,21 +458,21 @@ def guides_of(slug):
     return [g for g in MEDIA_GUIDES if slug in g["slugs"]]
 
 
-# アキヤドのマーク（空き家を宿にして住みつくヤドカリ。2026-10-22 人が選んだ案）
-AKIYADO_MARK = ('<svg class="amark" viewBox="0 0 67 64" aria-hidden="true">'
-                '<g stroke="#CF5F37" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M14 52l-4 7M21 54l-1 7M28 53l2 6M14 40l-2-9M22 40v-9"/></g>'
-                '<ellipse cx="22" cy="46" rx="13" ry="9" fill="#CF5F37"/>'
-                '<path d="M3 46a8 8 0 1 1 13-6.5l-6.5 1.5 4 5.5A8 8 0 0 1 3 46z" fill="#CF5F37"/>'
-                '<circle cx="12" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/><circle cx="22" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/>'
-                '<circle cx="13.2" cy="27.4" r="2.1" fill="#262a27"/><circle cx="23.2" cy="27.4" r="2.1" fill="#262a27"/>'
-                '<path class="amark__gap amark__house" d="M30 28 45 14l15 14v18a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" stroke-width="2.6" stroke-linejoin="round"/>'
-                '<path class="amark__roof" d="M26.5 30.5 45 12.5l18.5 18" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-                '<rect x="40" y="30" width="10" height="10" rx="2" fill="#F4C65A"/></svg>')
+# アキヤドのマーク（2026-12-05 第3段：RIVIA&CO. のマークと同じ形。森の緑の角丸の四角・白い円・屋根に、明朝の「ア」）。
+# アキヤドは RIVIA&CO. のメディア（endorsed brand）なので、会社のマークの「R」を「ア」に替えた兄弟の形にする（docs/brand/design-system.md 1章）。
+# それまでのヤドカリと家の絵（2026-10-22）はやめた（社長の指摘 2026-12-05：会社とメディアが別のブランドに見える）
+AKIYADO_MARK = ('<svg class="amark" viewBox="0 0 64 64" aria-hidden="true">'
+                '<rect width="64" height="64" rx="12" fill="#1a472a"/>'
+                '<circle cx="32" cy="32" r="24.9" fill="none" stroke="#fff" stroke-width="2.2"/>'
+                '<path d="M21.6 21.6 32 14.84l10.4 6.76" fill="none" stroke="#fff" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round"/>'
+                '<text x="32" y="43.6" text-anchor="middle" font-family="\'Noto Serif JP\',\'Yu Mincho\',\'Hiragino Mincho ProN\',serif" font-size="21" fill="#fff">ア</text></svg>')
 
 
 def media_logo(cls="mlogo"):
-    """メディアのロゴ（文字組み）。名前「アキヤド」（空き家＋宿）と、何のメディアかを示す添え書き"""
-    return f"""<span class="{cls}">{AKIYADO_MARK}<span class="{cls}__ja">アキヤド</span><span class="{cls}__sub">空き家と民泊のメディア</span></span>"""
+    """アキヤドの名札（lockup）。会社と同じ「マーク＋明朝の字間の名前」に、運営する会社の名前（by RIVIA&CO.）を添える。
+    何のメディアか（空き家と民泊のメディア）は、PC のフッター・表紙で添える"""
+    return (f'<span class="{cls}">{AKIYADO_MARK}<span class="{cls}__name"><span class="{cls}__ja" translate="no">アキヤド</span>'
+            f'<span class="{cls}__by" lang="en">by RIVIA&amp;CO.</span></span><span class="{cls}__sub">空き家と民泊のメディア</span></span>')
 
 
 def media_header(current=""):
@@ -465,36 +492,23 @@ def media_header(current=""):
 
 
 def media_footer():
-    guides = "".join(f'<li><a href="media/guide-{g["key"]}.html">{e(g["title"])}</a></li>' for g in MEDIA_GUIDES)
-    themes = "".join(f'<li><a href="media/category-{k}.html">{e(n)}</a></li>' for k, n in MEDIA_CATEGORIES)
-    return f"""  <footer class="mfooter">
-    <div class="container">
-      <div class="mfooter__top">
-        <div>
-          <a href="media.html" class="mfooter__logo">{media_logo()}</a>
-          <p class="mfooter__lead">空き家を売る。活かす。民泊をはじめる。<br>宿を運営する私たちが、悩みに沿ってお届けします。</p>
-        </div>
-        <div class="mfooter__cols">
-          <div><p class="mfooter__label">状況から読む</p><ul>{guides}</ul></div>
-          <div><p class="mfooter__label">テーマから探す</p><ul>{themes}</ul></div>
-          <div><p class="mfooter__label">アキヤドについて</p><ul>
-            <li><a href="media/learn.html">基礎から学ぶ</a></li>
-            <li><a href="media/search.html">記事をさがす</a></li>
-            <li><a href="media/plans.html">アキヤドのプラン</a></li>
-            <li><a href="media/company.html">運営者情報</a></li>
-            <li><a href="{NOTE_STORY_URL}" target="_blank" rel="noopener" data-cta="note-story-footer">代表・片井の体験記（note）</a></li>
-            <li><a href="contact.html">ご相談・お問い合わせ</a></li>
-            <li><a href="/noki" hreflang="en">海外向けの英語メディア <span lang="en">Noki</span></a></li>
-            <li><a href="privacy.html">プライバシーポリシー</a></li>
-          </ul></div>
-        </div>
-      </div>
-      <div class="mfooter__bottom">
-        <a href="index.html" class="mfooter__corp"><img src="images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy"><span>このメディアは合同会社RIVIA&amp;CO.が運営しています</span></a>
-        <p>&copy; 2026 合同会社RIVIA&amp;CO.</p>
-      </div>
-    </div>
-  </footer>"""
+    # 会社のフッターと同じ形（brand_footer）。下の段で「RIVIA&CO. のメディア」であることを、会社のロゴとともに示す
+    cols = [("状況から読む", [(f'media/guide-{g["key"]}.html', e(g["title"]), "") for g in MEDIA_GUIDES]),
+            ("テーマから探す", [(f"media/category-{k}.html", e(n), "") for k, n in MEDIA_CATEGORIES]),
+            ("アキヤドについて", [
+                ("media/learn.html", "基礎から学ぶ", ""), ("media/search.html", "記事をさがす", ""), ("media/plans.html", "アキヤドのプラン", ""),
+                ("media/company.html", "運営者情報", ""),
+                (NOTE_STORY_URL, "代表・片井の体験記（note）", ' target="_blank" rel="noopener" data-cta="note-story-footer"'),
+                ("contact.html", "ご相談・お問い合わせ", ""),
+                ("/noki", '海外向けの英語メディア <span lang="en">Noki</span>', ' hreflang="en"')])]
+    return brand_footer(
+        brand=f'<a href="media.html" class="footer__mlogo">{media_logo()}</a>',
+        copy="空き家を売る。活かす。民泊をはじめる。",
+        cta=f'<a href="contact.html?from=akiyado-footer" class="footer__cta" data-cta="media-footer">無料で相談する {ARROW}</a>',
+        cols=cols,
+        bottom=('<a href="index.html" class="footer__corp"><img src="images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy">'
+                '<span>アキヤドは、合同会社RIVIA&amp;CO.が運営するメディアです</span></a>'),
+        mark="Akiyado")
 
 
 MEDIA_CTA_TEXT = {
@@ -514,9 +528,11 @@ def media_cta_title(category=""):
 
 
 def media_cta(category="operation"):
-    """アキヤドの相談ブロック。気軽さ（無料・全国・営業なし）を先に伝える"""
+    """アキヤドの相談ブロック。気軽さ（無料・全国・営業なし）を先に伝える。
+    2026-12-05 第3段：会社のホームページの「写真の1枚」と同じ文法で、宿の夜の焚き火の写真に白い明朝の言葉を重ねる（社長提供の写真・第3弾。人は写らない）"""
     title, lead = media_cta_title(category), MEDIA_CTA_TEXT.get(category, MEDIA_CTA_TEXT[""])[1]
     return f"""    <section class="section mcta">
+      {photo("b-ember-night", cls="mcta__bg", alt="", width=1667, height=2500, sizes="100vw")}
       <div class="container">
         <div class="mcta__box reveal">
           <p class="mcta__en">Consultation</p>
