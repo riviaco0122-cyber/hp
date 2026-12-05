@@ -226,6 +226,25 @@ def careers_entry():
         </a>"""
 
 
+def cycle_html(indent="          "):
+    """地域の経済循環の図（空き家を宿に → 旅行者が訪れる → まちで食べて買う → また訪れる）。ホームページと私たちについてで共通"""
+    arrows = "".join(
+        f'<path d="M1.5 0-1.2-1.3v2.6z" transform="translate({50 + 36 * math.cos(math.radians(d)):.2f} {50 + 36 * math.sin(math.radians(d)):.2f}) rotate({d + 90})"/>'
+        for d in (-45, 45, 135, 225))
+    nodes = "\n".join(
+        f"""{indent}    <li class="cycle__node cycle__node--{i}"><span class="cycle__en">{i:02d} {e(en)}</span><span class="cycle__t"><span>{e(a)}</span><span>{e(b)}</span></span></li>"""
+        for i, (en, a, b) in enumerate(TOP_CYCLE, 1))
+    return f"""{indent}<div class="cycle reveal" data-delay="1" role="img" aria-label="空き家を宿に再生し、旅行者がまちを訪れ、まちで食べて買い、ファンになって再び訪れる。その収益で次の空き家を再生する、地域の経済循環">
+{indent}  <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/>{arrows}</svg>
+{indent}  <span class="cycle__orbit" aria-hidden="true"><i></i></span>
+{indent}  <p class="cycle__center" aria-hidden="true"><span class="cycle__center-en">Local cycle</span><span>地域に、</span><span>循環をつくる</span></p>
+{indent}  <ol class="cycle__nodes" aria-hidden="true">
+{nodes}
+{indent}  </ol>
+{indent}  <p class="cycle__loop" aria-hidden="true">次の空き家へ</p>
+{indent}</div>"""
+
+
 def index_page():
     vsteps = "\n".join(
         f"""          <li class="vision__step reveal" data-delay="{i - 1}">
@@ -238,12 +257,6 @@ def index_page():
     )
     vout = "".join(f'<li><span>{e(a)}</span>{e(b)}</li>' for a, b in VISION["outcomes"])
     # TOPはAboutと内容を重ねず、コンセプトと「地域の経済循環」の図だけを見せる
-    arrows = "".join(
-        f'<path d="M1.5 0-1.2-1.3v2.6z" transform="translate({50 + 36 * math.cos(math.radians(d)):.2f} {50 + 36 * math.sin(math.radians(d)):.2f}) rotate({d + 90})"/>'
-        for d in (-45, 45, 135, 225))
-    nodes = "\n".join(
-        f"""            <li class="cycle__node cycle__node--{i}"><span class="cycle__en">{i:02d} {e(en)}</span><span class="cycle__t"><span>{e(a)}</span><span>{e(b)}</span></span></li>"""
-        for i, (en, a, b) in enumerate(TOP_CYCLE, 1))
     vision = f"""    <section class="section vision" id="vision">
       <div class="container">
         <div class="vision__grid">
@@ -254,15 +267,7 @@ def index_page():
             </div>
             <p class="vision__lead reveal" data-delay="1">{lines_html(TOP_CONCEPT["lead"])}</p>
           </div>
-          <div class="cycle reveal" data-delay="1" role="img" aria-label="空き家を宿に再生し、旅行者がまちを訪れ、まちで食べて買い、ファンになって再び訪れる。その収益で次の空き家を再生する、地域の経済循環">
-            <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/>{arrows}</svg>
-            <span class="cycle__orbit" aria-hidden="true"><i></i></span>
-            <p class="cycle__center" aria-hidden="true"><span class="cycle__center-en">Local cycle</span><span>地域に、</span><span>循環をつくる</span></p>
-            <ol class="cycle__nodes" aria-hidden="true">
-{nodes}
-            </ol>
-            <p class="cycle__loop" aria-hidden="true">次の空き家へ</p>
-          </div>
+{cycle_html()}
           <p class="vision__more reveal" data-delay="2"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
         </div>
       </div>
@@ -506,7 +511,7 @@ def about_page():
         f"""          <li class="reveal" data-delay="{(i - 1) % 2}"><span class="about-value__num">{i:02d}</span><div><h3>{e(t)}</h3><p class="about-value__text">{e(d)}</p></div></li>"""
         for i, (t, d) in enumerate(VALUES, 1))
     import japan_map
-    # 地は 濃い緑（地図）→ 白（ミッション）→ 生成り（ビジョン）→ 白（バリュー）→ 生成り（創業者）→ 白（会社概要）。design-guide 10章
+    # ミッション・ビジョン・バリューは中央揃えの大きな英字＋見出しの形（人の指摘 2026-12-05：作り直す前の方が見やすかった）。ビジョンは濃い緑の地
     body = f"""    <section class="page-hero page-hero--map">
       <div class="container about-hero">
         <div class="about-hero__text">
@@ -522,37 +527,34 @@ def about_page():
     </section>
 
     <section class="section about-sec">
-      <div class="container about-sec__grid">
-        <div class="about-sec__head reveal">
-          <span class="eyebrow">Mission</span>
-          <h2 class="about-copy">{e(MISSION["copy"]).replace("、", "、<br>", 1).replace("日本の活力", "日本の<em>活力</em>", 1)}</h2>
-        </div>
+      <div class="container container--narrow">
+        <p class="about-big reveal" aria-hidden="true">Mission</p>
+        <h2 class="about-copy reveal">{e(MISSION["copy"]).replace("、", "、<br>", 1).replace("日本の活力", "日本の<em>活力</em>", 1)}</h2>
         <div class="about-prose">
 {prose}
+        </div>
+        <div class="about-cycle">
+{cycle_html("          ")}
         </div>
       </div>
     </section>
 
-    <section class="section section--soft about-sec">
+    <section class="section about-sec about-sec--dark">
       <div class="container">
-        <div class="about-sec__head reveal">
-          <span class="eyebrow">Vision</span>
-          <h2 class="about-copy">{e(VISION["copy"]).replace("滞在を、", "滞在を、<br>", 1).replace("全国のまち", "<em>全国のまち</em>", 1)}</h2>
-          <p class="about-note">{e(VISION["lead"])}</p>
-        </div>
+        <p class="about-big reveal" aria-hidden="true">Vision</p>
+        <h2 class="about-copy reveal">{e(VISION["copy"]).replace("滞在を、", "滞在を、<br>", 1).replace("全国のまち", "<em>全国のまち</em>", 1)}</h2>
+        <p class="about-note reveal">{e(VISION["lead"])}</p>
         <ol class="about-pillars reveal">
 {pillars}
         </ol>
-        <ul class="about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
+        <ul class="vision__outcomes about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
       </div>
     </section>
 
     <section class="section about-sec">
       <div class="container">
-        <div class="about-sec__head reveal">
-          <span class="eyebrow">Values</span>
-          <h2 class="about-copy">私たちが大切にすること</h2>
-        </div>
+        <p class="about-big reveal" aria-hidden="true">Values</p>
+        <h2 class="about-copy reveal">私たちが大切にすること</h2>
         <ul class="about-values">
 {values}
         </ul>
