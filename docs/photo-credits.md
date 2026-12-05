@@ -96,3 +96,25 @@
 | `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙 |
 | `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙 |
 | `b-night-talk-table.jpg` | 夜の食卓で話す二人 | 未使用（予備） |
+
+## ブランドの写真・第3弾（社長の提供 2026-12-05）
+四季の風景と焚き火の写真16枚。上と同じ決まりで使う（RIVIA の宿・物件の写真と誤解される置き方をしない）。`b-ginkgo-shrine` は神社の名札、`b-firepit-marshmallow-night` は瓶のラベルが写るので、使うときは読めないように切り取る。
+
+| ファイル | 内容 | 使う場所 |
+|---|---|---|
+| `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 未使用（2026-12-05 追加） |
+| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 未使用（2026-12-05 追加） |
+| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 未使用（2026-12-05 追加） |
+| `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 未使用（2026-12-05 追加） |
+| `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | 未使用（2026-12-05 追加） |
+| `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 未使用（2026-12-05 追加） |
+| `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 未使用（2026-12-05 追加） |
+| `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 未使用（2026-12-05 追加） |
+| `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 未使用（2026-12-05 追加） |
+| `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 未使用（2026-12-05 追加） |
+| `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 未使用（2026-12-05 追加） |
+| `b-campfire-sparks.jpg` | 夜の焚き火と火の粉 | 未使用（2026-12-05 追加） |
+| `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 未使用（2026-12-05 追加） |
+| `b-firepit-marshmallow-night.jpg` | 夜のファイアピットとマシュマロ | 未使用（2026-12-05 追加） |
+| `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 未使用（2026-12-05 追加） |
+| `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | 未使用（2026-12-05 追加） |
