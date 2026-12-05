@@ -436,11 +436,20 @@
       return '<th scope="col" class="mchk-ways__col' + cls(k) + '"><span class="mchk-ways__tag' + (rec.indexOf(k) >= 0 ? '' : ' is-empty') + '"' + (rec.indexOf(k) >= 0 ? '' : ' aria-hidden="true"') + '>おすすめ</span>' +
         '<span class="mchk-ways__name">' + segs(w.name) + '</span><span class="mchk-ways__plan">' + (off ? segs('この場所では|難しい') : esc(w.plan)) + '</span></th>';
     }).join('') + '</tr></thead>';
+    // 任せる＝この県で同じくらいの広さの家を貸したときの家賃の平均、売る＝この県の一戸建ての土地の値段の目安（マンションは出さない）
+    var val = D.val[a.place], rent = val.rent[a.type][a.area].slice().sort(function (x, y) { return x - y; });
+    var land = a.type === 'house' ? val.land : 0;
+    var numCell = function (label, lo, hi, dp) {
+      var f = function (v) { return v.toLocaleString('ja-JP', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); };
+      return '<span class="mchk-nw">' + label + '</span><b class="mchk-ways__num">' + (lo === hi ? '' : '<span class="mchk-nw">約' + f(lo) + '〜</span>') +
+        '<span class="mchk-nw">' + (lo === hi ? '約' : '') + f(hi) + '<small>万円</small></span></b>';
+    };
     var cell = function (k, row) {
       var w = D.ways[k], v = w[row];
       if (row === 'money') {
-        if (k !== 'side') return segs(v);
-        return hasMoney ? '<span class="mchk-nw">年の売上</span><b class="mchk-ways__num">' + (rg[0] === rg[1] ? '' : '<span class="mchk-nw">約' + rg[0] + '〜</span>') + '<span class="mchk-nw">' + (rg[0] === rg[1] ? '約' : '') + rg[1] + '<small>万円</small></span></b>' : '—';
+        if (k === 'side') return hasMoney ? numCell('年の売上', rg[0], rg[1]) : '—';
+        if (k === 'use') return numCell('家賃の相場（月）', rent[0], rent[rent.length - 1], 1);
+        return land ? numCell('土地の相場', land, land) : segs(v);
       }
       if (row === 'who') return segs(v);
       return '<i class="mchk-mk is-' + v[0] + '" role="img" aria-label="' + MK[v[0]] + '"></i><span class="mchk-ways__val">' + segs(v[1]) + '</span>';
@@ -454,6 +463,9 @@
         '<a href="' + esc(D.plans[k].href) + '" class="mchk-ways__more">プランを見る</a></td>';
     }).join('') + '</tr></tfoot>';
     out('ways').innerHTML = head + body + foot;
+    out('valNote').textContent = (land ? '任せる・売るの金額は、' + a.place + 'の平均です（総務省 住宅・土地統計調査、国土交通省 地価公示 ' + D.landYear + '年）。'
+      : '任せるの金額は、' + a.place + 'の平均です（総務省 住宅・土地統計調査）。') +
+      '借り上げの家賃と買取の価格は、場所と建物の状態で大きく変わるため、現地を見て試算・査定します。';
     out('waysNote').textContent = hasMoney ? '' : '借り上げも、宿として営業できることが前提です。できる道があるかを、現地を見て確かめます。';
     out('ways').setAttribute('aria-label', '3つの道の比べ（' + rec.map(function (k) { return NAME[k]; }).join('・') + 'がおすすめ）');
 

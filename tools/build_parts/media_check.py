@@ -41,6 +41,10 @@ CHECK_PREFS = [p for _, ps in CHECK_REGIONS for p in ps.split()]
 with open(os.path.join(OUT, "tools", "data", "lodging-occupancy.json"), encoding="utf-8") as _f:
     CHECK_LODGING = json.load(_f)
 assert all(p in CHECK_LODGING["prefs"] for p in CHECK_PREFS), "lodging-occupancy.json に都道府県が足りない"
+# 任せる・売るの金額の目安（都道府県の平均。総務省 住宅・土地統計調査と国土交通省 地価公示。tools/property_value.py が作る。仕様 3-4c）
+with open(os.path.join(OUT, "tools", "data", "property-value.json"), encoding="utf-8") as _f:
+    CHECK_VALUE = json.load(_f)
+assert all(p in CHECK_VALUE["prefs"] for p in CHECK_PREFS), "property-value.json に都道府県が足りない"
 
 CHECK_HELP = {
     "place": '都道府県ごとの宿の埋まり方（観光庁の統計）で、売上の目安を計算します。',
@@ -61,14 +65,15 @@ CHECK_START_COST = [350, 450]  # はじめにかかる費用（万円。オー�
 CHECK_OPEX = [("rent", "家賃", 5), ("system", "予約サイトの手数料などのシステム利用料", 8), ("util", "光熱水費・Wi-Fi・消耗品", 3), ("clean", "清掃の委託", 2)]
 
 # 3つの道の比べる表（仕様 3-4b）。文言は、サービスページのデータ（media_services.py の MEDIA_SERVICES・MEDIA_SERVICE_CARDS・
-# MEDIA_SERVICE_MORE の比較表・MEDIA_FLOWS）にあることだけを使う。金額は出さない（自分で宿にする道の売上だけ、JS が計算して添える）。
+# MEDIA_SERVICE_MORE の比較表・MEDIA_FLOWS）にあることだけを使う。金額は JS が添える（自分で宿にする＝売上の試算、
+# 任せる＝県の同じ広さの家賃の平均、売る＝県の土地の値段の目安。どちらも公的な統計の平均で、借り上げの家賃・買取の価格そのものではない）。
 # 記号：best とてもよい／good よい／warn 負担・注意／none 比べない。「|」は改行してよい位置（スマホの狭い列で語の途中で折らない）
 CHECK_WAY_ROWS = [("effort", "手間"), ("cost", "はじめの|費用"), ("income", "収入"), ("house", "家"), ("who", "向いて|いる人"), ("money", "お金の|目安")]
 CHECK_WAYS = {
     "side": dict(name="自分で|宿にする", effort=("warn", "清掃・|ゲスト対応など"), cost=("warn", "自分で|用意"),
                  income=("warn", "季節で|変わる"), house=("best", "持ったまま"), who="自分の宿を|持ちたい方"),
     "use": dict(name="任せる", effort=("best", "ほぼなし"), cost=("best", "ほぼなし"),
-                income=("best", "毎月の|家賃"), house=("best", "持ったまま"), who="家を残し、|手間は|かけたくない方", money="家賃を|試算して|お出しします"),
+                income=("best", "毎月の|家賃"), house=("best", "持ったまま"), who="家を残し、|手間は|かけたくない方"),
     "sell": dict(name="売る", effort=("good", "書類の|用意など"), cost=("best", "相談・|査定は無料"),
                  income=("none", "代金を|一括で"), house=("none", "手放す"), who="管理の負担を|なくしたい方", money="査定額を|根拠つきで|お出しします"),
 }
@@ -132,7 +137,9 @@ def media_check_page():
     data = dict(n=n, labels=labels, order=order, short=short, plans=plans, ways=ways, wayRows=CHECK_WAY_ROWS, occAvg=CHECK_OCC_AVG,
                 base=CHECK_BASE_PREF, adr=CHECK_ADR, margin=CHECK_MARGIN, cost=CHECK_START_COST, year=CHECK_LODGING["year"],
                 opex=[dict(k=k, name=nm, v=v) for k, nm, v in CHECK_OPEX],
-                occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
+                occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]},
+                val={p: dict(rent=CHECK_VALUE["prefs"][p]["rent"], land=CHECK_VALUE["prefs"][p]["land"]) for p in CHECK_PREFS},
+                landYear=CHECK_VALUE["landYear"])
     crumbs = media_crumbs([("アキヤド", "media.html"), ("民泊できる？1分診断", "")])
     body = f"""    <section class="mhero mchk-hero">
       <div class="container">{crumbs}
@@ -187,7 +194,7 @@ def media_check_page():
               <h3 class="mchk-ways__title" id="mchk-ways-title" data-out="waysTitle"></h3>
               <ul class="mchk-ways__legend" aria-label="記号の意味"><li><i class="mchk-mk is-best" aria-hidden="true"></i>とてもよい</li><li><i class="mchk-mk is-good" aria-hidden="true"></i>よい</li><li><i class="mchk-mk is-warn" aria-hidden="true"></i>負担・注意</li><li><i class="mchk-mk is-none" aria-hidden="true"></i>比べない</li></ul>
               <table class="mchk-ways__table" data-out="ways"></table>
-              <p class="mchk-ways__note">記号は、持ち主から見た目安です。借り上げは、おまかせプランの場合です。家賃と買取の価格は、現地を見てからお出しします。<span data-out="waysNote"></span></p>
+              <p class="mchk-ways__note">記号は、持ち主から見た目安です。借り上げは、おまかせプランの場合です。<span data-out="valNote"></span><span data-out="waysNote"></span></p>
             </section>
 
             <section class="mchk-card mchk-more" data-out="more" aria-labelledby="mchk-more-title">
