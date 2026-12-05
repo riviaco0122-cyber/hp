@@ -80,13 +80,13 @@
   </header>
 
   <main>
-    <link rel="stylesheet" href="../../css/check.css?v=cc19d915">
+    <link rel="stylesheet" href="../../css/check.css?v=ae3e54c8">
     <section class="mhero mchk-hero">
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="../media.html"><n-w class="h">アキヤド</n-w></a><span class="crumbs__sep">/</span><span aria-current="page"><n-w class="h">民泊で<n-b>きる？</n-b><wbr><n-b>1分診断</n-b></n-w></span></nav>
         <p class="mhero__en">Check</p>
         <h1 class="mhero__title mchk-hero__title"><n-w class="h">空き家で<wbr>民泊<n-b>で<n-b>きる？</n-b></n-b></n-w><br><n-w class="h">1分診断</n-w></h1>
-        <p class="mchk-hero__lead"><n-w class="h">6つの<wbr>質問に<wbr>答えると、<wbr>宿として<wbr>営業できそうかと、<wbr>目安の<wbr>点数、<wbr>都道府県の<wbr>統計から<wbr>計算した<wbr>売上の<wbr>目安が<wbr>わか<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
+        <p class="mchk-hero__lead"><n-w><n-b>6つ</n-b><wbr>の<wbr>質問に<wbr>答えると、<wbr>宿と<wbr>して<wbr>営業できそうかと<wbr>売上の<wbr>目安、そして<wbr>自分で<wbr>宿に<wbr>す<n-b>る・任</n-b>せ<n-b>る・売</n-b>るの<wbr>どれが<wbr>合いそうかが<wbr>わか<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
         <ul class="mchk-hero__chips"><li><n-w class="h">全6問</n-w></li><li><n-w class="h">約1分</n-w></li><li><n-w class="h"><n-b><n-b>名前・連絡先</n-b>の</n-b><wbr><n-b>入力なし</n-b></n-w></li></ul>
       </div>
     </section>
@@ -132,88 +132,76 @@
 
           <div class="mchk__result" id="mchk-result" hidden>
             <div class="mchk-res__head">
-              <h2 class="mchk-res__title" tabindex="-1"><n-w class="h">診断の結果</n-w></h2>
+              <h2 class="mchk-res__title" tabindex="-1"><span class="mchk-res__en">Result</span><n-w class="h">診断の結果</n-w></h2>
               <button type="button" class="mchk__retry"><n-w class="h">はじめから<wbr><n-b>やり直す</n-b></n-w></button>
             </div>
 
-            <section class="mchk-card mchk-sum" aria-label="結果の要約">
-              <div class="mchk-sum__score">
-                <p class="mchk-card__label"><n-w class="h">宿とし<n-b>ての目安</n-b></n-w></p>
-                <p class="mchk-score__num"><b data-out="score">0</b><small><n-w class="h">/ 100点</n-w></small></p>
-                <p class="mchk-score__band" data-out="band"></p>
-                <div class="mchk-meter" aria-hidden="true"><i data-out="meter"></i><span style="left:45%"></span><span style="left:70%"></span></div>
-                <p class="mchk-meter__legend" aria-hidden="true"><span><n-w class="h">宿以外の道も</n-w></span><span><n-w class="h">条件しだい</n-w></span><span><n-w class="h">有望</n-w></span></p>
-                <figure class="mchk-radar" data-out="radar"></figure>
+            <section class="mchk-card mchk-top" aria-label="結果のまとめ">
+              <p class="mchk-top__meta" data-out="meta"></p>
+              <p class="mchk-top__verdict" data-out="verdict"></p>
+              <p class="mchk-top__note" data-out="verdictNote"></p>
+              <div class="mchk-unc" data-out="unc"></div>
+              <a class="mbtn mchk-top__cta" data-out="topCta" href="../media/contact.html"><n-w class="h">この<wbr>結果で<wbr><n-b>無料相談する</n-b></n-w></a>
+              <div class="mchk-know">
+                <div><p class="mchk-know__h"><n-w class="h">わかったこと</n-w></p><ul class="mchk-know__list mchk-know__list--ok" data-out="found"></ul></div>
+                <div><p class="mchk-know__h"><n-w class="h">まだ<wbr>わから<n-b>ないこと</n-b></n-w></p><ul class="mchk-know__list" data-out="unknown"></ul></div>
               </div>
-              <div class="mchk-sum__main">
-                <p class="mchk-sum__verdict" data-out="verdict"></p>
-                <dl class="mchk-kpi">
-                  <div class="mchk-kpi__item mchk-kpi__item--main"><dt><n-w class="h">年の売上</n-w></dt><dd data-out="kpiSales"></dd></div>
-                  <div class="mchk-kpi__item"><dt><n-w class="h">手元に<wbr><n-b>残る目安</n-b></n-w></dt><dd data-out="kpiKeep"></dd></div>
-                  <div class="mchk-kpi__item"><dt><n-w class="h">投<wbr><n-b>資回収期間の目安</n-b></n-w></dt><dd data-out="kpiPay"></dd></div>
-                </dl>
-                <p class="mchk-sum__note" data-out="kpiNote"></p>
-                <div class="mchk-sum__act">
-                  <a class="mbtn" data-out="topCta" href="../media/contact.html"><n-w class="h">この<wbr>結果で<wbr><n-b>無料相談する</n-b></n-w></a>
-                  <button type="button" class="mbtn mbtn--sub mchk-share"><n-w class="h">この<wbr>結果の<wbr>URL<n-b>をコピー</n-b></n-w></button>
+              <div class="mchk-top__foot">
+                <p class="mchk-score" data-out="score"></p>
+                <button type="button" class="mchk-share"><n-w class="h">この<wbr>結果の<wbr>URL<n-b>をコピー</n-b></n-w></button>
+              </div>
+              <p class="mchk-share__msg" role="status" data-out="shareMsg"></p>
+            </section>
+
+            <section class="mchk-ways" aria-labelledby="mchk-ways-title">
+              <p class="mchk-ways__en">Your options</p>
+              <h3 class="mchk-ways__title" id="mchk-ways-title" data-out="waysTitle"></h3>
+              <ul class="mchk-ways__legend" aria-label="記号の意味"><li><i class="mchk-mk is-best" aria-hidden="true"></i><n-w class="h">とてもよい</n-w></li><li><i class="mchk-mk is-good" aria-hidden="true"></i><n-w class="h">よい</n-w></li><li><i class="mchk-mk is-warn" aria-hidden="true"></i><n-w class="h"><n-b><n-b>負担・注意</n-b></n-b></n-w></li><li><i class="mchk-mk is-none" aria-hidden="true"></i><n-w class="h">比べない</n-w></li></ul>
+              <table class="mchk-ways__table" data-out="ways"></table>
+              <p class="mchk-ways__note"><n-w class="h">記号は、<wbr>持ち主から<wbr>見た<wbr><n-b>目安<n-b>です。</n-b></n-b><br class="sb">借り上げは、<wbr>おまかせプランの<wbr><n-b>場合<n-b>です。</n-b></n-b><br class="sb">家賃と<wbr>買取の<wbr>価格は、<wbr>現地を<wbr>見てから<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w><span data-out="waysNote"></span></p>
+            </section>
+
+            <section class="mchk-card mchk-more" data-out="more" aria-labelledby="mchk-more-title">
+              <h3 class="mchk-more__title" id="mchk-more-title"><n-w class="h">くわしい数字</n-w></h3>
+              <div class="mchk-tabs" role="tablist" aria-label="くわしい数字">
+                <button type="button" role="tab" id="mchk-tab-money" aria-controls="mchk-panel-money" aria-selected="true" data-tab="money"><n-w class="h">お金</n-w></button>
+                <button type="button" role="tab" id="mchk-tab-pay" aria-controls="mchk-panel-pay" aria-selected="false" tabindex="-1" data-tab="pay"><n-w class="h">回収</n-w></button>
+                <button type="button" role="tab" id="mchk-tab-occ" aria-controls="mchk-panel-occ" aria-selected="false" tabindex="-1" data-tab="occ"><n-w class="h">県の埋まり方</n-w></button>
+              </div>
+
+              <div class="mchk-tabpanel" role="tabpanel" id="mchk-panel-money" aria-labelledby="mchk-tab-money" data-panel="money">
+                <h4 class="mchk-more__h" data-out="monthTitle"></h4>
+                <ul class="mchk-legend" aria-hidden="true">
+                  <li><i class="is-keep"></i><n-w class="h">手元に残る額</n-w></li><li><i class="is-cost"></i><n-w class="h">運営費</n-w></li><li><i class="is-line"></i><n-w class="h">県の<wbr>平均の<wbr>埋まり方<n-b>での売上</n-b></n-w></li>
+                </ul>
+                <figure class="mchk-plot" data-out="month"></figure>
+                <p class="mchk-plot__src" data-out="monthSrc"></p>
+                <details class="mchk-table"><summary><n-w class="h">月ごとの<wbr>数字を<wbr><n-b>表で見る</n-b></n-w></summary><div data-out="monthTable"></div></details>
+                <div class="mchk-more__split">
+                  <div>
+                    <h4 class="mchk-more__h" data-out="lawTitle"></h4>
+                    <ul class="mchk-law" data-out="law"></ul>
+                  </div>
+                  <div>
+                    <h4 class="mchk-more__h" data-out="whereTitle"></h4>
+                    <div class="mchk-where" data-out="where"></div>
+                    <p class="mchk-plot__src"><n-w class="h">下田の<wbr>宿の<wbr>月々の<wbr><n-b>運営費<n-b>から。</n-b></n-b><br class="sb">持ち家なら<wbr>家賃は<wbr>かかり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
+                  </div>
                 </div>
-                <p class="mchk-share__msg" role="status" data-out="shareMsg"></p>
               </div>
-            </section>
 
-            <section class="mchk-card mchk-law">
-              <p class="mchk-card__label"><n-w class="h">宿に<wbr>する<wbr><n-b>2つの方法</n-b></n-w></p>
-              <h3 class="mchk-card__title" data-out="lawTitle"></h3>
-              <div class="mchk-law__grid">
-                <ul class="mchk-law__list" data-out="law"></ul>
-                <figure class="mchk-cmp" data-out="cmp"></figure>
-              </div>
-            </section>
-
-            <section class="mchk-card mchk-month">
-              <p class="mchk-card__label"><n-w class="h">月ごとの<wbr>売上と<wbr>手元<n-b>に残る額</n-b></n-w></p>
-              <h3 class="mchk-card__title" data-out="monthTitle"></h3>
-              <ul class="mchk-legend" aria-hidden="true">
-                <li><i class="is-keep"></i><n-w class="h">手元に残る額</n-w></li><li><i class="is-cost"></i><n-w class="h">運営費</n-w></li><li><i class="is-line"></i><n-w class="h">県の<wbr>平均の<wbr>埋まり方<n-b>での売上</n-b></n-w></li>
-              </ul>
-              <figure class="mchk-plot" data-out="month"></figure>
-              <p class="mchk-plot__src" data-out="monthSrc"></p>
-              <details class="mchk-table"><summary><n-w class="h">月ごとの<wbr>数字を<wbr><n-b>表で見る</n-b></n-w></summary><div data-out="monthTable"></div></details>
-            </section>
-
-            <div class="mchk-res__grid mchk-money">
-              <section class="mchk-card mchk-where">
-                <p class="mchk-card__label"><n-w class="h">売上の行き先</n-w></p>
-                <h3 class="mchk-card__title" data-out="whereTitle"></h3>
-                <div class="mchk-donut" data-out="donut"></div>
-                <p class="mchk-plot__src"><n-w class="h">下田の<wbr>宿の<wbr>月々の<wbr><n-b>運営費<n-b>から。</n-b></n-b><br class="sb">持ち家なら<wbr>家賃は<wbr>かかり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
-              </section>
-              <section class="mchk-card mchk-pay">
-                <p class="mchk-card__label"><n-w class="h">投資の回収</n-w></p>
-                <h3 class="mchk-card__title" data-out="payTitle"></h3>
+              <div class="mchk-tabpanel" role="tabpanel" id="mchk-panel-pay" aria-labelledby="mchk-tab-pay" data-panel="pay" hidden>
+                <h4 class="mchk-more__h" data-out="payTitle"></h4>
                 <figure class="mchk-plot" data-out="pay"></figure>
                 <p class="mchk-plot__src" data-out="paySrc"></p>
-              </section>
-            </div>
+              </div>
 
-            <section class="mchk-card mchk-rank">
-              <p class="mchk-card__label"><n-w class="h">47都道府県の<wbr>中<n-b>での位置</n-b></n-w></p>
-              <h3 class="mchk-card__title" data-out="rankTitle"></h3>
-              <figure class="mchk-plot" data-out="rank"></figure>
-              <p class="mchk-plot__src" data-out="rankSrc"></p>
+              <div class="mchk-tabpanel" role="tabpanel" id="mchk-panel-occ" aria-labelledby="mchk-tab-occ" data-panel="occ" hidden>
+                <h4 class="mchk-more__h" data-out="occTitle"></h4>
+                <figure class="mchk-plot" data-out="occ"></figure>
+                <p class="mchk-plot__src" data-out="occSrc"></p>
+              </div>
             </section>
-
-            <div class="mchk-res__grid mchk-know">
-              <div class="mchk-card"><p class="mchk-card__label mchk-know__h"><n-w class="h">わかったこと</n-w></p><ul class="mchk-know__list mchk-know__list--ok" data-out="found"></ul></div>
-              <div class="mchk-card"><p class="mchk-card__label mchk-know__h"><n-w class="h">まだ<wbr>わから<n-b>ないこと</n-b></n-w></p><ul class="mchk-know__list" data-out="unknown"></ul>
-                <p class="mchk-know__close"><n-w class="h">この<wbr>先は、<wbr>現地を<wbr>見て<wbr>私たちが<wbr>無料で<wbr>確か<n-b>め<n-b>ます。</n-b></n-b></n-w></p></div>
-            </div>
-
-            <div class="mchk-plans" id="mchk-plans">
-              <h2 class="mchk-plans__title"><n-w class="h">この<wbr>結果に<wbr>合<n-b>うご相談</n-b></n-w></h2>
-              <p class="mchk-plans__lead" data-out="plead"></p>
-              <div class="mchk-plans__list" data-out="plans"></div>
-            </div>
           </div>
         </div>
       </div>
@@ -243,8 +231,8 @@
         <p class="mchk-doc__disclaim">この診断は、答えをもとにした目安<n-b>です。</n-b><strong>将来の収益や金額を<n-b>保証・約束</n-b>するものではありま<n-b>せん。</n-b></strong><n-w>表示する<wbr>数字は<wbr>事例で、<wbr>実際の<wbr>収支は、<wbr><n-b class="num">物件・</n-b><n-b class="num">立地・</n-b><n-b class="num">季節・</n-b><n-b class="num">運営</n-b>に<wbr>よって<wbr>大きく<wbr>変わり<n-b>ます。</n-b><wbr>営業できるかどうかは、<wbr><n-b><n-b class="num">保健所・</n-b><n-b class="num">市町村・</n-b><n-b class="num">消防</n-b></n-b>への<wbr>相談で<wbr>決ま<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
       </div>
     </section>
-    <script type="application/json" id="mchk-data">{"n": 6, "labels": {"place": {"北海道": "北海道", "青森県": "青森県", "岩手県": "岩手県", "宮城県": "宮城県", "秋田県": "秋田県", "山形県": "山形県", "福島県": "福島県", "茨城県": "茨城県", "栃木県": "栃木県", "群馬県": "群馬県", "埼玉県": "埼玉県", "千葉県": "千葉県", "東京都": "東京都", "神奈川県": "神奈川県", "新潟県": "新潟県", "富山県": "富山県", "石川県": "石川県", "福井県": "福井県", "山梨県": "山梨県", "長野県": "長野県", "岐阜県": "岐阜県", "静岡県": "静岡県", "愛知県": "愛知県", "三重県": "三重県", "滋賀県": "滋賀県", "京都府": "京都府", "大阪府": "大阪府", "兵庫県": "兵庫県", "奈良県": "奈良県", "和歌山県": "和歌山県", "鳥取県": "鳥取県", "島根県": "島根県", "岡山県": "岡山県", "広島県": "広島県", "山口県": "山口県", "徳島県": "徳島県", "香川県": "香川県", "愛媛県": "愛媛県", "高知県": "高知県", "福岡県": "福岡県", "佐賀県": "佐賀県", "長崎県": "長崎県", "熊本県": "熊本県", "大分県": "大分県", "宮崎県": "宮崎県", "鹿児島県": "鹿児島県", "沖縄県": "沖縄県"}, "type": {"house": "一戸建て", "condo": "マンション・アパートの1室"}, "zone": {"unknown": "わからない", "both": "旅館業も民泊新法もできる地域", "minpaku": "民泊新法だけできる地域", "indx": "どちらも難しい地域", "chosei": "個別の相談が必要な地域"}, "hazard": {"none": "ハザードマップで確かめて、色は付いていなかった", "colored": "川・海・がけの近くで心配がある（色が付いていた）", "unknown": "わからない"}, "area": {"lt60": "1R〜2DK", "m60": "2LDK〜4LDK", "m150": "5LDK〜7LDK", "gt200": "8LDK以上"}, "state": {"ready": "今すぐ住める", "care": "掃除や小さな修理が必要", "major": "雨もり・傾きなど、大きな修理が必要"}, "goal": {"sell": "売りたい・手放したい", "lend": "貸したい・任せたい", "start": "自分で宿をはじめたい", "undecided": "まだ決めていない"}}, "order": ["place", "type", "zone", "hazard", "area", "state", "goal"], "short": {"place": "場所", "type": "建物", "zone": "用途地域", "hazard": "災害の心配", "area": "間取り", "state": "建物の状態", "goal": "ご希望"}, "plans": {"sell": {"name": "アキヤド買取プラン", "who": "空き家を手放したい方へ", "title": "買い手が見つからない家も、宿として活かせるなら買い取れます。", "href": "service-kaitori.html"}, "use": {"name": "アキヤド借り上げプラン", "who": "空き家を任せたい方へ", "title": "家は持ったまま、宿として活かして毎月の収入に。", "href": "service-kariage.html"}, "side": {"name": "アキヤド開業・運営プラン", "who": "宿をはじめたい方へ", "title": "はじめての民泊を、開業準備から運営まで伴走します。", "href": "service-kaigyo.html"}}, "occAvg": 53, "caseMonthly": [40, 55], "base": "静岡県", "adr": 2.1, "margin": 45, "cost": [350, 450], "year": 2025, "opex": [{"k": "rent", "name": "家賃", "v": 5}, {"k": "system", "name": "予約サイトの手数料などのシステム利用料", "v": 8}, {"k": "util", "name": "光熱水費・Wi-Fi・消耗品", "v": 3}, {"k": "clean", "name": "清掃の委託", "v": 2}], "occ": {"北海道": {"all": 61.2, "kani": 25.2, "kaniMonthly": [32.8, 36.7, 20.2, 9.6, 20.3, 28.1, 35.4, 40.0, 29.7, 21.8, 11.1, 18.9]}, "青森県": {"all": 61.1, "kani": 16.9, "kaniMonthly": [9.6, 17.1, 10.8, 14.2, 18.0, 20.6, 23.3, 24.1, 21.2, 11.6, 16.7, 16.4]}, "岩手県": {"all": 54.9, "kani": 16.7, "kaniMonthly": [23.3, 23.0, 24.1, 10.1, 16.8, 11.8, 13.1, 20.9, 14.3, 16.6, 14.9, 7.7]}, "宮城県": {"all": 60.2, "kani": 31.0, "kaniMonthly": [20.3, 19.6, 22.8, 24.4, 29.8, 31.7, 45.0, 48.5, 38.0, 33.8, 28.9, 26.8]}, "秋田県": {"all": 48.3, "kani": 8.9, "kaniMonthly": [7.8, 9.5, 6.7, 5.6, 9.5, 9.4, 10.1, 13.0, 9.1, 10.1, 8.7, 6.1]}, "山形県": {"all": 50.3, "kani": 18.7, "kaniMonthly": [17.2, 5.4, 24.6, 17.0, 13.1, 15.0, 23.7, 33.4, 32.2, 17.4, 13.0, 2.6]}, "福島県": {"all": 49.2, "kani": 10.5, "kaniMonthly": [1.8, 2.6, 4.9, 5.4, 12.6, 16.8, 19.8, 18.9, 14.5, 17.8, 11.2, 5.9]}, "茨城県": {"all": 54.1, "kani": 12.8, "kaniMonthly": [7.0, 9.4, 14.1, 10.7, 18.0, 9.2, 10.2, 25.7, 10.7, 12.7, 12.4, 13.3]}, "栃木県": {"all": 55.2, "kani": 16.8, "kaniMonthly": [4.4, 5.0, 8.2, 12.9, 18.6, 13.2, 23.3, 31.8, 25.0, 22.3, 19.6, 9.9]}, "群馬県": {"all": 46.8, "kani": 16.7, "kaniMonthly": [9.5, 12.0, 8.3, 9.0, 13.3, 19.6, 31.0, 32.6, 21.9, 24.2, 6.6, 8.3]}, "埼玉県": {"all": 66.7, "kani": 21.3, "kaniMonthly": [21.5, 17.5, 21.0, 13.6, 19.6, 22.5, 15.9, 31.3, 28.6, 23.6, 23.5, 15.3]}, "千葉県": {"all": 64.0, "kani": 23.7, "kaniMonthly": [18.1, 19.8, 24.6, 20.5, 23.7, 20.3, 26.9, 39.7, 23.8, 21.7, 22.7, 20.1]}, "東京都": {"all": 76.3, "kani": 48.6, "kaniMonthly": [47.7, 51.3, 50.0, 44.3, 41.2, 43.5, 55.9, 55.5, 45.6, 44.3, 52.1, 51.7]}, "神奈川県": {"all": 66.2, "kani": 20.8, "kaniMonthly": [25.9, 25.2, 28.1, 25.6, 21.0, 18.8, 19.2, 20.8, 18.3, 21.6, 20.2, 8.3]}, "新潟県": {"all": 46.1, "kani": 22.9, "kaniMonthly": [23.9, 20.5, 19.9, 26.3, 26.0, 34.2, 38.2, 27.2, 22.8, 17.9, 10.4, 10.2]}, "富山県": {"all": 55.5, "kani": 14.7, "kaniMonthly": [2.2, 2.1, 7.4, 5.2, 9.6, 7.0, 25.6, 61.5, 34.4, 9.1, 3.0, 3.7]}, "石川県": {"all": 57.1, "kani": 15.7, "kaniMonthly": [14.1, 9.4, 12.2, 25.1, 24.4, 17.5, 18.3, 19.3, 18.5, 17.3, 12.7, 8.9]}, "福井県": {"all": 46.2, "kani": 10.6, "kaniMonthly": [6.5, 8.2, 13.0, 10.1, 7.7, 4.7, 12.5, 22.5, 8.9, 7.1, 11.2, 10.8]}, "山梨県": {"all": 43.8, "kani": 17.4, "kaniMonthly": [11.2, 11.1, 13.4, 20.4, 19.3, 13.9, 22.1, 36.2, 18.2, 16.0, 19.0, 10.5]}, "長野県": {"all": 39.0, "kani": 13.6, "kaniMonthly": [14.0, 15.2, 8.9, 6.4, 15.5, 12.4, 17.7, 24.1, 18.6, 16.9, 6.8, 7.2]}, "岐阜県": {"all": 56.0, "kani": 26.1, "kaniMonthly": [21.8, 35.3, 23.0, 19.9, 21.7, 27.6, 26.2, 42.0, 28.4, 21.5, 21.2, 22.6]}, "静岡県": {"all": 56.0, "kani": 24.6, "kaniMonthly": [16.7, 18.8, 20.8, 24.7, 22.9, 21.5, 29.5, 40.0, 27.0, 25.6, 26.4, 20.2]}, "愛知県": {"all": 69.2, "kani": 38.2, "kaniMonthly": [32.3, 34.5, 38.2, 47.1, 49.5, 42.8, 36.0, 47.2, 40.3, 33.1, 31.1, 20.6]}, "三重県": {"all": 57.6, "kani": 33.2, "kaniMonthly": [25.4, 27.6, 35.4, 31.0, 33.3, 22.5, 38.5, 47.2, 33.4, 28.4, 41.2, 32.7]}, "滋賀県": {"all": 53.2, "kani": 11.7, "kaniMonthly": [7.4, 7.6, 7.1, 12.0, 18.6, 18.3, 13.2, 23.9, 12.6, 6.9, 7.7, 4.8]}, "京都府": {"all": 66.8, "kani": 52.0, "kaniMonthly": [36.8, 40.3, 55.3, 62.2, 58.4, 51.8, 49.1, 48.5, 53.2, 57.1, 59.3, 52.1]}, "大阪府": {"all": 78.6, "kani": 73.6, "kaniMonthly": [69.0, 73.5, 62.3, 64.9, 78.4, 77.8, 74.3, 81.8, 65.3, 83.0, 78.2, 72.7]}, "兵庫県": {"all": 61.1, "kani": 13.4, "kaniMonthly": [9.3, 12.5, 13.2, 10.8, 13.7, 13.8, 16.7, 20.7, 13.1, 12.2, 11.1, 12.5]}, "奈良県": {"all": 50.9, "kani": 18.9, "kaniMonthly": [7.8, 10.9, 17.6, 17.1, 27.5, 17.6, 21.5, 29.3, 23.2, 20.4, 20.6, 12.8]}, "和歌山県": {"all": 48.4, "kani": 23.7, "kaniMonthly": [16.2, 17.4, 28.1, 22.0, 30.3, 21.6, 23.5, 38.4, 22.4, 21.0, 25.8, 16.8]}, "鳥取県": {"all": 52.2, "kani": 10.0, "kaniMonthly": [1.9, 3.4, 7.3, 5.7, 11.8, 6.1, 18.6, 24.6, 11.7, 10.8, 12.6, 4.6]}, "島根県": {"all": 54.2, "kani": 17.9, "kaniMonthly": [8.9, 12.8, 16.7, 20.5, 18.0, 9.1, 18.9, 31.4, 18.8, 20.9, 23.9, 13.1]}, "岡山県": {"all": 59.2, "kani": 33.8, "kaniMonthly": [25.4, 28.2, 38.9, 33.4, 34.5, 25.1, 38.9, 50.0, 38.8, 34.0, 34.7, 22.5]}, "広島県": {"all": 64.4, "kani": 19.1, "kaniMonthly": [12.9, 16.3, 20.0, 20.1, 18.5, 15.8, 19.5, 27.8, 21.0, 20.8, 19.3, 16.8]}, "山口県": {"all": 57.0, "kani": 17.9, "kaniMonthly": [10.0, 15.7, 14.2, 15.8, 19.3, 9.2, 19.7, 27.4, 14.5, 27.8, 24.4, 14.0]}, "徳島県": {"all": 52.6, "kani": 28.5, "kaniMonthly": [8.1, 12.5, 25.1, 16.6, 30.1, 19.6, 29.4, 62.6, 42.7, 21.5, 35.5, 26.4]}, "香川県": {"all": 58.4, "kani": 29.6, "kaniMonthly": [25.0, 21.9, 33.6, 35.4, 33.4, 24.7, 23.5, 45.1, 30.0, 26.0, 28.5, 25.4]}, "愛媛県": {"all": 57.2, "kani": 10.3, "kaniMonthly": [9.0, 9.3, 11.5, 9.9, 10.3, 5.8, 7.9, 12.8, 8.5, 14.6, 14.8, 7.0]}, "高知県": {"all": 48.6, "kani": 17.7, "kaniMonthly": [7.1, 9.7, 15.3, 16.9, 20.0, 9.6, 20.6, 37.3, 25.4, 21.0, 18.7, 11.3]}, "福岡県": {"all": 72.1, "kani": 44.8, "kaniMonthly": [41.2, 52.0, 42.9, 44.4, 43.2, 42.3, 49.7, 50.5, 42.6, 43.8, 45.5, 38.4]}, "佐賀県": {"all": 52.4, "kani": 9.6, "kaniMonthly": [5.4, 7.7, 7.7, 7.2, 12.3, 12.1, 6.4, 15.5, 12.3, 9.3, 13.1, 4.8]}, "長崎県": {"all": 56.3, "kani": 22.3, "kaniMonthly": [18.3, 19.6, 16.9, 18.5, 27.6, 23.9, 19.9, 25.2, 19.0, 24.6, 30.0, 22.6]}, "熊本県": {"all": 58.9, "kani": 25.3, "kaniMonthly": [16.3, 20.0, 25.0, 22.8, 25.9, 20.0, 27.4, 35.3, 26.6, 30.1, 29.0, 22.5]}, "大分県": {"all": 54.4, "kani": 17.2, "kaniMonthly": [15.0, 14.8, 15.9, 15.7, 23.3, 12.0, 14.6, 20.9, 13.3, 18.9, 26.5, 14.4]}, "宮崎県": {"all": 54.1, "kani": 24.3, "kaniMonthly": [25.2, 28.8, 25.2, 19.1, 23.6, 16.1, 24.5, 32.8, 31.7, 24.2, 19.1, 21.3]}, "鹿児島県": {"all": 51.6, "kani": 26.5, "kaniMonthly": [23.8, 24.6, 22.8, 23.4, 23.9, 25.3, 28.6, 29.8, 26.1, 31.3, 28.2, 29.2]}, "沖縄県": {"all": 60.3, "kani": 34.7, "kaniMonthly": [29.9, 29.5, 33.9, 33.5, 32.3, 34.7, 40.9, 43.3, 33.5, 39.2, 38.2, 25.1]}, "全国": {"all": 61.6, "kani": 29.6, "kaniMonthly": [25.1, 27.1, 28.6, 27.7, 29.7, 28.2, null, 39.1, 30.5, 30.9, null, 24.5]}}}</script>
-    <script src="../../js/check.js?v=aedb06d1" defer></script>
+    <script type="application/json" id="mchk-data">{"n": 6, "labels": {"place": {"北海道": "北海道", "青森県": "青森県", "岩手県": "岩手県", "宮城県": "宮城県", "秋田県": "秋田県", "山形県": "山形県", "福島県": "福島県", "茨城県": "茨城県", "栃木県": "栃木県", "群馬県": "群馬県", "埼玉県": "埼玉県", "千葉県": "千葉県", "東京都": "東京都", "神奈川県": "神奈川県", "新潟県": "新潟県", "富山県": "富山県", "石川県": "石川県", "福井県": "福井県", "山梨県": "山梨県", "長野県": "長野県", "岐阜県": "岐阜県", "静岡県": "静岡県", "愛知県": "愛知県", "三重県": "三重県", "滋賀県": "滋賀県", "京都府": "京都府", "大阪府": "大阪府", "兵庫県": "兵庫県", "奈良県": "奈良県", "和歌山県": "和歌山県", "鳥取県": "鳥取県", "島根県": "島根県", "岡山県": "岡山県", "広島県": "広島県", "山口県": "山口県", "徳島県": "徳島県", "香川県": "香川県", "愛媛県": "愛媛県", "高知県": "高知県", "福岡県": "福岡県", "佐賀県": "佐賀県", "長崎県": "長崎県", "熊本県": "熊本県", "大分県": "大分県", "宮崎県": "宮崎県", "鹿児島県": "鹿児島県", "沖縄県": "沖縄県"}, "type": {"house": "一戸建て", "condo": "マンション・アパートの1室"}, "zone": {"unknown": "わからない", "both": "旅館業も民泊新法もできる地域", "minpaku": "民泊新法だけできる地域", "indx": "どちらも難しい地域", "chosei": "個別の相談が必要な地域"}, "hazard": {"none": "ハザードマップで確かめて、色は付いていなかった", "colored": "川・海・がけの近くで心配がある（色が付いていた）", "unknown": "わからない"}, "area": {"lt60": "1R〜2DK", "m60": "2LDK〜4LDK", "m150": "5LDK〜7LDK", "gt200": "8LDK以上"}, "state": {"ready": "今すぐ住める", "care": "掃除や小さな修理が必要", "major": "雨もり・傾きなど、大きな修理が必要"}, "goal": {"sell": "売りたい・手放したい", "lend": "貸したい・任せたい", "start": "自分で宿をはじめたい", "undecided": "まだ決めていない"}}, "order": ["place", "type", "zone", "hazard", "area", "state", "goal"], "short": {"place": "場所", "type": "建物", "zone": "用途地域", "hazard": "災害の心配", "area": "間取り", "state": "建物の状態", "goal": "ご希望"}, "plans": {"sell": {"name": "アキヤド買取プラン", "who": "空き家を手放したい方へ", "title": "買い手が見つからない家も、宿として活かせるなら買い取れます。", "href": "service-kaitori.html"}, "use": {"name": "アキヤド借り上げプラン", "who": "空き家を任せたい方へ", "title": "家は持ったまま、宿として活かして毎月の収入に。", "href": "service-kariage.html"}, "side": {"name": "アキヤド開業・運営プラン", "who": "宿をはじめたい方へ", "title": "はじめての民泊を、開業準備から運営まで伴走します。", "href": "service-kaigyo.html"}}, "ways": {"side": {"name": "自分で|宿にする", "effort": ["warn", "清掃・|ゲスト対応など"], "cost": ["warn", "自分で|用意"], "income": ["warn", "季節で|変わる"], "house": ["best", "持ったまま"], "who": "自分の宿を|持ちたい方", "plan": "開業・運営プラン"}, "use": {"name": "任せる", "effort": ["best", "ほぼなし"], "cost": ["best", "ほぼなし"], "income": ["best", "毎月の|家賃"], "house": ["best", "持ったまま"], "who": "家を残し、|手間は|かけたくない方", "money": "家賃を|試算して|お出しします", "plan": "借り上げプラン"}, "sell": {"name": "売る", "effort": ["good", "書類の|用意など"], "cost": ["best", "相談・|査定は無料"], "income": ["none", "代金を|一括で"], "house": ["none", "手放す"], "who": "管理の負担を|なくしたい方", "money": "査定額を|根拠つきで|お出しします", "plan": "買取プラン"}}, "wayRows": [["effort", "手間"], ["cost", "はじめの|費用"], ["income", "収入"], ["house", "家"], ["who", "向いて|いる人"], ["money", "お金の|目安"]], "occAvg": 53, "base": "静岡県", "adr": 2.1, "margin": 45, "cost": [350, 450], "year": 2025, "opex": [{"k": "rent", "name": "家賃", "v": 5}, {"k": "system", "name": "予約サイトの手数料などのシステム利用料", "v": 8}, {"k": "util", "name": "光熱水費・Wi-Fi・消耗品", "v": 3}, {"k": "clean", "name": "清掃の委託", "v": 2}], "occ": {"北海道": {"all": 61.2, "kani": 25.2, "kaniMonthly": [32.8, 36.7, 20.2, 9.6, 20.3, 28.1, 35.4, 40.0, 29.7, 21.8, 11.1, 18.9]}, "青森県": {"all": 61.1, "kani": 16.9, "kaniMonthly": [9.6, 17.1, 10.8, 14.2, 18.0, 20.6, 23.3, 24.1, 21.2, 11.6, 16.7, 16.4]}, "岩手県": {"all": 54.9, "kani": 16.7, "kaniMonthly": [23.3, 23.0, 24.1, 10.1, 16.8, 11.8, 13.1, 20.9, 14.3, 16.6, 14.9, 7.7]}, "宮城県": {"all": 60.2, "kani": 31.0, "kaniMonthly": [20.3, 19.6, 22.8, 24.4, 29.8, 31.7, 45.0, 48.5, 38.0, 33.8, 28.9, 26.8]}, "秋田県": {"all": 48.3, "kani": 8.9, "kaniMonthly": [7.8, 9.5, 6.7, 5.6, 9.5, 9.4, 10.1, 13.0, 9.1, 10.1, 8.7, 6.1]}, "山形県": {"all": 50.3, "kani": 18.7, "kaniMonthly": [17.2, 5.4, 24.6, 17.0, 13.1, 15.0, 23.7, 33.4, 32.2, 17.4, 13.0, 2.6]}, "福島県": {"all": 49.2, "kani": 10.5, "kaniMonthly": [1.8, 2.6, 4.9, 5.4, 12.6, 16.8, 19.8, 18.9, 14.5, 17.8, 11.2, 5.9]}, "茨城県": {"all": 54.1, "kani": 12.8, "kaniMonthly": [7.0, 9.4, 14.1, 10.7, 18.0, 9.2, 10.2, 25.7, 10.7, 12.7, 12.4, 13.3]}, "栃木県": {"all": 55.2, "kani": 16.8, "kaniMonthly": [4.4, 5.0, 8.2, 12.9, 18.6, 13.2, 23.3, 31.8, 25.0, 22.3, 19.6, 9.9]}, "群馬県": {"all": 46.8, "kani": 16.7, "kaniMonthly": [9.5, 12.0, 8.3, 9.0, 13.3, 19.6, 31.0, 32.6, 21.9, 24.2, 6.6, 8.3]}, "埼玉県": {"all": 66.7, "kani": 21.3, "kaniMonthly": [21.5, 17.5, 21.0, 13.6, 19.6, 22.5, 15.9, 31.3, 28.6, 23.6, 23.5, 15.3]}, "千葉県": {"all": 64.0, "kani": 23.7, "kaniMonthly": [18.1, 19.8, 24.6, 20.5, 23.7, 20.3, 26.9, 39.7, 23.8, 21.7, 22.7, 20.1]}, "東京都": {"all": 76.3, "kani": 48.6, "kaniMonthly": [47.7, 51.3, 50.0, 44.3, 41.2, 43.5, 55.9, 55.5, 45.6, 44.3, 52.1, 51.7]}, "神奈川県": {"all": 66.2, "kani": 20.8, "kaniMonthly": [25.9, 25.2, 28.1, 25.6, 21.0, 18.8, 19.2, 20.8, 18.3, 21.6, 20.2, 8.3]}, "新潟県": {"all": 46.1, "kani": 22.9, "kaniMonthly": [23.9, 20.5, 19.9, 26.3, 26.0, 34.2, 38.2, 27.2, 22.8, 17.9, 10.4, 10.2]}, "富山県": {"all": 55.5, "kani": 14.7, "kaniMonthly": [2.2, 2.1, 7.4, 5.2, 9.6, 7.0, 25.6, 61.5, 34.4, 9.1, 3.0, 3.7]}, "石川県": {"all": 57.1, "kani": 15.7, "kaniMonthly": [14.1, 9.4, 12.2, 25.1, 24.4, 17.5, 18.3, 19.3, 18.5, 17.3, 12.7, 8.9]}, "福井県": {"all": 46.2, "kani": 10.6, "kaniMonthly": [6.5, 8.2, 13.0, 10.1, 7.7, 4.7, 12.5, 22.5, 8.9, 7.1, 11.2, 10.8]}, "山梨県": {"all": 43.8, "kani": 17.4, "kaniMonthly": [11.2, 11.1, 13.4, 20.4, 19.3, 13.9, 22.1, 36.2, 18.2, 16.0, 19.0, 10.5]}, "長野県": {"all": 39.0, "kani": 13.6, "kaniMonthly": [14.0, 15.2, 8.9, 6.4, 15.5, 12.4, 17.7, 24.1, 18.6, 16.9, 6.8, 7.2]}, "岐阜県": {"all": 56.0, "kani": 26.1, "kaniMonthly": [21.8, 35.3, 23.0, 19.9, 21.7, 27.6, 26.2, 42.0, 28.4, 21.5, 21.2, 22.6]}, "静岡県": {"all": 56.0, "kani": 24.6, "kaniMonthly": [16.7, 18.8, 20.8, 24.7, 22.9, 21.5, 29.5, 40.0, 27.0, 25.6, 26.4, 20.2]}, "愛知県": {"all": 69.2, "kani": 38.2, "kaniMonthly": [32.3, 34.5, 38.2, 47.1, 49.5, 42.8, 36.0, 47.2, 40.3, 33.1, 31.1, 20.6]}, "三重県": {"all": 57.6, "kani": 33.2, "kaniMonthly": [25.4, 27.6, 35.4, 31.0, 33.3, 22.5, 38.5, 47.2, 33.4, 28.4, 41.2, 32.7]}, "滋賀県": {"all": 53.2, "kani": 11.7, "kaniMonthly": [7.4, 7.6, 7.1, 12.0, 18.6, 18.3, 13.2, 23.9, 12.6, 6.9, 7.7, 4.8]}, "京都府": {"all": 66.8, "kani": 52.0, "kaniMonthly": [36.8, 40.3, 55.3, 62.2, 58.4, 51.8, 49.1, 48.5, 53.2, 57.1, 59.3, 52.1]}, "大阪府": {"all": 78.6, "kani": 73.6, "kaniMonthly": [69.0, 73.5, 62.3, 64.9, 78.4, 77.8, 74.3, 81.8, 65.3, 83.0, 78.2, 72.7]}, "兵庫県": {"all": 61.1, "kani": 13.4, "kaniMonthly": [9.3, 12.5, 13.2, 10.8, 13.7, 13.8, 16.7, 20.7, 13.1, 12.2, 11.1, 12.5]}, "奈良県": {"all": 50.9, "kani": 18.9, "kaniMonthly": [7.8, 10.9, 17.6, 17.1, 27.5, 17.6, 21.5, 29.3, 23.2, 20.4, 20.6, 12.8]}, "和歌山県": {"all": 48.4, "kani": 23.7, "kaniMonthly": [16.2, 17.4, 28.1, 22.0, 30.3, 21.6, 23.5, 38.4, 22.4, 21.0, 25.8, 16.8]}, "鳥取県": {"all": 52.2, "kani": 10.0, "kaniMonthly": [1.9, 3.4, 7.3, 5.7, 11.8, 6.1, 18.6, 24.6, 11.7, 10.8, 12.6, 4.6]}, "島根県": {"all": 54.2, "kani": 17.9, "kaniMonthly": [8.9, 12.8, 16.7, 20.5, 18.0, 9.1, 18.9, 31.4, 18.8, 20.9, 23.9, 13.1]}, "岡山県": {"all": 59.2, "kani": 33.8, "kaniMonthly": [25.4, 28.2, 38.9, 33.4, 34.5, 25.1, 38.9, 50.0, 38.8, 34.0, 34.7, 22.5]}, "広島県": {"all": 64.4, "kani": 19.1, "kaniMonthly": [12.9, 16.3, 20.0, 20.1, 18.5, 15.8, 19.5, 27.8, 21.0, 20.8, 19.3, 16.8]}, "山口県": {"all": 57.0, "kani": 17.9, "kaniMonthly": [10.0, 15.7, 14.2, 15.8, 19.3, 9.2, 19.7, 27.4, 14.5, 27.8, 24.4, 14.0]}, "徳島県": {"all": 52.6, "kani": 28.5, "kaniMonthly": [8.1, 12.5, 25.1, 16.6, 30.1, 19.6, 29.4, 62.6, 42.7, 21.5, 35.5, 26.4]}, "香川県": {"all": 58.4, "kani": 29.6, "kaniMonthly": [25.0, 21.9, 33.6, 35.4, 33.4, 24.7, 23.5, 45.1, 30.0, 26.0, 28.5, 25.4]}, "愛媛県": {"all": 57.2, "kani": 10.3, "kaniMonthly": [9.0, 9.3, 11.5, 9.9, 10.3, 5.8, 7.9, 12.8, 8.5, 14.6, 14.8, 7.0]}, "高知県": {"all": 48.6, "kani": 17.7, "kaniMonthly": [7.1, 9.7, 15.3, 16.9, 20.0, 9.6, 20.6, 37.3, 25.4, 21.0, 18.7, 11.3]}, "福岡県": {"all": 72.1, "kani": 44.8, "kaniMonthly": [41.2, 52.0, 42.9, 44.4, 43.2, 42.3, 49.7, 50.5, 42.6, 43.8, 45.5, 38.4]}, "佐賀県": {"all": 52.4, "kani": 9.6, "kaniMonthly": [5.4, 7.7, 7.7, 7.2, 12.3, 12.1, 6.4, 15.5, 12.3, 9.3, 13.1, 4.8]}, "長崎県": {"all": 56.3, "kani": 22.3, "kaniMonthly": [18.3, 19.6, 16.9, 18.5, 27.6, 23.9, 19.9, 25.2, 19.0, 24.6, 30.0, 22.6]}, "熊本県": {"all": 58.9, "kani": 25.3, "kaniMonthly": [16.3, 20.0, 25.0, 22.8, 25.9, 20.0, 27.4, 35.3, 26.6, 30.1, 29.0, 22.5]}, "大分県": {"all": 54.4, "kani": 17.2, "kaniMonthly": [15.0, 14.8, 15.9, 15.7, 23.3, 12.0, 14.6, 20.9, 13.3, 18.9, 26.5, 14.4]}, "宮崎県": {"all": 54.1, "kani": 24.3, "kaniMonthly": [25.2, 28.8, 25.2, 19.1, 23.6, 16.1, 24.5, 32.8, 31.7, 24.2, 19.1, 21.3]}, "鹿児島県": {"all": 51.6, "kani": 26.5, "kaniMonthly": [23.8, 24.6, 22.8, 23.4, 23.9, 25.3, 28.6, 29.8, 26.1, 31.3, 28.2, 29.2]}, "沖縄県": {"all": 60.3, "kani": 34.7, "kaniMonthly": [29.9, 29.5, 33.9, 33.5, 32.3, 34.7, 40.9, 43.3, 33.5, 39.2, 38.2, 25.1]}, "全国": {"all": 61.6, "kani": 29.6, "kaniMonthly": [25.1, 27.1, 28.6, 27.7, 29.7, 28.2, null, 39.1, 30.5, 30.9, null, 24.5]}}}</script>
+    <script src="../../js/check.js?v=a6b7f10a" defer></script>
   </main>
 
   <footer class="mfooter">

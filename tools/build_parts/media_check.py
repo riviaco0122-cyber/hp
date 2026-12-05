@@ -57,9 +57,21 @@ CHECK_BASE_PREF = "静岡県"   # 下田の宿がある県。ほかの県は、�
 CHECK_ADR = 2.1             # 1泊の料金の初期値（万円）。下田の宿の試験営業 売上 約100万円 ÷（約92日 × 稼働率 約52%）
 CHECK_MARGIN = 45           # 手元に残る割合（%）。下田の宿の試験営業 営業利益 約45万円 ÷ 売上 約100万円（家賃を含む）
 CHECK_START_COST = [350, 450]  # はじめにかかる費用（万円。オーナーの事例の総予算）
-CHECK_CASE_MONTHLY = [40, 55]  # オーナーの事例の月の売上（万円。docs/brand/experience.md・サービスページと同じ出典）
 # 下田の宿の月々の運営費（万円。docs/brand/experience.md 確認済みの節。試験営業の月の売上 約33万円に対して）。売上の行き先の円グラフに使う
 CHECK_OPEX = [("rent", "家賃", 5), ("system", "予約サイトの手数料などのシステム利用料", 8), ("util", "光熱水費・Wi-Fi・消耗品", 3), ("clean", "清掃の委託", 2)]
+
+# 3つの道の比べる表（仕様 3-4b）。文言は、サービスページのデータ（media_services.py の MEDIA_SERVICES・MEDIA_SERVICE_CARDS・
+# MEDIA_SERVICE_MORE の比較表・MEDIA_FLOWS）にあることだけを使う。金額は出さない（自分で宿にする道の売上だけ、JS が計算して添える）。
+# 記号：best とてもよい／good よい／warn 負担・注意／none 比べない。「|」は改行してよい位置（スマホの狭い列で語の途中で折らない）
+CHECK_WAY_ROWS = [("effort", "手間"), ("cost", "はじめの|費用"), ("income", "収入"), ("house", "家"), ("who", "向いて|いる人"), ("money", "お金の|目安")]
+CHECK_WAYS = {
+    "side": dict(name="自分で|宿にする", effort=("warn", "清掃・|ゲスト対応など"), cost=("warn", "自分で|用意"),
+                 income=("warn", "季節で|変わる"), house=("best", "持ったまま"), who="自分の宿を|持ちたい方"),
+    "use": dict(name="任せる", effort=("best", "ほぼなし"), cost=("best", "ほぼなし"),
+                income=("best", "毎月の|家賃"), house=("best", "持ったまま"), who="家を残し、|手間は|かけたくない方", money="家賃を|試算して|お出しします"),
+    "sell": dict(name="売る", effort=("good", "書類の|用意など"), cost=("best", "相談・|査定は無料"),
+                 income=("none", "代金を|一括で"), house=("none", "手放す"), who="管理の負担を|なくしたい方", money="査定額を|根拠つきで|お出しします"),
+}
 
 CHECK_FAQ = [
     ("用途地域がわからなくても、診断できますか？",
@@ -116,7 +128,8 @@ def media_check_page():
     short = dict(place="場所", type="建物", zone="用途地域", hazard="災害の心配", area="間取り", state="建物の状態", goal="ご希望")  # 相談のメッセージ欄に入れる見出し
     plans = {sv["key"]: dict(name=sv["name"], who=sv["eyebrow"], title=sv["title"].replace("\n", ""), href=f"{sv['slug']}.html")
              for sv in MEDIA_SERVICES}
-    data = dict(n=n, labels=labels, order=order, short=short, plans=plans, occAvg=CHECK_OCC_AVG, caseMonthly=CHECK_CASE_MONTHLY,
+    ways = {k: dict(v, plan=plans[k]["name"].replace("アキヤド", "")) for k, v in CHECK_WAYS.items()}
+    data = dict(n=n, labels=labels, order=order, short=short, plans=plans, ways=ways, wayRows=CHECK_WAY_ROWS, occAvg=CHECK_OCC_AVG,
                 base=CHECK_BASE_PREF, adr=CHECK_ADR, margin=CHECK_MARGIN, cost=CHECK_START_COST, year=CHECK_LODGING["year"],
                 opex=[dict(k=k, name=nm, v=v) for k, nm, v in CHECK_OPEX],
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
@@ -125,7 +138,7 @@ def media_check_page():
       <div class="container">{crumbs}
         <p class="mhero__en">Check</p>
         <h1 class="mhero__title mchk-hero__title">空き家で民泊できる？<br>1分診断</h1>
-        <p class="mchk-hero__lead">6つの質問に答えると、宿として営業できそうかと、目安の点数、都道府県の統計から計算した売上の目安がわかります。</p>
+        <p class="mchk-hero__lead">6つの質問に答えると、宿として営業できそうかと売上の目安、そして自分で宿にする・任せる・売るのどれが合いそうかがわかります。</p>
         <ul class="mchk-hero__chips"><li>全{n}問</li><li>約1分</li><li>名前・連絡先の入力なし</li></ul>
       </div>
     </section>
@@ -148,88 +161,76 @@ def media_check_page():
 
           <div class="mchk__result" id="mchk-result" hidden>
             <div class="mchk-res__head">
-              <h2 class="mchk-res__title" tabindex="-1">診断の結果</h2>
+              <h2 class="mchk-res__title" tabindex="-1"><span class="mchk-res__en">Result</span>診断の結果</h2>
               <button type="button" class="mchk__retry">はじめからやり直す</button>
             </div>
 
-            <section class="mchk-card mchk-sum" aria-label="結果の要約">
-              <div class="mchk-sum__score">
-                <p class="mchk-card__label">宿としての目安</p>
-                <p class="mchk-score__num"><b data-out="score">0</b><small>/ 100点</small></p>
-                <p class="mchk-score__band" data-out="band"></p>
-                <div class="mchk-meter" aria-hidden="true"><i data-out="meter"></i><span style="left:45%"></span><span style="left:70%"></span></div>
-                <p class="mchk-meter__legend" aria-hidden="true"><span>宿以外の道も</span><span>条件しだい</span><span>有望</span></p>
-                <figure class="mchk-radar" data-out="radar"></figure>
+            <section class="mchk-card mchk-top" aria-label="結果のまとめ">
+              <p class="mchk-top__meta" data-out="meta"></p>
+              <p class="mchk-top__verdict" data-out="verdict"></p>
+              <p class="mchk-top__note" data-out="verdictNote"></p>
+              <div class="mchk-unc" data-out="unc"></div>
+              <a class="mbtn mchk-top__cta" data-out="topCta" href="contact.html">この結果で無料相談する</a>
+              <div class="mchk-know">
+                <div><p class="mchk-know__h">わかったこと</p><ul class="mchk-know__list mchk-know__list--ok" data-out="found"></ul></div>
+                <div><p class="mchk-know__h">まだわからないこと</p><ul class="mchk-know__list" data-out="unknown"></ul></div>
               </div>
-              <div class="mchk-sum__main">
-                <p class="mchk-sum__verdict" data-out="verdict"></p>
-                <dl class="mchk-kpi">
-                  <div class="mchk-kpi__item mchk-kpi__item--main"><dt>年の売上</dt><dd data-out="kpiSales"></dd></div>
-                  <div class="mchk-kpi__item"><dt>手元に残る目安</dt><dd data-out="kpiKeep"></dd></div>
-                  <div class="mchk-kpi__item"><dt>投資回収期間の目安</dt><dd data-out="kpiPay"></dd></div>
-                </dl>
-                <p class="mchk-sum__note" data-out="kpiNote"></p>
-                <div class="mchk-sum__act">
-                  <a class="mbtn" data-out="topCta" href="contact.html">この結果で無料相談する</a>
-                  <button type="button" class="mbtn mbtn--sub mchk-share">この結果のURLをコピー</button>
+              <div class="mchk-top__foot">
+                <p class="mchk-score" data-out="score"></p>
+                <button type="button" class="mchk-share">この結果のURLをコピー</button>
+              </div>
+              <p class="mchk-share__msg" role="status" data-out="shareMsg"></p>
+            </section>
+
+            <section class="mchk-ways" aria-labelledby="mchk-ways-title">
+              <p class="mchk-ways__en">Your options</p>
+              <h3 class="mchk-ways__title" id="mchk-ways-title" data-out="waysTitle"></h3>
+              <ul class="mchk-ways__legend" aria-label="記号の意味"><li><i class="mchk-mk is-best" aria-hidden="true"></i>とてもよい</li><li><i class="mchk-mk is-good" aria-hidden="true"></i>よい</li><li><i class="mchk-mk is-warn" aria-hidden="true"></i>負担・注意</li><li><i class="mchk-mk is-none" aria-hidden="true"></i>比べない</li></ul>
+              <table class="mchk-ways__table" data-out="ways"></table>
+              <p class="mchk-ways__note">記号は、持ち主から見た目安です。借り上げは、おまかせプランの場合です。家賃と買取の価格は、現地を見てからお出しします。<span data-out="waysNote"></span></p>
+            </section>
+
+            <section class="mchk-card mchk-more" data-out="more" aria-labelledby="mchk-more-title">
+              <h3 class="mchk-more__title" id="mchk-more-title">くわしい数字</h3>
+              <div class="mchk-tabs" role="tablist" aria-label="くわしい数字">
+                <button type="button" role="tab" id="mchk-tab-money" aria-controls="mchk-panel-money" aria-selected="true" data-tab="money">お金</button>
+                <button type="button" role="tab" id="mchk-tab-pay" aria-controls="mchk-panel-pay" aria-selected="false" tabindex="-1" data-tab="pay">回収</button>
+                <button type="button" role="tab" id="mchk-tab-occ" aria-controls="mchk-panel-occ" aria-selected="false" tabindex="-1" data-tab="occ">県の埋まり方</button>
+              </div>
+
+              <div class="mchk-tabpanel" role="tabpanel" id="mchk-panel-money" aria-labelledby="mchk-tab-money" data-panel="money">
+                <h4 class="mchk-more__h" data-out="monthTitle"></h4>
+                <ul class="mchk-legend" aria-hidden="true">
+                  <li><i class="is-keep"></i>手元に残る額</li><li><i class="is-cost"></i>運営費</li><li><i class="is-line"></i>県の平均の埋まり方での売上</li>
+                </ul>
+                <figure class="mchk-plot" data-out="month"></figure>
+                <p class="mchk-plot__src" data-out="monthSrc"></p>
+                <details class="mchk-table"><summary>月ごとの数字を表で見る</summary><div data-out="monthTable"></div></details>
+                <div class="mchk-more__split">
+                  <div>
+                    <h4 class="mchk-more__h" data-out="lawTitle"></h4>
+                    <ul class="mchk-law" data-out="law"></ul>
+                  </div>
+                  <div>
+                    <h4 class="mchk-more__h" data-out="whereTitle"></h4>
+                    <div class="mchk-where" data-out="where"></div>
+                    <p class="mchk-plot__src">下田の宿の月々の運営費から。持ち家なら家賃はかかりません。</p>
+                  </div>
                 </div>
-                <p class="mchk-share__msg" role="status" data-out="shareMsg"></p>
               </div>
-            </section>
 
-            <section class="mchk-card mchk-law">
-              <p class="mchk-card__label">宿にする2つの方法</p>
-              <h3 class="mchk-card__title" data-out="lawTitle"></h3>
-              <div class="mchk-law__grid">
-                <ul class="mchk-law__list" data-out="law"></ul>
-                <figure class="mchk-cmp" data-out="cmp"></figure>
-              </div>
-            </section>
-
-            <section class="mchk-card mchk-month">
-              <p class="mchk-card__label">月ごとの売上と手元に残る額</p>
-              <h3 class="mchk-card__title" data-out="monthTitle"></h3>
-              <ul class="mchk-legend" aria-hidden="true">
-                <li><i class="is-keep"></i>手元に残る額</li><li><i class="is-cost"></i>運営費</li><li><i class="is-line"></i>県の平均の埋まり方での売上</li>
-              </ul>
-              <figure class="mchk-plot" data-out="month"></figure>
-              <p class="mchk-plot__src" data-out="monthSrc"></p>
-              <details class="mchk-table"><summary>月ごとの数字を表で見る</summary><div data-out="monthTable"></div></details>
-            </section>
-
-            <div class="mchk-res__grid mchk-money">
-              <section class="mchk-card mchk-where">
-                <p class="mchk-card__label">売上の行き先</p>
-                <h3 class="mchk-card__title" data-out="whereTitle"></h3>
-                <div class="mchk-donut" data-out="donut"></div>
-                <p class="mchk-plot__src">下田の宿の月々の運営費から。持ち家なら家賃はかかりません。</p>
-              </section>
-              <section class="mchk-card mchk-pay">
-                <p class="mchk-card__label">投資の回収</p>
-                <h3 class="mchk-card__title" data-out="payTitle"></h3>
+              <div class="mchk-tabpanel" role="tabpanel" id="mchk-panel-pay" aria-labelledby="mchk-tab-pay" data-panel="pay" hidden>
+                <h4 class="mchk-more__h" data-out="payTitle"></h4>
                 <figure class="mchk-plot" data-out="pay"></figure>
                 <p class="mchk-plot__src" data-out="paySrc"></p>
-              </section>
-            </div>
+              </div>
 
-            <section class="mchk-card mchk-rank">
-              <p class="mchk-card__label">47都道府県の中での位置</p>
-              <h3 class="mchk-card__title" data-out="rankTitle"></h3>
-              <figure class="mchk-plot" data-out="rank"></figure>
-              <p class="mchk-plot__src" data-out="rankSrc"></p>
+              <div class="mchk-tabpanel" role="tabpanel" id="mchk-panel-occ" aria-labelledby="mchk-tab-occ" data-panel="occ" hidden>
+                <h4 class="mchk-more__h" data-out="occTitle"></h4>
+                <figure class="mchk-plot" data-out="occ"></figure>
+                <p class="mchk-plot__src" data-out="occSrc"></p>
+              </div>
             </section>
-
-            <div class="mchk-res__grid mchk-know">
-              <div class="mchk-card"><p class="mchk-card__label mchk-know__h">わかったこと</p><ul class="mchk-know__list mchk-know__list--ok" data-out="found"></ul></div>
-              <div class="mchk-card"><p class="mchk-card__label mchk-know__h">まだわからないこと</p><ul class="mchk-know__list" data-out="unknown"></ul>
-                <p class="mchk-know__close">この先は、現地を見て私たちが無料で確かめます。</p></div>
-            </div>
-
-            <div class="mchk-plans" id="mchk-plans">
-              <h2 class="mchk-plans__title">この結果に合うご相談</h2>
-              <p class="mchk-plans__lead" data-out="plead"></p>
-              <div class="mchk-plans__list" data-out="plans"></div>
-            </div>
           </div>
         </div>
       </div>

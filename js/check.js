@@ -1,7 +1,7 @@
 /**
  * アキヤド：民泊できる？1分診断（media/minpaku-check.html だけで読む）
  * 仕様は docs/tools/minpaku-check.md。判定の計算は judge() にまとめ、表示は render() が行う。
- * 計測（GA4）: tool_start（1問目に答えた）・tool_step（step 番号）・tool_complete（score_band・route）・tool_share（結果のURLをコピー）。gtag があるときだけ送る。
+ * 計測（GA4）: tool_start（1問目に答えた）・tool_step（step 番号）・tool_complete（score_band・route）・tool_tab（くわしい数字のタブ）・tool_share（結果のURLをコピー）。gtag があるときだけ送る。
  * 結果のグラフは SVG を JS で描く（外部のライブラリは使わない）。共有の URL は #r=答え.答え.…（開くと同じ結果を出す）。
  */
 (function () {
@@ -99,13 +99,6 @@
       .slice(0, left).forEach(function (x) { p[x[1]] += 1; });
     return [{ k: 'keep', name: '手元に残る額', p: D.margin }].concat(D.opex.map(function (x, i) { return { k: x.k, name: x.name, p: p[i] }; }));
   }
-  // 簡易宿所の客室稼働率の、47都道府県の順位（高い順）
-  function ranking(pref) {
-    var list = Object.keys(D.occ).filter(function (k) { return k !== '全国'; })
-      .map(function (k) { return { pref: k, v: D.occ[k].kani }; }).sort(function (x, y) { return y.v - x.v; });
-    var mine = D.occ[pref].kani;
-    return { list: list, rank: 1 + list.filter(function (x) { return x.v > mine; }).length, v: mine, nat: D.occ['全国'].kani };
-  }
 
   // ------------------------------------------------------------ 画面の切り替え
   var answers = function () {
@@ -158,34 +151,35 @@
   });
 
   // ------------------------------------------------------------ 結果
+  // 並び（仕様 3-3c）：①まとめ（結論の一文・いちばん大事な不確かさ・相談のボタン。スマホの1画面目に収める）
+  // → ②3つの道の比べる表（今回の主役。合う道に「おすすめ」）→ ③くわしい数字（タブ：お金・回収・県の埋まり方）
   var out = function (k) { return result.querySelector('[data-out="' + k + '"]'); };
   var L = function (name, v) { return D.labels[name][v]; };
   var last = null;
+  // 結果の見出しを、固定のヘッダーのすぐ下に出す
+  var headerOffset = function () { var v = parseFloat(getComputedStyle(document.body).getPropertyValue('--header-h')); return (isNaN(v) ? 100 : v) + 8; };
   function finish(fromLink) {
     var a = answers(), r = judge(a);
     render(a, r);
     panel.hidden = true; result.hidden = false; root.classList.add('is-done');
-    drawCharts();
+    selectTab('money', true);
     result.querySelector('.mchk-res__title').focus({ preventScroll: true });
-    if (fromLink) {
-      var t = root.getBoundingClientRect().top;
-      window.scrollTo({ top: window.scrollY + t - 140 });
-    } else {
-      scrollTop();
-      send('tool_complete', { score_band: r.band, route: r.primary.join('+'), score: r.score });
-    }
+    window.scrollTo({ top: window.scrollY + result.getBoundingClientRect().top - headerOffset(), behavior: fromLink ? 'auto' : 'smooth' });
+    if (!fromLink) send('tool_complete', { score_band: r.band, route: r.primary.join('+'), score: r.score });
   }
   var BAND = { high: '宿として有望', mid: '条件しだいで有望', low: '宿以外の道も比べたい' };
   // 判定の印は文字ではなく図形で描く（docs/design-guide.md 6章）
-  var svg = function (d) { return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var svg = function (d) { return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var MARK = { ok: svg('<circle cx="10" cy="10" r="7"/>'), consult: svg('<path d="M10 3.5 17 16H3z"/>'), hold: svg('<circle cx="10" cy="10" r="7" stroke-dasharray="3 3"/>'), hard: svg('<path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>') };
   var span = function (y) {
     var f = function (v) { return Math.max(0.5, v); };
     return y[1] > 20 ? '20年より長く' : f(y[0]) === f(y[1]) ? '約' + f(y[1]) + '年' : '約' + f(y[0]) + '〜' + f(y[1]) + '年';
   };
-  // 数字を大きく、前置き・単位を小さく（docs/design-guide.md 2章）
-  var big = function (pre, num, unit) { return '<small>' + pre + '</small>' + num + '<small>' + unit + '</small>'; };
   var man = function (v) { return Math.round(v).toLocaleString('ja-JP') + '万円'; };
+  // 「|」は改行してよい位置。区切りごとに折れないまとまりにする（狭い列で語の途中で折らない）
+  var segs = function (t) { return String(t).split('|').map(function (s) { return '<span class="mchk-nw">' + esc(s) + '</span>'; }).join(''); };
+  // 見出しは「、」の後ろでだけ折る
+  var clauses = function (t) { return segs(String(t).replace(/、/g, '、|')); };
 
   // ------------------------------------------------------------ グラフ（SVG を JS で描く。数字は計算済みのものだけ）
   var tag = function (n, at, inner) {
@@ -209,22 +203,26 @@
     el.innerHTML = '<svg width="' + w + '" height="' + px(h) + '" viewBox="0 0 ' + w + ' ' + px(h) + '" role="img" aria-label="' + esc(label) + '">' + inner + '</svg>';
   };
   var isSp = function (w) { return w < 560; };
-  var noCompare = function (m) { return last.r.seido === 'minpaku' && m.nights[0] >= m.nights[1] * 0.9; };
+  var noCompare = function (m) { return last.minpakuOnly && m.nights[0] >= m.nights[1] * 0.9; };
+  var yGrid = function (g, L0, R0, w, y, ymax, step, fmt) {
+    for (var v = 0; v <= ymax + 0.01; v += step) {
+      g += tag('line', { x1: L0, x2: w - R0, y1: px(y(v)), y2: px(y(v)), 'class': v === 0 ? 'c-base' : 'c-grid' }) +
+        tag('text', { x: L0 - 6, y: px(y(v) + 4), 'class': 'c-tick', 'text-anchor': 'end' }, v === 0 ? '0' : fmt(v));
+    }
+    return g;
+  };
 
   // 月ごとの売上（棒＝うまく運営できた場合。手元に残る額と運営費の積み上げ）と、県の平均の埋まり方での売上（折れ線）
   function drawMonth(el, m, o) {
-    var w = el.clientWidth, sp = isSp(w), h = sp ? 230 : 280;
+    var w = el.clientWidth, sp = isSp(w), h = sp ? 220 : 260;
     // 民泊新法だけで、県の平均でも180泊近くまで埋まるときは、2つの場合がほぼ同じ泊数になり比べる意味がないので、折れ線を出さない
     var line = !noCompare(m);
     var L0 = 34, R0 = 4, T0 = 24, B0 = 26, pw = w - L0 - R0, ph = h - T0 - B0;
     var top = Math.max.apply(null, line ? m.mSales.concat(m.mAvg) : m.mSales);
     var step = niceStep(top, 3), ymax = Math.ceil(top / step) * step;
     var y = function (v) { return T0 + ph - v / ymax * ph; };
-    var band = pw / 12, bw = Math.min(24, band * 0.6), g = '';
-    for (var v = 0; v <= ymax + 0.01; v += step) {
-      g += tag('line', { x1: L0, x2: w - R0, y1: px(y(v)), y2: px(y(v)), 'class': v === 0 ? 'c-base' : 'c-grid' }) +
-        tag('text', { x: L0 - 6, y: px(y(v) + 4), 'class': 'c-tick', 'text-anchor': 'end' }, v === 0 ? '0' : v + '万');
-    }
+    var band = pw / 12, bw = Math.min(24, band * 0.6);
+    var g = yGrid('', L0, R0, w, y, ymax, step, function (v) { return v + '万'; });
     var peak = m.mSales.indexOf(Math.max.apply(null, m.mSales));
     var hits = '', pts = [];
     m.mSales.forEach(function (s, i) {
@@ -246,28 +244,8 @@
     put(el, w, h, o.pref + 'の月ごとの売上の目安（うまく運営できた場合）。' + m.mSales.map(function (s, i) {
       return (i + 1) + '月 約' + Math.round(s) + '万円（手元に約' + Math.round(m.mKeep[i]) + '万円）';
     }).join('、') + '。' + (line ? '県の平均の埋まり方なら、' + m.mAvg.map(function (s, i) { return (i + 1) + '月 約' + Math.round(s) + '万円'; }).join('、') + '。' : ''), g + hits);
-    var li = el.closest('.mchk-month').querySelector('.mchk-legend .is-line');
+    var li = result.querySelector('.mchk-legend .is-line');
     if (li) li.parentNode.hidden = !line;
-  }
-
-  // 売上の行き先（ドーナツ）。色見本の一覧に名前と割合を並べ、色だけで区別させない
-  function drawDonut(el, m) {
-    var parts = shares(), size = 176, R = size / 2, r0 = R * 0.6, a = -90, g = '';
-    var pt = function (rad, deg) { var t = deg * Math.PI / 180; return px(R + rad * Math.cos(t)) + ' ' + px(R + rad * Math.sin(t)); };
-    parts.forEach(function (p) {
-      var b = a + p.p * 3.6, lg = b - a > 180 ? 1 : 0;
-      g += tag('path', { d: 'M' + pt(R, a) + 'A' + R + ' ' + R + ' 0 ' + lg + ' 1 ' + pt(R, b) + 'L' + pt(r0, b) + 'A' + px(r0) + ' ' + px(r0) + ' 0 ' + lg + ' 0 ' + pt(r0, a) + 'Z',
-        'class': 'c-seg c-' + p.k, 'data-tip': p.name + '\n売上の約' + p.p + '%' });
-      a = b;
-    });
-    g += tag('text', { x: R, y: R + 4, 'class': 'c-center', 'text-anchor': 'middle' }, D.margin + '%') +
-      tag('text', { x: R, y: R + 26, 'class': 'c-center-sub', 'text-anchor': 'middle' }, '手元に残る');
-    var label = '売上100のうち、' + parts.map(function (p) { return p.name + ' 約' + p.p; }).join('、') + '。';
-    el.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + esc(label) + '">' + g + '</svg>' +
-      '<ul class="mchk-donut__list">' + parts.map(function (p) {
-        return '<li><i class="c-' + p.k + '" aria-hidden="true"></i><span>' + esc(p.name) +
-          (p.k === 'keep' && m ? '<small>年 約' + m.keep + '万円</small>' : '') + '</span><b>' + p.p + '<small>%</small></b></li>';
-      }).join('') + '</ul>';
   }
 
   // 投資の回収（累計の収支）。はじめにかかる費用の幅（350万〜450万円）を帯で見せ、0を超える点に印
@@ -298,94 +276,73 @@
       span(m.years) + 'で累計がプラスになる計算です。', hits + g);
   }
 
-  // 47都道府県の中での位置（簡易宿所の客室稼働率の高い順）。選んだ県だけを緑で強調
-  function drawRank(el, rk, pref) {
-    var w = el.clientWidth, sp = isSp(w), h = sp ? 180 : 210;
-    var L0 = 30, R0 = 2, T0 = 26, B0 = 8, pw = w - L0 - R0, ph = h - T0 - B0;
-    var ymax = Math.ceil(rk.list[0].v / 25) * 25, y = function (v) { return T0 + ph - v / ymax * ph; };
-    var band = pw / rk.list.length, bw = Math.max(2, Math.min(12, band - 2)), g = '', hits = '', sel = null, v;
-    for (v = 0; v <= ymax; v += 25) {
-      g += tag('line', { x1: L0, x2: w - R0, y1: px(y(v)), y2: px(y(v)), 'class': v === 0 ? 'c-base' : 'c-grid' }) +
-        tag('text', { x: L0 - 6, y: px(y(v) + 4), 'class': 'c-tick', 'text-anchor': 'end' }, v + '%');
-    }
-    rk.list.forEach(function (it, i) {
-      var cx = L0 + band * (i + 0.5), me = it.pref === pref;
-      g += tag('path', { d: colPath(cx - bw / 2, y(it.v), bw, it.v / ymax * ph, Math.min(4, bw / 2)), 'class': me ? 'c-keep' : 'c-other' });
-      hits += tag('rect', { x: px(L0 + band * i), y: T0, width: px(band), height: ph, 'class': 'c-hit', 'data-tip': (i + 1) + '位 ' + it.pref + '\n' + it.v + '%' });
-      if (me) sel = { cx: cx, v: it.v };
+  // その県の簡易宿所の、月ごとの客室稼働率（棒）と全国の値（横の線）。順位は出さない（判断を変えないため）
+  function drawOcc(el, o) {
+    var w = el.clientWidth, sp = isSp(w), h = sp ? 200 : 230;
+    var nat = D.occ['全国'].kani, vals = o.monthly;
+    var L0 = 34, R0 = 4, T0 = 24, B0 = 26, pw = w - L0 - R0, ph = h - T0 - B0;
+    var ymax = Math.max(20, Math.ceil(Math.max.apply(null, vals.concat([nat])) / 20) * 20), y = function (v) { return T0 + ph - v / ymax * ph; };
+    var band = pw / 12, bw = Math.min(24, band * 0.6), hits = '';
+    var g = yGrid('', L0, R0, w, y, ymax, ymax / 4 >= 10 ? ymax / 4 : 10, function (v) { return v + '%'; });
+    var peak = vals.indexOf(Math.max.apply(null, vals));
+    vals.forEach(function (v, i) {
+      var cx = L0 + band * (i + 0.5);
+      g += tag('path', { d: colPath(cx - bw / 2, y(v), bw, v / ymax * ph, 4), 'class': 'c-keep' }) +
+        tag('text', { x: px(cx), y: h - 8, 'class': 'c-tick', 'text-anchor': 'middle' }, sp ? String(i + 1) : (i + 1) + '月');
+      hits += tag('rect', { x: px(L0 + band * i), y: T0, width: px(band), height: ph, 'class': 'c-hit', 'data-tip': (i + 1) + '月\n稼働率 ' + Math.round(v) + '%' });
     });
-    g += tag('line', { x1: L0, x2: w - R0, y1: px(y(rk.nat)), y2: px(y(rk.nat)), 'class': 'c-ref' });
-    var anchor = sel.cx < L0 + 50 ? 'start' : sel.cx > w - 50 ? 'end' : 'middle';
-    g += tag('line', { x1: px(sel.cx), x2: px(sel.cx), y1: 18, y2: px(y(sel.v) - 3), 'class': 'c-lead' }) +
-      tag('text', { x: px(sel.cx), y: 12, 'class': 'c-val', 'text-anchor': anchor }, pref + ' ' + sel.v + '%');
-    put(el, w, h, '簡易宿所の客室稼働率の47都道府県の順位。' + pref + 'は' + sel.v + '%で' + rk.rank + '位。全国の値は' + rk.nat + '%。1位は' +
-      rk.list[0].pref + 'の' + rk.list[0].v + '%、47位は' + rk.list[rk.list.length - 1].pref + 'の' + rk.list[rk.list.length - 1].v + '%。', g + hits);
+    g += tag('line', { x1: L0, x2: w - R0, y1: px(y(nat)), y2: px(y(nat)), 'class': 'c-ref' }) +
+      tag('text', { x: w - R0, y: px(y(nat) - 6), 'class': 'c-val', 'text-anchor': 'end' }, '全国 ' + nat + '%');
+    var pcx = L0 + band * (peak + 0.5);
+    g += tag('text', { x: px(Math.max(L0 + 14, pcx)), y: px(y(vals[peak]) - 7), 'class': 'c-val', 'text-anchor': 'middle' }, Math.round(vals[peak]) + '%');
+    put(el, w, h, o.pref + 'の簡易宿所の月ごとの客室稼働率。' + vals.map(function (v, i) { return (i + 1) + '月 ' + Math.round(v) + '%'; }).join('、') + '。全国の値は' + nat + '%。', g + hits);
   }
 
-  // 点数の内訳（多角形のチャート）。4項目は満点に対する割合。5本目の「県の埋まり方」は参考（合計点には入らない）
-  function drawRadar(el, r, rk) {
-    var w = el.clientWidth;
-    var ax = [['宿にできるか', r.pts.seido, 40], ['災害の心配', r.pts.hazard, 20], ['建物の状態', r.pts.state, 25], ['広さ', r.pts.area, 15],
-              ['県の埋まり方', (rk.list.length - rk.rank) / (rk.list.length - 1) * 100, 100, rk.rank]];
-    var R = Math.max(52, Math.min(86, (w / 2 - 16 - 76) / 0.951)), top = 40, cx = w / 2, cy = top + R, h = cy + R * 0.809 + 44;
-    var ang = function (i) { return (-90 + i * 72) * Math.PI / 180; };
-    var P = function (i, f) { return [cx + R * f * Math.cos(ang(i)), cy + R * f * Math.sin(ang(i))]; };
-    var poly = function (f) { return ax.map(function (_, i) { var p = P(i, typeof f === 'function' ? f(i) : f); return px(p[0]) + ',' + px(p[1]); }).join(' '); };
-    var g = '';
-    [0.25, 0.5, 0.75, 1].forEach(function (f) { g += tag('polygon', { points: poly(f), 'class': f === 1 ? 'c-ring c-ring--out' : 'c-ring' }); });
-    ax.forEach(function (_, i) { var p = P(i, 1); g += tag('line', { x1: px(cx), y1: px(cy), x2: px(p[0]), y2: px(p[1]), 'class': 'c-grid' }); });
-    var f = function (i) { return Math.max(0.03, ax[i][1] / ax[i][2]); };
-    g += tag('polygon', { points: poly(f), 'class': 'c-area' });
-    ax.forEach(function (a, i) {
-      var p = P(i, f(i)), ref = i === 4;
-      g += tag('circle', { cx: px(p[0]), cy: px(p[1]), r: 4, 'class': ref ? 'c-dot-ref' : 'c-mark' });
-      var q = P(i, 1), c = Math.cos(ang(i)), s = Math.sin(ang(i));
-      var anchor = c > 0.2 ? 'start' : c < -0.2 ? 'end' : 'middle';
-      var lx = q[0] + (anchor === 'start' ? 10 : anchor === 'end' ? -10 : 0), ly = s < -0.5 ? q[1] - 26 : s > 0.5 ? q[1] + 18 : q[1] - 6;
-      var val = ref ? '（参考）' + a[3] + '位' : a[1] + '/' + a[2] + '点';
-      g += tag('text', { x: px(lx), y: px(ly), 'text-anchor': anchor, 'class': 'c-axis' },
-        tag('tspan', { x: px(lx) }, a[0]) + tag('tspan', { x: px(lx), dy: 16, 'class': 'c-axis-v' }, val));
-    });
-    put(el, w, h, '点数の内訳。宿にできるか 40点中' + r.pts.seido + '点、災害の心配 20点中' + r.pts.hazard + '点、建物の状態 25点中' + r.pts.state +
-      '点、広さ 15点中' + r.pts.area + '点。参考として、県の宿の埋まり方は47都道府県で' + rk.rank + '位（合計点には入りません）。', g);
-    el.insertAdjacentHTML('beforeend', '<figcaption class="mchk-radar__cap"><span class="mchk-nw">外側ほど、宿に向いています。</span><span class="mchk-nw">県の埋まり方は参考で、</span><span class="mchk-nw">合計点には入りません。</span></figcaption>');
-  }
-
-  // 旅館業と民泊新法の年の売上（うまく運営できた場合）。「難しい」は棒を出さずに言葉で示す
-  function drawCmp(el, r, o) {
-    var m = money(o, D.adr, false);
-    var rows = [['旅館業', '1年中', r.ryokan, m.ryokan[1]], ['民泊新法', '年180日まで', r.minpaku, m.minpaku[1]]];
-    var max = Math.max.apply(null, rows.filter(function (x) { return x[2].s !== 'hard'; }).map(function (x) { return x[3]; }).concat([1]));
-    var lost = r.ryokan.s !== 'hard' && r.minpaku.s !== 'hard' && o.nGood > 180 ? m.ryokan[1] - m.minpaku[1] : 0;
-    el.innerHTML = '<figcaption class="mchk-cmp__cap">年の売上（うまく運営できた場合）</figcaption>' + rows.map(function (x, i) {
-      var head = '<p class="mchk-cmp__name">' + x[0] + '<small>' + x[1] + '</small></p>';
-      if (x[2].s === 'hard') return '<div class="mchk-cmp__row is-hard">' + head + '<p class="mchk-cmp__hard">難しい</p></div>';
-      var ghost = i === 1 && lost > 0 ? '<i class="mchk-cmp__lost" style="width:' + (lost / max * 100) + '%"></i>' : '';
-      return '<div class="mchk-cmp__row">' + head + '<div class="mchk-cmp__bar"><div class="mchk-cmp__track"><i style="width:' + (x[3] / max * 100) + '%"></i>' + ghost + '</div>' +
-        '<p class="mchk-cmp__val">' + big('年 約', x[3], '万円') + '</p></div></div>';
-    }).join('') + (lost > 0 ? '<p class="mchk-cmp__note"><i aria-hidden="true"></i><span>180泊の上限で、約' + lost + '万円少なくなります</span></p>' : '');
-    el.setAttribute('aria-label', rows.map(function (x) { return x[0] + '：' + (x[2].s === 'hard' ? '難しい' : '年 約' + x[3] + '万円'); }).join('、') + (lost > 0 ? '。民泊新法は180泊の上限で、約' + lost + '万円少なくなります。' : '。'));
-    el.setAttribute('role', 'img');
-    return { lost: lost, m: m };
+  // 売上の行き先：1つの全体の内訳なので、1本の帯（内訳バー）にする（docs/design-guide.md 2章）。色は「手元に残る額」と「運営費」の2つだけで、名前は一覧に並べる
+  function drawWhere(el, m) {
+    var parts = shares();
+    el.innerHTML = '<div class="mchk-where__bar" role="img" aria-label="' + esc('売上100のうち、' + parts.map(function (p) { return p.name + ' 約' + p.p; }).join('、') + '。') + '">' +
+      parts.map(function (p) { return '<i class="' + (p.k === 'keep' ? 'is-keep' : 'is-cost') + '" style="width:' + p.p + '%" data-tip="' + esc(p.name + '\n売上の約' + p.p + '%') + '">' + (p.k === 'keep' ? p.p + '%' : '') + '</i>'; }).join('') + '</div>' +
+      '<ul class="mchk-where__list">' + parts.map(function (p) {
+        return '<li><i class="' + (p.k === 'keep' ? 'is-keep' : 'is-cost') + '" aria-hidden="true"></i><span>' + esc(p.name) +
+          (p.k === 'keep' && m ? '<small>年 約' + m.keep + '万円</small>' : '') + '</span><b>' + p.p + '<small>%</small></b></li>';
+      }).join('') + '</ul>';
   }
 
   function drawCharts() {
-    if (!last || result.hidden) return;
-    var a = last.a, r = last.r, o = last.o, m = last.m;
-    var rk = ranking(o.pref);
-    drawRadar(out('radar'), r, rk);
-    drawRank(out('rank'), rk, o.pref);
-    if (last.money) {
-      drawMonth(out('month'), m, o);
-      drawDonut(out('donut'), m);
-      if (a.state !== 'major') drawPay(out('pay'), m);
-    }
+    if (!last || result.hidden || !last.money) return;
+    var o = last.o, m = last.m, t = last.tab;
+    if (t === 'money') { drawMonth(out('month'), m, o); drawWhere(out('where'), m); }
+    if (t === 'pay' && last.a.state !== 'major') drawPay(out('pay'), m);
+    if (t === 'occ') drawOcc(out('occ'), o);
     last.w = result.clientWidth;
   }
   var rt = null;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
     rt = setTimeout(function () { if (last && !result.hidden && result.clientWidth !== last.w) drawCharts(); }, 150);
+  });
+
+  // タブ（お金・回収・県の埋まり方）。隠れているグラフは幅が測れないので、開いたときに描く
+  var tabs = result.querySelectorAll('[role="tab"]');
+  function selectTab(name, quiet) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    result.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+    if (last) { last.tab = name; drawCharts(); }
+    if (!quiet) send('tool_tab', { tab: name });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { selectTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var nb = tabs[(i + d + tabs.length) % tabs.length];
+      nb.focus(); selectTab(nb.getAttribute('data-tab'));
+    });
   });
 
   // ツールチップ（棒・点・帯の上に乗ったとき、触れたとき）
@@ -406,102 +363,139 @@
 
   // ------------------------------------------------------------ 結果の文と数字
   var planHref = function (k, memo) { return 'contact.html?category=' + k + '&from=minpaku-check&memo=' + encodeURIComponent(memo); };
+  var NAME = { side: '自分で宿にする', use: '任せる', sell: '売る' };
+  // 年の売上の幅（下＝県の平均の埋まり方、上＝うまく運営できた場合）。用途地域がわからない・要相談のときは、民泊新法の下から旅館業の上まで
+  function rangeOf(o, r) {
+    var mm = money(o, D.adr, false);
+    if (r.seido === 'ryokan') return mm.ryokan;
+    if (r.seido === 'minpaku' || r.ryokan.s === 'hard') return mm.minpaku;
+    return [mm.minpaku[0], mm.ryokan[1]];
+  }
+  // いちばん大事な不確かさ（1つだけ、結論のすぐ下に出す）。id は「まだわからないこと」の一覧と重ねないため
+  function mainUnknown(a, r) {
+    if (r.seido === 'hard') return { id: 'price', t: '家の値段は、まだわかりません', d: '現地を拝見して、無料で査定します。' };
+    if (a.zone === 'unknown') return { id: 'zone', t: '用途地域が、まだわかりません', d: '旅館業と民泊新法のどちらで営業できるかが、これで決まります。私たちが無料で調べます。' };
+    if (a.zone === 'chosei') return { id: 'chosei', t: '宿にできるかは、事前の相談で決まります', d: '市街化調整区域は、保健所・市町村に前もって相談します。進め方を無料でご相談いただけます。' };
+    if (a.state === 'major') return { id: 'repair', t: '直すのにかかる費用が、まだわかりません', d: '大きな修理は、費用が事例の範囲を超えることがあります。現地を見て、私たちが無料で確かめます。' };
+    if (a.type === 'condo') return { id: 'rules', t: '管理規約で民泊ができるかは、まだわかりません', d: 'マンションは、管理規約で民泊が禁止されていないことが必要です。確かめ方もご相談いただけます。' };
+    return { id: 'price', t: '1泊いくらにできるかは、まだわかりません', d: '周辺の宿の料金と予約の入り方を調べて、無料で確かめます。' };
+  }
   function render(a, r) {
-    var o = occOf(a.place), onlyMinpaku = r.seido === 'minpaku', major = a.state === 'major';
-    var m = money(o, D.adr, onlyMinpaku), hasMoney = r.seido !== 'hard';
-    last = { a: a, r: r, o: o, m: m, money: hasMoney };
-    var law = { ryokan: '旅館業（簡易宿所）で、1年中営業できそうです。', minpaku: '民泊新法なら、届け出られそうです（年180日まで）。',
-      unknown: '旅館業と民泊新法のどちらが使えるかは、用途地域で決まります。両方の場合の結果を出しました。',
-      consult: '市街化調整区域は、保健所・市町村への事前の相談で決まります。',
-      hard: 'この場所では、宿として営業するのは難しそうです。売る・任せるなど、ほかの道を比べるのがおすすめです。' }[r.seido];
+    var o = occOf(a.place), hasMoney = r.seido !== 'hard';
+    var minpakuOnly = r.seido === 'minpaku' || (hasMoney && r.ryokan.s === 'hard');
+    var m = money(o, D.adr, minpakuOnly), rg = rangeOf(o, r);
+    last = { a: a, r: r, o: o, m: m, money: hasMoney, minpakuOnly: minpakuOnly, tab: 'money' };
 
-    // 要約（3秒で状況がわかる：点数・判定と、年の売上・手元に残る目安・投資回収期間）
-    out('score').textContent = r.score;
-    out('band').textContent = BAND[r.band];
-    out('band').className = 'mchk-score__band is-' + r.band;
-    out('meter').style.width = r.score + '%';
-    out('verdict').textContent = law;
-    result.querySelector('.mchk-kpi').hidden = !hasMoney;
-    if (hasMoney) {
-      out('kpiSales').innerHTML = big('年 約', m.sales[1], '万円');
-      out('kpiKeep').innerHTML = big('年 約', m.keep, '万円');
-      out('kpiPay').innerHTML = major || !m.years ? '<span class="is-text">見積のあとで</span>' : span(m.years).replace(/(約|年|より長く)/g, '<small>$1</small>');
-      out('kpiNote').textContent = 'うまく運営できた場合（' + o.pref + '・稼働率 約' + Math.round(o.good) + '%・1泊 約' + D.adr + '万円）の目安です。' +
-        o.pref + 'の宿の平均の埋まり方なら、年の売上は 約' + m.sales[0] + '万円。' + (onlyMinpaku ? '民泊新法なので年180泊までで計算しました。' : '');
-    } else {
-      out('kpiNote').textContent = '宿にするのが難しいため、売上の目安は計算していません。';
-    }
+    // ① まとめ：結論の一文（金額は大きく、前置きと単位は小さく）
+    out('meta').textContent = [a.place, L('type', a.type), L('area', a.area)].join('・');
+    var amount = '<span class="mchk-top__num"><small>年 約</small><b>' + rg[0] + '</b>' + (rg[0] === rg[1] ? '' : '<small>万〜</small><b>' + rg[1] + '</b>') + '<small>万円</small></span>';
+    var lead = { ryokan: '1年中営業できる旅館業で、', minpaku: '民泊新法の届出で、', unknown: '用途地域しだいで、', consult: '事前の相談で認められれば、' }[r.seido];
+    out('verdict').innerHTML = hasMoney
+      ? '<span class="mchk-top__pre">' + lead + '</span>' + amount + '<span class="mchk-top__post">' + (r.seido === 'consult' ? 'の宿にできる計算です' : 'の宿にできそうです') + '</span>'
+      : '<span class="mchk-top__pre is-only">' + clauses('この場所で宿にするのは、難しそうです') + '</span>';
+    out('verdictNote').textContent = !hasMoney ? '売る・任せるなど、ほかの道を下で比べられます。'
+      : (rg[0] === rg[1] ? '民泊新法の上限の年180泊まで埋まる計算です。' : '少ない方は県の宿の平均の埋まり方、多い方はうまく運営できた場合の、年の売上の目安です。') +
+        (minpakuOnly ? '民泊新法は年180日までで計算しました。' : '') + '将来の売上を約束するものではありません。';
+    var mu = mainUnknown(a, r);
+    out('unc').innerHTML = '<span class="mchk-unc__mark" aria-hidden="true">' + MARK.consult + '</span><div><p class="mchk-unc__t">' + clauses(mu.t) + '</p><p class="mchk-unc__d">' + esc(mu.d) + '</p></div>';
 
-    // 宿にする2つの方法
-    out('law').innerHTML = [['旅館業の許可がとれた場合', '1年中営業できる（簡易宿所）', r.ryokan],
-                            ['民泊新法で届け出た場合', '届出で始められる。年180日まで（住宅宿泊事業）', r.minpaku]].map(function (x) {
-      return '<li class="mchk-law__item is-' + x[2].s + '"><span class="mchk-law__mark" aria-hidden="true">' + MARK[x[2].s] + '</span>' +
-        '<div><p class="mchk-law__name">' + x[0] + '<small>' + x[1] + '</small></p><p class="mchk-law__res">' + x[2].t + '</p>' +
-        '<p class="mchk-law__note">' + x[2].n + '</p></div></li>';
-    }).join('');
-    var c = drawCmp(out('cmp'), r, o);
-    out('lawTitle').textContent = r.seido === 'hard' ? 'この場所で宿にするのは、難しそうです'
-      : r.ryokan.s === 'hard' ? '民泊新法で、宿にする道があります'
-      : r.minpaku.s === 'hard' ? '旅館業で、宿にする道があります'
-      : c.lost > 0 ? '旅館業なら、年の売上が約' + c.lost + '万円多い計算です'
-      : 'どちらの方法でも、売上はほとんど変わりません';
+    // わかったこと／まだわからないこと（短く。いちばん大事な不確かさは上に出したので、ここでは重ねない）
+    var found = [];
+    if (r.ryokan.s !== 'hold') found.push('旅館業：' + r.ryokan.t, '民泊新法：' + r.minpaku.t);
+    if (a.hazard !== 'unknown') found.push('ハザードマップ：' + (a.hazard === 'none' ? '色なし' : '色あり'));
+    found.push('建物：' + L('state', a.state));
+    var unk = [['zone', a.zone === 'unknown', '用途地域'], ['hazard', a.hazard === 'unknown', 'ハザードマップの色'], ['repair', true, a.state === 'major' ? '直すのにかかる費用' : '建物の傷みと直す費用'],
+               ['rules', a.type === 'condo', 'マンションの管理規約'], ['price', true, '1泊の料金の相場と予約の入り方'], ['city', true, '市町村の決まり（営業できる日数など）']]
+      .filter(function (x) { return x[1] && x[0] !== mu.id; }).slice(0, 3).map(function (x) { return x[2]; });
+    var li = function (t) { return '<li>' + esc(t) + '</li>'; };
+    out('found').innerHTML = found.map(li).join('');
+    out('unknown').innerHTML = unk.map(li).join('');
 
-    // お金のグラフ（宿にするのが難しいときは出さない）
-    ['.mchk-month', '.mchk-money'].forEach(function (s) { result.querySelector(s).hidden = !hasMoney; });
-    if (hasMoney) {
-      var mi = m.mSales.indexOf(Math.max.apply(null, m.mSales)), lo = m.mSales.indexOf(Math.min.apply(null, m.mSales));
-      out('monthTitle').textContent = '売上の山は' + (mi + 1) + '月、谷は' + (lo + 1) + '月です';
-      var noLine = noCompare(m);
-      out('monthSrc').textContent = '棒はうまく運営できた場合（年 約' + r10(m.nights[1]) + '泊）' + (noLine ? '。' : '、線は' + o.pref + 'の宿の平均の埋まり方（年 約' + r10(m.nights[0]) + '泊）。') +
-        '月ごとの埋まり方は観光庁の統計（' + D.year + '年）。' + (onlyMinpaku ? '民泊新法の180泊の上限に合わせて減らしています。' : '') + (noLine ? '県の平均の埋まり方でも180泊近くまで埋まるため、比べる線は出していません。' : '');
-      out('monthTable').innerHTML = '<table><thead><tr><th>月</th><th>売上</th><th>手元に残る額</th><th>県の平均なら</th></tr></thead><tbody>' +
-        m.mSales.map(function (s, i) { return '<tr><td>' + (i + 1) + '月</td><td>約' + man(s) + '</td><td>約' + man(m.mKeep[i]) + '</td><td>約' + man(m.mAvg[i]) + '</td></tr>'; }).join('') +
-        '</tbody></table>';
-      out('whereTitle').textContent = '売上の約' + D.margin + '%が、手元に残ります';
-      if (major) {
-        out('payTitle').textContent = 'はじめにかかる費用は、見積のあとに計算します';
-        out('pay').innerHTML = '<p class="mchk-plot__empty">大きな修理が必要なときは、費用が事例の範囲を超えることがあります。現地を見て、修理の見積と回収の見通しを一緒に計算します。</p>';
-        out('paySrc').textContent = '';
-      } else {
-        out('payTitle').textContent = span(m.years) + 'で、はじめの費用を回収する計算です';
-        out('paySrc').textContent = 'はじめにかかる費用 約' + D.cost[0] + '万〜' + D.cost[1] + '万円（オーナーの事例。下田の宿は、改修 約410万円＋家具・家電・備品 約240万円）に、手元に残る目安 年 約' + m.keep + '万円を毎年足した累計です。';
-      }
-    }
+    // 点数は残すが主役にしない。制度が決まっていないときは、判定の言葉より先に「変わります」と書く
+    out('score').innerHTML = '宿としての目安 <b>' + r.score + '</b><small>/100点</small>・' +
+      (r.seido === 'unknown' ? '用途地域で変わります' : r.seido === 'consult' ? '相談の結果で変わります' : r.seido === 'hard' ? '宿にするのは難しい場所です' : BAND[r.band]);
 
-    // 47都道府県の中での位置
-    var rk = ranking(o.pref);
-    out('rankTitle').textContent = o.pref + 'の宿の埋まり方は、47都道府県で' + rk.rank + '位';
-    out('rankSrc').textContent = '簡易宿所の客室稼働率（' + D.year + '年・観光庁の統計）。横の線は全国の値 ' + rk.nat + '%。';
-
-    // わかったこと／まだわからないこと
-    var haz = { none: 'ハザードマップで、浸水・土砂災害などの色が付いていません。', colored: '浸水・土砂災害などの色が付いている場所です。', unknown: 'ハザードマップは、まだ確かめていません。' }[a.hazard];
-    out('found').innerHTML = [law, haz, '間取りは「' + L('area', a.area) + '」、状態は「' + L('state', a.state) + '」の' + L('type', a.type) + 'です。'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-    var unk = ['建物の傷みと、直すのにかかる費用（現地を見ないとわかりません）', '市町村の決まり（営業できる日数など）と、保健所・消防への事前の相談', 'その場所で1泊いくらにできるか、どれくらい予約が入るか'];
-    if (a.zone === 'unknown') unk.unshift('用途地域（旅館業と民泊新法のどちらが使えるかが決まります）。私たちが無料で調べます');
-    if (a.type === 'condo') unk.push('マンションの管理規約');
-    out('unknown').innerHTML = unk.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-
-    // ご相談（診断の答えをメッセージ欄に入れて渡す）
+    // 相談（診断の答えをメッセージ欄に入れて渡す）
     var memo = ['【1分診断の結果】'].concat(D.order.map(function (k) { return '・' + D.short[k] + '：' + L(k, a[k]); }))
       .concat(['・点数：' + r.score + '点（' + BAND[r.band] + '）']).join('\n');
-    var card = function (k, isMain) {
-      var p = D.plans[k];
-      return '<article class="mchk-plan' + (isMain ? ' is-main' : '') + '">' +
-        (isMain ? '<p class="mchk-plan__tag">おすすめ</p>' : '') +
-        '<p class="mchk-plan__who">' + esc(p.who) + '</p><h3 class="mchk-plan__name">' + esc(p.name) + '</h3>' +
-        '<p class="mchk-plan__text">' + esc(p.title) + '</p>' +
-        '<div class="mchk-plan__btns"><a href="' + esc(planHref(k, memo)) + '" class="mbtn' + (isMain ? '' : ' mbtn--sub') + '" data-cta="minpaku-check-' + k + '">この内容で無料相談する</a>' +
-        '<a href="' + esc(p.href) + '" class="mchk-plan__more">プランを見る</a></div></article>';
-    };
     var topCta = out('topCta');
     topCta.href = planHref(r.primary[0], memo);
     topCta.setAttribute('data-cta', 'minpaku-check-top-' + r.primary[0]);
-    // 中央揃えの文は、「、」「。」の区切りでだけ折る（docs/design-guide.md 3章）
-    out('plead').innerHTML = (r.band === 'low' ? ['宿に向かない場合も、', '売る・任せるなど、', 'ほかの道をご相談いただけます。', '診断の答えは、', 'フォームに入れてお渡しします。'] : ['ご相談のフォームに、', '診断の答えを入れてお渡しします。'])
-      .map(function (t) { return '<span class="mchk-nw">' + t + '</span>'; }).join('');
-    out('plans').className = 'mchk-plans__list is-' + (r.primary.length + r.secondary.length);
-    out('plans').innerHTML = r.primary.map(function (k) { return card(k, true); }).join('') + r.secondary.map(function (k) { return card(k, false); }).join('');
+
+    // ② 3つの道の比べる表。宿にするのが難しいときは、売る・任せるを前に出す
+    var order = hasMoney ? ['side', 'use', 'sell'] : ['sell', 'use', 'side'];
+    var rec = r.primary;
+    out('waysTitle').innerHTML = clauses(!hasMoney ? '宿にするのは難しいので、売る道から比べましょう'
+      : rec.length > 1 ? rec.map(function (k) { return NAME[k]; }).join('か、') + 'かを比べましょう'
+      : { side: '自分で宿にする道が、合っていそうです', use: '家を持ったまま、任せる道が合っていそうです', sell: 'ご希望の、売る道が合っていそうです' }[rec[0]]);
+    var MK = { best: 'とてもよい', good: 'よい', warn: '負担・注意', none: '比べない' };
+    var cls = function (k) { return (rec.indexOf(k) >= 0 ? ' is-rec' : '') + (k === 'side' && !hasMoney ? ' is-off' : ''); };
+    var head = '<thead><tr><td class="mchk-ways__corner"></td>' + order.map(function (k) {
+      var w = D.ways[k], off = k === 'side' && !hasMoney;
+      // 「おすすめ」の札の行は、どの列にも同じ高さでとり、道の名前の高さをそろえる
+      return '<th scope="col" class="mchk-ways__col' + cls(k) + '"><span class="mchk-ways__tag' + (rec.indexOf(k) >= 0 ? '' : ' is-empty') + '"' + (rec.indexOf(k) >= 0 ? '' : ' aria-hidden="true"') + '>おすすめ</span>' +
+        '<span class="mchk-ways__name">' + segs(w.name) + '</span><span class="mchk-ways__plan">' + (off ? segs('この場所では|難しい') : esc(w.plan)) + '</span></th>';
+    }).join('') + '</tr></thead>';
+    var cell = function (k, row) {
+      var w = D.ways[k], v = w[row];
+      if (row === 'money') {
+        if (k !== 'side') return segs(v);
+        return hasMoney ? '<span class="mchk-nw">年の売上</span><b class="mchk-ways__num">' + (rg[0] === rg[1] ? '' : '<span class="mchk-nw">約' + rg[0] + '〜</span>') + '<span class="mchk-nw">' + (rg[0] === rg[1] ? '約' : '') + rg[1] + '<small>万円</small></span></b>' : '—';
+      }
+      if (row === 'who') return segs(v);
+      return '<i class="mchk-mk is-' + v[0] + '" role="img" aria-label="' + MK[v[0]] + '"></i><span class="mchk-ways__val">' + segs(v[1]) + '</span>';
+    };
+    var body = '<tbody>' + D.wayRows.map(function (rw) {
+      return '<tr class="is-' + rw[0] + '"><th scope="row">' + segs(rw[1]) + '</th>' + order.map(function (k) { return '<td class="mchk-ways__col' + cls(k) + '">' + cell(k, rw[0]) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+    var foot = '<tfoot><tr><td class="mchk-ways__corner"></td>' + order.map(function (k) {
+      var on = rec.indexOf(k) >= 0, off = k === 'side' && !hasMoney;
+      return '<td class="mchk-ways__col' + cls(k) + '">' + (off ? '' : '<a href="' + esc(planHref(k, memo)) + '" class="mbtn' + (on ? '' : ' mbtn--sub') + '" data-cta="minpaku-check-way-' + k + '">相談する</a>') +
+        '<a href="' + esc(D.plans[k].href) + '" class="mchk-ways__more">プランを見る</a></td>';
+    }).join('') + '</tr></tfoot>';
+    out('ways').innerHTML = head + body + foot;
+    out('waysNote').textContent = hasMoney ? '' : '借り上げも、宿として営業できることが前提です。できる道があるかを、現地を見て確かめます。';
+    out('ways').setAttribute('aria-label', '3つの道の比べ（' + rec.map(function (k) { return NAME[k]; }).join('・') + 'がおすすめ）');
+
+    // ③ くわしい数字（宿にするのが難しいときは出さない）
+    out('more').hidden = !hasMoney;
     out('shareMsg').textContent = '';
+    if (!hasMoney) return;
+    var mi = m.mSales.indexOf(Math.max.apply(null, m.mSales)), lo = m.mSales.indexOf(Math.min.apply(null, m.mSales));
+    out('monthTitle').textContent = '売上の山は' + (mi + 1) + '月、谷は' + (lo + 1) + '月です';
+    var noLine = noCompare(m);
+    out('monthSrc').textContent = '棒はうまく運営できた場合（年 約' + r10(m.nights[1]) + '泊）' + (noLine ? '。' : '、線は' + o.pref + 'の宿の平均の埋まり方（年 約' + r10(m.nights[0]) + '泊）。') +
+      '月ごとの埋まり方は観光庁の統計（' + D.year + '年）。' + (minpakuOnly ? '民泊新法の180泊の上限に合わせて減らしています。' : '') + (noLine ? '県の平均の埋まり方でも180泊近くまで埋まるため、比べる線は出していません。' : '');
+    out('monthTable').innerHTML = '<table><thead><tr><th>月</th><th>売上</th><th>手元に残る額</th><th>県の平均なら</th></tr></thead><tbody>' +
+      m.mSales.map(function (s, i) { return '<tr><td>' + (i + 1) + '月</td><td>約' + man(s) + '</td><td>約' + man(m.mKeep[i]) + '</td><td>約' + man(m.mAvg[i]) + '</td></tr>'; }).join('') +
+      '</tbody></table>';
+
+    // 宿にする2つの方法（判定と、うまく運営できた場合の年の売上）
+    var mm = money(o, D.adr, false);
+    var lost = r.ryokan.s !== 'hard' && r.minpaku.s !== 'hard' && o.nGood > 180 ? mm.ryokan[1] - mm.minpaku[1] : 0;
+    out('lawTitle').textContent = r.ryokan.s === 'hard' ? '民泊新法で、宿にする道があります'
+      : r.minpaku.s === 'hard' ? '旅館業で、宿にする道があります'
+      : lost > 0 ? '旅館業なら、年の売上が約' + lost + '万円多い計算です' : 'どちらの方法でも、売上はほとんど変わりません';
+    out('law').innerHTML = [['旅館業', '1年中営業できる', r.ryokan, mm.ryokan[1]], ['民泊新法', '年180日まで', r.minpaku, mm.minpaku[1]]].map(function (x) {
+      return '<li class="mchk-law__item is-' + x[2].s + '"><span class="mchk-law__mark" aria-hidden="true">' + MARK[x[2].s] + '</span>' +
+        '<div><p class="mchk-law__name">' + x[0] + '<small>' + x[1] + '</small></p><p class="mchk-law__res">' + x[2].t +
+        (x[2].s === 'hard' ? '' : '<span class="mchk-law__val">年 約<b>' + x[3] + '</b>万円</span>') + '</p>' +
+        '<p class="mchk-law__note">' + x[2].n + '</p></div></li>';
+    }).join('');
+    out('whereTitle').textContent = '売上の約' + D.margin + '%が、手元に残ります';
+
+    if (a.state === 'major') {
+      out('payTitle').textContent = '回収は、修理の見積のあとに計算します';
+      out('pay').innerHTML = '<p class="mchk-plot__empty">大きな修理が必要なときは、費用が事例の範囲を超えることがあります。現地を見て、修理の見積と回収の見通しを一緒に計算します。</p>';
+      out('paySrc').textContent = '';
+    } else {
+      out('payTitle').textContent = span(m.years) + 'で、はじめの費用を回収する計算です';
+      out('paySrc').textContent = 'はじめにかかる費用 約' + D.cost[0] + '万〜' + D.cost[1] + '万円（オーナーの事例。下田の宿は、改修 約410万円＋家具・家電・備品 約240万円）に、手元に残る目安 年 約' + m.keep + '万円を毎年足した累計です。';
+    }
+    var peak = o.monthly.indexOf(Math.max.apply(null, o.monthly));
+    out('occTitle').textContent = o.pref + 'の宿は、' + (peak + 1) + '月がいちばん埋まります';
+    var gap = (D.occ[o.pref].kaniMonthly || []).some(function (v) { return v == null; });
+    out('occSrc').textContent = '簡易宿所の客室稼働率（' + D.year + '年・観光庁の統計）。横の線は全国の値。' + (gap ? '公表のない月は、年の値で描いています。' : '');
   }
 
   // ------------------------------------------------------------ 結果を家族に見せる（答えを URL の # に入れる。#r=値.値.…）
