@@ -593,6 +593,7 @@ def media_service_page(sv):
         <p class="mlp-lead reveal">{lines_html(pr["lead"])}</p>
 {price_body}
         <p class="mprice__note">※ {e(pr["note"])}{src_link}</p>
+{check_promo("service-" + key)}
       </div>
     </section>
 

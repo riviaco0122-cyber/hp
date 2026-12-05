@@ -320,6 +320,7 @@ def index_page():
       <div class="container entry__inner">
         <p class="entry__label">ご相談の内容から選ぶ</p>
         <ul class="entry__list">{entries}</ul>
+        <p class="entry__check">どれが合うか迷ったら <a href="{CHECK_URL}" data-cta="check-top">空き家で民泊できる？1分診断（6問・約1分）{ARROW}</a></p>
       </div>
     </nav>
 

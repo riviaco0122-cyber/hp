@@ -519,6 +519,20 @@ MEDIA_CTA_TEXT = {
 }
 
 
+CHECK_URL = "media/minpaku-check.html"
+
+
+def check_promo(cta):
+    """1分診断（media/minpaku-check.html）への案内。相談・資料請求より軽い一歩として、まだ決めていない読み手に置く
+    （docs/brand/design-system.md 0章）。主なボタンの朱は相談・資料請求だけに使うので、ここは線のボタン。
+    計測は data-cta="check-<置き場所>"（cta_click）。診断の結果から、合うプランの相談へつながる"""
+    return f"""        <aside class="mcheck reveal" aria-label="民泊できる？1分診断">
+          <div class="mcheck__head"><p class="mcheck__en">Check</p><p class="mcheck__title">{lines_html("空き家で民泊できる？|1分診断")}</p></div>
+          <p class="mcheck__lead">6つの質問で、宿として営業できそうかと売上の目安、自分で宿にする・任せる・売るのどれが合いそうかがわかります。名前・連絡先の入力はいりません。</p>
+          <a href="{CHECK_URL}" class="mbtn mbtn--sub mcheck__btn" data-cta="check-{cta}">診断する {ARROW}</a>
+        </aside>"""
+
+
 def media_cta_title(category=""):
     """相談の案内の見出し（アキヤドのトップの相談ブロックと、記事の最後の相談の案内で同じ言葉・同じ形にする）。
     中央揃えの見出しの行末の句読点を半分の幅に詰める（スマホでだけ行末になる「、」は .pe--sp。design-guide 3章）"""

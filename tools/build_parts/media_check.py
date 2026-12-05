@@ -141,12 +141,14 @@ def media_check_page():
                 val={p: dict(rent=CHECK_VALUE["prefs"][p]["rent"], land=CHECK_VALUE["prefs"][p]["land"]) for p in CHECK_PREFS},
                 landYear=CHECK_VALUE["landYear"])
     crumbs = media_crumbs([("アキヤド", "media.html"), ("民泊できる？1分診断", "")])
-    body = f"""    <section class="mhero mchk-hero">
+    body = f"""    <section class="mhead mchk-hero">
       <div class="container">{crumbs}
-        <p class="mhero__en">Check</p>
-        <h1 class="mhero__title mchk-hero__title">空き家で民泊できる？<br>1分診断</h1>
-        <p class="mchk-hero__lead">6つの質問に答えると、宿として営業できそうかと売上の目安、そして自分で宿にする・任せる・売るのどれが合いそうかがわかります。</p>
-        <ul class="mchk-hero__chips"><li>全{n}問</li><li>約1分</li><li>名前・連絡先の入力なし</li></ul>
+        <div class="mhead__grid">
+          <p class="mhead__en">Check</p>
+          <h1 class="mhead__title mchk-hero__title">{lines_html("空き家で|民泊できる？|1分診断")}</h1>
+          <p class="mhead__lead mchk-hero__lead">6つの質問に答えると、宿として営業できそうかと売上の目安、そして自分で宿にする・任せる・売るのどれが合いそうかがわかります。</p>
+          <ul class="mchk-hero__chips"><li>全{n}問</li><li>約1分</li><li>名前・連絡先の入力なし</li></ul>
+        </div>
       </div>
     </section>
 
@@ -238,6 +240,11 @@ def media_check_page():
                 <p class="mchk-plot__src" data-out="occSrc"></p>
               </div>
             </section>
+
+            <div class="mchk-next">
+              <p class="mchk-next__lead">プランの中身と、ご相談からの流れは、資料でも確かめられます。</p>
+              {plan_doc_link("check", cta="minpaku-check-doc")}
+            </div>
           </div>
         </div>
       </div>

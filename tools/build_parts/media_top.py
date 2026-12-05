@@ -32,7 +32,7 @@ def media_tabs(current=""):
 def media_nav(current=""):
     """右上のメニューボタン（3本線）で開くメニュー。ガイドを先に、学ぶ・事例・検索・プランを後に置く（トップへはロゴから戻る）"""
     items = [(g["key"], f"media/guide-{g['key']}.html", g["label"]) for g in MEDIA_GUIDES] + \
-            [("learn", "media/learn.html", "基礎から学ぶ"), ("cases", "media.html#cases", "事例から探す"), ("search", "media/search.html", "記事をさがす"), ("plans", "media/plans.html", "アキヤドのプラン")]
+            [("check", CHECK_URL, "民泊できる？1分診断"), ("learn", "media/learn.html", "基礎から学ぶ"), ("cases", "media.html#cases", "事例から探す"), ("search", "media/search.html", "記事をさがす"), ("plans", "media/plans.html", "アキヤドのプラン")]
     cur = ' aria-current="page"'
     lis = "".join(f'<li><a href="{href}"{cur if k == current else ""}>{e(n)}</a></li>' for k, href, n in items)
     # 相談・資料請求のボタンも入れる
@@ -200,6 +200,7 @@ def media_index_page():
         <nav aria-label="ご自身の状況から読む"><ol class="mindex__list">
 {index}
         </ol></nav>
+{check_promo("media-top")}
       </div>
     </section>
 
@@ -395,6 +396,7 @@ def media_guide_page(g):
     <section class="section msec gstages">
       <div class="container">
 {chr(10).join(stages)}
+{check_promo("guide-" + g["key"]) if g["key"] in ("sell", "use", "side") else ""}
       </div>
     </section>
 
