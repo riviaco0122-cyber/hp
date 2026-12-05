@@ -158,11 +158,11 @@ CORP_NAV_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "R
 # 写真はすべて Unsplash（docs/photo-credits.md）。キャプションは付けない（公式サイトの写真なので「イメージ」と書かない。人の指摘 2026-11-28）。
 # 並びは「縦長1枚」「2枚の重ね」を交互にして、大小のリズムを作る
 REEL = [
-    [("u-engawa-garden", "縁側に座って庭をながめる人")],
-    [("u-irori-hearth", "囲炉裏のある古い家の土間"), ("u-lakeside-sakura", "湖沿いの桜並木の道")],
-    [("u-round-window", "丸い窓から庭の緑が見える和室")],
-    [("u-ryokan-table", "座卓を置いた畳の客室"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
-    [("u-sunlit-house", "日の当たる古い木造の家")],
+    [("b-woman-tea-garden", "庭を眺めてお茶を飲む人")],
+    [("b-dusk-talk-kitchen", "夕暮れの食卓で話す二人"), ("u-lakeside-sakura", "湖沿いの桜並木の道")],
+    [("b-bed-reading-window", "窓辺のベッドで本を読む人")],
+    [("b-breakfast-table-forest", "森に面した食卓の朝ごはん"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
+    [("b-coast-walk-evening", "夕方の磯を歩く人の後ろ姿")],
     [("u-thatched-sky", "青空の下の茅葺きの家と田んぼ"), ("u-slope-to-sea", "海へ下る坂道の町並み")],
 ]
 
@@ -179,8 +179,8 @@ def reel_set(hidden=False):
 # 上下に流れる写真の帯（ホームページの最後の相談の節。2列を逆向きに、ゆっくり流す）。出典は docs/photo-credits.md
 # 緑に面した部屋で過ごす人（ブランドの写真 b-）と、森・里を歩く人（Unsplash）を交互に。建物より「そこで過ごす時間」
 STREAM = [
-    [("b-morning-tea-engawa", "朝、庭を眺めてお茶を飲む人"), ("u-woods-path", "木漏れ日の小道を歩く人"), ("b-forest-window-rest", "森の窓辺の椅子でくつろぐ人"), ("u-forest-road", "森の中の道を歩く二人")],
-    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("b-forest-sofa-tea", "木漏れ日の居間のソファで、お茶を飲む人"), ("u-forest-couple", "森の小道を歩く二人")],
+    [("b-morning-tea-engawa", "朝、庭を眺めてお茶を飲む人"), ("u-woods-path", "木漏れ日の小道を歩く人"), ("b-forest-window-rest", "森の窓辺の椅子でくつろぐ人"), ("b-woman-tea-sea", "海の見える縁側で、お茶を飲む人")],
+    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("b-forest-sofa-tea", "木漏れ日の居間のソファで、お茶を飲む人"), ("b-two-talk-sea-window", "海の見える窓辺で話す二人")],
 ]
 
 

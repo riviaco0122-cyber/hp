@@ -39,27 +39,27 @@
 | `u-laptop-notepad.jpg` | akiyado-consultation-flow | Nick Morrison（@nickmorrison） | https://unsplash.com/photos/FHnnjk1Yj7Y |
 | `u-waterside-house.jpg` | akiyado-what-we-do | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
-| `u-engawa-garden.jpg` | ホームページ（横に流れる写真の帯） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
-| `u-irori-hearth.jpg` | ホームページ（横に流れる写真の帯） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
+| `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
+| `u-irori-hearth.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | ホームページ（横に流れる写真の帯） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
 | `u-slope-to-sea.jpg` | ホームページ（横に流れる写真の帯） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
-| `u-ryokan-table.jpg` | ホームページ（横に流れる写真の帯） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
+| `u-ryokan-table.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | ホームページ（横に流れる写真の帯） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | ホームページ（横に流れる写真の帯） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
 | `u-thatched-field.jpg` | ホームページ（上下に流れる写真の帯） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
-| `u-miyama-walk.jpg` | アキヤド：ガイド「空き家を任せたい方へ」の表紙 | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
+| `u-miyama-walk.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | ホームページ（上下に流れる写真の帯） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
-| `u-forest-couple.jpg` | ホームページ（上下に流れる写真の帯） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
-| `u-hearth-window.jpg` | アキヤド：ガイド「宿をはじめたい方へ」の表紙 | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
-| `u-forest-road.jpg` | ホームページ（上下に流れる写真の帯） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
+| `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
+| `u-hearth-window.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
+| `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
-| `u-round-window.jpg` | ホームページ（横に流れる写真の帯） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
-| `u-sunlit-house.jpg` | ホームページ（横に流れる写真の帯） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
+| `u-round-window.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
+| `u-sunlit-house.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
 | `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
-| `u-guest-room-beds.jpg` | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙 | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
+| `u-guest-room-beds.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
@@ -79,3 +79,20 @@
 | `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | ホームページの最後の相談（上下に流れる写真の帯） |
 | `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 | ホームページの最後の相談（上下に流れる写真の帯） |
 | `b-forest-living-friends.jpg` | 森に面した居間で語り合う人たち | ホームページの採用の入り口 |
+
+### ブランドの写真・2回目（社長の提供 2026-12-05。11枚）
+扱いは上の「ブランドの写真」と同じ（RIVIA の実際の宿ではない。世界観を伝える場面に使う）。画面いっぱいの表紙には使わない（横長・解像度の都合で、スマホで引き伸ばされて粗くなるため）。
+
+| ファイル | 内容 | 使う場所 |
+|---|---|---|
+| `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | ホームページ（横に流れる写真の帯） |
+| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | ホームページ（横に流れる写真の帯） |
+| `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | ホームページ（横に流れる写真の帯） |
+| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | ホームページ（横に流れる写真の帯） |
+| `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | ホームページ（横に流れる写真の帯） |
+| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | ホームページ（上下に流れる写真の帯） |
+| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | ホームページ（上下に流れる写真の帯） |
+| `b-chair-sunlit-forest.jpg` | 木漏れ日の入る部屋の椅子と、森の窓 | アキヤド：ガイド「空き家を任せたい方へ」の表紙 |
+| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙 |
+| `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙 |
+| `b-night-talk-table.jpg` | 夜の食卓で話す二人 | 未使用（予備） |
