@@ -3730,7 +3730,7 @@ body.is-media .mhead__title { margin-top: 14px; font-family: var(--font-serif); 
 @media (max-width: 899px) {
   .gtoc { grid-template-columns: 1fr; }
   .gtoc > li + li { border-left: 0; border-top: 1px solid var(--m-line); }
-  .gtoc__item, .gtoc > li:first-child .gtoc__item, .gtoc > li:last-child .gtoc__item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 14px 0; }
+  .gtoc__item, .gtoc > li:first-child .gtoc__item, .gtoc > li:last-child .gtoc__item { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 14px 0; }
   .gtoc__title { margin-top: 0; font-size: 15px; }
   .gtoc__count { margin-top: 0; }
 }
