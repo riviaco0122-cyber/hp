@@ -209,12 +209,15 @@
     el.innerHTML = '<svg width="' + w + '" height="' + px(h) + '" viewBox="0 0 ' + w + ' ' + px(h) + '" role="img" aria-label="' + esc(label) + '">' + inner + '</svg>';
   };
   var isSp = function (w) { return w < 560; };
+  var noCompare = function (m) { return last.r.seido === 'minpaku' && m.nights[0] >= m.nights[1] * 0.9; };
 
   // 月ごとの売上（棒＝うまく運営できた場合。手元に残る額と運営費の積み上げ）と、県の平均の埋まり方での売上（折れ線）
   function drawMonth(el, m, o) {
     var w = el.clientWidth, sp = isSp(w), h = sp ? 230 : 280;
+    // 民泊新法だけで、県の平均でも180泊近くまで埋まるときは、2つの場合がほぼ同じ泊数になり比べる意味がないので、折れ線を出さない
+    var line = !noCompare(m);
     var L0 = 34, R0 = 4, T0 = 24, B0 = 26, pw = w - L0 - R0, ph = h - T0 - B0;
-    var top = Math.max.apply(null, m.mSales.concat(m.mAvg));
+    var top = Math.max.apply(null, line ? m.mSales.concat(m.mAvg) : m.mSales);
     var step = niceStep(top, 3), ymax = Math.ceil(top / step) * step;
     var y = function (v) { return T0 + ph - v / ymax * ph; };
     var band = pw / 12, bw = Math.min(24, band * 0.6), g = '';
@@ -232,17 +235,19 @@
         tag('text', { x: px(cx), y: h - 8, 'class': 'c-tick', 'text-anchor': 'middle' }, sp ? String(i + 1) : (i + 1) + '月');
       pts.push(px(cx) + ',' + px(y(m.mAvg[i])));
       hits += tag('rect', { x: px(L0 + band * i), y: T0, width: px(band), height: ph, 'class': 'c-hit',
-        'data-tip': (i + 1) + '月\n売上 約' + man(s) + '（手元に 約' + man(k) + '）\n県の平均なら 約' + man(m.mAvg[i]) });
+        'data-tip': (i + 1) + '月\n売上 約' + man(s) + '（手元に 約' + man(k) + '）' + (line ? '\n県の平均なら 約' + man(m.mAvg[i]) : '') });
     });
-    g += tag('polyline', { points: pts.join(' '), 'class': 'c-line' });
-    pts.forEach(function (p) { var q = p.split(','); g += tag('circle', { cx: q[0], cy: q[1], r: 3.5, 'class': 'c-dot' }); });
+    if (line) g += tag('polyline', { points: pts.join(' '), 'class': 'c-line' });
+    if (line) pts.forEach(function (p) { var q = p.split(','); g += tag('circle', { cx: q[0], cy: q[1], r: 3.5, 'class': 'c-dot' }); });
     // 数字は山の月だけに添える（全部の棒に数字を付けない）
     var pcx = L0 + band * (peak + 0.5);
     g += tag('text', { x: px(Math.min(w - R0 - 2, Math.max(L0 + 14, pcx))), y: px(y(m.mSales[peak]) - 7), 'class': 'c-val', 'text-anchor': pcx > w - 30 ? 'end' : 'middle' },
       '約' + Math.round(m.mSales[peak]) + '万');
     put(el, w, h, o.pref + 'の月ごとの売上の目安（うまく運営できた場合）。' + m.mSales.map(function (s, i) {
       return (i + 1) + '月 約' + Math.round(s) + '万円（手元に約' + Math.round(m.mKeep[i]) + '万円）';
-    }).join('、') + '。県の平均の埋まり方なら、' + m.mAvg.map(function (s, i) { return (i + 1) + '月 約' + Math.round(s) + '万円'; }).join('、') + '。', g + hits);
+    }).join('、') + '。' + (line ? '県の平均の埋まり方なら、' + m.mAvg.map(function (s, i) { return (i + 1) + '月 約' + Math.round(s) + '万円'; }).join('、') + '。' : ''), g + hits);
+    var li = el.closest('.mchk-month').querySelector('.mchk-legend .is-line');
+    if (li) li.parentNode.hidden = !line;
   }
 
   // 売上の行き先（ドーナツ）。色見本の一覧に名前と割合を並べ、色だけで区別させない
@@ -446,8 +451,9 @@
     if (hasMoney) {
       var mi = m.mSales.indexOf(Math.max.apply(null, m.mSales)), lo = m.mSales.indexOf(Math.min.apply(null, m.mSales));
       out('monthTitle').textContent = '売上の山は' + (mi + 1) + '月、谷は' + (lo + 1) + '月です';
-      out('monthSrc').textContent = '棒はうまく運営できた場合（年 約' + r10(m.nights[1]) + '泊）、線は' + o.pref + 'の宿の平均の埋まり方（年 約' + r10(m.nights[0]) + '泊）。' +
-        '月ごとの埋まり方は観光庁の統計（' + D.year + '年）。' + (onlyMinpaku ? '民泊新法の180泊の上限に合わせて減らしています。' : '');
+      var noLine = noCompare(m);
+      out('monthSrc').textContent = '棒はうまく運営できた場合（年 約' + r10(m.nights[1]) + '泊）' + (noLine ? '。' : '、線は' + o.pref + 'の宿の平均の埋まり方（年 約' + r10(m.nights[0]) + '泊）。') +
+        '月ごとの埋まり方は観光庁の統計（' + D.year + '年）。' + (onlyMinpaku ? '民泊新法の180泊の上限に合わせて減らしています。' : '') + (noLine ? '県の平均の埋まり方でも180泊近くまで埋まるため、比べる線は出していません。' : '');
       out('monthTable').innerHTML = '<table><thead><tr><th>月</th><th>売上</th><th>手元に残る額</th><th>県の平均なら</th></tr></thead><tbody>' +
         m.mSales.map(function (s, i) { return '<tr><td>' + (i + 1) + '月</td><td>約' + man(s) + '</td><td>約' + man(m.mKeep[i]) + '</td><td>約' + man(m.mAvg[i]) + '</td></tr>'; }).join('') +
         '</tbody></table>';
