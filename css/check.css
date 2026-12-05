@@ -51,17 +51,62 @@
 .mchk__next:disabled { opacity: .4; box-shadow: none; cursor: default; transform: none; }
 
 /* ---------- 結果 ---------- */
+/* グラフの色（dataviz の検証済み：tools は validate_palette で全項目 PASS。色だけで区別させず、名前と数字を必ず並べる） */
+.mchk__result { position: relative;
+  --c-keep: #2f7a4c; --c-cost: #dcd2bf; --c-other: #ddd6c8; --c-line: var(--m-ink);
+  --c-rent: #4f8fd0; --c-system: #e09a2c; --c-util: #8a6cc8; --c-clean: #d4b440; }
 .mchk-res__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .mchk-res__title { font-family: var(--font-round); font-weight: 700; font-size: var(--m-fs-h2); color: var(--m-ink); outline: none; }
 .mchk__retry { min-height: 44px; color: var(--m-green); font-family: var(--font-round); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .mchk-res__grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--m-gap); margin-top: var(--m-gap); }
-.mchk-card { padding: calc(var(--m-pad) * 1.15); border-radius: var(--m-r); background: var(--m-card); box-shadow: var(--m-shadow); }
-.mchk-nums { margin-top: var(--m-gap); }
+.mchk-card { min-width: 0; margin-top: var(--m-gap); padding: calc(var(--m-pad) * 1.15); border-radius: var(--m-r); background: var(--m-card); box-shadow: var(--m-shadow); }
+.mchk-res__grid > .mchk-card { margin-top: 0; }
 .mchk-card__label { color: var(--m-green); font-family: var(--font-round); font-weight: 700; font-size: var(--m-fs-small); letter-spacing: 0.08em; }
+.mchk-card__title { margin-top: 4px; font-family: var(--font-round); font-weight: 700; font-size: var(--m-fs-h3); line-height: 1.6; color: var(--m-ink); text-wrap: balance; word-break: auto-phrase; }
+.mchk-plot { margin: 20px 0 0; min-width: 0; }
+.mchk-plot svg { display: block; overflow: visible; }
+.mchk-plot__src { margin-top: 10px; color: var(--m-mute); font-size: 12px; line-height: 1.7; }
+.mchk-plot__empty { padding: 20px; border-radius: var(--m-r-s); background: var(--m-sand); color: var(--m-ink); font-size: var(--m-fs-small); line-height: 1.8; }
 
-/* 点数 */
-.mchk-score__num { margin-top: 4px; font-family: var(--font-round); color: var(--m-ink); line-height: 1.2; }
-.mchk-score__num b { font-size: 64px; letter-spacing: 0.02em; }
+/* SVG の部品（線は細く、文字は文字の色。系列の色は印だけ） */
+.mchk__result svg text { font-family: var(--font-sans); }
+.c-grid { stroke: var(--m-line); stroke-width: 1; }
+.c-base { stroke: var(--m-sub); stroke-width: 1; }
+.c-ref { stroke: var(--m-ink); stroke-width: 1.5; }
+.c-lead { stroke: var(--m-sub); stroke-width: 1; }
+.c-tick { fill: var(--m-mute); font-size: 11px; }
+.c-val { fill: var(--m-ink); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--m-card); stroke-width: 4px; stroke-linejoin: round; }
+.c-keep { fill: var(--c-keep); }
+.c-cost { fill: var(--c-cost); }
+.c-other { fill: var(--c-other); }
+.c-line { fill: none; stroke: var(--c-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.c-dot { fill: var(--c-line); stroke: var(--m-card); stroke-width: 2; }
+.c-mark { fill: var(--c-keep); stroke: var(--m-card); stroke-width: 2; }
+.c-band { fill: var(--c-keep); fill-opacity: .1; }
+.c-pay { stroke: var(--c-keep); stroke-width: 2; stroke-linecap: round; }
+.c-hit { fill: transparent; }
+@media (hover: hover) { .c-hit:hover { fill: rgba(35, 38, 31, .05); } }
+.c-seg { stroke: var(--m-card); stroke-width: 2; }
+.c-seg.c-keep, i.c-keep { fill: var(--c-keep); background: var(--c-keep); }
+.c-rent { fill: var(--c-rent); background: var(--c-rent); }
+.c-system { fill: var(--c-system); background: var(--c-system); }
+.c-util { fill: var(--c-util); background: var(--c-util); }
+.c-clean { fill: var(--c-clean); background: var(--c-clean); }
+.mchk__result svg .c-center { fill: var(--m-ink); font-family: var(--font-en); font-size: 34px; font-weight: 500; }
+.c-center-sub { fill: var(--m-sub); font-size: 11px; }
+.c-ring { fill: none; stroke: var(--m-line); stroke-width: 1; }
+.c-ring--out { fill: var(--m-bg); }
+.c-area { fill: var(--c-keep); fill-opacity: .14; stroke: var(--c-keep); stroke-width: 2; stroke-linejoin: round; }
+.c-dot-ref { fill: var(--m-card); stroke: var(--c-keep); stroke-width: 2; }
+.c-axis { fill: var(--m-ink); font-size: 12px; font-weight: 700; }
+.c-axis-v { fill: var(--m-sub); font-weight: 400; }
+.mchk-tip { position: absolute; z-index: 5; max-width: 240px; padding: 8px 12px; border-radius: 8px; background: var(--m-ink); color: #fff; font-size: 12px; line-height: 1.6; white-space: pre-line; pointer-events: none; box-shadow: var(--m-shadow); }
+
+/* 要約（いちばん上。点数と、お金の3つの数字と、次の行動） */
+.mchk-sum { display: grid; grid-template-columns: 5fr 7fr; gap: calc(var(--m-gap) * 1.5); }
+.mchk-sum__main { min-width: 0; padding-left: calc(var(--m-gap) * 1.5); border-left: 1px solid var(--m-line); }
+.mchk-score__num { margin-top: 2px; font-family: var(--font-round); color: var(--m-ink); line-height: 1.1; }
+.mchk-score__num b { font-family: var(--font-en); font-weight: 500; font-size: var(--m-fs-num); letter-spacing: 0.01em; }
 .mchk-score__num small { margin-left: 6px; color: var(--m-sub); font-size: 15px; }
 .mchk-score__band { display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px; font-family: var(--font-round); font-weight: 700; font-size: 15px; }
 .mchk-score__band.is-high { background: var(--m-green); color: var(--m-card); }
@@ -73,53 +118,80 @@
 .mchk-meter__legend { display: grid; grid-template-columns: 45fr 25fr 30fr; margin-top: 6px; color: var(--m-mute); font-size: 11px; letter-spacing: 0.02em; }
 .mchk-meter__legend span:nth-child(2) { text-align: center; }
 .mchk-meter__legend span:last-child { text-align: right; }
-.mchk-break { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--m-line); }
-.mchk-break li { display: grid; grid-template-columns: 6.5em 1fr 3.6em; align-items: center; gap: 10px; font-size: var(--m-fs-small); color: var(--m-sub); }
-.mchk-break li + li { margin-top: 6px; }
-.mchk-break i { position: relative; height: 4px; border-radius: 999px; background: var(--m-line); }
-.mchk-break i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: inherit; background: var(--m-green); }
-.mchk-break b { text-align: right; color: var(--m-ink); font-family: var(--font-round); font-size: 15px; }
-.mchk-break b small { color: var(--m-mute); font-size: 11px; }
+.mchk-radar { margin: 20px 0 0; }
+.mchk-radar svg { display: block; margin: 0 auto; overflow: visible; }
+.mchk-radar__cap { margin-top: 4px; color: var(--m-mute); font-size: 12px; line-height: 1.7; text-align: center; }
+.mchk-sum__verdict { font-family: var(--font-round); font-weight: 700; font-size: 20px; line-height: 1.7; color: var(--m-ink); text-wrap: pretty; word-break: auto-phrase; }
+.mchk-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-top: 1px solid var(--m-line); border-bottom: 1px solid var(--m-line); }
+.mchk-kpi__item { padding: 18px 0 16px 18px; }
+.mchk-kpi__item:first-child { padding-left: 0; }
+.mchk-kpi__item + .mchk-kpi__item { border-left: 1px solid var(--m-line); }
+.mchk-kpi dt { color: var(--m-sub); font-size: var(--m-fs-small); }
+.mchk-kpi dd { margin: 6px 0 0; font-family: var(--font-en); font-weight: 500; font-size: clamp(36px, 3.6vw, 48px); line-height: 1.1; color: var(--m-ink); white-space: nowrap; }
+.mchk-kpi dd small { font-family: var(--font-round); font-weight: 700; font-size: 14px; color: var(--m-ink); }
+.mchk-kpi__item--main dd { color: var(--m-green); }
+.mchk-kpi dd .is-text { display: inline-block; font-family: var(--font-round); font-weight: 700; font-size: 16px; line-height: 1.5; white-space: normal; }
+.mchk-sum__note { margin-top: 12px; color: var(--m-mute); font-size: 12px; line-height: 1.8; }
+.mchk-sum__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.mchk-sum__act .mbtn { padding-left: 28px; padding-right: 28px; }
+.mchk-share { cursor: pointer; }
+.mchk-share__msg { margin-top: 8px; color: var(--m-green); font-size: var(--m-fs-small); line-height: 1.7; word-break: break-all; }
+.mchk-share__msg:empty { display: none; }
 
-/* 制度 */
-.mchk-law__list { margin-top: 8px; }
+/* 宿にする2つの方法（判定の一覧と、年の売上の比べ） */
+.mchk-law__grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--m-gap) * 1.5); align-items: start; margin-top: 8px; }
 .mchk-law__item { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 16px 0; }
 .mchk-law__item + .mchk-law__item { border-top: 1px solid var(--m-line); }
 .mchk-law__mark { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--m-bg); color: var(--m-mute); }
 .mchk-law__mark svg { width: 20px; height: 20px; }
 .mchk-law__item.is-ok .mchk-law__mark { background: var(--m-green-soft); color: var(--m-green); }
 .mchk-law__item.is-consult .mchk-law__mark, .mchk-law__item.is-hold .mchk-law__mark { background: var(--m-sand); color: var(--m-ink); }
-.mchk-law__name { font-family: var(--font-round); font-weight: 700; font-size: var(--m-fs-h3); color: var(--m-ink); line-height: 1.5; }
+.mchk-law__name { font-family: var(--font-round); font-weight: 700; font-size: 16px; color: var(--m-ink); line-height: 1.5; }
 .mchk-law__name small { display: block; color: var(--m-mute); font-family: var(--font-sans); font-weight: 400; font-size: 12px; }
 .mchk-law__res { margin-top: 2px; font-family: var(--font-round); font-weight: 700; font-size: 18px; color: var(--m-ink); }
-.mchk-law__yen { margin-top: 6px; color: var(--m-sub); font-size: var(--m-fs-small); }
-.mchk-law__yen b { margin-left: 4px; color: var(--m-ink); font-size: var(--m-fs-body); }
 .mchk-law__item.is-ok .mchk-law__res { color: var(--m-green); }
 .mchk-law__note { margin-top: 4px; color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.8; }
+.mchk-cmp { margin: 16px 0 0; padding: 20px; border-radius: var(--m-r-s); background: var(--m-bg); }
+.mchk-cmp__cap { color: var(--m-sub); font-size: var(--m-fs-small); }
+.mchk-cmp__row { margin-top: 16px; }
+.mchk-cmp__name { font-family: var(--font-round); font-weight: 700; font-size: 15px; color: var(--m-ink); }
+.mchk-cmp__name small { margin-left: 8px; color: var(--m-mute); font-family: var(--font-sans); font-weight: 400; font-size: 12px; }
+.mchk-cmp__bar { display: grid; grid-template-columns: minmax(0, 1fr) 8.4rem; align-items: center; gap: 12px; margin-top: 6px; }
+.mchk-cmp__track { display: flex; height: 20px; }
+.mchk-cmp__track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--c-keep); }
+.mchk-cmp__track i + i { margin-left: 2px; border-radius: 0 4px 4px 0; background: var(--m-green-soft); box-shadow: inset 0 0 0 1px var(--c-keep); }
+.mchk-cmp__val { text-align: right; white-space: nowrap; font-family: var(--font-en); font-weight: 500; font-size: 26px; line-height: 1; color: var(--m-ink); }
+.mchk-cmp__val small { font-family: var(--font-round); font-weight: 700; font-size: 12px; }
+.mchk-cmp__hard { margin-top: 6px; padding: 6px 12px; border-radius: 6px; background: var(--m-sand); color: var(--m-ink); font-family: var(--font-round); font-weight: 700; font-size: 14px; display: inline-block; }
+.mchk-cmp__note { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--m-sub); font-size: 12px; line-height: 1.6; }
+.mchk-cmp__note i { flex: none; width: 14px; height: 10px; border-radius: 2px; background: var(--m-green-soft); box-shadow: inset 0 0 0 1px var(--c-keep); }
 
-/* 事例の数字 */
-.mchk-nums__grid { display: grid; grid-template-columns: 5fr 7fr; gap: calc(var(--m-gap) * 1.5); align-items: start; margin-top: 12px; }
-.mchk-stat { padding: 14px 0; }
-.mchk-stat + .mchk-stat { border-top: 1px solid var(--m-line); }
-.mchk-stat dt { color: var(--m-sub); font-size: var(--m-fs-small); }
-.mchk-stat dd { margin: 2px 0 0; font-family: var(--font-round); font-weight: 700; font-size: 32px; line-height: 1.3; color: var(--m-ink); }
-.mchk-stat dd small { font-size: 15px; }
-.mchk-stat dd.is-text { font-size: 24px; }
-.mchk-stat p { margin-top: 4px; color: var(--m-mute); font-size: 12px; line-height: 1.7; }
-.mchk-chart { margin: 0; padding: 16px 18px 12px; border-radius: var(--m-r-s); background: var(--m-bg); }
-.mchk-chart__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--m-fs-small); color: var(--m-ink); }
-.mchk-chart__cap span { color: var(--m-mute); font-size: 12px; }
-.mchk-bars { --h: 120px; --lab: 22px; --k: 1; position: relative; margin-top: 12px; }
-.mchk-bars ol { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: calc(var(--h) + var(--lab) + 20px); align-items: end; }
-.mchk-bars__item { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-.mchk-bars__v { font-family: var(--font-round); font-weight: 700; font-size: 12px; color: var(--m-ink); line-height: 20px; }
-.mchk-bars__bar { width: 100%; max-width: 36px; height: calc(var(--h) * var(--v) * var(--k) / 100); border-radius: 4px 4px 0 0; background: var(--m-green); }
-.mchk-bars__m { height: var(--lab); line-height: var(--lab); color: var(--m-sub); font-size: 10px; white-space: nowrap; }
-.mchk-bars__avg { position: absolute; left: 0; right: 0; bottom: calc(var(--lab) + var(--h) * var(--avg) * var(--k) / 100); border-top: 1.5px dashed var(--m-sub); pointer-events: none; z-index: 1; }
-.mchk-chart__avg { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
-.mchk-chart__avg::before { content: ""; width: 18px; border-top: 1.5px dashed var(--m-sub); }
-.mchk-nums__note { margin-top: 12px; color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.8; }
-.mchk-nums__note[data-out="note180"] { padding: 12px 16px; border-radius: var(--m-r-s); background: var(--m-sand); color: var(--m-ink); }
+/* 凡例（2つ以上の系列には必ず付ける） */
+.mchk-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; color: var(--m-sub); font-size: 12px; }
+.mchk-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.mchk-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.mchk-legend i.is-keep { background: var(--c-keep); }
+.mchk-legend i.is-cost { background: var(--c-cost); }
+.mchk-legend i.is-line { width: 18px; height: 2px; border-radius: 1px; background: var(--c-line); }
+.mchk-table { margin-top: 12px; }
+.mchk-table summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--m-green); font-family: var(--font-round); font-weight: 700; font-size: 13px; cursor: pointer; }
+.mchk-table table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.mchk-table th, .mchk-table td { padding: 6px 8px; border-bottom: 1px solid var(--m-line); text-align: right; }
+.mchk-table th { color: var(--m-sub); font-weight: 400; font-size: 12px; }
+.mchk-table th:first-child, .mchk-table td:first-child { text-align: left; }
+
+/* 売上の行き先（ドーナツ）と、投資の回収 */
+.mchk-money { grid-template-columns: 1fr 1fr; }
+.mchk-donut { display: flex; align-items: center; gap: 24px; margin-top: 20px; }
+.mchk-donut svg { flex: none; display: block; overflow: visible; }
+.mchk-donut__list { flex: 1; min-width: 0; }
+.mchk-donut__list li { display: grid; grid-template-columns: 12px 1fr auto; align-items: baseline; gap: 10px; padding: 7px 0; font-size: var(--m-fs-small); line-height: 1.5; color: var(--m-ink); }
+.mchk-donut__list li + li { border-top: 1px solid var(--m-line); }
+.mchk-donut__list i { width: 12px; height: 12px; border-radius: 3px; transform: translateY(1px); }
+.mchk-donut__list small { display: block; color: var(--m-green); font-weight: 700; font-size: 12px; }
+.mchk-donut__list b { font-family: var(--font-en); font-weight: 500; font-size: 22px; line-height: 1; }
+.mchk-donut__list b small { display: inline; color: var(--m-ink); font-family: var(--font-round); font-size: 11px; }
+.mchk-donut__list li:first-child span { font-weight: 700; }
 
 /* わかったこと／まだわからないこと */
 .mchk-know { grid-template-columns: 1fr 1fr; }
@@ -171,12 +243,29 @@
   .mchk__opt > span { min-height: 52px; padding: 10px 14px; }
   .mchk__nav { margin-top: 24px; }
   .mchk__next { width: 100%; }
-  .mchk-res__grid, .mchk-know, .mchk-nums__grid, .mchk-plans__list.is-2, .mchk-plans__list.is-2:not(:has(.mchk-plan:not(.is-main))) { grid-template-columns: 1fr; }
-  .mchk-score__num b { font-size: 56px; }
-  .mchk-stats { display: grid; grid-template-columns: 1fr; }
-  .mchk-stat dd { font-size: 28px; }
-  .mchk-chart { padding: 14px 12px 10px; }
-  .mchk-bars ol { gap: 2px; }
+  .mchk-res__grid, .mchk-know, .mchk-money, .mchk-sum, .mchk-law__grid, .mchk-plans__list.is-2, .mchk-plans__list.is-2:not(:has(.mchk-plan:not(.is-main))) { grid-template-columns: 1fr; }
+  /* 要約：点数は数字と判定を横に並べて詰め、お金の数字は「年の売上」を大きく1段、残り2つを2列に */
+  .mchk-sum { gap: 20px; }
+  .mchk-sum__score { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 14px; }
+  .mchk-sum__score > .mchk-card__label, .mchk-meter, .mchk-meter__legend, .mchk-radar { grid-column: 1 / -1; }
+  .mchk-score__band { justify-self: start; margin-bottom: 10px; }
+  .mchk-sum__main { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--m-line); }
+  .mchk-sum__verdict { font-size: 17px; }
+  .mchk-kpi { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .mchk-kpi__item { padding: 14px 0 12px 14px; }
+  .mchk-kpi__item--main { grid-column: 1 / -1; padding-left: 0; border-bottom: 1px solid var(--m-line); }
+  .mchk-kpi__item + .mchk-kpi__item { border-left: 0; }
+  .mchk-kpi__item:nth-child(2) { padding-left: 0; }
+  .mchk-kpi__item:nth-child(3) { border-left: 1px solid var(--m-line); }
+  .mchk-kpi dd { font-size: 36px; }
+  .mchk-kpi__item--main dd { font-size: var(--m-fs-num); }
+  .mchk-sum__act { flex-direction: column; margin-top: 20px; }
+  .mchk-sum__act .mbtn { width: 100%; }
+  .mchk-law__grid { gap: 4px; }
+  .mchk-cmp { padding: 16px; }
+  .mchk-cmp__val { font-size: 22px; }
+  .mchk-donut { flex-direction: column; align-items: stretch; gap: 16px; }
+  .mchk-donut svg { align-self: center; }
   .mchk-plan__btns .mbtn { width: 100%; }
   .mchk-plan__more { margin: 0 auto; }
 }

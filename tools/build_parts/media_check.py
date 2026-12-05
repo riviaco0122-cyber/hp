@@ -58,6 +58,8 @@ CHECK_ADR = 2.1             # 1泊の料金の初期値（万円）。下田の�
 CHECK_MARGIN = 45           # 手元に残る割合（%）。下田の宿の試験営業 営業利益 約45万円 ÷ 売上 約100万円（家賃を含む）
 CHECK_START_COST = [350, 450]  # はじめにかかる費用（万円。オーナーの事例の総予算）
 CHECK_CASE_MONTHLY = [40, 55]  # オーナーの事例の月の売上（万円。docs/brand/experience.md・サービスページと同じ出典）
+# 下田の宿の月々の運営費（万円。docs/brand/experience.md 確認済みの節。試験営業の月の売上 約33万円に対して）。売上の行き先の円グラフに使う
+CHECK_OPEX = [("rent", "家賃", 5), ("system", "予約サイトの手数料などのシステム利用料", 8), ("util", "光熱水費・Wi-Fi・消耗品", 3), ("clean", "清掃の委託", 2)]
 
 CHECK_FAQ = [
     ("用途地域がわからなくても、診断できますか？",
@@ -105,17 +107,6 @@ def _check_step(i, groups):
           </section>"""
 
 
-def _check_chart():
-    """選んだ都道府県の、簡易宿所の月ごとの客室稼働率（棒は js/check.js が描く）"""
-    return """<figure class="mchk-chart" data-out="chart">
-              <figcaption class="mchk-chart__cap"><b data-out="chartTitle"></b><span>簡易宿所の客室稼働率・月別（観光庁の統計）</span><span class="mchk-chart__avg" aria-hidden="true" data-out="chartAvg"></span></figcaption>
-              <div class="mchk-bars" aria-hidden="true">
-                <span class="mchk-bars__avg"></span>
-                <ol data-out="bars"></ol>
-              </div>
-            </figure>"""
-
-
 def media_check_page():
     n = len(CHECK_QUESTIONS)
     steps = "\n".join(_check_step(i, g) for i, g in enumerate(CHECK_QUESTIONS, 1))
@@ -127,6 +118,7 @@ def media_check_page():
              for sv in MEDIA_SERVICES}
     data = dict(n=n, labels=labels, order=order, short=short, plans=plans, occAvg=CHECK_OCC_AVG, caseMonthly=CHECK_CASE_MONTHLY,
                 base=CHECK_BASE_PREF, adr=CHECK_ADR, margin=CHECK_MARGIN, cost=CHECK_START_COST, year=CHECK_LODGING["year"],
+                opex=[dict(k=k, name=nm, v=v) for k, nm, v in CHECK_OPEX],
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
     crumbs = media_crumbs([("アキヤド", "media.html"), ("民泊できる？1分診断", "")])
     body = f"""    <section class="mhero mchk-hero">
@@ -159,35 +151,73 @@ def media_check_page():
               <h2 class="mchk-res__title" tabindex="-1">診断の結果</h2>
               <button type="button" class="mchk__retry">はじめからやり直す</button>
             </div>
-            <div class="mchk-res__grid">
-              <div class="mchk-card mchk-score">
+
+            <section class="mchk-card mchk-sum" aria-label="結果の要約">
+              <div class="mchk-sum__score">
                 <p class="mchk-card__label">宿としての目安</p>
                 <p class="mchk-score__num"><b data-out="score">0</b><small>/ 100点</small></p>
                 <p class="mchk-score__band" data-out="band"></p>
                 <div class="mchk-meter" aria-hidden="true"><i data-out="meter"></i><span style="left:45%"></span><span style="left:70%"></span></div>
                 <p class="mchk-meter__legend" aria-hidden="true"><span>宿以外の道も</span><span>条件しだい</span><span>有望</span></p>
-                <ul class="mchk-break" data-out="break"></ul>
+                <figure class="mchk-radar" data-out="radar"></figure>
               </div>
-              <div class="mchk-card mchk-law">
-                <p class="mchk-card__label">宿にする2つの方法と、売上の目安</p>
+              <div class="mchk-sum__main">
+                <p class="mchk-sum__verdict" data-out="verdict"></p>
+                <dl class="mchk-kpi">
+                  <div class="mchk-kpi__item mchk-kpi__item--main"><dt>年の売上</dt><dd data-out="kpiSales"></dd></div>
+                  <div class="mchk-kpi__item"><dt>手元に残る目安</dt><dd data-out="kpiKeep"></dd></div>
+                  <div class="mchk-kpi__item"><dt>投資回収期間の目安</dt><dd data-out="kpiPay"></dd></div>
+                </dl>
+                <p class="mchk-sum__note" data-out="kpiNote"></p>
+                <div class="mchk-sum__act">
+                  <a class="mbtn" data-out="topCta" href="contact.html">この結果で無料相談する</a>
+                  <button type="button" class="mbtn mbtn--sub mchk-share">この結果のURLをコピー</button>
+                </div>
+                <p class="mchk-share__msg" role="status" data-out="shareMsg"></p>
+              </div>
+            </section>
+
+            <section class="mchk-card mchk-law">
+              <p class="mchk-card__label">宿にする2つの方法</p>
+              <h3 class="mchk-card__title" data-out="lawTitle"></h3>
+              <div class="mchk-law__grid">
                 <ul class="mchk-law__list" data-out="law"></ul>
+                <figure class="mchk-cmp" data-out="cmp"></figure>
               </div>
+            </section>
+
+            <section class="mchk-card mchk-month">
+              <p class="mchk-card__label">月ごとの売上と手元に残る額</p>
+              <h3 class="mchk-card__title" data-out="monthTitle"></h3>
+              <ul class="mchk-legend" aria-hidden="true">
+                <li><i class="is-keep"></i>手元に残る額</li><li><i class="is-cost"></i>運営費</li><li><i class="is-line"></i>県の平均の埋まり方での売上</li>
+              </ul>
+              <figure class="mchk-plot" data-out="month"></figure>
+              <p class="mchk-plot__src" data-out="monthSrc"></p>
+              <details class="mchk-table"><summary>月ごとの数字を表で見る</summary><div data-out="monthTable"></div></details>
+            </section>
+
+            <div class="mchk-res__grid mchk-money">
+              <section class="mchk-card mchk-where">
+                <p class="mchk-card__label">売上の行き先</p>
+                <h3 class="mchk-card__title" data-out="whereTitle"></h3>
+                <div class="mchk-donut" data-out="donut"></div>
+                <p class="mchk-plot__src">下田の宿の月々の運営費から。持ち家なら家賃はかかりません。</p>
+              </section>
+              <section class="mchk-card mchk-pay">
+                <p class="mchk-card__label">投資の回収</p>
+                <h3 class="mchk-card__title" data-out="payTitle"></h3>
+                <figure class="mchk-plot" data-out="pay"></figure>
+                <p class="mchk-plot__src" data-out="paySrc"></p>
+              </section>
             </div>
 
-            <div class="mchk-card mchk-nums">
-              <p class="mchk-card__label">売上のシミュレーション</p>
-              <div class="mchk-nums__grid">
-                <dl class="mchk-stats">
-                  <div class="mchk-stat"><dt>泊まりが入る日</dt><dd data-out="nights"></dd><p data-out="nightsNote"></p></div>
-                  <div class="mchk-stat"><dt>売上</dt><dd data-out="sales"></dd><p data-out="salesNote"></p></div>
-                  <div class="mchk-stat"><dt>手元に残る目安</dt><dd data-out="keep"></dd><p>うまく運営できた場合の売上の約{CHECK_MARGIN}%（下田の宿の試験営業の割合。家賃・清掃・システム・光熱費などを引いたあと）</p></div>
-                  <div class="mchk-stat" data-out="cost"></div>
-                  <div class="mchk-stat" data-out="payback"></div>
-                </dl>
-                {_check_chart()}
-              </div>
-              <p class="mchk-nums__note" data-out="note180" hidden></p>
-            </div>
+            <section class="mchk-card mchk-rank">
+              <p class="mchk-card__label">47都道府県の中での位置</p>
+              <h3 class="mchk-card__title" data-out="rankTitle"></h3>
+              <figure class="mchk-plot" data-out="rank"></figure>
+              <p class="mchk-plot__src" data-out="rankSrc"></p>
+            </section>
 
             <div class="mchk-res__grid mchk-know">
               <div class="mchk-card"><p class="mchk-card__label mchk-know__h">わかったこと</p><ul class="mchk-know__list mchk-know__list--ok" data-out="found"></ul></div>
@@ -195,7 +225,7 @@ def media_check_page():
                 <p class="mchk-know__close">この先は、現地を見て私たちが無料で確かめます。</p></div>
             </div>
 
-            <div class="mchk-plans">
+            <div class="mchk-plans" id="mchk-plans">
               <h2 class="mchk-plans__title">この結果に合うご相談</h2>
               <p class="mchk-plans__lead" data-out="plead"></p>
               <div class="mchk-plans__list" data-out="plans"></div>
