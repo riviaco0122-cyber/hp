@@ -52,7 +52,7 @@ _CARD_CLASS = re.compile(r'class="[^"]*__(?:text|desc|sub|blurb|lead)\b')
 _CARD_MAX = 60
 
 
-_NO_SPLIT = ["のしかかる", "ドラッグ&ドロップ"]  # BudouX が途中で区切る言葉（人の指摘で見つけたら足す）
+_NO_SPLIT = ["のしかかる", "ドラッグ&ドロップ", "分析", "方法"]  # BudouX が途中で区切る言葉（人の指摘で見つけたら足す）
 
 
 def _sentences(text):
@@ -103,6 +103,25 @@ def lines_html(text):
     return "".join(out)
 
 
+def _parse_phrases(text):
+    """BudouX で文節に分ける（見出し・短い文の共通）。
+    ①区切りの記号「｜」の直後は必ず切れ目にし、前と後ろを別々に分ける（まとめて分けると「データ分／析｜質問」のように記号をまたいで語の途中で切れる。2026-12-05）
+    ②BudouX が語の途中で区切ってしまう言葉（_NO_SPLIT）は、区切りを外す"""
+    ph = [x for part in re.split(r"(?<=｜)", text) if part for x in _budoux.parse(part)]
+    joined, pos, cuts = "".join(ph), 0, []
+    for x in ph[:-1]:
+        pos += len(x); cuts.append(pos)
+    bad = {c for w in _NO_SPLIT for m in re.finditer(re.escape(w), joined) for c in cuts if m.start() < c < m.end()}
+    if not bad:
+        return ph
+    out, cur, pos = [], "", 0
+    for x in ph:
+        cur += x; pos += len(x)
+        if pos not in bad:
+            out.append(cur); cur = ""
+    return out + ([cur] if cur else [])
+
+
 def _heading_phrases(text):
     """見出しの文字を文節に分け、文節の切れ目にだけ改行候補（<wbr>）を入れる。最後の文節が2文字以下なら、前の文節とつなげる。
     文の終わり（「。」「！」「？」）のあとに次の文が続くときは、そこで改行し（<br class="sb">）、文ごとに組む。短い文では、
@@ -118,7 +137,7 @@ def _heading_phrases(text):
                 groups[-1] += x
         if len(groups) > 1:
             return '<br class="sb">'.join(_heading_phrases(g) for g in groups)
-    ph = _budoux.parse(text)
+    ph = _parse_phrases(text)
     merged = []
     for x in ph:  # 開きかっこ（「（」など）で終わる文節は、次の文節とつなげる（かっこの直後で改行しない）
         if merged and merged[-1][-1:] in "（(「『【〈《":
@@ -153,20 +172,6 @@ def _heading_phrases(text):
         merged.append(x)
     if buf is not None:
         merged.extend(buf)
-    # BudouX が語の途中で区切ってしまう言葉は、区切りを外す（見つけたら _NO_SPLIT に足す）
-    joined, pos, cuts = "".join(merged), 0, []
-    for x in merged[:-1]:
-        pos += len(x); cuts.append(pos)
-    bad = {c for w in _NO_SPLIT for m in re.finditer(re.escape(w), joined) for c in cuts if m.start() < c < m.end()}
-    if bad:
-        out_, cur, pos = [], "", 0
-        for x in merged:
-            cur += x; pos += len(x)
-            if pos not in bad:
-                out_.append(cur); cur = ""
-        if cur:
-            out_.append(cur)
-        merged = out_
     # 「・」で終わる文節（「個人・」）と、数字が途中で分かれた文節（「202」「6年」）は、次の文節とつなげる
     ph, merged = merged, []
     for x in ph:
@@ -240,11 +245,11 @@ def _phrase_html(text):
     out, last = [], 0
     for m in _KEEP_LONG.finditer(text):
         if text[last:m.start()]:
-            out += [e(x, quote=False) for x in _budoux.parse(text[last:m.start()])]
+            out += [e(x, quote=False) for x in _parse_phrases(text[last:m.start()])]
         out.append(f"<n-b>{e(m.group(0), quote=False)}</n-b>")
         last = m.end()
     if text[last:]:
-        out += [e(x, quote=False) for x in _budoux.parse(text[last:])]
+        out += [e(x, quote=False) for x in _parse_phrases(text[last:])]
     return "<wbr>".join(out)
 
 
