@@ -3520,7 +3520,7 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
 .mhead__en, .gstage__step, .lcourse__en { font-family: var(--font-en); font-size: var(--m-fs-en); letter-spacing: 0.24em; text-transform: uppercase; color: var(--brand-shu); }
 body.is-media .mhead__title { margin-top: 14px; font-family: var(--font-serif); font-weight: 400; font-size: var(--m-fs-page); line-height: 1.4; letter-spacing: 0.04em; font-feature-settings: "palt"; color: var(--m-ink); }
 .mhead__lead { max-width: 38em; margin-top: 24px; font-size: calc(var(--m-fs-body) + 1px); line-height: 2; color: var(--m-sub); }
-:is(.mhead__title, .mhead__lead, .hero__sub) .ml-s > span { display: inline-block; } /* 表紙・見出しの文は区切りで折る */
+:is(.mhead__title, .mhead__lead, .hero__sub, .gtoc__title) .ml-s > span { display: inline-block; } /* 表紙・見出しの文は区切りで折る */
 .mhead .msearch { margin-top: 36px; }
 .mhead__photo { overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--m-r); background: var(--m-sand); }
 .mhead__photo img { width: 100%; height: 100%; object-fit: cover; }
