@@ -289,6 +289,26 @@
       t = setTimeout(function () { view.classList.remove('is-held'); }, 2000);
     }, { passive: true });
   });
+  // お問い合わせ：電話番号は、お電話・オンライン面談を希望したときだけ必須にする（メールを希望する人の入力の手間を減らす）
+  document.querySelectorAll('input[data-tel-when]').forEach(function (tel) {
+    var form = tel.form, mark = form && form.querySelector('[data-tel-mark]');
+    var sync = function () {
+      var c = form.querySelector('input[name="ご希望の連絡方法"]:checked'), need = !!c && c.value !== 'メール';
+      tel.required = need;
+      if (mark) { mark.textContent = need ? '必須' : '任意'; mark.classList.toggle('is-req', need); }
+    };
+    form.addEventListener('change', function (e) { if (e.target.name === 'ご希望の連絡方法') sync(); });
+    sync();
+  });
+  // 計測：フォームに入力し始めた（1回だけ）・電話とメールのリンクを押した（コンサルの指摘 12-1。個人情報は送らない）
+  document.querySelectorAll('form').forEach(function (f) {
+    var started = false;
+    f.addEventListener('input', function () { if (started) return; started = true; track('form_start', { form: f.id || f.className.split(' ')[0] || 'form' }); });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) track(a.getAttribute('href').indexOf('tel:') === 0 ? 'click_tel' : 'click_email', {});
+  });
   // ガイド：公開前の記事は「公開予定」として表示し、リンクにしない
   document.querySelectorAll('.gitem[data-date]').forEach(function (li) {
     var d = li.getAttribute('data-date');

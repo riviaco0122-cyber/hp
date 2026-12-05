@@ -44,7 +44,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&text=%E3%82%A2%E3%82%AD%E3%83%A4%E3%83%89&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="../../css/style.css?v=492a75cc">
+  <link rel="stylesheet" href="../../css/style.css?v=c651de25">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -103,9 +103,9 @@
             <input type="email" id="m-email" name="email" placeholder="your@email.com" autocomplete="email" required>
           </div>
           <div class="mform__field">
-            <label for="m-tel"><n-w class="h">電話番号</n-w> <span class="mform__req"><n-w class="h">必須</n-w></span></label>
-            <input type="tel" id="m-tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\-－ー\(\)（） ]{10,}" title="電話番号を数字で入力してください（例：090-1234-5678）" required>
-            <p class="mform__help"><n-w class="h">ご連絡は、<wbr>ご希望の<wbr>方法<wbr><n-b><n-b>（メ</n-b><n-b>ール・お</n-b>電話）で</n-b><wbr>いた<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+            <label for="m-tel"><n-w class="h">電話番号</n-w> <span class="mform__opt" data-tel-mark><n-w class="h">任意</n-w></span></label>
+            <input type="tel" id="m-tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\-－ー\(\)（） ]{10,}" title="電話番号を数字で入力してください（例：090-1234-5678）" data-tel-when>
+            <p class="mform__help"><n-w class="h"><n-b>お<n-b><n-b class="num">電話・</n-b><n-b class="num">オンライン</n-b></n-b>面談を</n-b><wbr>ご希望の<wbr>場合は、<wbr>ご記入ください<wbr><n-b>（必</n-b>須に<wbr>なり<n-b>ます）。</n-b></n-w></p>
           </div>
           <fieldset class="mform__field">
             <legend>ご相談の内容 <span class="mform__opt"><n-w class="h">複数選択可</n-w></span></legend>
@@ -222,6 +222,6 @@
     </div>
   </footer>
 
-  <script src="../../js/main.js?v=bd142dbc"></script>
+  <script src="../../js/main.js?v=2c7c5c66"></script>
 </body>
 </html>

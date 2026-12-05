@@ -286,12 +286,16 @@ def index_page():
         f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="--pos:{pos}"'
         + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async">'
         for i, (n, w, h, pos) in enumerate(HERO_SLIDES))
+    entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
+                   ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客・採用を伸ばしたい", "宿・地方の企業様")]
+    entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)
     body = f"""    <section class="hero hero--photo hero--x">
       <div class="hero__slides" aria-hidden="true">
 {slides}
       </div>
       <div class="container hero__inner">
         <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>地域に眠る価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
+        <p class="hero__sub reveal" data-delay="2">空き家・遊休不動産を宿に再生し、<br class="sp-only">開業から運営・集客までを担います。</p>
         <div class="hero__actions reveal" data-delay="3">
           <a href="#service" class="btn">事業紹介を見る {ARROW}</a>
           <a href="about.html" class="btn btn--ghost btn--on-photo">私たちについて</a>
@@ -303,6 +307,13 @@ def index_page():
       </a>
       <div class="hero__count" aria-hidden="true"><span class="hero__count-n">01</span><i><b></b></i><span>{len(HERO_SLIDES):02d}</span></div>
     </section>
+
+    <nav class="entry" aria-label="ご相談の内容から選ぶ">
+      <div class="container entry__inner">
+        <p class="entry__label">ご相談の内容から選ぶ</p>
+        <ul class="entry__list">{entries}</ul>
+      </div>
+    </nav>
 
 {vision}
 
@@ -731,7 +742,7 @@ def contact_page():
             <li>無理な営業は一切なし</li>
             <li>2営業日以内にご連絡</li>
           </ul>
-          <p class="page-hero__area reveal" data-delay="3"><span>対応エリア</span>全国可</p>
+          <p class="page-hero__area reveal" data-delay="3"><span>対応エリア</span>全国からご相談可（運営を伴うものは、現地の体制を確かめてからお受けします）</p>
         </div>
         <div class="cpage__body">
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
@@ -754,8 +765,9 @@ def contact_page():
             <input type="text" id="company" name="company" placeholder="個人の方は空欄で構いません" autocomplete="organization">
           </div>
           <div class="form__field">
-            <label for="tel">電話番号 <span class="req">必須</span></label>
-            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：090-1234-5678）" required>
+            <label for="tel">電話番号 <span class="opt">任意</span></label>
+            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：090-1234-5678）">
+            <p class="form__help">お電話でのご連絡をご希望の場合は、ご記入ください。</p>
           </div>
           <div class="form__field">
             <label for="email">メールアドレス <span class="req">必須</span></label>

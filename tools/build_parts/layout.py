@@ -388,7 +388,7 @@ def relative_to_root(html, filename):
 OPEN_MSG = "観光地でなくても、収益物件になり得ます。お気軽にお問い合わせください。"
 
 
-def cta(category="", title="まずは、現状をお聞かせください。", text="", stream=""):
+def cta(category="", title="まずは、現状をお聞かせください。", text="", stream="", btn="ご相談はこちらから"):
     q = f"?category={category}" if category else ""
     # 見出しは読点の後で改行（スマホ）。一言は文ごとに改行して、変な位置で折り返さないようにする
     head_, sep_, rest_ = e(title).partition("、")
@@ -401,7 +401,7 @@ def cta(category="", title="まずは、現状をお聞かせください。", t
 {stream}
         <div class="cta__body reveal">
           <h2 class="cta__title">{f'{head_}{sep_}<br><n-b>{rest_}</n-b>' if sep_ else e(title)}</h2>
-          <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">ご相談はこちらから {ARROW}</a></div>{sub}
+          <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">{e(btn)} {ARROW}</a></div>{sub}
         </div>
       </div>
     </section>"""
@@ -409,7 +409,7 @@ def cta(category="", title="まずは、現状をお聞かせください。", t
       <img class="cta__bg" src="images/photos/garden-boat.jpg" alt="" width="1617" height="1079" loading="lazy" decoding="async">
       <div class="container reveal">
         <h2 class="cta__title">{title_html}</h2>
-        <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">ご相談はこちらから {ARROW}</a></div>{sub}
+        <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">{e(btn)} {ARROW}</a></div>{sub}
       </div>
     </section>"""
 
