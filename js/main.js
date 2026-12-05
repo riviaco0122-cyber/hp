@@ -740,7 +740,8 @@
       return brs.some(function (y) { return Math.abs(y - l.top) < fs * 0.6; }) ? m : Math.max(m, (right - l.right) / fs);
     }, 0);
   };
-  var NUM = /約?\d[\d,.]*(?:万|億|兆)?(?:人泊|営業日|時間|か月|円|人|泊|年|月|日|倍|件|戸|棟|回|歳|㎡|室|%|％)?/g;
+  // 数字と単位、ブランド・サービスの名前は途中で折らない（「アキ／ヤド」を防ぐ。人の指摘の原則：語の途中で折らない）
+  var NUM = /アキヤド|RIVIA&CO\.|RIVIA|NODE Shimoda|約?\d[\d,.]*(?:万|億|兆)?(?:人泊|営業日|時間|か月|円|人|泊|年|月|日|倍|件|戸|棟|回|歳|㎡|室|%|％)?/g;
   var keepNums = function (b) { // b の中の数字と単位を、改行しないまとまり（n-b.nu）で包む
     var tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, nodes = [];
     while ((t = tw.nextNode())) if (!(t.parentElement && t.parentElement.closest('n-b.nu'))) nodes.push(t);
@@ -1042,7 +1043,7 @@
     slides[0].classList.add('is-active');
     if (!reduce && slides.length > 1) {
       // 2枚目以降の写真は、ページを読み終えてから読む（最初の表示を速くする。画質はそのまま）
-      var later = function () { slides.forEach(function (im) { var so = im.parentNode.querySelector('source[data-srcset]'); if (so) { so.srcset = so.getAttribute('data-srcset'); so.removeAttribute('data-srcset'); } var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); } }); };
+      var later = function () { slides.forEach(function (im) { var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); } }); };
       if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
       var num = count && count.querySelector('.hero__count-n');
       var run = function () {

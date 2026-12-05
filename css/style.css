@@ -609,7 +609,6 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 @media (max-width: 899px) {
   .hero--photo { min-height: calc(100svh - var(--header-h)); }
   .hero--photo::before { background: linear-gradient(0deg, rgba(12, 14, 12, 0.72) 0%, rgba(12, 14, 12, 0.5) 55%, rgba(12, 14, 12, 0.35) 100%); }
-  .hero__bg { object-position: var(--pos-sp, 40% 50%); } /* スマホは別の写真（HERO_SLIDES_SP）とその位置 */
 }
 
 /* 相談CTA：写真の上に白文字 */
@@ -2615,8 +2614,8 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .hero__slides { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #1b1f1a; }
 .hero--x .hero__bg { opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 9s linear; }
 .hero--x .hero__bg.is-active { opacity: 1; transform: scale(1); }
-.hero--x picture:first-child > .hero__bg { opacity: 1; } /* JS が動く前・動かないときは1枚目を表示（写真は <picture> の中） */
-.js .hero--x picture:first-child > .hero__bg:not(.is-active) { opacity: 0; }
+.hero--x .hero__bg:first-child { opacity: 1; } /* JS が動く前・動かないときは1枚目を表示 */
+.js .hero--x .hero__bg:first-child:not(.is-active) { opacity: 0; }
 /* 表紙：写真が主役（ブランドの写真。design-system.md 2章）。言葉は2行だけ置き、暗くするのは文字の下だけ */
 .hero--x::before {
   background:
@@ -3611,8 +3610,6 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
    トップ・記事ページと同じ型：表紙（小さな英字 → 大きな見出し → リード）／目次の行／線と余白で区切る／1節1役割／相談は朱の丸いボタン。
    値は body.is-media の変数（--m-*）だけを使う。決まりは docs/design-guide.md 9章「アキヤドのほかのページ」 */
 
-/* 見出しは文節で折り返す（語の途中で折らない。design-guide 3章） */
-:is(.mlp-title, .gstage__title, .lcourse__title, .mpl__name, .gtoc__title, .mpoint__title, .lchap__title, .mflow__title, .mcomp-svc__name, .mrisk__label) { word-break: auto-phrase; text-wrap: pretty; }
 /* 表紙（media_hero）：写真があるページ（ガイド）は、PC は左に見出し・右に写真、スマホは見出しの下に端までの写真。写真がないページは見出しの下を線で区切る */
 .mhead { padding: 28px 0 0; }
 .mhead .crumbs { margin-bottom: 40px; }
@@ -3656,7 +3653,7 @@ body.is-media .mhead__title { margin-top: 14px; font-family: var(--font-round); 
 .gtoc__item { display: flex; flex-direction: column; height: 100%; min-height: 44px; padding: 24px 24px 22px; color: var(--m-ink); }
 .gtoc > li:first-child .gtoc__item { padding-left: 0; }
 .gtoc > li:last-child .gtoc__item { padding-right: 0; }
-.gtoc__no { font-family: var(--font-en); font-size: var(--m-fs-en); letter-spacing: 0.2em; text-transform: uppercase; color: var(--m-green); }
+.gtoc__no { font-family: var(--font-en); font-size: var(--m-fs-en); letter-spacing: 0.2em; text-transform: uppercase; color: var(--m-green); white-space: nowrap; } /* 「COURSE 01」を2行に割らない */
 .gtoc__title { flex: 1; margin-top: 8px; font-family: var(--font-round); font-weight: 700; font-size: 16.5px; line-height: 1.55; letter-spacing: 0.03em; }
 .gtoc__count { margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--m-mute); }
 .gtoc__item:hover .gtoc__title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
