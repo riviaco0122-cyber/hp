@@ -90,6 +90,8 @@ rivia-hp/
 │       ├── minpaku-kotei-shisanzei.html
 │       ├── minpaku-mujin-checkin.html
 │       ├── minpaku-google-map.html
+│       ├── minpaku-haigyo-todoke.html
+│       ├── minpaku-guest-question-report.html
 │       ├── case-owner-pricing-mistake.html
 │       ├── case-owner-diy-cottage.html
 │       ├── case-owner-subsidy-akiya.html
@@ -151,7 +153,7 @@ rivia-hp/
 * 全ページ: 個別の title / description / canonical / OGP（og:image は ogp.jpg、1200×630）/ ファビコン（HTMLに埋め込み）。
 * トップ: 会社情報の構造化データ（Organization）。サービスページ: よくある質問の構造化データ（FAQPage）。
 * Googleアナリティクス4（測定ID: G-RZVE2XBPQ2）の計測タグを、全ページの `<head>` の直後に設置済み。
-* フォーム（お問い合わせ・採用エントリー）は画面を移動せずに送信し、成功したら thanks.html へ移動する。thanks.html で GA4 の `generate_lead` イベント（form_type: contact / careers / akiyado、lead_type: consult 相談 / document 資料請求 / careers 採用）を送るので、GA4 の管理画面で `generate_lead` を「キーイベント」に設定すると問い合わせ数を計測できる。
+* フォーム（お問い合わせ・採用エントリー）は画面を移動せずに送信し、成功したら thanks.html へ移動する。thanks.html で、フォームを送った直後だけ（再読み込み・直接の訪問では数えない）GA4 の `generate_lead` イベント（form_type: contact / careers / akiyado、lead_type: consult 相談 / document 資料請求 / careers 採用）を送るので、GA4 の管理画面で `generate_lead` を「キーイベント」に設定すると問い合わせ数を計測できる。
 * 会社サイトの運営実績には「ゲストの声」を出さない（人の指摘 2026-11-15）。NODE Shimoda のレビュー（`NODE_REVIEWS`）は、アキヤドのサービスページ（運営している宿の一例）でだけ使う。
 * **公開ドメインは https://rivia-co.com（canonical / OGP / 構造化データ / sitemap に反映済み）。**
 * AI検索向けのサイト案内 llms.txt（公開URL `/llms.txt`、実体は seo/llms.txt）を置く。会社・サービス・アキヤドのガイドと、公開日を迎えた記事を載せる。`tools/build.py`（llms_txt）で生成し、手で直さない（日次の定期実行で毎日作り直す）。
@@ -534,8 +536,8 @@ rivia-hp/
 * ガイド（media/guide-○○.html）：空き家を手放したい方へ ／ 空き家を任せたい方へ ／ 宿をはじめたい方へ ／ 宿の運営を伸ばしたい方へ。読者の状況ごとに、悩みが生まれる順の「段階（Step）」に分けて記事を並べる。公開前の記事は「○月○日公開予定」と表示し、リンクにしない。
     * 空き家を手放したい方へ：放っておくと、どうなる？（5本） → 売る前に、ほかの道と比べる（4本） → 売るときのお金と相談先（3本）
     * 空き家を任せたい方へ：家を残して活かす道を知る（4本） → 宿に向く家か、確かめる（3本） → 貸し方と収入を比べる（5本）
-    * 宿をはじめたい方へ：始めるかどうかを決める（6本） → 物件とお金を準備する（7本） → 家を整える（6本） → 許可を取り、開業する（7本） → 先に始めた人に学ぶ（9本）
-    * 宿の運営を伸ばしたい方へ：数字で今を知る（3本） → 予約を増やす（8本） → 人手と運営を整える（9本）
+    * 宿をはじめたい方へ：始めるかどうかを決める（6本） → 物件とお金を準備する（7本） → 家を整える（6本） → 許可を取り、開業する（8本） → 先に始めた人に学ぶ（9本）
+    * 宿の運営を伸ばしたい方へ：数字で今を知る（3本） → 予約を増やす（8本） → 人手と運営を整える（11本）
 * メディアトップの順：検索窓 → ご自身の状況から読む（ガイド3つ）→ よくある悩みから探す（読者の言葉の質問から記事へ）→ 新着記事 → すべての記事（上にテーマのタグ5つ）。カテゴリページにも同じタグを置き、いま見ているテーマを強調して他のテーマへ移れるようにする。
 * 記事ページの冒頭に「こんな方に」として、その記事を含むガイドを表示する。
 * 記事ページ：パンくず（TOP ／ アキヤド ／ カテゴリ）、ガイドに含まれる記事は「この記事を含むガイド」と前後の記事、シェア（X ／ LINE ／ Facebook ／ リンクをコピー）を表示。

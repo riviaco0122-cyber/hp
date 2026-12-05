@@ -852,11 +852,5 @@ def thanks_page():
         </div>
       </div>
     </section>
-    <script>
-      // フォーム送信の完了を GA4 に記録（どのフォームからかを form_type、相談か資料請求かを lead_type で区別。lead は js/main.js が付ける）
-      if (typeof gtag === 'function') {{
-        var q = new URLSearchParams(location.search), form = q.get('form') || 'contact';
-        gtag('event', 'generate_lead', {{ form_type: form, lead_type: q.get('lead') || (form === 'careers' ? 'careers' : 'consult') }});
-      }}
-    </script>"""
+    <span hidden data-lead-form="contact"></span>"""
     page("thanks.html", "送信完了", "お問い合わせを受け付けました。", body, noindex=True)

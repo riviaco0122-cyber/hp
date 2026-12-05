@@ -2,7 +2,7 @@
 from figures import compare
 ARTICLES_SCHED2 = [
     dict(
-        slug="minpaku-management-company", related=['minpaku-start-steps'],
+        slug="minpaku-management-company", related=['minpaku-start-steps', 'minpaku-haigyo-todoke'],
         category="kaigyo",
         date="2026-10-11",
         updated="2026-11-06",

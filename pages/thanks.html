@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=e7e3061c">
+  <link rel="stylesheet" href="../css/style.css?v=ff0b599a">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -98,13 +98,7 @@
         </div>
       </div>
     </section>
-    <script>
-      // フォーム送信の完了を GA4 に記録（どのフォームからかを form_type、相談か資料請求かを lead_type で区別。lead は js/main.js が付ける）
-      if (typeof gtag === 'function') {
-        var q = new URLSearchParams(location.search), form = q.get('form') || 'contact';
-        gtag('event', 'generate_lead', { form_type: form, lead_type: q.get('lead') || (form === 'careers' ? 'careers' : 'consult') });
-      }
-    </script>
+    <span hidden data-lead-form="contact"></span>
   </main>
 
   <footer class="footer footer--simple">
@@ -127,6 +121,6 @@
     <p class="footer__mark" aria-hidden="true">RIVIA&amp;CO.</p>
   </footer>
 
-  <script src="../js/main.js?v=2c4e5cc1"></script>
+  <script src="../js/main.js?v=d30513cb"></script>
 </body>
 </html>

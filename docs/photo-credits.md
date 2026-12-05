@@ -51,7 +51,7 @@
 | `u-miyama-walk.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | ホームページ（上下に流れる写真の帯） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
-| `u-hearth-window.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
+| `u-hearth-window.jpg` | 記事 minpaku-guest-question-report（2026-12-04 にホームページの帯から外し、この記事に使う） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
