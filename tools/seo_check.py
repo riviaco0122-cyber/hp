@@ -642,7 +642,7 @@ def check_media_page(add, pp, text, ld_objs, types):
         else:
             il = ld_find(ld_objs, ("ItemList",))
             urls = [e.get("url", "") for e in il.get("itemListElement", []) if isinstance(e, dict)]
-            steps = re.findall(r'<li class="guide-step[^"]*"[^>]*>\s*<a href="\.\./media/([\w-]+)\.html"', text)
+            steps = re.findall(r'<li class="gitem[^"]*"[^>]*>\s*<a href="\.\./media/([\w-]+)\.html"', text)
             if [u.rsplit("/", 1)[-1][:-5] for u in urls] != steps:
                 add("warn", pp, "ItemList の並びがページ上のガイドの記事の並びと一致しない")
         if "BreadcrumbList" not in types:

@@ -89,7 +89,7 @@ def triangle_section(key):
 """
 
 
-# 対応エリア（全国可。今後の展開に合わせて、具体的な地域名は出さない）
+# 対応エリア（相談は全国から。運営を伴うものは現地の体制を確かめてから。具体的な地域名は出さない）
 AREA_NOTE = {
     "webmarketing": "オンライン対応",
 }
@@ -98,7 +98,10 @@ AREA_NOTE = {
 def area_text(key):
     g = next(g["key"] for g in GROUPS if key in g["services"])
     note = AREA_NOTE.get(g)
-    return f'全国可{"・" + e(note) if note else ""}'
+    if note:
+        return f'全国可・{e(note)}'
+    # 宿の運営を伴う事業は、清掃・鍵・緊急時の現地対応が要るので、全国一律の約束にしない（2026-12-05 の外部の指摘を受けて）
+    return '全国からご相談可（運営を伴うものは、現地の清掃・対応の体制を確かめてからお受けします）'
 
 
 def quick_form(key, name):
@@ -265,7 +268,7 @@ def service_page(key, name):
       </div>
     </section>
 
-{cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
+{cta(key, title="宿に活かせる物件を、ご紹介ください。", text="図面・写真などの資料を添付してお送りいただけます。", btn="物件情報を送る") if key == "partnership" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
 
     <section class="section" id="faq">
       <div class="container container--narrow">

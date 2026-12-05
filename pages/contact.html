@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=0c307137">
+  <link rel="stylesheet" href="../css/style.css?v=86cf078c">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -92,7 +92,7 @@
             <li><n-w class="h">無理な<wbr>営業は<wbr><n-b>一切なし</n-b></n-w></li>
             <li><n-w class="h">2営業日以内<n-b>にご連絡</n-b></n-w></li>
           </ul>
-          <p class="page-hero__area reveal" data-delay="3"><n-b><span><n-w class="h">対応エリア</n-w></span>全国可</n-b></p>
+          <p class="page-hero__area reveal" data-delay="3"><span><n-w class="h">対応エリア</n-w></span><n-w class="h">全国から<wbr>ご相談可<wbr><n-b>（運</n-b>営を<wbr>伴う<wbr>ものは、<wbr>現地の<wbr>体制を<wbr>確かめてから<wbr>お受け<n-b>します）</n-b></n-w></p>
         </div>
         <div class="cpage__body">
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
@@ -123,8 +123,9 @@
             <input type="text" id="company" name="company" placeholder="個人の方は空欄で構いません" autocomplete="organization">
           </div>
           <div class="form__field">
-            <label for="tel"><n-w class="h">電話番号</n-w> <span class="req"><n-w class="h">必須</n-w></span></label>
-            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\-－ー\(\)（） ]{10,}" title="電話番号を数字で入力してください（例：090-1234-5678）" required>
+            <label for="tel"><n-w class="h">電話番号</n-w> <span class="opt"><n-w class="h">任意</n-w></span></label>
+            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\-－ー\(\)（） ]{10,}" title="電話番号を数字で入力してください（例：090-1234-5678）">
+            <p class="form__help"><n-w class="h">お電話での<wbr>ご連絡を<wbr>ご希望の<wbr>場合は、<wbr>ご記入く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p>
           </div>
           <div class="form__field">
             <label for="email"><n-w class="h"><n-b>メールアドレス</n-b></n-w> <span class="req"><n-w class="h">必須</n-w></span></label>
@@ -225,6 +226,6 @@
     <p class="footer__mark" aria-hidden="true">RIVIA&amp;CO.</p>
   </footer>
 
-  <script src="../js/main.js?v=38e901d1"></script>
+  <script src="../js/main.js?v=3916ac3c"></script>
 </body>
 </html>

@@ -41,9 +41,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&family=Zen+Maru+Gothic:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&family=Zen+Maru+Gothic:wght@500;700&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=0c307137">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&text=%E3%82%A2%E3%82%AD%E3%83%A4%E3%83%89&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../../css/style.css?v=86cf078c">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -59,15 +60,14 @@
   <header class="header header--media">
     <div class="container mheader__inner">
       <a href="../media.html" class="mheader__logo"><span class="mlogo"><svg class="amark" viewBox="0 0 67 64" aria-hidden="true"><g stroke="#CF5F37" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M14 52l-4 7M21 54l-1 7M28 53l2 6M14 40l-2-9M22 40v-9"/></g><ellipse cx="22" cy="46" rx="13" ry="9" fill="#CF5F37"/><path d="M3 46a8 8 0 1 1 13-6.5l-6.5 1.5 4 5.5A8 8 0 0 1 3 46z" fill="#CF5F37"/><circle cx="12" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/><circle cx="22" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/><circle cx="13.2" cy="27.4" r="2.1" fill="#262a27"/><circle cx="23.2" cy="27.4" r="2.1" fill="#262a27"/><path class="amark__gap amark__house" d="M30 28 45 14l15 14v18a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" stroke-width="2.6" stroke-linejoin="round"/><path class="amark__roof" d="M26.5 30.5 45 12.5l18.5 18" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="30" width="10" height="10" rx="2" fill="#F4C65A"/></svg><span class="mlogo__ja"><n-w class="h">アキヤド</n-w></span><span class="mlogo__sub"><n-w class="h">空き家と<wbr>民泊の<wbr><n-b>メディア</n-b></n-w></span></span></a>
+      <nav class="mtabs" aria-label="アキヤドのガイド"><ul class="mtabs__list"><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li></ul></nav>
       <div class="mheader__right">
+      <a href="../media/search.html" class="mheader__search" aria-label="記事をさがす"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="../media/contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc"><n-w class="h">資料請求</n-w></a>
       <a href="../media/contact.html?from=akiyado" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
-    <nav class="mtabs" aria-label="アキヤドのガイド">
-      <div class="container"><ul class="mtabs__list"><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li><li><a href="../media/search.html"><n-w class="h">記事をさがす</n-w></a></li><li><a href="../media/plans.html" aria-current="page"><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></a></li></ul></div>
-    </nav>
     <nav class="mnav" id="mnav" aria-label="アキヤドのメニュー">
       <div class="container"><ul class="mnav__list"><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li><li><a href="../media/learn.html"><n-w class="h">基礎から学ぶ</n-w></a></li><li><a href="../media.html#cases"><n-w class="h">事例から探す</n-w></a></li><li><a href="../media/search.html"><n-w class="h">記事をさがす</n-w></a></li><li><a href="../media/plans.html" aria-current="page"><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></a></li></ul>
         <div class="mnav__ctas">
@@ -90,7 +90,7 @@
             <p class="mlp-hero__sub pc-only reveal" data-delay="2"><span class="ml-s"><span><n-w class="h">アキヤドが<wbr>借<n-b>り上げ、</n-b></n-w></span><span><n-w class="h">改修から<wbr>宿の<wbr>運営まで<wbr>行<n-b>い<n-b>ます。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">家は<wbr>持っ<n-b>たまま、</n-b></n-w></span><span class="ml-l"><n-w class="h">手間を<wbr>かけずに<wbr>家賃を<wbr>受け取<n-b>れ<n-b>ます。</n-b></n-b></n-w></span></span></p>
             <p class="mlp-hero__sub mlp-hero__sub--sp sp-only reveal" data-delay="2"><span class="ml-s"><span><n-w class="h">家は<wbr>持っ<n-b>たまま、</n-b></n-w></span><span class="ml-l"><n-w class="h">手間を<wbr>かけずに<wbr>家賃を<wbr>受け取<n-b>れ<n-b>ます。</n-b></n-b></n-w></span></span></p>
             <ul class="mlp-hero__promise reveal" data-delay="2"><li><n-b><strong><n-w class="h">無料</n-w></strong><n-b>相談・試算</n-b></n-b></li><li><strong><n-w class="h">2営業日</n-w></strong><n-w class="h">以内にご連絡</n-w></li><li><strong><n-w class="h">全国</n-w></strong><n-w class="h">オンライン可</n-w></li></ul>
-            <picture class="mlp-hero__photo reveal" data-delay="3"><source srcset="../../images/photos/w/irori-room-800.webp" type="image/webp"><img src="../../images/photos/irori-room.jpg" alt="" width="800" height="533" loading="eager" decoding="async"></picture>
+            <figure class="mlp-hero__photo reveal" data-delay="3"><img src="../../images/photos/irori-room.jpg" srcset="../../images/photos/w/irori-room-800.webp 800w, ../../images/photos/irori-room.jpg 1623w" sizes="(max-width: 899px) 100vw, 700px" alt="" width="800" height="533" decoding="async"></figure>
           </div>
           <div class="mform2" id="diag"><span id="diag-doc" class="mform2__anchor"></span>
             <p class="mform2__title"><n-w class="h">アキヤド借り上げプラン<n-b>について</n-b></n-w></p>
@@ -123,7 +123,7 @@
     </section>
 
     <section class="mlp-sec mlp-sec--worry">
-      <div class="container mlp-narrow">
+      <div class="container">
         <h2 class="mlp-title reveal"><n-w class="h">こんな<wbr>お悩み、<wbr>ひとりで<wbr>抱えていま<n-b>せ<n-b>んか？</n-b></n-b></n-w></h2>
         <div class="mlp-worry reveal">
           <picture class="mlp-worry__photo pc-only"><source srcset="../../images/photos/w/window-garden-800.webp" type="image/webp"><img src="../../images/photos/window-garden.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></picture>
@@ -136,7 +136,7 @@
     </section>
 
     <section class="mlp-sec mlp-sec--scheme">
-      <div class="container mlp-narrow">
+      <div class="container">
         <p class="mlp-en reveal">How it works</p>
         <h2 class="mlp-title reveal"><n-w class="h">家を<wbr>貸すだけで、<wbr>毎月の<wbr>家賃が<wbr>届くし<n-b>くみです</n-b></n-w></h2>
         <div class="mscheme reveal" role="img" aria-label="オーナー様が家を貸す、アキヤドが改修・運営、旅行者が宿に泊まる。アキヤドからオーナー様へ毎月の家賃"><div class="mscheme__row"><div class="mscheme__node"><span class="mscheme__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><b><n-w class="h">オーナー様</n-w></b><small><n-w class="h">家を貸す</n-w></small></div><span class="mscheme__arrow" aria-hidden="true"><span><n-w class="h">借り上げ</n-w></span><i></i></span><div class="mscheme__node is-us"><span class="mscheme__icon"><svg class="amark" viewBox="0 0 67 64" aria-hidden="true"><g stroke="#CF5F37" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M14 52l-4 7M21 54l-1 7M28 53l2 6M14 40l-2-9M22 40v-9"/></g><ellipse cx="22" cy="46" rx="13" ry="9" fill="#CF5F37"/><path d="M3 46a8 8 0 1 1 13-6.5l-6.5 1.5 4 5.5A8 8 0 0 1 3 46z" fill="#CF5F37"/><circle cx="12" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/><circle cx="22" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/><circle cx="13.2" cy="27.4" r="2.1" fill="#262a27"/><circle cx="23.2" cy="27.4" r="2.1" fill="#262a27"/><path class="amark__gap amark__house" d="M30 28 45 14l15 14v18a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" stroke-width="2.6" stroke-linejoin="round"/><path class="amark__roof" d="M26.5 30.5 45 12.5l18.5 18" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="30" width="10" height="10" rx="2" fill="#F4C65A"/></svg></span><b><n-w class="h">アキヤド</n-w></b><small><n-w class="h"><n-b><n-b>改修・運営</n-b></n-b></n-w></small></div><span class="mscheme__arrow" aria-hidden="true"><span><n-w class="h">宿を運営</n-w></span><i></i></span><div class="mscheme__node"><span class="mscheme__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></span><b><n-w class="h">旅行者</n-w></b><small><n-w class="h">宿に泊まる</n-w></small></div></div><p class="mscheme__ret mscheme__ret--01 is-left" aria-hidden="true"><span><n-w class="h">毎月の家賃</n-w></span></p></div>
@@ -237,21 +237,22 @@
       </div>
     </section>
 
-    <section class="mlp-sec mlp-sec--green">
+    <section class="mlp-sec mlp-sec--soft">
       <div class="container">
-        <h2 class="mlp-title mlp-title--light reveal"><n-w class="h">改修から<wbr>宿の<wbr>運営まで、<wbr>すべて<wbr>アキヤドが<wbr><n-b>行います</n-b></n-w></h2>
+        <p class="mlp-en reveal">Our approach</p>
+        <h2 class="mlp-title reveal"><n-w class="h">改修から<wbr>宿の<wbr>運営まで、<wbr>すべて<wbr>アキヤドが<wbr><n-b>行います</n-b></n-w></h2>
         <ol class="mpoints">
           <li class="mpoint reveal">
-            <span class="mpoint__icon" aria-hidden="true"><svg class="fig-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 5 7 5-7"/><path d="M12 11v9"/><path d="M8 13h8"/><path d="M8 16.5h8"/></svg></span>
-            <div><h3 class="mpoint__title"><n-w class="h">初期費用を<wbr>かけずに<wbr>始<n-b>められる</n-b></n-w></h3><p class="mpoint__text"><n-w class="h">アキヤドおまかせプランなら、<wbr><n-b><n-b>改修・家具</n-b>などの</n-b><wbr>費用は<wbr>アキヤドが<wbr>ほぼ<wbr>負担<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div>
+            <span class="mpoint__no" aria-hidden="true">01</span>
+            <h3 class="mpoint__title"><n-w class="h">初期費用を<wbr>かけずに<wbr>始<n-b>められる</n-b></n-w></h3><p class="mpoint__text"><n-w class="h">アキヤドおまかせプランなら、<wbr><n-b><n-b>改修・家具</n-b>などの</n-b><wbr>費用は<wbr>アキヤドが<wbr>ほぼ<wbr>負担<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
           </li>
           <li class="mpoint reveal">
-            <span class="mpoint__icon" aria-hidden="true"><svg class="fig-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg></span>
-            <div><h3 class="mpoint__title"><n-w class="h">宿の<wbr>運営は<wbr>すべて<wbr><n-b>アキヤド</n-b></n-w></h3><p class="mpoint__text"><n-w class="h"><n-b class="num">集客・</n-b><n-b class="num">予約・</n-b><n-b class="num">清掃・</n-b><n-b class="num">ゲスト</n-b>対応まで、<wbr>宿を<wbr>運営している<wbr>私たちが<wbr>行<n-b>い<n-b>ます。</n-b></n-b></n-w></p></div>
+            <span class="mpoint__no" aria-hidden="true">02</span>
+            <h3 class="mpoint__title"><n-w class="h">宿の<wbr>運営は<wbr>すべて<wbr><n-b>アキヤド</n-b></n-w></h3><p class="mpoint__text"><n-w class="h"><n-b class="num">集客・</n-b><n-b class="num">予約・</n-b><n-b class="num">清掃・</n-b><n-b class="num">ゲスト</n-b>対応まで、<wbr>宿を<wbr>運営している<wbr>私たちが<wbr>行<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
           </li>
           <li class="mpoint reveal">
-            <span class="mpoint__icon" aria-hidden="true"><svg class="fig-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z"/></svg></span>
-            <div><h3 class="mpoint__title"><n-w class="h">家を<wbr>残し、<wbr>まちに<wbr><n-b>人を呼ぶ</n-b></n-w></h3><p class="mpoint__text"><n-w class="h">家は<wbr>持っ<n-b>た<n-b>まま。</n-b></n-b><br class="sb">旅行者が<wbr>訪れる<wbr>ことで、<wbr>まちにも<wbr>人の<wbr>流れが<wbr>生ま<n-b>れ<n-b>ます。</n-b></n-b></n-w></p></div>
+            <span class="mpoint__no" aria-hidden="true">03</span>
+            <h3 class="mpoint__title"><n-w class="h">家を<wbr>残し、<wbr>まちに<wbr><n-b>人を呼ぶ</n-b></n-w></h3><p class="mpoint__text"><n-w class="h">家は<wbr>持っ<n-b>た<n-b>まま。</n-b></n-b><br class="sb">旅行者が<wbr>訪れる<wbr>ことで、<wbr>まちにも<wbr>人の<wbr>流れが<wbr>生ま<n-b>れ<n-b>ます。</n-b></n-b></n-w></p>
           </li>
         </ol>
         <div class="mlp-ctarow reveal"><a href="#diag" class="mbtn" data-cta="media-service-mid"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a><a href="#diag-doc" class="mbtn mbtn--sub" data-cta="media-service-mid-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
@@ -260,10 +261,13 @@
 
     <section class="mlp-sec">
       <div class="container">
-        <div class="mletter reveal">
-          <p class="mlp-en">Message</p>
-          <h2 class="mletter__title"><n-w class="h">会社員から<wbr>宿を<wbr>始めた<wbr>私<n-b>たちが、</n-b></n-w><br class="pc-only"><n-w class="h">ご相談を<wbr>お受<n-b>けします</n-b></n-w></h2>
-          <div class="mletter__faces"><figure class="mletter__face"><img src="../../images/founder-ishihara.jpg" alt="石原 佑真" width="96" height="96" loading="lazy" decoding="async"><figcaption><n-w class="h">石原 佑真</n-w><small><n-w class="h">代表社員</n-w></small></figcaption></figure><figure class="mletter__face"><img src="../../images/founder-katai.jpg" alt="片井 進太" width="96" height="96" loading="lazy" decoding="async"><figcaption><n-w class="h">片井 進太</n-w><small><n-w class="h">代表社員</n-w></small></figcaption></figure></div>
+        <div class="mletter">
+          <div class="mletter__head reveal">
+            <p class="mlp-en">Message</p>
+            <h2 class="mletter__title"><span class="ml-s"><span><n-w class="h">会社員から</n-w></span><span><n-w class="h">宿を<wbr>始めた<wbr>私<n-b>たちが、</n-b></n-w></span><span><n-w class="h">ご相談を<wbr>お受<n-b>けします</n-b></n-w></span></span></h2>
+            <div class="mletter__faces"><figure class="mletter__face"><img src="../../images/founder-ishihara.jpg" alt="石原 佑真" width="96" height="96" loading="lazy" decoding="async"><figcaption><n-w class="h">石原 佑真</n-w><small><n-w class="h">代表社員</n-w></small></figcaption></figure><figure class="mletter__face"><img src="../../images/founder-katai.jpg" alt="片井 進太" width="96" height="96" loading="lazy" decoding="async"><figcaption><n-w class="h">片井 進太</n-w><small><n-w class="h">代表社員</n-w></small></figcaption></figure></div>
+          </div>
+          <div class="mletter__main reveal">
           <div class="mletter__body">
             <p><n-w class="h">はじめま<n-b>して。</n-b><wbr>アキヤドを<wbr>運営する<wbr>合同会社RIVIA&amp;CO.の、<wbr>石原と<wbr><n-b>片井<n-b>です。</n-b></n-b></n-w></p>
             <p><n-w>私たちは<wbr>宿泊業の<wbr>経験が<wbr>ない<wbr>会社員と<wbr>して、<wbr>住まいから<wbr>離れた<wbr>静岡県下田市で、<wbr>借りた<wbr>家を<wbr>宿に<wbr>しま<n-b>した。</n-b><wbr>準備に<wbr><n-b>約7か月。</n-b><wbr>法人での<wbr>融資の<wbr>相談が<wbr>見送られた<wbr>こと、<wbr>工事の<wbr>あとの<wbr>想定外の<wbr>請求、<wbr>古い<wbr>配線で<wbr>家電が<wbr>同時に<wbr>使えない<wbr><n-b>こと。</n-b><wbr>つまずきは、<wbr>ひと通り<wbr>経験し<n-b>ま<n-b>した。</n-b></n-b></n-w></p>
@@ -275,10 +279,11 @@
           <ul class="msv-stats">
             <li><p class="msv-stats__num"><small class="msv-stats__pre"><n-w class="h">約</n-w></small>14<small><n-w class="h">か月</n-w></small></p><p class="msv-stats__label"><n-w class="h"><n-b>初期投資を回収</n-b></n-w></p><p class="msv-stats__note"><n-w class="h">購入費の<wbr><n-b>約98%</n-b></n-w></p></li>
             <li><p class="msv-stats__num"><small class="msv-stats__pre"><n-w class="h">約</n-w></small>53<small>%</small></p><p class="msv-stats__label"><n-w class="h">1年目<n-b>の稼働率</n-b></n-w></p><p class="msv-stats__note"><n-w class="h">計画の<wbr><n-b>約1.3倍</n-b></n-w></p></li>
-            <li><p class="msv-stats__num">★4.88</p><p class="msv-stats__label"><n-w class="h">Airbn<n-b>b の評価</n-b></n-w></p><p class="msv-stats__note"><n-w class="h">51件・<n-b>掲載時点</n-b></n-w></p></li>
+            <li><p class="msv-stats__num"><small class="msv-stats__pre">★</small>4.88</p><p class="msv-stats__label"><n-w class="h">Airbn<n-b>b の評価</n-b></n-w></p><p class="msv-stats__note"><n-w class="h">51件・<n-b>掲載時点</n-b></n-w></p></li>
           </ul>
           <figure class="mletter__voice"><blockquote><p class="mletter__q"><n-w class="h">和モダンな<wbr>室内が<wbr>とても<wbr>オシャレで、<wbr>快適<n-b>で<n-b>した！</n-b></n-b><br class="sb">お部屋の<wbr>居心地が<wbr>よく、<wbr>下田旅行の<wbr>素敵な<wbr>思い出に<wbr>なり<n-b>ま<n-b>した。</n-b></n-b></n-w></p></blockquote><figcaption><n-w class="h">NODE Shimoda <n-b>のゲスト</n-b></n-w><br><n-w class="h">Airbnb<n-b>ゲスト・1</n-b>泊・<n-b>2026年9月</n-b></n-w></figcaption></figure>
           <p class="mletter__more"><a href="../media/case-rental-house-inn-first-year.html"><n-w class="h">下田の<wbr>宿の<wbr>運営<n-b>データを見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a><a href="https://note.com/calm_quokka8545/n/n6de4ea4f8b5f" target="_blank" rel="noopener" data-cta="note-story"><n-w class="h">開業の<wbr>体験記<wbr><n-b>（n</n-b><n-b>ote）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -416,7 +421,7 @@
     </section>
 
     <section class="mlp-sec">
-      <div class="container mlp-narrow">
+      <div class="container">
         <p class="mlp-en reveal">FAQ</p>
         <h2 class="mlp-title reveal"><n-w class="h">よくある質問</n-w></h2>
         <div class="faq reveal">
@@ -456,6 +461,28 @@
       </div>
     </section>
 
+    <section class="section section--soft msec mcases">
+      <div class="container">
+        <div class="msec__head reveal"><div><p class="msec__en">Cases</p><h2 class="msec__title"><n-w class="h">空き家が<wbr>宿に<wbr>な<n-b>った事例</n-b></n-w></h2></div></div>
+        <div class="mcases__grid">
+        <a href="../media/case-rental-house-inn-first-year.html" class="mcase mcase--lead reveal">
+          <span class="mcase__photo"><img src="../../images/photos/own-sofa-room.jpg" srcset="../../images/photos/w/own-sofa-room-800.webp 800w, ../../images/photos/own-sofa-room.jpg 1172w" sizes="(max-width: 899px) 100vw, 680px" alt="ソファとテーブルをそろえた宿のリビング" width="1200" height="900" loading="lazy" decoding="async"></span>
+          <span class="mcase__body"><span class="mcase__cat"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span><span class="mcase__title"><n-w class="h">下田の<wbr>賃貸物件<n-b>を宿に。</n-b><br class="sb"><n-b><n-b>家具・家電</n-b>などの</n-b><wbr><n-b>投資を回収</n-b></n-w></span><span class="mcase__text"><n-w><n-b>伊豆・下田</n-b>で、<wbr>創業メンバーが<wbr>個人事業と<wbr>して<wbr>始めた<wbr>貸切の<wbr>宿<wbr><n-b>（ア</n-b>パートの<wbr>一室を<wbr>まる<wbr>ごと<wbr>貸す形）の<wbr>運営データ<n-b>です。</n-b><wbr>初期投資の<wbr>内訳、<wbr><n-b>1年</n-b><wbr>目の<wbr>計画と<wbr>実績、<wbr><n-b>2年</n-b><wbr>目の<wbr>伸び、<wbr>費用の<wbr>割合、<wbr><n-b><n-b class="num">家具・</n-b><n-b class="num">家電・</n-b><n-b class="num">設備</n-b></n-b>などの<wbr>初期投資を<wbr>回収するまでの<wbr>期間を、<wbr>割合を<wbr>中心に<wbr>紹介<n-b>し<n-b>ます。</n-b></n-b></n-w></span><time class="mcase__date" datetime="2026-10-11">2026.10.11</time></span>
+        </a>
+        <ul class="mcases__list reveal">
+<li data-date="2026-10-14"><a href="../media/case-owner-subsidy-akiya.html" class="mcase">
+            <span class="mcase__photo"><img src="../../images/photos/riverside-town.jpg" srcset="../../images/photos/w/riverside-town-800.webp 800w, ../../images/photos/riverside-town.jpg 1620w" sizes="120px" alt="" width="360" height="270" loading="lazy" decoding="async"></span>
+            <span class="mcase__body"><span class="mcase__cat"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></span><span class="mcase__title"><n-w class="h">空き家を<wbr>買って<wbr><n-b>民泊に。</n-b><br class="sb">補助金と<wbr>融資の<wbr>組<n-b>み立て方</n-b></n-w></span><time class="mcase__date" datetime="2026-10-14">2026.10.14</time></span>
+          </a></li>
+<li data-date="2026-10-14"><a href="../media/case-owner-licensed-akiya.html" class="mcase">
+            <span class="mcase__photo"><img src="../../images/photos/u-ryokan-room.jpg" srcset="../../images/photos/w/u-ryokan-room-800.webp 800w, ../../images/photos/u-ryokan-room.jpg 1920w" sizes="120px" alt="" width="360" height="270" loading="lazy" decoding="async"></span>
+            <span class="mcase__body"><span class="mcase__cat"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></span><span class="mcase__title"><n-w class="h">空き家を<wbr>旅館業で<wbr><n-b>民泊に。</n-b><br class="sb">初期費用<n-b>400万円の事例</n-b></n-w></span><time class="mcase__date" datetime="2026-10-14">2026.10.14</time></span>
+          </a></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="mlp-sec mlp-sec--final">
       <div class="container mlp-narrow">
         <h2 class="mlp-title reveal"><n-w class="h">家を<wbr>残すかどうかは、<wbr>数字を<wbr>見てから<wbr>決め<n-b>られます</n-b></n-w></h2>
@@ -465,52 +492,6 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Cases</span>
-          <h2 class="section-title"><n-w class="h">空き家が<wbr>宿に<wbr>な<n-b>った事例</n-b></n-w></h2>
-        </div>
-        <div class="media-grid media-grid--scroll" data-limit="3">
-          <a href="../media/case-rental-house-inn-first-year.html" class="media-card reveal" data-category="operate" data-date="2026-10-11">
-            <div class="thumb thumb--photo">
-              <img src="../../images/photos/own-sofa-room.jpg" srcset="../../images/photos/w/own-sofa-room-800.webp 800w, ../../images/photos/own-sofa-room.jpg 1172w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
-              <span class="thumb__cat"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span>
-              <span class="thumb__banner" aria-hidden="true"><span class="thumb__kicker"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span><span class="thumb__catch"><n-w class="h">下田の<wbr>賃貸物件<n-b>を宿に。</n-b></n-w><br><n-w class="h"><n-b><n-b>家具・家電</n-b>などの</n-b><wbr><n-b>投資を回収</n-b></n-w></span></span>
-            </div>
-            <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">下田の<wbr>賃貸物件<n-b>を宿に。</n-b><br class="sb"><n-b><n-b>家具・家電</n-b>などの</n-b><wbr><n-b>投資を回収</n-b></n-w></h3>
-              <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
-            </div>
-          </a>
-          <a href="../media/case-owner-subsidy-akiya.html" class="media-card reveal" data-category="money" data-date="2026-10-14">
-            <div class="thumb thumb--photo">
-              <img src="../../images/photos/riverside-town.jpg" srcset="../../images/photos/w/riverside-town-800.webp 800w, ../../images/photos/riverside-town.jpg 1620w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
-              <span class="thumb__cat"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></span>
-              <span class="thumb__banner" aria-hidden="true"><span class="thumb__kicker"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></span><span class="thumb__catch"><n-w class="h">空き家を<wbr>買って<wbr><n-b>民泊に。</n-b></n-w><br><n-w class="h">補助金と<wbr>融資の<wbr>組<n-b>み立て方</n-b></n-w></span></span>
-            </div>
-            <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">空き家を<wbr>買って<wbr><n-b>民泊に。</n-b><br class="sb">補助金と<wbr>融資の<wbr>組<n-b>み立て方</n-b></n-w></h3>
-              <time class="media-card__date" datetime="2026-10-14">2026.10.14</time>
-            </div>
-          </a>
-          <a href="../media/case-owner-licensed-akiya.html" class="media-card reveal" data-category="start" data-date="2026-10-14">
-            <div class="thumb thumb--photo">
-              <img src="../../images/photos/u-ryokan-room.jpg" srcset="../../images/photos/w/u-ryokan-room-800.webp 800w, ../../images/photos/u-ryokan-room.jpg 1920w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
-              <span class="thumb__cat"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></span>
-              <span class="thumb__banner" aria-hidden="true"><span class="thumb__kicker"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></span><span class="thumb__catch"><n-w class="h">空き家を<wbr>旅館業で<wbr><n-b>民泊に。</n-b></n-w><br><n-w class="h">初期費用<n-b>400万円の事例</n-b></n-w></span></span>
-            </div>
-            <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">空き家を<wbr>旅館業で<wbr><n-b>民泊に。</n-b><br class="sb">初期費用<n-b>400万円の事例</n-b></n-w></h3>
-              <time class="media-card__date" datetime="2026-10-14">2026.10.14</time>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="mfooter">
@@ -542,6 +523,6 @@
     </div>
   </footer>
   <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=operation&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=38e901d1"></script>
+  <script src="../../js/main.js?v=3916ac3c"></script>
 </body>
 </html>

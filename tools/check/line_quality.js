@@ -7,6 +7,7 @@
 // 終了コード: どれか1件でもあれば 1
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const scrollThrough = require('./scroll_through');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const WIDTHS = arg('--widths', '360,375,390,414').split(',').map(Number);
 const ONLY = (arg('--only', '') || '').split(',').filter(Boolean), OUT = arg('--out', '');
@@ -101,6 +102,7 @@ function inspect() {
       await page.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important}' });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
+      await scrollThrough(page);
       const r = await page.evaluate(inspect);
       for (const k of Object.keys(sum)) { sum[k] += r[k].length; r[k].forEach(x => rows.push(`${w}\t${k}\t${f.replace('pages/', '')}\t${x}`)); }
     }

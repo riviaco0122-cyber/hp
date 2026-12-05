@@ -31,21 +31,20 @@ MEDIA_COURSES = [
 
 
 def media_learn_page():
-    jump = "".join(f'<li><a href="#{c["key"]}" class="ttag">{e(c["title"])}</a></li>' for c in MEDIA_COURSES)
+    """基礎から学ぶ。読み手は、空き家と民泊を順に知りたい初心者。表紙 → 4つのコースの目次（ガイドの Step の目次と同じ形）→
+    コース（PC は左にコースの見出しを追いかけ、右に章と記事の行）。2つ目のコースのあとに、相談の帯を1回"""
+    toc = "".join(f"""<li><a href="#{c["key"]}" class="gtoc__item"><span class="gtoc__no">{e(c["en"])}</span><span class="gtoc__title">{e(c["title"])}</span><span class="gtoc__count">全{len(c["chapters"])}章</span></a></li>""" for c in MEDIA_COURSES)
     courses = []
     for c in MEDIA_COURSES:
         chs = []
         for i, (t, d, slugs) in enumerate(c["chapters"], 1):
-            # 記事への行は、短いキャッチ＋「読む →」で、押せることが一目で分かるようにする
             links = "".join(f'<li data-date="{ARTICLE_BY_SLUG[sl]["date"]}"><a href="media/{sl}.html" class="lchap__link" title="{e(ARTICLE_BY_SLUG[sl]["title"])}">'
-                            f'<span class="lchap__ltext"><span class="lchap__name">{e(list_name(ARTICLE_BY_SLUG[sl]))}</span></span><span class="lchap__go">読む {ARROW}</span></a></li>' for sl in slugs)
+                            f'<span class="lchap__name">{list_name_html(ARTICLE_BY_SLUG[sl])}</span><span class="lchap__go" aria-hidden="true">{ARROW}</span></a></li>' for sl in slugs)
             chs.append(f"""            <li class="lchap reveal">
               <p class="lchap__no">第{i}章</p>
-              <div class="lchap__body">
-                <h3 class="lchap__title">{e(t)}</h3>
-                <p class="lchap__text">{e(d)}</p>
-                <ul class="lchap__list">{links}</ul>
-              </div>
+              <h3 class="lchap__title">{e(t)}</h3>
+              <p class="lchap__text">{e(d)}</p>
+              <ul class="lchap__list"{' data-fold-sp="3" data-fold-text="残りの{n}本を見る ＋"' if len(slugs) > 4 else ""}>{links}</ul>
             </li>""")
         courses.append(f"""        <section class="lcourse" id="{c["key"]}" aria-labelledby="course-{c["key"]}">
           <div class="lcourse__head reveal">
@@ -58,11 +57,14 @@ def media_learn_page():
           </ol>
         </section>""")
     crumbs = media_crumbs([("アキヤド", "media.html"), ("基礎から学ぶ", "")])
-    body = f"""{media_hero("Learn", "空き家と民泊を、ゼロから体系的に学ぶ", "なぜ空き家を活かすのか、なぜ宿なのか、どんな課題があるのか、アキヤドに何を任せられるのか。4つのコースに、学ぶ順番で記事を並べました。", crumbs, search_form("search.html"))}
+    body = f"""{media_hero("Learn", "空き家と民泊を、|ゼロから体系的に学ぶ", "なぜ空き家を活かすのか、なぜ宿なのか、どんな課題があるのか、アキヤドに何を任せられるのか。4つのコースに、学ぶ順番で記事を並べました。", crumbs, search_form("search.html"))}
 
-    <section class="section msec msec--first">
+    <nav class="ltoc-wrap" aria-label="コース">
+      <div class="container"><ol class="gtoc gtoc--{len(MEDIA_COURSES)} reveal">{toc}</ol></div>
+    </nav>
+
+    <section class="section msec lcourses">
       <div class="container">
-        <nav class="ttags lcourse__jump reveal" aria-label="コース"><ul>{jump}</ul></nav>
 {chr(10).join(courses[:2])}
         <div class="msv-band reveal">
           <p class="msv-band__text">読んで具体的に考えたくなったら、アキヤドにご相談ください。<br class="pc-only">ご相談・資料のお届けは無料です。</p>

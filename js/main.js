@@ -122,6 +122,14 @@
       window.requestAnimationFrame(revealInView);
     }
   }
+  // 最初の画面に入っている要素は、待たずにすぐ表示する（ふわっと出す演出は、スクロールして出てくる所だけ）。
+  // 最初の写真や見出しまで演出を待たせると、写真が届いても見えない時間が長くなるため（2026-12-04 の速さの点検。LCP）
+  (function () {
+    var limit = window.innerHeight;
+    document.querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (el.getBoundingClientRect().top < limit) el.classList.add('is-visible', 'no-fade');
+    });
+  })();
   window.addEventListener('scroll', requestReveal, { passive: true });
   window.addEventListener('resize', requestReveal);
   window.addEventListener('hashchange', requestReveal);
@@ -259,7 +267,8 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'mfold__more';
-      btn.textContent = 'ほかの' + (list.classList.contains('mq') ? '悩み' : '事例') + 'も見る（' + rest.length + '件）';
+      var label = list.getAttribute('data-fold-text'); // 例：「残りの{n}本を見る ＋」（基礎から学ぶの章）
+      btn.textContent = label ? label.replace('{n}', rest.length) : 'ほかの' + (list.classList.contains('mq') ? '悩み' : '事例') + 'も見る（' + rest.length + '件）';
       btn.addEventListener('click', function () {
         rest.forEach(function (li) { li.hidden = false; });
         btn.remove();
@@ -280,32 +289,52 @@
       t = setTimeout(function () { view.classList.remove('is-held'); }, 2000);
     }, { passive: true });
   });
+  // お問い合わせ：電話番号は、お電話・オンライン面談を希望したときだけ必須にする（メールを希望する人の入力の手間を減らす）
+  document.querySelectorAll('input[data-tel-when]').forEach(function (tel) {
+    var form = tel.form, mark = form && form.querySelector('[data-tel-mark]');
+    var sync = function () {
+      var c = form.querySelector('input[name="ご希望の連絡方法"]:checked'), need = !!c && c.value !== 'メール';
+      tel.required = need;
+      if (mark) { mark.textContent = need ? '必須' : '任意'; mark.classList.toggle('is-req', need); }
+    };
+    form.addEventListener('change', function (e) { if (e.target.name === 'ご希望の連絡方法') sync(); });
+    sync();
+  });
+  // 計測：フォームに入力し始めた（1回だけ）・電話とメールのリンクを押した（コンサルの指摘 12-1。個人情報は送らない）
+  document.querySelectorAll('form').forEach(function (f) {
+    var started = false;
+    f.addEventListener('input', function () { if (started) return; started = true; track('form_start', { form: f.id || f.className.split(' ')[0] || 'form' }); });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) track(a.getAttribute('href').indexOf('tel:') === 0 ? 'click_tel' : 'click_email', {});
+  });
   // ガイド：公開前の記事は「公開予定」として表示し、リンクにしない
-  document.querySelectorAll('.guide-step[data-date]').forEach(function (li) {
+  document.querySelectorAll('.gitem[data-date]').forEach(function (li) {
     var d = li.getAttribute('data-date');
     if (d <= today) return;
     var link = li.querySelector('a');
     var box = document.createElement('div');
     box.className = link.className;
     box.innerHTML = link.innerHTML;
-    var more = box.querySelector('.guide-step__more');
-    if (more) {
-      more.className = 'guide-step__soon';
-      more.textContent = Number(d.slice(5, 7)) + '月' + Number(d.slice(8, 10)) + '日 公開予定';
+    var meta = box.querySelector('.gitem__meta');
+    if (meta) {
+      meta.className = 'gitem__soon';
+      meta.textContent = Number(d.slice(5, 7)) + '月' + Number(d.slice(8, 10)) + '日 公開予定';
     }
     li.replaceChild(box, link);
     li.classList.add('is-upcoming');
   });
-  // ガイド：1つの Step に記事が多いときは、先頭の3件だけ見せて「残りを見る」で開く
-  document.querySelectorAll('.guide-steps[data-fold]').forEach(function (list) {
+  // ガイド：1つの Step に記事が多いときは、先頭の3件だけ見せて「残りを見る」で開く（ボタンはトップの「ほかの事例も見る」と同じ形）
+  document.querySelectorAll('.gsteps[data-fold]').forEach(function (list) {
     var keep = parseInt(list.getAttribute('data-fold'), 10) || 3;
-    var items = Array.prototype.slice.call(list.querySelectorAll('.guide-step')).slice();
+    var items = Array.prototype.slice.call(list.querySelectorAll('.gitem'));
     if (items.length <= keep + 1) return;
     var rest = items.slice(keep);
     rest.forEach(function (li) { li.hidden = true; });
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'guide-steps__more';
+    btn.className = 'mfold__more';
     btn.setAttribute('aria-expanded', 'false');
     btn.textContent = '残りの' + rest.length + '本を見る ＋';
     btn.addEventListener('click', function () {
@@ -469,9 +498,7 @@
     var card = function (h) {
       var a = h.a;
       return '<a href="' + a.slug + '.html" class="media-card is-visible">' +
-        '<div class="thumb thumb--photo"><img src="../../images/photos/w/' + a.thumb + '-800.webp" alt="" loading="lazy" decoding="async" width="720" height="450">' +
-        '<span class="thumb__cat">' + esc(a.cat) + '</span>' +
-        '<span class="thumb__banner" aria-hidden="true"><span class="thumb__kicker">' + esc(a.cat) + '</span><span class="thumb__catch">' + esc(a.short || '').replace(/\n/g, '<br>') + '</span></span></div>' +
+        '<div class="thumb thumb--photo"><img src="../../images/photos/w/' + a.thumb + '-800.webp" alt="" loading="lazy" decoding="async" width="720" height="450"></div>' +
         '<div class="media-card__body"><span class="media-card__cat">' + esc(a.cat) + '</span>' +
         '<h3 class="media-card__title">' + tailKeep(a.title) + '</h3>' +
         (q ? '<p class="media-card__snippet">' + snippet(a) + '</p>' : '') +
@@ -497,6 +524,7 @@
     if (none) none.hidden = strong.length > 0;
     if (q) document.title = '「' + q + '」の検索結果｜アキヤド';
     if (q) track('search', { search_term: q, results: hits.length });
+    document.dispatchEvent(new Event('riv:content')); // 後から差し込んだカードも、改行を組み直す（fitAll）
   }
 
   /**
@@ -748,7 +776,8 @@
       return brs.some(function (y) { return Math.abs(y - l.top) < fs * 0.6; }) ? m : Math.max(m, (right - l.right) / fs);
     }, 0);
   };
-  var NUM = /約?\d[\d,.]*(?:万|億|兆)?(?:人泊|営業日|時間|か月|円|人|泊|年|月|日|倍|件|戸|棟|回|歳|㎡|室|%|％)?/g;
+  // 数字と単位、ブランド・サービスの名前は途中で折らない（「アキ／ヤド」を防ぐ。人の指摘の原則：語の途中で折らない）
+  var NUM = /アキヤド|RIVIA&CO\.|RIVIA|NODE Shimoda|約?\d[\d,.]*(?:万|億|兆)?(?:人泊|営業日|時間|か月|円|人|泊|年|月|日|倍|件|戸|棟|回|歳|㎡|室|%|％)?/g;
   var keepNums = function (b) { // b の中の数字と単位を、改行しないまとまり（n-b.nu）で包む
     var tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, nodes = [];
     while ((t = tw.nextNode())) if (!(t.parentElement && t.parentElement.closest('n-b.nu'))) nodes.push(t);
@@ -827,6 +856,7 @@
   // 中央揃えの文は、About us の紹介文のように「キリの良いところ」で改行する（人の方針 2026-11-26）。
   // 「、」「。」などで区切った節を1つのかたまり（n-c、inline-block）にまとめ、改行は節と節の間でだけ起こす。
   // 1行に入らない長い節だけは、節の中の言葉の切れ目（<wbr>）で折れる。一度まとめたら、やり直さない
+  var CORP = document.body.classList.contains('is-corp');
   var CLAUSE_END = /[、。！？!?」』）]$/;
   var clauseChunks = function (n) {
     if (n.dataset.cl) return;
@@ -850,7 +880,7 @@
   // 詰めたことで次の言葉が同じ行に上がってきたら（行末でなくなったら）、その字は元に戻す
   var trimLineEnds = function (blocks) {
     var undo = function (x) { var par = x.parentNode; par.replaceChild(document.createTextNode(x.textContent), x); par.normalize(); };
-    document.querySelectorAll('p-e').forEach(undo);
+    blocks.forEach(function (b) { b.querySelectorAll('p-e').forEach(undo); });
     var rectOf = function (c) { var r = document.createRange(); r.setStart(c.n, c.i); r.setEnd(c.n, c.i + 1); return r.getBoundingClientRect(); };
     var ends = function (blk) { // 行末の句読点の [文字ノード, 位置] の一覧
       var tw = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT), t, cs = [], out = [];
@@ -905,6 +935,9 @@
       var c = getComputedStyle(p).textAlign === 'center';
       n.classList.toggle('c', c);
       if (c) clauseChunks(n);
+      // ホームページ（会社のページ）の見出し・説明文は、左揃えでも言葉の切れ目でだけ改行する（右詰めにしない）。
+      // 記事・アキヤドは、これまでどおり行末まで詰める（人の方針 2026-12-05）
+      n.classList.toggle('p', !c && CORP);
     });
     document.querySelectorAll('.ml-s').forEach(function (m) { m.classList.toggle('ml-c', getComputedStyle(m).textAlign === 'center'); });
     // 1文ごとに改行するリード（.ml-s）で、短い最後の行（4文字以下。「す。」「います。」）が2文続くときは、
@@ -925,8 +958,10 @@
     document.querySelectorAll('n-b.keep').forEach(unwrap);
     document.querySelectorAll('[data-pull]').forEach(function (b) { b.style.letterSpacing = ''; b.removeAttribute('data-pull'); });
     document.querySelectorAll('.jfy').forEach(function (b) { b.classList.remove('jfy'); });
-    var blocks = textBlocks();
-    blocks.forEach(function (blk) {
+  };
+  // まとまり1つ分の組み直し（右端をそろえる・短い最後の行を防ぐ）。画面に近づいたものから順に呼ぶ（fitAll の予定表）
+  var fitBlock = function (blk) {
+    (function () {
       if (blk.offsetParent === null) return;
       keepNums(blk);
       var cs = getComputedStyle(blk), fsz = parseFloat(cs.fontSize);
@@ -944,20 +979,24 @@
         short = lines.length > 1 && lines[lines.length - 1].n <= 3;
       }
       // 左揃えの本文・項目・表のマスは、両端揃えにして右端をそろえる（見出し・大きな文字・中央揃えは対象外。最後の行は左揃えのまま）
-      if (fsz < 20 && !/^H[1-6]$/.test(blk.tagName) && cs.textAlign !== 'center' && cs.textAlign !== 'right' && !blk.querySelector('.ml-s') &&
+      if (fsz < 20 && !/^H[1-6]$/.test(blk.tagName) && cs.textAlign !== 'center' && cs.textAlign !== 'right' && !blk.querySelector('.ml-s, n-w.p') &&
           lines.length > 1 && maxGap(blk) <= 1.2) blk.classList.add('jfy'); // 1文字分を超える空きを両端揃えで埋めると、字間が目立って開くため
-    });
-    // 段落・見出しなどのほか、display: block にした文字のまとまり（数字のカードの注記 .stat__note など）も対象にする
-    trimLineEnds(blocks.concat(Array.prototype.filter.call(document.querySelectorAll('main :is(span, div)[class]'), function (b) {
+    })();
+    trimLineEnds([blk]);
+  };
+  // 段落・見出しなどのほか、display: block にした文字のまとまり（数字のカードの注記 .stat__note など）も、行末の句読点を詰める対象にする
+  var extraBlocks = function (blocks) {
+    return Array.prototype.filter.call(document.querySelectorAll('main :is(span, div)[class]'), function (b) {
       var cs = getComputedStyle(b);
       return cs.display === 'block' && /center|right|end/.test(cs.textAlign) && !b.querySelector('p, li, div, h2, h3, h4, .ml-s') && b.textContent.trim().length > 0 && blocks.indexOf(b) < 0;
-    })));
+    });
   };
   // 見出しの最後の行に1〜2文字だけ落ちたら、末尾の数文字をひとまとまり（h-t）にして、一緒に次の行へ送る（最後の行を3文字以上にする）。
   // 見出しは行末まで詰めて折り返す（右詰め。人の方針 2026-11-13）ので、ブラウザの text-wrap: pretty（行全体を早めに折る）は使わず、末尾だけを動かす
-  var heads = function () {
-    document.querySelectorAll('main h-t').forEach(function (t) { var p = t.parentNode; while (t.firstChild) p.insertBefore(t.firstChild, t); p.removeChild(t); p.normalize(); });
-    document.querySelectorAll('main :is(h1, h2, h3, .media-card__title)').forEach(function (h) {
+  var HEADS = 'main :is(h1, h2, h3, .media-card__title)';
+  var headOne = function (h) {
+    h.querySelectorAll('h-t').forEach(function (t) { var p = t.parentNode; while (t.firstChild) p.insertBefore(t.firstChild, t); p.removeChild(t); p.normalize(); });
+    (function () {
       if (h.offsetParent === null) return;
       var lines = lineBoxes(h); if (lines.length < 2) return;
       // 最後の行の幅で判定する（数字・英字は全角より細いので、文字数ではなく幅で見る。点検 line_quality.js と同じ基準：文字2.6個分未満）
@@ -986,14 +1025,38 @@
       var r = document.createRange(); r.setStart(startNode, startOff); r.setEnd(end, end.data.length);
       var w = document.createElement('h-t'); w.appendChild(r.extractContents()); r.insertNode(w);
       h.querySelectorAll('n-b:empty').forEach(function (x) { x.parentNode.removeChild(x); }); // 切り出したあとに残る空の箱を消す
-    });
+    })();
   };
   if (document.querySelector('main')) {
     var fitTimer, fitW = window.innerWidth;
-    var fitAll = function () { fitLines(); heads(); };
-    fitAll();
-    window.addEventListener('load', fitAll);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    // 組み直しは重い（文字の位置を測る）ので、ページ全体を一度に組まない（記事ページで最初の表示が数秒止まっていた。2026-12-04）。
+    // 画面に見えている所と次の1画面ぶんはすぐ組み、残りは画面に近づいたときに組む。フォントが届いてから組む（届く前に組んでも、幅が変わってやり直しになる）
+    var fitGen = 0;
+    var fitAll = function () {
+      var gen = ++fitGen;
+      fitLines();
+      var blocks = textBlocks(), items = blocks.map(function (b) { return [b, fitBlock]; });
+      extraBlocks(blocks).forEach(function (b) { items.push([b, function (x) { trimLineEnds([x]); }]); });
+      document.querySelectorAll(HEADS).forEach(function (h) { items.push([h, headOne]); });
+      var near = window.innerHeight * 2, later = [];
+      items.forEach(function (it) {
+        var r = it[0].getBoundingClientRect();
+        if (it[0].offsetParent !== null && r.bottom > -near && r.top < near) it[1](it[0]); else later.push(it);
+      });
+      // 残りは、ブラウザの手が空いたときに少しずつ（1回 30ms まで）上から順に組む。画面の操作を止めない
+      var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 30; } }); }, 50); };
+      var run = function (dl) {
+        if (gen !== fitGen) return;
+        var t0 = Date.now();
+        while (later.length && (Date.now() - t0) < 30) { var it = later.shift(); if (it[0].isConnected) it[1](it[0]); }
+        if (later.length) idle(run);
+      };
+      if (later.length) idle(run);
+    };
+    var fitOnce = false, fitStart = function () { if (fitOnce) return; fitOnce = true; fitAll(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStart); else fitStart();
+    window.addEventListener('load', function () { if (fitOnce) fitAll(); else fitStart(); }); // 画像などが入って幅が決まったあとに、もう一度だけ組む（いまは軽いので2回目もすぐ終わる）
+    document.addEventListener('riv:content', function () { if (fitOnce) fitAll(); }); // 後から差し込んだ中身（検索の結果など）
     // 幅が変わったときだけ組み直す（スマホはスクロールでアドレスバーが出入りし、高さだけが変わる resize が続くため）
     window.addEventListener('resize', function () { if (window.innerWidth === fitW) return; fitW = window.innerWidth; clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 150); });
   }

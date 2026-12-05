@@ -248,8 +248,9 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
                  if current in SERVICE_NAMES else "")
     is_media = current == "media"
     logo_font = ('\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&text=%E3%82%A2%E3%82%AD%E3%83%A4%E3%83%89&display=swap" media="print" onload="this.media=\'all\'">'
-                 if filename == "index.html" else "")
-    fonts_css = FONTS_CSS.replace("&display=swap", "&family=Zen+Maru+Gothic:wght@500;700&display=swap") if is_media else FONTS_CSS
+                 if filename == "index.html" or is_media else "")  # ロゴの字だけ丸ゴシック（ホームページのメディア紹介とアキヤド）
+    # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
+    fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700") if is_media else FONTS_CSS
     if is_media and filename not in ("media/contact.html", "media/thanks.html"):
         fixed_cta = (f'  <div class="fixed-cta fixed-cta--media"><a href="contact.html?category={cv_category}&amp;from=akiyado" class="btn" data-cta="media-fixed">'
                      f'無料で相談する {ARROW}</a></div>')
@@ -387,7 +388,7 @@ def relative_to_root(html, filename):
 OPEN_MSG = "観光地でなくても、収益物件になり得ます。お気軽にお問い合わせください。"
 
 
-def cta(category="", title="まずは、現状をお聞かせください。", text="", stream=""):
+def cta(category="", title="まずは、現状をお聞かせください。", text="", stream="", btn="ご相談はこちらから"):
     q = f"?category={category}" if category else ""
     # 見出しは読点の後で改行（スマホ）。一言は文ごとに改行して、変な位置で折り返さないようにする
     head_, sep_, rest_ = e(title).partition("、")
@@ -400,7 +401,7 @@ def cta(category="", title="まずは、現状をお聞かせください。", t
 {stream}
         <div class="cta__body reveal">
           <h2 class="cta__title">{f'{head_}{sep_}<br><n-b>{rest_}</n-b>' if sep_ else e(title)}</h2>
-          <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">ご相談はこちらから {ARROW}</a></div>{sub}
+          <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">{e(btn)} {ARROW}</a></div>{sub}
         </div>
       </div>
     </section>"""
@@ -408,7 +409,7 @@ def cta(category="", title="まずは、現状をお聞かせください。", t
       <img class="cta__bg" src="images/photos/garden-boat.jpg" alt="" width="1617" height="1079" loading="lazy" decoding="async">
       <div class="container reveal">
         <h2 class="cta__title">{title_html}</h2>
-        <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">ご相談はこちらから {ARROW}</a></div>{sub}
+        <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">{e(btn)} {ARROW}</a></div>{sub}
       </div>
     </section>"""
 

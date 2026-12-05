@@ -158,11 +158,11 @@ CORP_NAV_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "R
 # 写真はすべて Unsplash（docs/photo-credits.md）。キャプションは付けない（公式サイトの写真なので「イメージ」と書かない。人の指摘 2026-11-28）。
 # 並びは「縦長1枚」「2枚の重ね」を交互にして、大小のリズムを作る
 REEL = [
-    [("u-engawa-garden", "縁側に座って庭をながめる人")],
-    [("u-irori-hearth", "囲炉裏のある古い家の土間"), ("u-lakeside-sakura", "湖沿いの桜並木の道")],
-    [("u-round-window", "丸い窓から庭の緑が見える和室")],
-    [("u-ryokan-table", "座卓を置いた畳の客室"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
-    [("u-sunlit-house", "日の当たる古い木造の家")],
+    [("b-woman-tea-garden", "庭を眺めてお茶を飲む人")],
+    [("b-coast-walk-evening", "夕方の磯を歩く人の後ろ姿"), ("b-dusk-talk-kitchen", "夕暮れの食卓で話す二人")],
+    [("b-bed-reading-window", "窓辺のベッドで本を読む人")],
+    [("b-breakfast-table-forest", "森に面した食卓の朝ごはん"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
+    [("u-lakeside-sakura", "湖沿いの桜並木の道")],
     [("u-thatched-sky", "青空の下の茅葺きの家と田んぼ"), ("u-slope-to-sea", "海へ下る坂道の町並み")],
 ]
 
@@ -179,8 +179,8 @@ def reel_set(hidden=False):
 # 上下に流れる写真の帯（ホームページの最後の相談の節。2列を逆向きに、ゆっくり流す）。出典は docs/photo-credits.md
 # 緑に面した部屋で過ごす人（ブランドの写真 b-）と、森・里を歩く人（Unsplash）を交互に。建物より「そこで過ごす時間」
 STREAM = [
-    [("b-morning-tea-engawa", "朝、庭を眺めてお茶を飲む人"), ("u-woods-path", "木漏れ日の小道を歩く人"), ("b-forest-window-rest", "森の窓辺の椅子でくつろぐ人"), ("u-forest-road", "森の中の道を歩く二人")],
-    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("b-forest-sofa-tea", "木漏れ日の居間のソファで、お茶を飲む人"), ("u-forest-couple", "森の小道を歩く二人")],
+    [("b-morning-tea-engawa", "朝、庭を眺めてお茶を飲む人"), ("u-woods-path", "木漏れ日の小道を歩く人"), ("b-forest-window-rest", "森の窓辺の椅子でくつろぐ人"), ("b-woman-tea-sea", "海の見える縁側で、お茶を飲む人")],
+    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("b-forest-sofa-tea", "木漏れ日の居間のソファで、お茶を飲む人"), ("b-two-talk-sea-window", "海の見える窓辺で話す二人")],
 ]
 
 
@@ -226,6 +226,25 @@ def careers_entry():
         </a>"""
 
 
+def cycle_html(indent="          "):
+    """地域の経済循環の図（空き家を宿に → 旅行者が訪れる → まちで食べて買う → また訪れる）。ホームページと私たちについてで共通"""
+    arrows = "".join(
+        f'<path d="M1.5 0-1.2-1.3v2.6z" transform="translate({50 + 36 * math.cos(math.radians(d)):.2f} {50 + 36 * math.sin(math.radians(d)):.2f}) rotate({d + 90})"/>'
+        for d in (-45, 45, 135, 225))
+    nodes = "\n".join(
+        f"""{indent}    <li class="cycle__node cycle__node--{i}"><span class="cycle__en">{i:02d} {e(en)}</span><span class="cycle__t"><span>{e(a)}</span><span>{e(b)}</span></span></li>"""
+        for i, (en, a, b) in enumerate(TOP_CYCLE, 1))
+    return f"""{indent}<div class="cycle reveal" data-delay="1" role="img" aria-label="空き家を宿に再生し、旅行者がまちを訪れ、まちで食べて買い、ファンになって再び訪れる。その収益で次の空き家を再生する、地域の経済循環">
+{indent}  <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/>{arrows}</svg>
+{indent}  <span class="cycle__orbit" aria-hidden="true"><i></i></span>
+{indent}  <p class="cycle__center" aria-hidden="true"><span class="cycle__center-en">Local cycle</span><span>地域に、</span><span>循環をつくる</span></p>
+{indent}  <ol class="cycle__nodes" aria-hidden="true">
+{nodes}
+{indent}  </ol>
+{indent}  <p class="cycle__loop" aria-hidden="true">次の空き家へ</p>
+{indent}</div>"""
+
+
 def index_page():
     vsteps = "\n".join(
         f"""          <li class="vision__step reveal" data-delay="{i - 1}">
@@ -238,12 +257,6 @@ def index_page():
     )
     vout = "".join(f'<li><span>{e(a)}</span>{e(b)}</li>' for a, b in VISION["outcomes"])
     # TOPはAboutと内容を重ねず、コンセプトと「地域の経済循環」の図だけを見せる
-    arrows = "".join(
-        f'<path d="M1.5 0-1.2-1.3v2.6z" transform="translate({50 + 36 * math.cos(math.radians(d)):.2f} {50 + 36 * math.sin(math.radians(d)):.2f}) rotate({d + 90})"/>'
-        for d in (-45, 45, 135, 225))
-    nodes = "\n".join(
-        f"""            <li class="cycle__node cycle__node--{i}"><span class="cycle__en">{i:02d} {e(en)}</span><span class="cycle__t"><span>{e(a)}</span><span>{e(b)}</span></span></li>"""
-        for i, (en, a, b) in enumerate(TOP_CYCLE, 1))
     vision = f"""    <section class="section vision" id="vision">
       <div class="container">
         <div class="vision__grid">
@@ -254,15 +267,7 @@ def index_page():
             </div>
             <p class="vision__lead reveal" data-delay="1">{lines_html(TOP_CONCEPT["lead"])}</p>
           </div>
-          <div class="cycle reveal" data-delay="1" role="img" aria-label="空き家を宿に再生し、旅行者がまちを訪れ、まちで食べて買い、ファンになって再び訪れる。その収益で次の空き家を再生する、地域の経済循環">
-            <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/>{arrows}</svg>
-            <span class="cycle__orbit" aria-hidden="true"><i></i></span>
-            <p class="cycle__center" aria-hidden="true"><span class="cycle__center-en">Local cycle</span><span>地域に、</span><span>循環をつくる</span></p>
-            <ol class="cycle__nodes" aria-hidden="true">
-{nodes}
-            </ol>
-            <p class="cycle__loop" aria-hidden="true">次の空き家へ</p>
-          </div>
+{cycle_html()}
           <p class="vision__more reveal" data-delay="2"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
         </div>
       </div>
@@ -278,15 +283,19 @@ def index_page():
     # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。原寸の WebP（webp_full）。
     # 画質は変えずに、最初に読む量を減らす（人の方針 2026-12-03：画質が変わらないなら軽くしてよい）
     slides = "\n".join(
-        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="object-position:{pos}"'
+        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="--pos:{pos}"'
         + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async">'
         for i, (n, w, h, pos) in enumerate(HERO_SLIDES))
+    entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
+                   ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客・採用を伸ばしたい", "宿・地方の企業様")]
+    entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)
     body = f"""    <section class="hero hero--photo hero--x">
       <div class="hero__slides" aria-hidden="true">
 {slides}
       </div>
       <div class="container hero__inner">
         <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>地域に眠る価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
+        <p class="hero__sub reveal" data-delay="2">空き家・遊休不動産を宿に再生し、<br class="sp-only">開業から運営・集客までを担います。</p>
         <div class="hero__actions reveal" data-delay="3">
           <a href="#service" class="btn">事業紹介を見る {ARROW}</a>
           <a href="about.html" class="btn btn--ghost btn--on-photo">私たちについて</a>
@@ -298,6 +307,13 @@ def index_page():
       </a>
       <div class="hero__count" aria-hidden="true"><span class="hero__count-n">01</span><i><b></b></i><span>{len(HERO_SLIDES):02d}</span></div>
     </section>
+
+    <nav class="entry" aria-label="ご相談の内容から選ぶ">
+      <div class="container entry__inner">
+        <p class="entry__label">ご相談の内容から選ぶ</p>
+        <ul class="entry__list">{entries}</ul>
+      </div>
+    </nav>
 
 {vision}
 
@@ -506,7 +522,7 @@ def about_page():
         f"""          <li class="reveal" data-delay="{(i - 1) % 2}"><span class="about-value__num">{i:02d}</span><div><h3>{e(t)}</h3><p class="about-value__text">{e(d)}</p></div></li>"""
         for i, (t, d) in enumerate(VALUES, 1))
     import japan_map
-    # 地は 濃い緑（地図）→ 白（ミッション）→ 生成り（ビジョン）→ 白（バリュー）→ 生成り（創業者）→ 白（会社概要）。design-guide 10章
+    # ミッション・ビジョン・バリューは中央揃えの大きな英字＋見出しの形（人の指摘 2026-12-05：作り直す前の方が見やすかった）。ビジョンは濃い緑の地
     body = f"""    <section class="page-hero page-hero--map">
       <div class="container about-hero">
         <div class="about-hero__text">
@@ -522,37 +538,34 @@ def about_page():
     </section>
 
     <section class="section about-sec">
-      <div class="container about-sec__grid">
-        <div class="about-sec__head reveal">
-          <span class="eyebrow">Mission</span>
-          <h2 class="about-copy">{e(MISSION["copy"]).replace("、", "、<br>", 1).replace("日本の活力", "日本の<em>活力</em>", 1)}</h2>
-        </div>
+      <div class="container container--narrow">
+        <p class="about-big reveal" aria-hidden="true">Mission</p>
+        <h2 class="about-copy reveal">{e(MISSION["copy"]).replace("、", "、<br>", 1).replace("日本の活力", "日本の<em>活力</em>", 1)}</h2>
         <div class="about-prose">
 {prose}
+        </div>
+        <div class="about-cycle">
+{cycle_html("          ")}
         </div>
       </div>
     </section>
 
-    <section class="section section--soft about-sec">
+    <section class="section about-sec about-sec--dark">
       <div class="container">
-        <div class="about-sec__head reveal">
-          <span class="eyebrow">Vision</span>
-          <h2 class="about-copy">{e(VISION["copy"]).replace("滞在を、", "滞在を、<br>", 1).replace("全国のまち", "<em>全国のまち</em>", 1)}</h2>
-          <p class="about-note">{e(VISION["lead"])}</p>
-        </div>
+        <p class="about-big reveal" aria-hidden="true">Vision</p>
+        <h2 class="about-copy reveal">{e(VISION["copy"]).replace("滞在を、", "滞在を、<br>", 1).replace("全国のまち", "<em>全国のまち</em>", 1)}</h2>
+        <p class="about-note reveal">{e(VISION["lead"])}</p>
         <ol class="about-pillars reveal">
 {pillars}
         </ol>
-        <ul class="about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
+        <ul class="vision__outcomes about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
       </div>
     </section>
 
     <section class="section about-sec">
       <div class="container">
-        <div class="about-sec__head reveal">
-          <span class="eyebrow">Values</span>
-          <h2 class="about-copy">私たちが大切にすること</h2>
-        </div>
+        <p class="about-big reveal" aria-hidden="true">Values</p>
+        <h2 class="about-copy reveal">私たちが大切にすること</h2>
         <ul class="about-values">
 {values}
         </ul>
@@ -729,7 +742,7 @@ def contact_page():
             <li>無理な営業は一切なし</li>
             <li>2営業日以内にご連絡</li>
           </ul>
-          <p class="page-hero__area reveal" data-delay="3"><span>対応エリア</span>全国可</p>
+          <p class="page-hero__area reveal" data-delay="3"><span>対応エリア</span>全国からご相談可（運営を伴うものは、現地の体制を確かめてからお受けします）</p>
         </div>
         <div class="cpage__body">
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
@@ -752,8 +765,9 @@ def contact_page():
             <input type="text" id="company" name="company" placeholder="個人の方は空欄で構いません" autocomplete="organization">
           </div>
           <div class="form__field">
-            <label for="tel">電話番号 <span class="req">必須</span></label>
-            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：090-1234-5678）" required>
+            <label for="tel">電話番号 <span class="opt">任意</span></label>
+            <input type="tel" id="tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：090-1234-5678）">
+            <p class="form__help">お電話でのご連絡をご希望の場合は、ご記入ください。</p>
           </div>
           <div class="form__field">
             <label for="email">メールアドレス <span class="req">必須</span></label>

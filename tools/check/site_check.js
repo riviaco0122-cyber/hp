@@ -291,12 +291,12 @@ function inspectInPage() {
   const sel = '.media-card[data-date], .mq li[data-date], .mcases__list li[data-date], .lchap__list li[data-date], .guide-box__list li[data-date]';
   const futureVisible = [...document.querySelectorAll(sel)].filter(e => e.getAttribute('data-date') > today && visible(e))
     .map(e => (e.getAttribute('href') || (e.querySelector('a') && e.querySelector('a').getAttribute('href')) || desc(e)) + `（公開日 ${e.getAttribute('data-date')}）`);
-  const guideFutureLinked = [...document.querySelectorAll('.guide-step[data-date]')].filter(li => li.getAttribute('data-date') > today && li.querySelector('a'))
+  const guideFutureLinked = [...document.querySelectorAll('.gitem[data-date]')].filter(li => li.getAttribute('data-date') > today && li.querySelector('a'))
     .map(li => li.querySelector('a').getAttribute('href'));
   const unrevealed = [...document.querySelectorAll('.reveal')].filter(e => !e.classList.contains('is-visible') && visible(e)).map(desc);
   const mediaList = document.querySelector('#media-list');
   // 一覧・関連記事・ガイド・よくある悩み・体系的に学ぶ・検索結果に見えている記事へのリンク（公開日はページの外で確かめる）
-  const listSel = '.media-card, .mq li a, .mcases__list li a, .mcase--lead, .lchap__list li a, .guide-box__list li a, .guide-step a, .msearch-weak__item';
+  const listSel = '.media-card, .mq li a, .mcases__list li a, .mcase--lead, .lchap__list li a, .guide-box__list li a, .gitem a, .msearch-weak__item';
   const listed = [...new Set([...document.querySelectorAll(listSel)].filter(visible).map(e => e.getAttribute('href')).filter(Boolean))];
   const sr = document.getElementById('search-results');
   return {

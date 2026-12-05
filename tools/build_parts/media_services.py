@@ -187,7 +187,7 @@ def scheme_html(key):
         return (f'<figure class="mscheme__photo">{tag}<picture><source srcset="images/photos/w/{ph}-800.webp" type="image/webp"><img src="images/photos/{ph}.jpg" alt="" width="800" height="533" loading="lazy" decoding="async"></picture><figcaption>{"<br>".join(e(c) for c in cap.split("|"))}</figcaption></figure>')
     photos = "".join(photo(ph, cap) for ph, cap in sc["photos"])
     return f"""    <section class="mlp-sec mlp-sec--scheme">
-      <div class="container mlp-narrow">
+      <div class="container">
         <p class="mlp-en reveal">How it works</p>
         <h2 class="mlp-title reveal">{e(sc["title"])}</h2>
         <div class="mscheme reveal" role="img" aria-label="{e(alt)}"><div class="mscheme__row">{"".join(parts)}</div>{ret}</div>
@@ -344,7 +344,7 @@ def sim_html(key):
 # letter：創業者からの一言の、サービスごとの最後の一文
 MEDIA_SERVICE_LP = {
     "sell": dict(
-        photo="old-town-street",
+        photo="u-empty-tatami-garden",
         hero="古くて売れない家も、<br><em>宿として活かせるなら</em><br>買い取ります。",
         hero_sub="相続した家、遠方で管理できない家。住まいとしては値段がつきにくい家も、宿として活かせるなら買い取れます。",
         hero_sub_sp="値段がつきにくい家も、|宿として活かせるなら買い取れます。",
@@ -477,7 +477,6 @@ def media_form(sv):
 
 
 def media_service_page(sv):
-    from figures import icon
     key = sv["key"]
     lp = MEDIA_SERVICE_LP[key]
     more = MEDIA_SERVICE_MORE[key]
@@ -524,10 +523,11 @@ def media_service_page(sv):
             <a class="mrisk__link" href="media/{sl}.html">くわしく {ARROW}</a>
           </li>""" for r in lp["risk"] for n, u, l, t, sl in [r[:5]])
 
+    # 記号のアイコンは使わず、英字の番号と言葉で見せる（design-guide 9章）
     points = "\n".join(f"""          <li class="mpoint reveal">
-            <span class="mpoint__icon" aria-hidden="true">{icon(ic)}</span>
-            <div><h3 class="mpoint__title">{e(t)}</h3><p class="mpoint__text">{e(d)}</p></div>
-          </li>""" for ic, t, d in sv["strengths"])
+            <span class="mpoint__no" aria-hidden="true">{i:02d}</span>
+            <h3 class="mpoint__title">{e(t)}</h3><p class="mpoint__text">{e(d)}</p>
+          </li>""" for i, (ic, t, d) in enumerate(sv["strengths"], 1))
 
     founders = "".join(f'<figure class="mletter__face"><img src="images/{f["photo"]}" alt="{e(f["name"])}" width="96" height="96" loading="lazy" decoding="async"><figcaption>{e(f["name"])}<small>代表社員</small></figcaption></figure>'
                        for f in FOUNDERS)
@@ -565,7 +565,7 @@ def media_service_page(sv):
             <p class="mlp-hero__sub pc-only reveal" data-delay="2">{lines_html(lp["hero_sub"])}</p>
             <p class="mlp-hero__sub mlp-hero__sub--sp sp-only reveal" data-delay="2">{lines_html(lp["hero_sub_sp"])}</p>
             <ul class="mlp-hero__promise reveal" data-delay="2"><li><strong>無料</strong>相談・試算</li><li><strong>2営業日</strong>以内にご連絡</li><li><strong>全国</strong>オンライン可</li></ul>
-            <picture class="mlp-hero__photo reveal" data-delay="3"><source srcset="images/photos/w/{lp["photo"]}-800.webp" type="image/webp"><img src="images/photos/{lp["photo"]}.jpg" alt="" width="800" height="533" loading="eager" decoding="async"></picture>
+            <figure class="mlp-hero__photo reveal" data-delay="3">{photo(lp["photo"], alt="", width=800, height=533, sizes="(max-width: 899px) 100vw, 700px", lazy=False)}</figure>
           </div>
 {media_form(sv)}
         </div>
@@ -573,7 +573,7 @@ def media_service_page(sv):
     </section>
 
     <section class="mlp-sec mlp-sec--worry">
-      <div class="container mlp-narrow">
+      <div class="container">
         <h2 class="mlp-title reveal">{e(lp["worries_title"])}</h2>
         <div class="mlp-worry reveal">
           <picture class="mlp-worry__photo pc-only"><source srcset="images/photos/w/{lp["worries_photo"]}-800.webp" type="image/webp"><img src="images/photos/{lp["worries_photo"]}.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></picture>
@@ -606,9 +606,10 @@ def media_service_page(sv):
       </div>
     </section>
 
-    <section class="mlp-sec mlp-sec--green">
+    <section class="mlp-sec mlp-sec--soft">
       <div class="container">
-        <h2 class="mlp-title mlp-title--light reveal">{e(lp["points_title"])}</h2>
+        <p class="mlp-en reveal">Our approach</p>
+        <h2 class="mlp-title reveal">{e(lp["points_title"])}</h2>
         <ol class="mpoints">
 {points}
         </ol>
@@ -618,10 +619,13 @@ def media_service_page(sv):
 
     <section class="mlp-sec">
       <div class="container">
-        <div class="mletter reveal">
-          <p class="mlp-en">Message</p>
-          <h2 class="mletter__title">会社員から宿を始めた私たちが、<br class="pc-only">ご相談をお受けします</h2>
-          <div class="mletter__faces">{founders}</div>
+        <div class="mletter">
+          <div class="mletter__head reveal">
+            <p class="mlp-en">Message</p>
+            <h2 class="mletter__title">{lines_html("会社員から|宿を始めた私たちが、|ご相談をお受けします")}</h2>
+            <div class="mletter__faces">{founders}</div>
+          </div>
+          <div class="mletter__main reveal">
           <div class="mletter__body">
             <p>はじめまして。アキヤドを運営する合同会社RIVIA&amp;CO.の、石原と片井です。</p>
             <p>私たちは宿泊業の経験がない会社員として、住まいから離れた静岡県下田市で、借りた家を宿にしました。準備に約7か月。法人での融資の相談が見送られたこと、工事のあとの想定外の請求、古い配線で家電が同時に使えないこと。つまずきは、ひと通り経験しました。</p>
@@ -633,10 +637,11 @@ def media_service_page(sv):
           <ul class="msv-stats">
             <li><p class="msv-stats__num"><small class="msv-stats__pre">約</small>14<small>か月</small></p><p class="msv-stats__label">初期投資を回収</p><p class="msv-stats__note">購入費の約98%</p></li>
             <li><p class="msv-stats__num"><small class="msv-stats__pre">約</small>53<small>%</small></p><p class="msv-stats__label">1年目の稼働率</p><p class="msv-stats__note">計画の約1.3倍</p></li>
-            <li><p class="msv-stats__num">★4.88</p><p class="msv-stats__label">Airbnb の評価</p><p class="msv-stats__note">51件・掲載時点</p></li>
+            <li><p class="msv-stats__num"><small class="msv-stats__pre">★</small>4.88</p><p class="msv-stats__label">Airbnb の評価</p><p class="msv-stats__note">51件・掲載時点</p></li>
           </ul>
           <figure class="mletter__voice"><blockquote><p class="mletter__q">{e(review["text"])}</p></blockquote><figcaption>NODE Shimoda のゲスト<br>{e(review["who"])}・{e(review["date"])}</figcaption></figure>
           <p class="mletter__more"><a href="media/case-rental-house-inn-first-year.html">下田の宿の運営データを見る {ARROW}</a><a href="{NOTE_STORY_URL}" target="_blank" rel="noopener" data-cta="note-story">開業の体験記（note） {ARROW}</a></p>
+          </div>
         </div>
       </div>
     </section>
@@ -683,11 +688,23 @@ def media_service_page(sv):
     </section>
 
     <section class="mlp-sec">
-      <div class="container mlp-narrow">
+      <div class="container">
         <p class="mlp-en reveal">FAQ</p>
         <h2 class="mlp-title reveal">よくある質問</h2>
         <div class="faq reveal">
 {faq_html(sv["faq"] + more["faq_more"])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft msec mcases">
+      <div class="container">
+        {msec_head("Cases", more["cases_title"])}
+        <div class="mcases__grid{" mcases__grid--solo" if len(cases) == 1 else ""}">
+        {mcase_item(cases[0], lead=True)}{f"""
+        <ul class="mcases__list reveal">
+{chr(10).join(mcase_item(a) for a in cases[1:])}
+        </ul>""" if len(cases) > 1 else ""}
         </div>
       </div>
     </section>
@@ -700,8 +717,7 @@ def media_service_page(sv):
         <ul class="mcta__points mlp-final__points reveal"><li>相談・試算は無料</li><li>しつこい営業はしません</li></ul>
       </div>
     </section>
-
-{media_section(cases, eyebrow="Cases", title=more["cases_title"], more=False, keep_order=True)}"""
+"""
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": sv["name"], "provider": org_ref(),
            "areaServed": "JP", "description": sv["lead"]},
           {"@context": "https://schema.org", "@type": "FAQPage",
@@ -718,13 +734,14 @@ def media_company_page():
     """アキヤドの運営会社。誰が書いているか・何を頼めるかを1ページで伝える（会社概要はコーポレートと共通）"""
     rows = company_profile() + [("運営メディア", "アキヤド（空き家と民泊のメディア）"), ("運営している宿", "NODE Shimoda（静岡県下田市・アパートの一室を貸切）ほか")]
     profile = "\n".join(f'          <div class="mprofile__row"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-    services = "\n".join(f"""          <a href="media/{sv['slug']}.html" class="mcomp-svc reveal">
-            <span class="mcomp-svc__who">{e(sv['eyebrow'])}</span>
+    services = "\n".join(f"""          <li><a href="media/{sv['slug']}.html" class="mcomp-svc">
+            <span class="mcomp-svc__no" aria-hidden="true">{i:02d}</span><span class="mcomp-svc__who">{e(sv['eyebrow'])}</span>
             <span class="mcomp-svc__name">{e(sv['name'])}</span>
             <span class="mcomp-svc__more">詳しく見る {ARROW}</span>
-          </a>""" for sv in MEDIA_SERVICES)
+          </a></li>""" for i, sv in enumerate(MEDIA_SERVICES, 1))
     reviews = "\n".join(f"""            <figure class="mvoice reveal"><blockquote class="mvoice__text">{e(r["text"])}</blockquote>
               <figcaption class="mvoice__who"><span class="mvoice__plan">NODE Shimoda</span>{e(r["who"])}・{e(r["date"])}</figcaption></figure>""" for r in NODE_REVIEWS)
+    # 資料と相談の案内は、ページの終わりの1か所だけにする（同じ帯を2度出さない）
     band = f"""        <div class="msv-band reveal">
           <p class="msv-band__text">サービスの内容や条件の考え方は、資料にまとめています。<br class="pc-only">ご相談・資料のお届けは無料です。</p>
           <div class="msv-band__btns">
@@ -733,43 +750,48 @@ def media_company_page():
           </div>
         </div>"""
     crumbs = media_crumbs([("アキヤド", "media.html"), ("運営者情報", "")])
+    # 運営者情報：読み手は「だれが書いているのか」を確かめたい人。表紙 → 会社概要 → 運営する理由と監修者 → 相談できること → 運営している宿の一例。
+    # 節はどれも「左に見出し・右に中身」の同じ組み方（ガイドの Step と同じ）
     body = f"""{media_hero("About us", "運営者情報", "アキヤドは、宿泊施設の運営と空き家の再生を行う、合同会社RIVIA&CO.が運営しています。", crumbs)}
 
-    <section class="section msec msec--first">
-      <div class="container">
-{band}
+    <section class="section msec mcomp" id="company">
+      <div class="container mcomp__grid">
         <div class="msec__head reveal"><div><p class="msec__en">Company</p><h2 class="msec__title">会社概要</h2></div></div>
-        <dl class="mprofile reveal">
+        <div class="mcomp__body">
+          <dl class="mprofile reveal">
 {profile}
-        </dl>
-        <p class="mcta__plans"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
+          </dl>
+          <p class="mcta__plans"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="section section--soft msec">
-      <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Why we write</p><h2 class="msec__title">アキヤドを運営する理由</h2></div></div>
-        <div class="mcomp-why reveal">
-          <p>私たちは、自ら宿を運営する「当事者」です。空き家を宿として再生し、旅行者を迎え、地域のお店や人とつながる。その現場で確かめたことを、空き家に悩む方や、宿をはじめたい方に届けたいと考えています。</p>
-          <p>記事は、公的な資料と、私たちの運営の経験をもとに書いています。読んで終わりではなく、具体的に考えたくなったときには、私たちが直接ご相談に乗ります。</p>
-        </div>
-        <aside class="supervisor mcomp-sup reveal">
-          <figure class="supervisor__photo"><img src="images/{SUPERVISOR["photo"]}" alt="{e(SUPERVISOR["name"])}の写真" width="600" height="600" loading="lazy" decoding="async"></figure>
-          <div>
-            <p class="author__label">記事の監修</p>
-            <p class="author__name">{e(SUPERVISOR["name"])}<span class="supervisor__role">{e(SUPERVISOR["role"])}</span></p>
-            <p class="author__text">{e(SUPERVISOR["bio"])}</p>
+    <section class="section section--soft msec mcomp">
+      <div class="container mcomp__grid">
+        <div class="msec__head reveal"><div><p class="msec__en">Why we write</p><h2 class="msec__title">{lines_html("アキヤドを|運営する理由")}</h2></div></div>
+        <div class="mcomp__body">
+          <div class="mcomp-why reveal">
+            <p>私たちは、自ら宿を運営する「当事者」です。空き家を宿として再生し、旅行者を迎え、地域のお店や人とつながる。その現場で確かめたことを、空き家に悩む方や、宿をはじめたい方に届けたいと考えています。</p>
+            <p>記事は、公的な資料と、私たちの運営の経験をもとに書いています。読んで終わりではなく、具体的に考えたくなったときには、私たちが直接ご相談に乗ります。</p>
           </div>
-        </aside>
+          <aside class="supervisor mcomp-sup reveal">
+            <figure class="supervisor__photo"><img src="images/{SUPERVISOR["photo"]}" alt="{e(SUPERVISOR["name"])}の写真" width="600" height="600" loading="lazy" decoding="async"></figure>
+            <div>
+              <p class="author__label">記事の監修</p>
+              <p class="author__name">{e(SUPERVISOR["name"])}<span class="supervisor__role">{e(SUPERVISOR["role"])}</span></p>
+              <p class="author__text">{e(SUPERVISOR["bio"])}</p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section class="section msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Services</p><h2 class="msec__title">アキヤドにご相談いただけること</h2></div></div>
-        <div class="mcomp-svcs">
+        <div class="msec__head reveal"><div><p class="msec__en">Services</p><h2 class="msec__title">{lines_html("アキヤドに|ご相談いただけること")}</h2></div></div>
+        <ul class="mcomp-svcs reveal">
 {services}
-        </div>
+        </ul>
       </div>
     </section>
 
