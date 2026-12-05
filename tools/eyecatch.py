@@ -31,22 +31,18 @@ from eyecatch_designs import DESIGNS  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "images", "eyecatch")
 
-# アキヤドのマーク（ヤドカリ。tools/build.py の AKIYADO_MARK と同じ形）。家は文字色（.logo の color）に合わせる
-MARK = ('<svg viewBox="0 0 67 64" width="40" height="38" style="overflow:visible">'
-        '<g stroke="#CF5F37" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M14 52l-4 7M21 54l-1 7M28 53l2 6M14 40l-2-9M22 40v-9"/></g>'
-        '<ellipse cx="22" cy="46" rx="13" ry="9" fill="#CF5F37"/>'
-        '<path d="M3 46a8 8 0 1 1 13-6.5l-6.5 1.5 4 5.5A8 8 0 0 1 3 46z" fill="#CF5F37"/>'
-        '<circle cx="12" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/><circle cx="22" cy="27" r="4.6" fill="#fff" stroke="#262a27" stroke-width="1.6"/>'
-        '<circle cx="13.2" cy="27.4" r="2.1" fill="#262a27"/><circle cx="23.2" cy="27.4" r="2.1" fill="#262a27"/>'
-        '<path d="M30 28 45 14l15 14v18a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="currentColor"/>'
-        '<path d="M26.5 30.5 45 12.5l18.5 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<rect x="40" y="30" width="10" height="10" rx="2" fill="#F4C65A"/></svg>')
+# アキヤドのマーク（tools/build_parts/media_articles.py の AKIYADO_MARK と同じ形。2026-12-05 第3段：RIVIA&CO. のマークの「R」を「ア」に替えた兄弟の形）
+MARK = ('<svg viewBox="0 0 64 64" width="38" height="38" style="border-radius:7px">'
+        '<rect width="64" height="64" rx="12" fill="#1a472a"/>'
+        '<circle cx="32" cy="32" r="24.9" fill="none" stroke="#fff" stroke-width="2.2"/>'
+        '<path d="M21.6 21.6 32 14.84l10.4 6.76" fill="none" stroke="#fff" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<text x="32" y="43.6" text-anchor="middle" font-family="Noto Serif JP,serif" font-size="21" fill="#fff">ア</text></svg>')
 
 # ブランドの色（css/style.css の :root と同じ値）
 INK, SUB, FOREST, KINARI, SHU_DEEP, LINE = "#262a27", "#555b56", "#1a472a", "#f4efe4", "#a8431f", "#d9d2c3"
 
 CSS = f"""
-@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@400;500&display=block");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@400;500&display=block");
 *{{box-sizing:border-box;margin:0}}
 body{{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;color:{INK}}}
 .w{{display:grid;grid-template-columns:620px 1fr;width:1200px;height:630px;background:{KINARI}}}
@@ -63,6 +59,8 @@ body{{width:1200px;height:630px;overflow:hidden;font-family:"Noto Sans JP",sans-
 .sub{{margin-top:22px;font-size:20px;line-height:1.7;letter-spacing:.1em;color:{SUB};white-space:nowrap;max-width:100%}}
 .logo{{position:absolute;left:72px;bottom:52px;display:flex;align-items:center;gap:12px;font-weight:500;font-size:22px;letter-spacing:.16em;color:{FOREST}}}
 .logo small{{font-size:14px;font-weight:400;letter-spacing:.12em;color:{SUB}}}
+.logo .nm{{display:flex;flex-direction:column;gap:6px;font-family:"Noto Serif JP",serif;font-weight:400;line-height:1;letter-spacing:.22em}}
+.logo .by{{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.16em;color:{FOREST}}}
 .p{{background:#cfc8b8 var(--pos)/cover no-repeat}}
 /* オーナーの事例：写真の代わりに、森の緑の面に顔のイラストと名前 */
 .case{{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:{FOREST};color:#fff}}
@@ -121,7 +119,7 @@ def design_html(a, b, d):
     if d.get("chips"):
         chips = '<div class="chips">' + "".join(
             f'<div class="chip"><small>{html.escape(k)}</small><b class="fit">{html.escape(v)}</b></div>' for k, v in d["chips"]) + "</div>"
-    logo = f'<div class="logo">{MARK}アキヤド<small>空き家と民泊のメディア</small></div>'
+    logo = f'<div class="logo">{MARK}<span class="nm">アキヤド<small class="by">by RIVIA&amp;CO.</small></span><small>空き家と民泊のメディア</small></div>'
     text = f'<div class="t"><span class="kicker">{kicker}</span>{big}<div class="h fit">{h}</div>{sub}{chips}{logo}</div>'
     if layout == "case":
         circle = lambda n: "file://" + os.path.join(ROOT, "images", "portraits", "circle", f"user_0{n}.png")

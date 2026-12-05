@@ -86,7 +86,7 @@
       "id": "media-top-lead",
       "status": "baseline",
       "page": "media.html",
-      "selector": ".mcover__lead",
+      "selector": ".hero--media .hero__sub",
       "note": "メディアのトップのリード（lines_html）",
       "expect": {
         "375": [

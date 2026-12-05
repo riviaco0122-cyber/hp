@@ -32,7 +32,7 @@ def media_tabs(current=""):
 def media_nav(current=""):
     """右上のメニューボタン（3本線）で開くメニュー。ガイドを先に、学ぶ・事例・検索・プランを後に置く（トップへはロゴから戻る）"""
     items = [(g["key"], f"media/guide-{g['key']}.html", g["label"]) for g in MEDIA_GUIDES] + \
-            [("learn", "media/learn.html", "基礎から学ぶ"), ("cases", "media.html#cases", "事例から探す"), ("search", "media/search.html", "記事をさがす"), ("plans", "media/plans.html", "アキヤドのプラン")]
+            [("check", CHECK_URL, "民泊できる？1分診断"), ("learn", "media/learn.html", "基礎から学ぶ"), ("cases", "media.html#cases", "事例から探す"), ("search", "media/search.html", "記事をさがす"), ("plans", "media/plans.html", "アキヤドのプラン")]
     cur = ' aria-current="page"'
     lis = "".join(f'<li><a href="{href}"{cur if k == current else ""}>{e(n)}</a></li>' for k, href, n in items)
     # 相談・資料請求のボタンも入れる
@@ -154,8 +154,10 @@ def media_index_page():
     cards = "\n".join(article_card(a) for a in ordered)
     more = lambda href, label: f'<a href="{href}" class="msec__more">{e(label)} {ARROW}</a>'
 
-    # 1. 表紙：写真の上に「何のメディアか」を言い切り、すぐ下の目次で自分の状況を選ぶ（最初の行動はこれ1つ）
-    index = "\n".join(f"""          <li><a href="media/guide-{g["key"]}.html" class="mindex__item" data-cta="media-fv-guide">
+    # 1. 表紙：会社のホームページと同じ表紙（画面いっぱいの写真・白い明朝の大きな言葉・朱のボタン。.hero--x）。
+    #    すぐ下に「ご自身の状況から読む」の4つの入口（1件＝写真1枚＋名前＋だれ向けか。写真は行き先のガイドの表紙と同じ）
+    index = "\n".join(f"""          <li class="reveal" data-delay="{i - 1}"><a href="media/guide-{g["key"]}.html" class="mindex__item" data-cta="media-fv-guide">
+            <span class="mindex__ph">{photo(g["photo"], alt="", width=800, height=533, sizes="(max-width: 899px) 112px, 300px")}</span>
             <span class="mindex__no" aria-hidden="true">{i:02d}</span><span class="mindex__label">{e(g["label"])}</span>
             <span class="mindex__who">{e(g["who"])}</span><span class="mindex__go">{ARROW}</span></a></li>""" for i, g in enumerate(MEDIA_GUIDES, 1))
     # 2. 当事者の記録：実物の写真と、大きな数字。数字ごとに、どの宿の・いつの数字かを添える
@@ -177,25 +179,28 @@ def media_index_page():
           <span class="mway__who">{e(sv["eyebrow"])}</span><span class="mway__name">{e(sv["name"])}</span>
           <span class="mway__text">{e(sv["lead"])}</span><span class="mway__more">詳しく見る {ARROW}</span></a></li>""" for i, sv in enumerate(MEDIA_SERVICES))
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
-    body = f"""    <section class="mcover">
-      <div class="mcover__visual">
-        <figure class="mcover__photo">{photo("u-thatched-terraces", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", width=1920, height=1080, sizes="100vw", lazy=False, priority=True)}</figure>
-        <div class="container mcover__text">
-          <p class="mcover__eyebrow reveal">空き家と民泊のメディア「アキヤド」</p>
-          <h1 class="mcover__title reveal" data-delay="1"><span class="mcover__line">空き家を</span><span class="mcover__line"><em>売る。活か{pe("す。", "pe pe--c")}</em></span><span class="mcover__line"><em>民泊</em>をはじめ{pe("る。", "pe pe--c")}</span></h1>
-          <p class="mcover__lead reveal" data-delay="2">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
+    body = f"""    <section class="hero hero--photo hero--x hero--media">
+      <div class="hero__slides">{cover_picture("u-thatched-terraces", "b-autumn-stream-houses", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", pos="50% 62%")}</div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow reveal">空き家と民泊のメディア「アキヤド」</p>
+        <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>空き家を</span></span><span class="ln"><span>売る。<em>活かす。</em></span></span><span class="ln"><span>民泊をはじめる。</span></span></h1>
+        <p class="hero__sub reveal" data-delay="2">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a href="contact.html?category=operation&amp;from=akiyado-fv" class="btn" data-cta="media-fv">無料で相談する {ARROW}</a>
+          <a href="contact.html?category=document&amp;from=akiyado-fv" class="btn btn--ghost btn--on-photo" data-cta="media-fv-doc">資料をダウンロード</a>
         </div>
+        <p class="hero__note reveal" data-delay="3">まだ決めていない段階でも大丈夫です。</p>
       </div>
-      <div class="container mcover__index">
-        <nav class="mindex reveal" data-delay="2" aria-labelledby="mindex-title">
-          <div class="mindex__head"><h2 class="mindex__title" id="mindex-title">ご自身の状況から読む</h2><p class="mindex__lead">いまの状況に近いものを選んでください。悩みが生まれる順に、記事を並べたガイドです。</p></div>
-          <ol class="mindex__list">
+    </section>
+
+    <section class="section mindex-sec" aria-labelledby="mindex-title">
+      <div class="container">
+        <div class="msec__head reveal"><div><p class="msec__en">Guide</p><h2 class="msec__title" id="mindex-title">ご自身の状況から読む</h2></div></div>
+        <p class="msec__lead reveal">{lines_html("いまの状況に近いものを選んでください。|悩みが生まれる順に、記事を並べたガイドです。")}</p>
+        <nav aria-label="ご自身の状況から読む"><ol class="mindex__list">
 {index}
-          </ol>
-        </nav>
-        <p class="mcover__sub"><span>まだ決めていない段階でも大丈夫です。</span>
-          <a href="contact.html?category=operation&amp;from=akiyado-fv" data-cta="media-fv">無料で相談する {ARROW}</a>
-          <a href="contact.html?category=document&amp;from=akiyado-fv" data-cta="media-fv-doc">資料をダウンロード {ARROW}</a></p>
+        </ol></nav>
+{check_promo("media-top")}
       </div>
     </section>
 
@@ -391,6 +396,7 @@ def media_guide_page(g):
     <section class="section msec gstages">
       <div class="container">
 {chr(10).join(stages)}
+{check_promo("guide-" + g["key"]) if g["key"] in ("sell", "use", "side") else ""}
       </div>
     </section>
 

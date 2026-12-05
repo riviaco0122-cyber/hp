@@ -1083,9 +1083,16 @@
     slides[0].classList.add('is-active');
     if (!reduce && slides.length > 1) {
       // 2枚目以降の写真は、ページを読み終えてから読む（最初の表示を速くする。画質はそのまま）
-      var later = function () { slides.forEach(function (im) { var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); } }); };
+      var later = function () {
+        slides.forEach(function (im) {
+          var src = im.previousElementSibling, ds = src && src.getAttribute('data-srcset');
+          if (ds) { src.srcset = ds; src.removeAttribute('data-srcset'); }
+          var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); }
+        });
+      };
       if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
       var num = count && count.querySelector('.hero__count-n');
+      var season = document.querySelector('.hero__season');
       var run = function () {
         if (!count) return;
         count.classList.remove('is-running');
@@ -1103,6 +1110,10 @@
         img.classList.add('is-active');
         cur = next;
         if (num) num.textContent = ('0' + (cur + 1)).slice(-2);
+        if (season) {  // 季節の名前（英字と漢字）を、写真に合わせて替える
+          season.children[0].textContent = img.getAttribute('data-season');
+          season.children[1].textContent = img.getAttribute('data-season-ja');
+        }
         run();
       }, ms);
     }

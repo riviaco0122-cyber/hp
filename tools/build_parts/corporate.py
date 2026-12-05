@@ -16,7 +16,7 @@ def media_col(key):
     """メディア1つぶんの列（画面の見本・名前・ひとこと・状況別の入り口・ボタン）。説明の文は置かない（名前の横の一言で足りる）"""
     if key == "akiyado":
         href, en = "media.html", ""
-        logo = f'<a href="{href}" class="tlogo" aria-label="アキヤド（空き家と民泊のメディア）">{AKIYADO_MARK}<span class="tlogo__ja" translate="no">アキヤド</span></a><span class="tlogo__sub">空き家と民泊のメディア</span>'
+        logo = f'<a href="{href}" class="tlogo-link" aria-label="アキヤド（空き家と民泊のメディア）">{media_logo("tlogo")}</a>'
         copy = "空き家を売る。活かす。<br>民泊をはじめる。"
         img, name, btn = "media", "アキヤド", "アキヤドを見る"
         rows = [(f"media/guide-{g['key']}.html", MEDIA_INTRO_WHO[g["key"]]) for g in MEDIA_GUIDES]
@@ -160,10 +160,13 @@ CORP_NAV_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "R
 REEL = [
     [("b-woman-tea-garden", "庭を眺めてお茶を飲む人")],
     [("b-coast-walk-evening", "夕方の磯を歩く人の後ろ姿"), ("b-dusk-talk-kitchen", "夕暮れの食卓で話す二人")],
-    [("b-bed-reading-window", "窓辺のベッドで本を読む人")],
+    [("b-fuji-rapeseed-umbrella", "富士山と菜の花畑")],
     [("b-breakfast-table-forest", "森に面した食卓の朝ごはん"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
+    [("b-ginkgo-leaves", "秋の黄色いイチョウの葉")],
+    [("b-bed-reading-window", "窓辺のベッドで本を読む人"), ("b-red-spider-lily", "暗い森を背にした彼岸花")],
     [("u-lakeside-sakura", "湖沿いの桜並木の道")],
-    [("u-thatched-sky", "青空の下の茅葺きの家と田んぼ"), ("u-slope-to-sea", "海へ下る坂道の町並み")],
+    [("u-thatched-sky", "青空の下の茅葺きの家と田んぼ"), ("b-marshmallow-campfire", "焚き火でマシュマロを焼く手元")],
+    [("u-slope-to-sea", "海へ下る坂道の町並み"), ("b-forest-room-tea", "森に面した部屋で、お茶を手にくつろぐ人")],
 ]
 
 
@@ -197,8 +200,8 @@ def stream_html():
 
 # 写真の1枚（ホームページの中ほど。人の参考 2026-11-28：SANU の「写真に短い言葉を重ねた大きな1枚」）。
 # 言葉は私たちについての「ビジョン」をそのまま短くしたもの（新しい主張を足さない）。写真はブランドの写真（b-。実際の宿ではない）。
-# 人が右に、言葉は左下の暗い壁の上に来る写真を選ぶ（言葉を人に重ねない）。pos はスマホの縦長の切り取りで人が残る位置
-STILL = dict(photo="b-forest-room-tea", alt="森に面した部屋で、お茶を手にくつろぐ人", pos="72% 50%", en="Vision",
+# 2026-12-05 第3段：宿の夜の焚き火（社長提供の写真・第3弾）。言葉は左下の闇の上、火は中央に残す（pos）。人の写らない写真
+STILL = dict(photo="b-bonfire-forest-night", alt="夜の森の焚き火", pos="50% 72%", en="Vision",
              lines=["暮らすように旅する", "滞在を、全国のまちへ。"])
 # ホームページの最後の相談の一言（OPEN_MSG の前半だけ。ボタンが「ご相談はこちらから」なので、呼びかけの文は重ねない）
 TOP_CTA_MSG = OPEN_MSG.split("。")[0] + "。"
@@ -208,7 +211,7 @@ def still_html():
     """画面の幅いっぱいの写真1枚に、白い2行の言葉だけを重ねる（説明・ボタンは置かない。前後の節との息つぎ）"""
     lines = "".join(f'<span class="ln"><span>{e(x)}</span></span>' for x in STILL["lines"])
     return f"""    <section class="still" aria-label="{e("".join(STILL["lines"]))}">
-      {photo(STILL["photo"], cls="still__img", alt=STILL["alt"], width=1536, height=1024, sizes="100vw").replace("<img ", f'<img style="object-position:{STILL["pos"]}" ', 1)}
+      {photo(STILL["photo"], cls="still__img", alt=STILL["alt"], width=1448, height=2172, sizes="100vw").replace("<img ", f'<img style="object-position:{STILL["pos"]}" ', 1)}
       <div class="container still__inner reveal">
         <p class="eyebrow still__en">{STILL["en"]}</p>
         <p class="still__copy">{lines}</p>
@@ -280,12 +283,18 @@ def index_page():
           </li>"""
         for i, (en, t, tags) in enumerate(REASONS, 1)
     )
-    # 表紙の写真：1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src）。原寸の WebP（webp_full）。
-    # 画質は変えずに、最初に読む量を減らす（人の方針 2026-12-03：画質が変わらないなら軽くしてよい）
-    slides = "\n".join(
-        f'        <img class="hero__bg{" is-active" if i == 0 else ""}" {"src" if i == 0 else "data-src"}="{webp_full(n)}" alt="" width="{w}" height="{h}" style="--pos:{pos}"'
-        + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async">'
-        for i, (n, w, h, pos) in enumerate(HERO_SLIDES))
+    # 表紙の写真：四季を1枚ずつめくる。PC とスマホで別の写真（または切り取り）を出し分ける（<picture>）。
+    # 1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src・data-srcset）
+    def slide(i, en, ja, pc, pos, sp, box):
+        pc_url, pw, ph = webp_cover(pc, 1920)
+        sp_url, _, _ = webp_cover(sp, 1080, box=box, tag="sp" if box else "")
+        a = "src" if i == 0 else "data-src"
+        b = "srcset" if i == 0 else "data-srcset"
+        return (f'        <picture><source media="(max-width: 899px)" {b}="{sp_url}">'
+                f'<img class="hero__bg{" is-active is-first" if i == 0 else ""}" {a}="{pc_url}" alt="" width="{pw}" height="{ph}" style="--pos:{pos}" data-season="{en}" data-season-ja="{ja}"'
+                + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async"></picture>')
+    slides = "\n".join(slide(i, *s_) for i, s_ in enumerate(HERO_SLIDES))
+    first_en, first_ja = HERO_SLIDES[0][0], HERO_SLIDES[0][1]
     entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
                    ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客・採用を伸ばしたい", "宿・地方の企業様")]
     entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)
@@ -301,17 +310,17 @@ def index_page():
           <a href="about.html" class="btn btn--ghost btn--on-photo">私たちについて</a>
         </div>
       </div>
-      <a href="#vision" class="hero__badge" aria-label="次のセクションへ">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="hero-badge-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#hero-badge-path" textLength="284" lengthAdjust="spacing">LOCAL VALUE ✳ JAPAN'S ENERGY ✳ RIVIA&amp;CO. ✳</textPath></text></svg>
-        <span class="hero__badge-arrow" aria-hidden="true"></span>
-      </a>
-      <div class="hero__count" aria-hidden="true"><span class="hero__count-n">01</span><i><b></b></i><span>{len(HERO_SLIDES):02d}</span></div>
+      <div class="container hero__foot" aria-hidden="true">
+        <div class="hero__count"><span class="hero__count-n">01</span><i><b></b></i><span>{len(HERO_SLIDES):02d}</span></div>
+        <p class="hero__season"><span class="hero__season-en">{first_en}</span><span class="hero__season-ja">{first_ja}</span></p>
+      </div>
     </section>
 
     <nav class="entry" aria-label="ご相談の内容から選ぶ">
       <div class="container entry__inner">
         <p class="entry__label">ご相談の内容から選ぶ</p>
         <ul class="entry__list">{entries}</ul>
+        <p class="entry__check">どれが合うか迷ったら <a href="{CHECK_URL}" data-cta="check-top">空き家で民泊できる？1分診断（6問・約1分）{ARROW}</a></p>
       </div>
     </nav>
 

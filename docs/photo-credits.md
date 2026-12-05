@@ -98,23 +98,24 @@
 | `b-night-talk-table.jpg` | 夜の食卓で話す二人 | 未使用（予備） |
 
 ## ブランドの写真・第3弾（社長の提供 2026-12-05）
-四季の風景と焚き火の写真16枚。上と同じ決まりで使う（RIVIA の宿・物件の写真と誤解される置き方をしない）。`b-ginkgo-shrine` は神社の名札、`b-firepit-marshmallow-night` は瓶のラベルが写るので、使うときは読めないように切り取る。
+四季の風景と焚き火の写真16枚。上と同じ決まりで使う（2026-12-05 第3段で、会社のホームページの表紙・写真の帯・写真の1枚と、アキヤドの表紙・相談の節に使った。表紙は `webp_cover()` が幅1920（PC）・1080（スマホ）の軽量版を作る。原本は再圧縮しない）（RIVIA の宿・物件の写真と誤解される置き方をしない）。`b-ginkgo-shrine` は神社の名札、`b-firepit-marshmallow-night` は瓶のラベルが写るので、使うときは読めないように切り取る。
 
 | ファイル | 内容 | 使う場所 |
 |---|---|---|
-| `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 未使用（2026-12-05 追加） |
-| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 未使用（2026-12-05 追加） |
-| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 未使用（2026-12-05 追加） |
-| `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 未使用（2026-12-05 追加） |
-| `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | 未使用（2026-12-05 追加） |
-| `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 未使用（2026-12-05 追加） |
-| `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 未使用（2026-12-05 追加） |
-| `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 未使用（2026-12-05 追加） |
-| `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 未使用（2026-12-05 追加） |
-| `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 未使用（2026-12-05 追加） |
-| `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 未使用（2026-12-05 追加） |
+| `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 会社のホームページの表紙（春・PC） |
+| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 会社のホームページの表紙（冬・PC と スマホ。スマホは中央を縦に切り取った版 `w/b-snow-gassho-village-sp.webp`） |
+| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` を、会社のホームページの写真の帯に使う |
+| `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 会社のホームページの表紙（秋・PC） |
+| `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | アキヤドのトップの表紙（スマホ） |
+| `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 会社のホームページの写真の帯 |
+| `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 会社のホームページの表紙（春・スマホ） |
+| `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 会社のホームページの表紙（夏・スマホ） |
+| `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 会社のホームページの写真の帯（表紙のスマホでは赤い傘が言葉に重なるため帯に移した） |
+| `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 会社のホームページの表紙（秋・スマホ） |
+| `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 会社のホームページの表紙（夏・PC。最初に出る1枚。いちばん軽い） |
 | `b-campfire-sparks.jpg` | 夜の焚き火と火の粉 | 未使用（2026-12-05 追加） |
-| `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 未使用（2026-12-05 追加） |
-| `b-firepit-marshmallow-night.jpg` | 夜のファイアピットとマシュマロ | 未使用（2026-12-05 追加） |
-| `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 未使用（2026-12-05 追加） |
-| `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | 未使用（2026-12-05 追加） |
+| `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 会社のホームページの写真の帯 |
+| `b-firepit-marshmallow-night.jpg` | 夜のファイアピットとマシュマロ | 未使用（瓶のラベルが写る。使うときは読めないように切り取る） |
+| `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 会社のホームページの写真の1枚（宿の夜。事業紹介と選ばれる理由のあいだ） |
+| `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | アキヤドの相談の節（`media_cta`。トップ・ガイド・テーマ別などの最後。部品の一部なので、どのページでも同じ写真） |
+| `b-ginkgo-leaves.jpg` | `b-ginkgo-shrine` の上の66%を切り取ったもの（黄色いイチョウの葉だけ。名札は入らない。品質92で書き出し） | 会社のホームページの写真の帯 |

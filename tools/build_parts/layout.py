@@ -138,7 +138,7 @@ def header(current):
           <li><a href="index.html#project" class="gnav__link">実績</a></li>
           <li><a href="media.html" class="gnav__link"{cur("media")}>アキヤド</a></li>
           <li><a href="careers.html" class="gnav__link"{cur("careers")}>採用情報</a></li>
-          <li><a href="contact.html{"?category=" + current if current in SERVICE_NAMES else ""}" class="gnav__link"{cur("contact")}>お問い合わせ</a></li>
+          <li><a href="contact.html{"?category=" + current if current in SERVICE_NAMES else ""}" class="gnav__link gnav__link--cta"{cur("contact")}>お問い合わせ</a></li>
         </ul>
       </nav>
 
@@ -147,47 +147,48 @@ def header(current):
   </header>"""
 
 
-def footer():
-    # 文字を詰め込まず、ロゴ・相談ボタン・主要リンクだけのシンプルな構成にする
-    links = [("about.html", "私たちについて"), ("services.html", "事業内容"), ("index.html#project", "実績"),
-             ("media.html", "アキヤド"), ("careers.html", "採用情報"), ("contact.html", "お問い合わせ")]
-    nav = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links)
-    # 海外向けの英語メディア Noki（tools/okaeri/ が /noki に作る。作業用のフォルダ名は旧名のまま）。同じドメインの中からの入口。
-    # アキヤドも Noki もメディアなので、「メディア」という種類の名前ではなく、どちらもメディアの名前で並べる（人の指摘 2026-11-28）
-    nav += '<li><a href="/noki" hreflang="en" lang="en">Noki (English)</a></li>'
-    # 目的・お悩みから探す（Serviceメニューと同じ「〜したい」の一覧）
-    # 各サービスの案内（サービス名の下に、ページ内の主な項目へのリンク）
-    names = dict(SERVICES)
-    subs = [("お悩みと解決策", "{k}-issues"), ("プラン例", "plans"), ("ご支援の流れ", "flow"), ("よくあるご質問", "faq")]
-    intents = "".join(
-        f'<div class="footer__aud"><p>{e(aud)}</p><ul>'
-        + "".join(f'<li><a href="service-{k}.html">{e(t)} {ARROW}</a></li>' for k, t in its)
-        + '</ul></div>'
-        for aud, its in NAV_INTENTS)
-    svcs = "".join(
-        f'<div class="footer__svc"><a class="footer__svc-name" href="service-{k}.html">{e(names[k])} {ARROW}</a><ul>'
-        + "".join(f'<li><a href="service-{k}.html#{a.format(k=k)}">{e(t)}</a></li>' for t, a in subs)
-        + '</ul></div>'
-        for k, _ in SERVICES)
-    return f"""  <footer class="footer footer--simple">
+def brand_footer(brand, copy, cta, cols, bottom, mark):
+    """会社とアキヤドで共通のフッター（2026-12-05 第3段：1つのブランドに見せる）。
+    深い森の緑に、名札・一言・相談のボタン → 列ごとのリンク → 住所・運営・著作権 → 大きな名前の透かし。
+    cols は [(列の名前, [(URL, 文字, 付け足す属性)])]"""
+    def col(label, links):
+        items = "".join(f'<li><a href="{h}"{x}>{t}</a></li>' for h, t, x in links)
+        return f'<div class="footer__col"><p class="footer__label">{label}</p><ul>{items}</ul></div>'
+    return f"""  <footer class="footer">
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <a href="index.html" class="logo"><img src="images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy"></a>
-          <p class="footer__copy">地域に眠る価値を、日本の活力に。</p>
+          {brand}
+          <p class="footer__copy">{copy}</p>
         </div>
-        <a href="contact.html" class="footer__cta">無料で相談する {ARROW}</a>
+        {cta}
       </div>
-      <div class="footer__intents">{intents}</div>
-      <nav aria-label="フッターナビゲーション"><ul class="footer__links">{nav}</ul></nav>
+      <div class="footer__cols">{"".join(col(l, ls) for l, ls in cols)}</div>
       <div class="footer__bottom">
-        <address class="footer__address">〒121-0012 東京都足立区青井六丁目8番8号 Grand Maison青井201</address>
+        {bottom}
         <a href="privacy.html">プライバシーポリシー</a>
         <p>&copy; 2026 合同会社RIVIA&amp;CO.</p>
       </div>
     </div>
-    <p class="footer__mark" aria-hidden="true">RIVIA&amp;CO.</p>
+    <p class="footer__mark" aria-hidden="true">{mark}</p>
   </footer>"""
+
+
+def footer():
+    # 列：ご相談の内容から（お客様の立場ごと）と、会社の主なページ。アキヤドのフッターと同じ形（brand_footer）
+    cols = [(e(aud), [(f"service-{k}.html", e(t), "") for k, t in its]) for aud, its in NAV_INTENTS]
+    cols.append(("RIVIA&amp;CO.", [
+        ("about.html", "私たちについて", ""), ("services.html", "事業内容", ""), ("index.html#project", "実績", ""),
+        ("media.html", "アキヤド", ""), ("careers.html", "採用情報", ""), ("contact.html", "お問い合わせ", ""),
+        # 海外向けの英語メディア Noki（tools/okaeri/ が /noki に作る）。同じドメインの中からの入口
+        ("/noki", '<span lang="en">Noki (English)</span>', ' hreflang="en"')]))
+    return brand_footer(
+        brand='<a href="index.html" class="logo"><img src="images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy"></a>',
+        copy="地域に眠る価値を、日本の活力に。",
+        cta=f'<a href="contact.html" class="footer__cta">無料で相談する {ARROW}</a>',
+        cols=cols,
+        bottom='<address class="footer__address">〒121-0012 東京都足立区青井六丁目8番8号 Grand Maison青井201</address>',
+        mark="RIVIA&amp;CO.")
 
 
 FAVICON = "data:image/svg+xml," + (
@@ -247,8 +248,6 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     fixed_cta = (f'  <div class="fixed-cta"><a href="contact.html?category={current}" class="btn">無料で相談する {ARROW}</a></div>'
                  if current in SERVICE_NAMES else "")
     is_media = current == "media"
-    logo_font = ('\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&text=%E3%82%A2%E3%82%AD%E3%83%A4%E3%83%89&display=swap" media="print" onload="this.media=\'all\'">'
-                 if filename == "index.html" or is_media else "")  # ロゴの字だけ丸ゴシック（ホームページのメディア紹介とアキヤド）
     # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
     fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700") if is_media else FONTS_CSS
     if is_media and filename not in ("media/contact.html", "media/thanks.html"):
@@ -317,7 +316,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="{fonts_css}" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{fonts_css}"></noscript>{logo_font}
+  <noscript><link rel="stylesheet" href="{fonts_css}"></noscript>
   <link rel="stylesheet" href="css/style.css?v={asset_version("css/style.css")}">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
@@ -326,7 +325,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     setTimeout(function () {{ if (!window.RIVIA_READY) document.documentElement.classList.remove('js'); }}, 2000);
   </script>
 {ld}</head>
-<body class="{"is-media" if is_media else "is-corp"}{" is-top" if filename == "index.html" else ""}">
+<body class="{"is-media" if is_media else "is-corp"}{" is-top" if filename in ("index.html", "media.html") else ""}">
 {"" if is_media else '  <div class="progress" aria-hidden="true"><span></span></div>' + chr(10)}
 {media_header(mnav) if is_media else header(current).replace('<button type="button" class="menu-btn"', lang_switch + '<button type="button" class="menu-btn"', 1)}
 

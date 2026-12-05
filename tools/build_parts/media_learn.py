@@ -33,7 +33,7 @@ MEDIA_COURSES = [
 def media_learn_page():
     """基礎から学ぶ。読み手は、空き家と民泊を順に知りたい初心者。表紙 → 4つのコースの目次（ガイドの Step の目次と同じ形）→
     コース（PC は左にコースの見出しを追いかけ、右に章と記事の行）。2つ目のコースのあとに、相談の帯を1回"""
-    toc = "".join(f"""<li><a href="#{c["key"]}" class="gtoc__item"><span class="gtoc__no">{e(c["en"])}</span><span class="gtoc__title">{e(c["title"])}</span><span class="gtoc__count">全{len(c["chapters"])}章</span></a></li>""" for c in MEDIA_COURSES)
+    toc = "".join(f"""<li><a href="#{c["key"]}" class="gtoc__item"><span class="gtoc__no">{e(c["en"])}</span><span class="gtoc__title">{lines_html(c["title"])}</span><span class="gtoc__count">全{len(c["chapters"])}章</span></a></li>""" for c in MEDIA_COURSES)
     courses = []
     for c in MEDIA_COURSES:
         chs = []
