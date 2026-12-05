@@ -238,24 +238,6 @@ def thumb(a, size=""):
         return f"""<figure class="article__photo">{photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)}</figure>"""
     return f"""<div class="thumb thumb--photo">
               {photo(name, width=720, height=450, sizes="(max-width: 899px) 90vw, 400px")}
-              <span class="thumb__cat">{e(MEDIA_CAT_NAMES[a["category"]])}</span>
-              {thumb_banner(a)}
-            </div>"""
-
-
-def thumb_banner(a):
-    """サムネイルの上に、記事の要点を短く載せる（ぱっと見で何の記事か分かるように）"""
-    lines = "<br>".join(e(l) for l in a["short"].split("\n"))
-    return f'<span class="thumb__banner" aria-hidden="true"><span class="thumb__kicker">{e(MEDIA_CAT_NAMES[a["category"]])}</span><span class="thumb__catch">{lines}</span></span>'
-
-
-def _thumb_text(a, size=""):
-    """記事のサムネイル（画像を使わない文字組みのカバー）"""
-    lines = "<br>".join(e(l) for l in a["short"].split("\n"))
-    return f"""<div class="thumb thumb--{a["tone"]}{(" thumb--" + size) if size else ""}" aria-hidden="true">
-              <span class="thumb__cat">{e(MEDIA_CAT_NAMES[a["category"]])}</span>
-              <span class="thumb__title">{lines}</span>
-              <span class="thumb__brand">アキヤド</span>
             </div>"""
 
 
@@ -470,13 +452,14 @@ def media_header(current=""):
     return f"""  <header class="header header--media">
     <div class="container mheader__inner">
       <a href="media.html" class="mheader__logo">{media_logo()}</a>
+      {media_tabs(current)}
       <div class="mheader__right">
+      <a href="media/search.html" class="mheader__search" aria-label="記事をさがす"{' aria-current="page"' if current == "search" else ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc">資料請求</a>
       <a href="contact.html?from=akiyado" class="mheader__cta" data-cta="media-header">無料相談</a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
-{media_tabs(current)}
 {media_nav(current)}
   </header>"""
 

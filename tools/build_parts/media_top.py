@@ -21,13 +21,12 @@ def msec_head(en, title, more=""):
 
 
 def media_tabs(current=""):
-    """PC のヘッダー下のタブ。読者の状況（ガイド）・記事検索・プランに絞る（残りは右上のメニューに入れる）"""
-    items = [(g["key"], f"media/guide-{g['key']}.html", g["label"]) for g in MEDIA_GUIDES] + [("search", "media/search.html", "記事をさがす"), ("plans", "media/plans.html", "アキヤドのプラン")]
+    """PC のヘッダーの1段に並ぶ文字のナビ（会社のヘッダーと同じ文法）。読者の4つの状況（ガイド）だけを並べる。
+    記事検索はヘッダーの右の虫めがね、プラン・学ぶ・事例は右上のメニュー（と各ページの相談の案内・フッター）に入れる"""
+    items = [(g["key"], f"media/guide-{g['key']}.html", g["label"]) for g in MEDIA_GUIDES]
     cur = ' aria-current="page"'
     lis = "".join(f'<li><a href="{href}"{cur if k == current else ""}>{e(n)}</a></li>' for k, href, n in items)
-    return f"""    <nav class="mtabs" aria-label="アキヤドのガイド">
-      <div class="container"><ul class="mtabs__list">{lis}</ul></div>
-    </nav>"""
+    return f"""<nav class="mtabs" aria-label="アキヤドのガイド"><ul class="mtabs__list">{lis}</ul></nav>"""
 
 
 def media_nav(current=""):
@@ -96,7 +95,7 @@ def media_search_page():
                         " ".join(MEDIA_CAT_NAMES[t] for t in a["topics"])])
         text = _re.sub(r"<[^>]+>", "", " ".join(h for _, _, h in a["sections"]) + " " + " ".join(ans for _, ans in a["faq"]))
         idx.append(dict(slug=a["slug"], title=a["title"], cat=MEDIA_CAT_NAMES[a["category"]], date=a["date"],
-                        thumb=ARTICLE_PHOTOS[a["slug"]][0], desc=a["description"], short=a["short"],
+                        thumb=ARTICLE_PHOTOS[a["slug"]][0], desc=a["description"],
                         key=_re.sub(r"\s+", " ", key), text=_re.sub(r"\s+", " ", text)))
     with open(os.path.join(OUT, "js", "media-index.js"), "w", encoding="utf-8") as f:
         f.write("// アキヤドの記事検索用の索引（build で自動生成。手で編集しない）\nwindow.MEDIA_INDEX = " + json.dumps(idx, ensure_ascii=False) + ";\n")
@@ -263,7 +262,7 @@ def media_index_page():
         <div class="media-grid" id="media-list" data-page-size="9" data-page-size-sp="5">
 {cards}
         </div>
-        <div class="media-more"><button type="button" class="btn btn--ghost media-more__btn" hidden>もっと記事を見てみる ＋</button></div>
+        <div class="media-more"><button type="button" class="media-more__btn" hidden>もっと記事を見てみる ＋</button></div>
       </div>
     </section>
 
@@ -322,7 +321,7 @@ def media_category_page(k, n):
 {cards}
         </div>
         <p class="media-empty" hidden>このカテゴリの記事は準備中です。</p>
-        <div class="media-more"><button type="button" class="btn btn--ghost media-more__btn" hidden>もっと記事を見てみる ＋</button></div>
+        <div class="media-more"><button type="button" class="media-more__btn" hidden>もっと記事を見てみる ＋</button></div>
       </div>
     </section>
 
