@@ -159,10 +159,10 @@ CORP_NAV_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "R
 # 並びは「縦長1枚」「2枚の重ね」を交互にして、大小のリズムを作る
 REEL = [
     [("b-woman-tea-garden", "庭を眺めてお茶を飲む人")],
-    [("b-dusk-talk-kitchen", "夕暮れの食卓で話す二人"), ("u-lakeside-sakura", "湖沿いの桜並木の道")],
+    [("b-coast-walk-evening", "夕方の磯を歩く人の後ろ姿"), ("b-dusk-talk-kitchen", "夕暮れの食卓で話す二人")],
     [("b-bed-reading-window", "窓辺のベッドで本を読む人")],
     [("b-breakfast-table-forest", "森に面した食卓の朝ごはん"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
-    [("b-coast-walk-evening", "夕方の磯を歩く人の後ろ姿")],
+    [("u-lakeside-sakura", "湖沿いの桜並木の道")],
     [("u-thatched-sky", "青空の下の茅葺きの家と田んぼ"), ("u-slope-to-sea", "海へ下る坂道の町並み")],
 ]
 
