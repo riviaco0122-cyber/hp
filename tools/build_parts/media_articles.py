@@ -172,20 +172,6 @@ def webp_variants(name):
     return ow
 
 
-def webp_full(name):
-    """写真の原寸の WebP（幅も高さも元のまま）を images/photos/w/ に作り、その URL を返す。
-    画面いっぱいに出す表紙の写真用（幅800の軽量版では粗く見える）。見た目を変えずに JPEG の約半分以下になる
-    （人の方針 2026-12-03：画質が変わらないなら軽くしてよい）。元の写真はそのまま残す"""
-    from PIL import Image
-    src = os.path.join(OUT, "images", "photos", f"{name}.jpg")
-    rel = f"images/photos/w/{name}-full.webp"
-    dst = os.path.join(OUT, rel)
-    if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        Image.open(src).convert("RGB").save(dst, "WEBP", quality=74, method=6)
-    return rel
-
-
 def webp_cover(name, width, box=None, tag=""):
     """表紙（画面いっぱいの写真）用の WebP を images/photos/w/ に作り、(URL, 幅, 高さ) を返す。
     box=(左, 上, 右, 下) は元の写真に対する割合での切り取り（縦長のスマホ画面に、横長の写真の一部を原寸のまま出すとき。
