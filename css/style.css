@@ -1402,9 +1402,10 @@ body.is-media .tag { border-radius: 999px; border-color: var(--m-line); backgrou
 .mcta__en { font-family: var(--font-en); font-size: var(--m-fs-en, 12px); letter-spacing: 0.24em; text-transform: uppercase; color: var(--m-label); }
 .mcta__title { margin-top: 8px; font-size: var(--m-fs-h2, 28px); line-height: 1.55; }
 .mcta__lead { margin-top: 16px; font-size: var(--m-fs-body, 15px); line-height: 2; color: var(--m-sub); }
-.mcta__points { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin: 24px 0 36px; }
-.mcta__points li { font-size: 13.5px; letter-spacing: 0.06em; color: var(--m-ink); }
-.mcta__points li::before { content: "✓"; margin-right: 8px; color: var(--m-label); }
+/* 安心材料：記号（✓）を使わず、細い縦の線で区切る（記号のアイコンは使わない。design-guide 9章） */
+.mcta__points { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; margin: 24px 0 36px; }
+.mcta__points li { padding: 0 20px; font-size: 13.5px; letter-spacing: 0.06em; color: var(--m-ink); }
+.mcta__points li + li { border-left: 1px solid currentColor; }
 .mcta__note { margin-top: 18px; font-size: 12px; color: var(--m-sub); }
 .mcta { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0; background: #0b0c0a; color: #fff; }
 .mcta__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
@@ -1412,7 +1413,6 @@ body.is-media .tag { border-radius: 999px; border-color: var(--m-line); backgrou
 .mcta .mcta__en { color: var(--c-shu-light); }
 body.is-media .mcta .mcta__title { color: #fff; font-size: var(--brand-fs-h2); }
 .mcta :is(.mcta__lead, .mcta__points li, .mcta__plans a) { color: rgba(255, 255, 255, 0.9); }
-.mcta .mcta__points li::before { color: var(--c-shu-light); }
 .mcta .mcta__note { color: rgba(255, 255, 255, 0.66); }
 .mcta .mbtn--sub { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85); }
 .mcta .mbtn--sub:hover { background: #fff; color: var(--m-ink); }
@@ -1420,6 +1420,7 @@ body.is-media .mcta .mcta__title { color: #fff; font-size: var(--brand-fs-h2); }
 @media (max-width: 899px) {
   .mcta { padding: 88px 0; }
   .mcta__points { flex-direction: column; align-items: center; gap: 4px; margin: 20px 0 28px; }
+  .mcta__points li + li { border-left: 0; }
   .mcta__points li { font-size: 13px; }
   .mbtn { width: 100%; }
 }
@@ -2044,7 +2045,10 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 /* 表紙 */
 .article__header { padding-top: 36px; }
 .article__header .crumbs { margin-bottom: 28px; }
-.article__cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+/* テーマ名：枠のない朱の小さな文字を「・」でつなぐ（関連記事のカードと同じ形。design-guide 9章） */
+.article__cats { margin-bottom: 18px; font-size: 12.5px; letter-spacing: 0.06em; color: var(--m-label); }
+.article__cat { color: inherit; text-decoration: none; }
+.article__cat:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* 丸ゴシックのかなは字面が小さく、そのままでは字の間が空いて見えるので、見出しはかなを詰める（palt） */
 :is(.article__title, .article__section h2, .article__section h3, .keypoints__title, .inline-cta__text, .credit__name) { font-feature-settings: "palt", "lnum"; }
 .article__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.5; letter-spacing: 0.04em; color: var(--m-ink); }
@@ -2061,7 +2065,6 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 /* アイキャッチ（文字入りの画像なので切り取らず、全体を見せる） */
 .article__photo { overflow: hidden; aspect-ratio: 1200 / 630; border-radius: var(--m-r); background: var(--m-sand); }
 .article__photo img { width: 100%; height: 100%; object-fit: cover; }
-.article__photo--eyecatch img { object-fit: contain; }
 @media (min-width: 900px) {
   .article__header { padding-top: 48px; }
   .article__cover { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 56px; }
@@ -2149,7 +2152,9 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .inline-cta__text { margin: 6px 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 19px; line-height: 1.7; letter-spacing: 0.04em; color: var(--m-ink); }
 .inline-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .inline-cta__plan { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--m-ink); }
-@media (max-width: 899px) { .inline-cta__text { font-size: 17px; } .inline-cta .mbtn { width: 100%; } .inline-cta__actions { justify-content: center; } }
+.inline-cta__plan { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--m-line); }
+/* 本文の中ほどの相談：主な行動（朱のボタン）は1つだけ。軽い一歩は文字のリンク。スマホでも左揃えで、ボタンは幅いっぱいにしない（デザイン部の講評 2026-12-06） */
+@media (max-width: 899px) { .inline-cta__text { font-size: 17px; } .inline-cta .mbtn { width: min(320px, 100%); } }
 
 /* 参考資料（折りたたみ。中身は HTML に残るので AI・検索エンジンにも読める） */
 .sources { margin-top: 72px; border-top: 1px solid var(--m-line); border-bottom: 1px solid var(--m-line); }
@@ -2188,20 +2193,35 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 /* シェア */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
 .share__label { font-size: 12.5px; color: var(--m-mute); }
-.share__list { display: flex; flex-wrap: wrap; gap: 8px; }
-.share__list a, .share__copy { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--m-line); border-radius: 999px; background: none; font-size: 13px; transition: border-color .2s; }
-.share__list a:hover, .share__copy:hover { border-color: var(--m-ink); }
+/* シェア：枠のボタンにせず、下線の文字のリンクにする（「こんな方に」の札と同じ重さで並べない。押せる高さ 44px は保つ） */
+.share__list { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.share__list a, .share__copy { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--m-ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--m-line); cursor: pointer; transition: text-decoration-color .2s; }
+.share__list a:hover, .share__copy:hover { text-decoration-color: var(--m-ink); }
 
 /* 記事の最後の相談の案内：アキヤドのトップの相談ブロック（.mcta__box）と同じ形・同じ言葉 */
-.article-cta { margin-top: 72px; padding: 64px 24px 44px; background: var(--m-sand); text-align: center; }
+/* 記事の最後の相談：会社のページの相談（cta()）と同じ組み方。生成りの地に、PC は左に写真・右に言葉とボタン、スマホは写真の下に言葉（左揃え）。
+   安心材料は細い線で区切った行（デザイン部の講評 2026-12-06） */
+.article-cta { display: grid; grid-template-columns: 5fr 7fr; align-items: stretch; margin-top: 72px; background: var(--m-sand); text-align: left; }
+.article-cta__ph { position: relative; min-height: 100%; overflow: hidden; }
+.article-cta__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.article-cta__body { padding: 44px 36px 32px; }
 .article-cta .mcta__title { font-size: 24px; }
-.article-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.article-cta__svc { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--m-line); }
+.article-cta .mcta__points { display: block; margin: 20px 0 24px; }
+.article-cta .mcta__points li { padding: 8px 0; border-left: 0; border-top: 1px solid var(--m-line); }
+.article-cta .mcta__points li:last-child { border-bottom: 1px solid var(--m-line); }
+.article-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.article-cta__svc { margin-top: 24px; }
 .article-cta__title { font-size: 12.5px; color: var(--m-mute); }
-.article-cta__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 4px; }
+.article-cta__links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 4px; }
 .article-cta__links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--m-ink); }
 .article-cta__links .arrow { width: 18px; }
-@media (max-width: 899px) { .article-cta { padding: 40px 20px 28px; } .article-cta .mcta__title { font-size: 20px; } .article-cta .mbtn { width: 100%; } }
+@media (max-width: 899px) {
+  .article-cta { grid-template-columns: 1fr; }
+  .article-cta__ph { min-height: 0; aspect-ratio: 16 / 9; }
+  .article-cta__body { padding: 28px 24px 20px; }
+  .article-cta .mcta__title { font-size: 20px; }
+  .article-cta .mbtn { width: min(320px, 100%); }
+}
 .article .guide-box { margin-top: 40px; }
 body.is-media .article__section > ul:not(.steps) li + li { margin-top: 10px; }
 body.is-media .article__section > ul:not(.steps), body.is-media .article__section > ol.steps { margin: 24px 0; }

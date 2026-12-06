@@ -431,11 +431,19 @@
   var hideTargets = document.querySelectorAll('.qform, .mcta__box, .msv-band, .inline-cta, .article-cta');
   if (hideTargets.length && fixedMedia && 'IntersectionObserver' in window) {
     var visible = new Set();
+    // 記事では、「この記事のポイント」を読み終えるまで出さない（何の記事か分かる前に相談を出さない。デザイン部の講評 2026-12-06）
+    var kp = document.querySelector('.keypoints'), before = !!kp;
+    var update = function () { fixedMedia.classList.toggle('is-hidden', visible.size > 0 || before); };
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
-      fixedMedia.classList.toggle('is-hidden', visible.size > 0);
+      en.forEach(function (x) {
+        if (x.target === kp) { before = x.isIntersecting || x.boundingClientRect.top > 0; return; }
+        if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target);
+      });
+      update();
     }, { threshold: 0.05 });
     hideTargets.forEach(function (t) { io.observe(t); });
+    if (kp) io.observe(kp);
+    update();
   }
   // お問い合わせフォーム：流入元（例：アキヤドの記事）を一緒に送る
   var fromField = document.getElementById('from-field');
