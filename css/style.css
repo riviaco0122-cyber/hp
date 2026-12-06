@@ -3314,16 +3314,18 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .mindex__item:hover .mindex__ph img { transform: scale(1.04); }
 .mindex__no { font-family: var(--font-en); font-size: 22px; line-height: 1; color: var(--m-num); }
 body.is-media .mindex__label { grid-column: 2; font-family: var(--font-serif); font-weight: 400; font-size: 18px; line-height: 1.5; letter-spacing: 0.06em; color: var(--m-ink); white-space: nowrap; }
-.mindex__go { grid-column: 3; color: var(--m-ink); align-self: center; }
+.mindex__go { grid-column: 3; grid-row: 2; color: var(--m-ink); align-self: center; }
+.mindex__who { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.8; color: var(--m-sub); }
 @media (max-width: 1099px) and (min-width: 900px) { .mindex__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 899px) {
   .mindex__list { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--m-ink); }
-  .mindex__item { grid-template-columns: 96px auto minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 14px 0; border-bottom-color: var(--m-line); }
-  .mindex__ph { grid-column: 1; grid-row: 1; margin: 0; aspect-ratio: 1; }
+  .mindex__item { grid-template-columns: 96px auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 2px 12px; padding: 14px 0; border-bottom-color: var(--m-line); }
+  .mindex__ph { grid-column: 1; grid-row: 1 / span 2; margin: 0; aspect-ratio: 1; }
   .mindex__no { grid-column: 2; grid-row: 1; font-size: 18px; }
   body.is-media .mindex__label { grid-column: 3; grid-row: 1; font-size: 16px; white-space: normal; }
-  .mindex__go { grid-column: 4; grid-row: 1; }
+  .mindex__go { grid-column: 4; grid-row: 1 / span 2; }
   .mindex__go .arrow { width: 18px; }
+  .mindex__who { grid-column: 2 / 4; grid-row: 2; font-size: 12px; line-height: 1.7; }
 }
 
 
@@ -3341,9 +3343,11 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
 .mrecord__facts { grid-column: 2; grid-row: 2 / span 4; border-top: 1px solid rgba(255, 255, 255, 0.22); }
 .mrecord__fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 24px; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
 .mrecord__fact dt { font-family: var(--font-serif); font-weight: 400; font-size: 17px; letter-spacing: 0.06em; }
-.mrecord__num { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-en); font-weight: 500; font-size: var(--m-fs-num); line-height: 1; letter-spacing: 0.01em; white-space: nowrap; color: #fff; }
-.mrecord__num small { margin-left: 4px; font-size: 15px; letter-spacing: 0.04em; }
-.mrecord__num .mrecord__pre { margin: 0 4px 0 0; }
+/* 大きな数字は、前の言葉・数字・単位を3つの列に分け、どの行も同じ幅にして、数字の右端（桁）をそろえる（人の指摘 2026-12-06：大きな数字の並びがずれている） */
+.mrecord__num { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; grid-template-columns: 5.2rem 1.15em 3.6rem; align-items: baseline; column-gap: 6px;
+  font-family: var(--font-en); font-weight: 500; font-size: var(--m-fs-num); line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; color: #fff; }
+.mrecord__num small { font-size: 15px; letter-spacing: 0.04em; }
+.mrecord__pre, .mrecord__n { justify-self: end; }
 .mrecord__note { grid-column: 1; font-size: 12.5px; line-height: 1.7; color: rgba(255, 255, 255, 0.72); }
 .mrecord__src { margin-top: 16px; font-size: 12px; line-height: 1.7; color: rgba(255, 255, 255, 0.72); }
 .mrecord__link { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; letter-spacing: 0.08em; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
@@ -3358,7 +3362,11 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
   .mrecord__facts { margin-top: 24px; }
   .mrecord__fact { gap: 2px 16px; padding: 16px 0; }
   .mrecord__fact dt { font-size: 14px; }
-  .mrecord__num small { font-size: 13px; }
+  /* スマホは説明を全幅にし、数字はその下の行の右に（列の幅はどの行も同じなので、PC と同じく桁の右端がそろう） */
+  .mrecord__fact { grid-template-columns: minmax(0, 1fr); }
+  .mrecord__note { grid-row: 2; }
+  .mrecord__num { grid-column: 1; grid-row: 3; justify-self: end; margin-top: 4px; grid-template-columns: 3.4rem 1.15em 2.8rem; column-gap: 6px; }
+  .mrecord__num small { font-size: 12.5px; letter-spacing: 0.02em; }
 }
 
 /* 事例：いちばん新しい1本を大きな写真で（特集）、残りは小さな写真の一覧。スマホは一覧の先頭4件だけ出し、残りはボタンで開く */
@@ -3427,6 +3435,7 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
 .mway__what { margin-top: 6px; font-size: var(--m-fs-small); letter-spacing: 0.06em; color: var(--m-sub); }
 .mway__who { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--m-line); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--m-label); }
 .mway__name { margin-top: 4px; font-family: var(--font-serif); font-weight: 400; font-size: var(--m-fs-h3); line-height: 1.5; letter-spacing: 0.04em; }
+.mway__text { margin-top: 10px; font-size: 14px; line-height: 1.9; color: var(--m-sub); }
 .mway__more { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: auto; padding-top: 12px; color: var(--m-ink); font-size: 14px; letter-spacing: 0.08em; }
 .mways__note { margin-top: 20px; font-size: 12.5px; line-height: 1.8; color: var(--m-mute); }
 .mways__note a { color: var(--m-ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -3440,6 +3449,7 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
   .mway__what { grid-column: 1; grid-row: 3; align-self: start; margin-top: 0; font-size: 12px; }
   .mway__who { margin-top: 0; padding-top: 0; border-top: 0; grid-row: 1; font-size: 11.5px; }
   .mway__name { grid-row: 2; font-size: 15.5px; }
+  .mway__text { display: none; } /* スマホは道の名前と「何の見込みを出すか」で比べ、違いの一言は各プランのページに任せる */
   .mway__more { grid-row: 3; min-height: 40px; margin-top: 2px; padding-top: 0; font-size: 13px; }
 }
 
