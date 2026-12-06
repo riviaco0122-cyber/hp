@@ -93,7 +93,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .container--narrow { max-width: calc(880px + var(--gutter) * 2); }
 .section { padding: var(--section-y) 0; }
 /* セクション間の区切り線は使わない。白い背景のセクションが続くときは、上の余白を詰めて間延びさせない */
-.section:not(.section--soft):not(.section--dark):not(.cta) + .section:not(.section--soft):not(.section--dark):not(.cta) { padding-top: 0; }
+/* 同じ白い背景の節が続くときだけ、間の余白を1つ分にする。背景色のある節（やわらかい色・深い緑・相談・写真の相談）の前後では詰めない（人の指摘 2026-12-06：私たちについての VISION・VALUES が節の境目すれすれから始まっていた） */
+.section:not(.section--soft, .section--dark, .cta, .mcta, .about-sec--dark) + .section:not(.section--soft, .section--dark, .cta, .mcta, .about-sec--dark) { padding-top: 0; }
 .section--soft { background: var(--c-bg-soft); }
 .sp-only { display: none; }
 @media (max-width: 899px) { .sp-only { display: inline; } .pc-only { display: none; } }
@@ -1264,6 +1265,7 @@ a.guide-box__item:hover .guide-box__name { text-decoration: underline; text-unde
 .msearch__input::placeholder { color: var(--c-muted); }
 .msearch__btn { flex-shrink: 0; padding: 0 26px; background: var(--c-text); color: #fff; font-size: 13px; letter-spacing: 0.14em; transition: opacity .2s; }
 .msearch__btn:hover { opacity: 0.85; }
+.msearch-more { margin-top: 40px; text-align: center; }
 .msearch-words { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 40px; }
 .msearch-words__label { font-size: 12px; letter-spacing: 0.1em; color: var(--c-muted); }
 .msearch-words ul { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1827,6 +1829,7 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .mcomp-why { padding-top: 24px; border-top: 1px solid var(--m-ink); }
 .mcomp-why p { font-size: var(--m-fs-body); line-height: 2.1; }
 .mcomp-why p + p { margin-top: 1em; }
+.mcomp-why a { text-decoration: underline; text-underline-offset: 4px; }
 body.is-media .mcomp-sup { margin-top: 36px; padding: 28px 0 0; border: 0; border-top: 1px solid var(--m-line); border-radius: 0; background: none; }
 .mcomp-svcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--m-ink); border-bottom: 1px solid var(--m-line); }
 .mcomp-svcs > li + li { border-left: 1px solid var(--m-line); }
@@ -2178,6 +2181,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .credit__name { margin-top: 4px; font-family: var(--font-serif); font-weight: 400; font-size: 18px; letter-spacing: 0.06em; color: var(--m-ink); }
 .credit__role { margin-left: 12px; font-family: var(--font-body, inherit); font-weight: 400; font-size: 12px; color: var(--m-mute); }
 .credit__text { margin-top: 8px; font-size: 13.5px; line-height: 1.9; color: var(--m-sub); }
+.credit__text a { text-decoration: underline; text-underline-offset: 3px; }
 .credit__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 8px; }
 .credit__more { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 13px; letter-spacing: 0.08em; color: var(--m-ink); }
 .credit__links ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -2411,6 +2415,8 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .hero--x .hero__bg { opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 9s linear; }
 .hero--x .hero__bg.is-active { opacity: 1; transform: scale(1); }
 .hero--x .hero__bg.is-first, .hero--media .hero__bg { opacity: 1; transform: none; } /* JS が動く前・動かないときは1枚目を表示。アキヤドの表紙は1枚だけ */
+@media (min-width: 900px) { .hero--x.hero--media .hero__bg { transform: scale(var(--zoom, 1)); transform-origin: var(--zoom-at, 50% 50%); } }
+@media (min-width: 1400px) { .hero--x.hero--media .hero__bg { transform: scale(calc(var(--zoom, 1) * 1.14)); } } /* 広い画面は見出しが中央へ寄るので、もう一段寄せる */ /* PC で写真を寄せ、主役を見出しのない右へずらす（cover_picture の pc_zoom） */
 .js .hero--x .hero__bg.is-first:not(.is-active) { opacity: 0; }
 /* 表紙：写真が主役（ブランドの写真。design-system.md 2章）。言葉は2行だけ置き、暗くするのは文字の下だけ */
 .hero--x::before {
