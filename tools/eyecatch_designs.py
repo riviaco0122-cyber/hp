@@ -114,4 +114,5 @@ DESIGNS = {
     "minpaku-google-map": dict(layout="boxes", lines=["民泊は", "[Googleマップ]に", "載せられる？"]),
     "minpaku-haigyo-todoke": dict(layout="number", big="30", unit="日以内", lines=["民泊をやめるときの", "[廃業届]と税務署の届出"], color="deep"),
     "minpaku-guest-question-report": dict(layout="number", big="408", unit="件", lines=["民泊ゲストの質問と", "[レビュー79件]のデータ分析"], color="navy"),
+    "ai-marketing-report": dict(layout="duo", a="表示2.9倍", b="相談0件", lines=["民泊の会社の[AIマーケティング]事例"], sub="8週間の検索の表示と、検索からの相談の数"),
 }

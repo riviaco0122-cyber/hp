@@ -118,7 +118,7 @@ def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=N
     total = sum(v for _, v, _ in items)
     if whole is None:
         whole = unit == "%" and 95 <= total <= 105 and len(items) >= 2
-    val = lambda v: f"{'約' if approx else ''}{v}{unit}"
+    val = lambda v: f"{'約' if approx else ''}{f'{v:,}' if isinstance(v, int) else v}{unit}"  # 4桁以上の整数は 1,352 のように区切る
     if whole:
         return _share(title, items, note, val, total, mark)
     biggest = max(v for _, v, _ in items)
