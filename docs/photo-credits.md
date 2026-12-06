@@ -42,15 +42,15 @@
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
 | `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
 | `u-irori-hearth.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
-| `u-lakeside-sakura.jpg` | ホームページ（横に流れる写真の帯） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
-| `u-slope-to-sea.jpg` | ホームページ（横に流れる写真の帯） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
+| `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
+| `u-slope-to-sea.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
 | `u-ryokan-table.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
-| `u-gassho-paddy.jpg` | ホームページ（横に流れる写真の帯） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
-| `u-thatched-sky.jpg` | ホームページ（横に流れる写真の帯） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
+| `u-gassho-paddy.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
+| `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
-| `u-thatched-field.jpg` | ホームページ（上下に流れる写真の帯） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
+| `u-thatched-field.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
 | `u-miyama-walk.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
-| `u-woods-path.jpg` | ホームページ（上下に流れる写真の帯） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
+| `u-woods-path.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
 | `u-hearth-window.jpg` | 記事 minpaku-guest-question-report（2026-12-04 にホームページの帯から外し、この記事に使う） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
@@ -75,10 +75,10 @@
 | `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
 | `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
 | `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
-| `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） | ホームページの最後の相談（上下に流れる写真の帯） |
-| `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 | ホームページの写真の1枚（ビジョンの言葉） |
-| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | ホームページの最後の相談（上下に流れる写真の帯） |
-| `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 | ホームページの最後の相談（上下に流れる写真の帯） |
+| `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） | 会社のページの最後の相談（`cta()`。ホームページ・事業ごと・私たちについての共通の部品。一言「観光地でなくても、収益物件になり得ます。」の隣で、ふつうの古い家が人の過ごす場所になる姿を見せる） |
+| `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-forest-living-friends.jpg` | 森に面した居間で語り合う人たち | ホームページの採用の入り口 |
 
 ### ブランドの写真・2回目（社長の提供 2026-12-05。11枚）
@@ -86,13 +86,13 @@
 
 | ファイル | 内容 | 使う場所 |
 |---|---|---|
-| `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | ホームページ（横に流れる写真の帯） |
-| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | ホームページ（横に流れる写真の帯） |
-| `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | ホームページ（横に流れる写真の帯） |
-| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | ホームページ（横に流れる写真の帯） |
-| `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | ホームページ（横に流れる写真の帯） |
-| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | ホームページ（上下に流れる写真の帯） |
-| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | ホームページ（上下に流れる写真の帯） |
+| `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-chair-sunlit-forest.jpg` | 木漏れ日の入る部屋の椅子と、森の窓 | アキヤド：ガイド「空き家を任せたい方へ」の表紙 |
 | `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙 |
 | `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙 |
@@ -105,18 +105,18 @@
 |---|---|---|
 | `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 会社のホームページの表紙（春・PC） |
 | `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 会社のホームページの表紙（冬・PC）。スマホは集落が文字に重なるので使わない（2026-12-06） |
-| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` を、会社のホームページの写真の帯に使う |
+| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` も、2026-12-06 から未使用 |
 | `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 会社のホームページの表紙（秋・PC） |
 | `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | アキヤドのトップの表紙（スマホ） |
-| `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 会社のホームページの写真の帯 |
+| `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 会社のホームページの表紙（春・スマホ） |
 | `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 未使用（2026-12-06、スマホの表紙で鹿が文字に隠れたため外す。主役が上半分に来る場所なら使える） |
-| `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 会社のホームページの写真の帯（表紙のスマホでは赤い傘が言葉に重なるため帯に移した） |
+| `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 会社のホームページの表紙（秋・スマホ） |
 | `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 会社のホームページの表紙（夏・PC。最初に出る1枚。いちばん軽い） |
 | `b-campfire-sparks.jpg` | 夜の焚き火と火の粉 | 未使用（2026-12-05 追加） |
-| `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 会社のホームページの写真の帯 |
+| `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-firepit-marshmallow-night.jpg` | 夜のファイアピットとマシュマロ | 未使用（瓶のラベルが写る。使うときは読めないように切り取る） |
-| `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 会社のホームページの写真の1枚（宿の夜。事業紹介と選ばれる理由のあいだ） |
+| `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | アキヤドの相談の節（`media_cta`。トップ・ガイド・テーマ別などの最後。部品の一部なので、どのページでも同じ写真） |
-| `b-ginkgo-leaves.jpg` | `b-ginkgo-shrine` の上の66%を切り取ったもの（黄色いイチョウの葉だけ。名札は入らない。品質92で書き出し） | 会社のホームページの写真の帯 |
+| `b-ginkgo-leaves.jpg` | `b-ginkgo-shrine` の上の66%を切り取ったもの（黄色いイチョウの葉だけ。名札は入らない。品質92で書き出し） | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |

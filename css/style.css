@@ -141,10 +141,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn--on-photo { color: #fff; border-color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .btn--on-photo::before { background: #fff; }
 .btn--on-photo:hover { color: var(--brand-ink); border-color: #fff; }
-:is(.hero--photo, .cta--photo, .cta--stream, .fixed-cta) .btn:not(.btn--ghost) { background: var(--brand-shu); border-color: var(--brand-shu); color: #fff; }
-:is(.hero--photo, .cta--photo) .btn:not(.btn--ghost)::before { background: #fff; }
-:is(.hero--photo, .cta--photo) .btn:not(.btn--ghost):hover { color: var(--brand-ink); border-color: #fff; }
-:is(.fixed-cta, .cta--stream) .btn::before { background: var(--brand-forest); }
+:is(.hero--photo, .cta--side, .fixed-cta) .btn:not(.btn--ghost) { background: var(--brand-shu); border-color: var(--brand-shu); color: #fff; }
+.hero--photo .btn:not(.btn--ghost)::before { background: #fff; }
+.hero--photo .btn:not(.btn--ghost):hover { color: var(--brand-ink); border-color: #fff; }
+:is(.fixed-cta, .cta--side) .btn::before { background: var(--brand-forest); }
 .btn--lg { padding: 24px 64px; font-size: 15px; }
 .arrow { display: inline-block; width: 28px; height: 1px; background: currentColor; position: relative; transition: transform .4s var(--ease); }
 .arrow::after { content: ""; position: absolute; right: 0; top: 0; width: 7px; height: 1px; background: currentColor; transform: rotate(35deg); transform-origin: right center; }
@@ -585,35 +585,20 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
   .hero--photo::before { background: linear-gradient(0deg, rgba(12, 14, 12, 0.72) 0%, rgba(12, 14, 12, 0.5) 55%, rgba(12, 14, 12, 0.35) 100%); }
 }
 
-/* 最後の相談：写真が上下に流れる帯（ホームページ）。左に文字、右に2列の写真を逆向きに流す。スマホは写真の窓を上に */
-.cta--stream { text-align: left; background: var(--c-kinari); overflow: hidden; }
-.cta__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 96px; }
-.cta--stream .cta__body { grid-column: 2; grid-row: 1; }
-.is-corp .cta--stream .cta__title { font-size: clamp(26px, 3.1vw, 42px); } /* 半分の幅の列に入るので、全幅の相談より小さく */
-.stream { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 640px; overflow: hidden; }
-.stream__col { overflow: hidden; }
-.stream__col--rev { margin-top: -120px; }
-.stream__track { display: flex; flex-direction: column; animation: stream 70s linear infinite; animation-play-state: paused; }
-.stream__col--rev .stream__track { animation-direction: reverse; animation-duration: 80s; }
-.stream.is-on .stream__track { animation-play-state: running; }
-@keyframes stream { to { transform: translateY(-50%); } }
-.stream__set { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; }
-.stream__ph { display: block; overflow: hidden; background: var(--c-line); }
-.stream__ph img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* 最後の相談（会社のページで共通）：生成りの地に、左に写真1枚、右に言葉とボタン。写真に言葉を重ねない（写真の人と庭を隠さない）。
+   スマホは写真を画面の端まで出し、その下に言葉（文字の左右の余白はほかの節と同じ） */
+.cta--side { text-align: left; background: var(--c-kinari); }
+.cta__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 80px; }
+.cta__ph { display: block; overflow: hidden; background: var(--c-line); }
+.cta__ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 42% 50%; }
+.is-corp .cta--side .cta__title { font-size: clamp(26px, 3.1vw, 42px); } /* 半分の幅の列に入るので、全幅の見出しより小さく */
 @media (max-width: 899px) {
-  .cta--stream { text-align: center; padding-top: 0; }
+  .cta--side { text-align: center; padding-top: 0; }
   .cta__grid { display: block; }
-  .stream { height: 380px; gap: 4px; margin: 0 calc(-1 * var(--gutter)) 56px; }
-  .stream__set { gap: 4px; padding-bottom: 4px; }
-  .stream__col--rev { margin-top: -90px; }
+  .cta__ph { margin: 0 calc(-1 * var(--gutter)) var(--brand-space-5); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .stream__track { animation: none; }
-  .stream__set[aria-hidden] { display: none; }
-}
-.cta--photo { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #1c241c; }
-.cta__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.cta--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(10, 16, 12, 0.6); }
+
+
 
 /* 記事サムネイル・記事トップの写真 */
 .thumb--photo { background: var(--c-bg-soft); }
@@ -878,7 +863,6 @@ button.is-sending { opacity: .6; pointer-events: none; }
 
 /* 相談セクションの一言（空き家・物件をお持ちの方への呼びかけ） */
 .cta__text { font-size: 14px; letter-spacing: 0.06em; }
-.cta--photo .cta__text { color: rgba(255, 255, 255, 0.88); }
 .cta__btn + .cta__text { margin-top: 28px; line-height: 2; }
 
 /* ご支援内容（PC）：STEP名が2行になっても、期間・説明の位置を全STEPでそろえる */
@@ -1406,7 +1390,7 @@ body.is-media .msearch__btn { background: var(--m-ink); border-radius: 0 999px 9
 /* カード類は角を丸く、白で浮かせる */
 body.is-media .tag { border-radius: 999px; border-color: var(--m-line); background: #fff; }
 /* 相談の節（.mcta の部分は相談の節だけ。記事の中の .article-cta は同じ言葉の明るい形）：
-   2026-12-05 第3段：画面の幅いっぱいの夜の焚き火の写真に、白い明朝の言葉・朱のボタン（会社の .still と同じ文法） */
+   2026-12-05 第3段：画面の幅いっぱいの夜の焚き火の写真に、白い明朝の言葉・朱のボタン（会社の表紙と同じ文法） */
 .mcta__box { text-align: center; }
 .mcta__en { font-family: var(--font-en); font-size: var(--m-fs-en, 12px); letter-spacing: 0.24em; text-transform: uppercase; color: var(--m-label); }
 .mcta__title { margin-top: 8px; font-size: var(--m-fs-h2, 28px); line-height: 1.55; }
@@ -2506,7 +2490,6 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 
 /* ---------- 相談CTA：大きく ---------- */
 .is-corp .cta__title { font-size: clamp(30px, 5vw, 64px); font-weight: 400; line-height: 1.4; }
-.is-corp .cta--photo::before { background: linear-gradient(120deg, rgba(15, 38, 24, 0.86), rgba(15, 38, 24, 0.5)); }
 
 .footer__mark { margin: 40px 0 0; font-family: var(--font-en); font-size: clamp(64px, 19vw, 300px); line-height: .78; letter-spacing: 0.01em; text-align: center; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22); user-select: none; transform: translateY(0.12em); }
 
@@ -2697,23 +2680,6 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .mcol__entry:hover .mcol__who { color: var(--c-shu); }
 .mcol__btn { align-self: flex-start; margin-top: auto; }
 
-/* 写真の1枚（事業紹介と選ばれる理由のあいだ）：画面の幅いっぱいの写真に、白い2行の言葉だけ。暗くするのは文字の下だけ */
-.still { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(520px, 62vw, 860px); color: #fff; background: var(--c-forest-deep); overflow: hidden; }
-.still__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.still::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 14, 10, 0.62) 0%, rgba(10, 14, 10, 0.2) 40%, rgba(10, 14, 10, 0) 62%); }
-.still__inner { width: 100%; padding-bottom: var(--brand-space-6); }
-.is-corp .still__en { color: #fff; }
-.still__copy { margin-top: var(--brand-space-3); font-family: var(--font-serif); font-weight: 300; font-size: var(--brand-fs-h2); line-height: 1.6; letter-spacing: 0.08em; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.25); }
-.still__copy .ln { display: block; }
-/* スマホ：縦長の切り取りでは言葉が人に重なるので、重ねずに写真の下へ出す（文字の左右の余白はほかの節と同じ） */
-@media (max-width: 899px) {
-  .still { display: block; min-height: 0; color: var(--c-text); background: var(--c-bg); }
-  .still__img { position: static; height: clamp(480px, 125vw, 640px); } /* スマホは 4:5、タブレットは高くしすぎない */
-  .still::before { content: none; }
-  .still__inner { padding: var(--brand-space-4) var(--gutter) var(--brand-space-6); }
-  .is-corp .still__en { color: var(--c-shu); }
-  .still__copy { text-shadow: none; }
-}
 
 /* お知らせと採用：ページの最後に、小さく並べる */
 .info__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; align-items: stretch; }
@@ -3360,33 +3326,6 @@ body.is-media .mindex__label { grid-column: 2; font-family: var(--font-serif); f
   .mindex__who { grid-column: 2 / 4; grid-row: 2; font-size: 12px; line-height: 1.7; }
 }
 
-/* 流れる写真の帯：大小の写真の列（縦長1枚・2枚の重ね）を、細い白線で区切ってゆっくり横に流す（人の参考 2026-11-28：SANU）。
-   CSS のアニメーションで動かし、画面に入ったときだけ動かす（js/main.js が .is-on）。触れている間・乗っている間は止め、指で横に送れる。
-   動きを減らす設定のときは流さず、横にスクロールする並びにする */
-.reel { padding: 0; background: var(--c-bg); }
-.reel__view { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.reel__view::-webkit-scrollbar { display: none; }
-.reel__view:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
-.reel__track { display: flex; width: max-content; animation: reel 90s linear infinite; animation-play-state: paused; }
-.reel.is-on .reel__track { animation-play-state: running; }
-/* 止めるのは、指で横に送ったとき（is-held）とキーボードで選んだときだけ。乗っただけ・触れただけでは止めない（スクロール中に止まって見えるため。人の指摘 2026-12-03） */
-.reel.is-on :is(.reel__view:focus-visible, .reel__view.is-held) .reel__track { animation-play-state: paused; }
-@keyframes reel { to { transform: translateX(-50%); } }
-.reel__set { display: flex; gap: 4px; padding-right: 4px; }
-.reel__col { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; width: 280px; height: 400px; }
-.reel__col--tall { grid-template-rows: 1fr; width: 320px; }
-.reel__ph { display: block; overflow: hidden; background: var(--c-bg-soft); }
-.reel__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 899px) {
-  .reel__set { gap: 3px; padding-right: 3px; }
-  .reel__col { gap: 3px; width: 118px; height: 184px; }
-  .reel__col--tall { width: 136px; }
-  .reel__track { animation-duration: 70s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reel__track { animation: none; }
-  .reel__set[aria-hidden] { display: none; }
-}
 
 /* 当事者の記録：濃い緑の帯。実物の宿の写真と、大きな数字（どの宿の・いつの数字かを数字のすぐ下に書く） */
 .mrecord { background: var(--m-deep); color: #fff; }

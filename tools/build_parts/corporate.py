@@ -154,69 +154,8 @@ CORP_NAV_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "R
                                    for i, (n, u) in enumerate(CORP_NAV, 1)]}
 
 
-# 流れる写真の帯（ホームページ。人の参考 2026-11-28：SANU の「ゆっくり横に流れる写真集」。メディアより会社の雰囲気を伝える場所に置く）。宿で過ごす時間・地方の暮らし。
-# 写真はすべて Unsplash（docs/photo-credits.md）。キャプションは付けない（公式サイトの写真なので「イメージ」と書かない。人の指摘 2026-11-28）。
-# 並びは「縦長1枚」「2枚の重ね」を交互にして、大小のリズムを作る
-REEL = [
-    [("b-woman-tea-garden", "庭を眺めてお茶を飲む人")],
-    [("b-coast-walk-evening", "夕方の磯を歩く人の後ろ姿"), ("b-dusk-talk-kitchen", "夕暮れの食卓で話す二人")],
-    [("b-fuji-rapeseed-umbrella", "富士山と菜の花畑")],
-    [("b-breakfast-table-forest", "森に面した食卓の朝ごはん"), ("u-gassho-paddy", "田んぼの奥に並ぶ合掌造りの家")],
-    [("b-ginkgo-leaves", "秋の黄色いイチョウの葉")],
-    [("b-bed-reading-window", "窓辺のベッドで本を読む人"), ("b-red-spider-lily", "暗い森を背にした彼岸花")],
-    [("u-lakeside-sakura", "湖沿いの桜並木の道")],
-    [("u-thatched-sky", "青空の下の茅葺きの家と田んぼ"), ("b-marshmallow-campfire", "焚き火でマシュマロを焼く手元")],
-    [("u-slope-to-sea", "海へ下る坂道の町並み"), ("b-forest-room-tea", "森に面した部屋で、お茶を手にくつろぐ人")],
-]
-
-
-def reel_set(hidden=False):
-    """流れる写真の帯の1組（ループのため、同じ組を2つ並べる。2つ目は読み上げない）"""
-    cols = []
-    for col in REEL:
-        imgs = "".join(f'<span class="reel__ph">{photo(n, alt="" if hidden else a, width=800, height=533, sizes="(max-width: 899px) 190px, 340px")}</span>' for n, a in col)
-        cols.append(f'<div class="reel__col{" reel__col--tall" if len(col) == 1 else ""}">{imgs}</div>')
-    return f'<div class="reel__set"{" aria-hidden=\"true\"" if hidden else ""}>{"".join(cols)}</div>'
-
-
-# 上下に流れる写真の帯（ホームページの最後の相談の節。2列を逆向きに、ゆっくり流す）。出典は docs/photo-credits.md
-# 緑に面した部屋で過ごす人（ブランドの写真 b-）と、森・里を歩く人（Unsplash）を交互に。建物より「そこで過ごす時間」
-STREAM = [
-    [("b-morning-tea-engawa", "朝、庭を眺めてお茶を飲む人"), ("u-woods-path", "木漏れ日の小道を歩く人"), ("b-forest-window-rest", "森の窓辺の椅子でくつろぐ人"), ("b-woman-tea-sea", "海の見える縁側で、お茶を飲む人")],
-    [("u-thatched-field", "田畑の奥に建つ茅葺きの家"), ("b-forest-sofa-tea", "木漏れ日の居間のソファで、お茶を飲む人"), ("b-two-talk-sea-window", "海の見える窓辺で話す二人")],
-]
-
-
-def stream_html():
-    """上下に流れる写真の帯。ループのため、各列に同じ組を2つ並べる（2つ目は読み上げない）"""
-    cols = []
-    for i, col in enumerate(STREAM):
-        def one(hidden):
-            imgs = "".join(f'<span class="stream__ph">{photo(n, alt="" if hidden else a, width=800, height=1000, sizes="(max-width: 899px) 50vw, 330px")}</span>' for n, a in col)
-            return f'<div class="stream__set"{" aria-hidden=\"true\"" if hidden else ""}>{imgs}</div>'
-        cols.append(f'<div class="stream__col{" stream__col--rev" if i else ""}"><div class="stream__track">{one(False)}{one(True)}</div></div>')
-    return f'        <div class="stream" role="group" aria-label="地方の暮らしと、宿のまわりの写真">{"".join(cols)}</div>'
-
-
-# 写真の1枚（ホームページの中ほど。人の参考 2026-11-28：SANU の「写真に短い言葉を重ねた大きな1枚」）。
-# 言葉は私たちについての「ビジョン」をそのまま短くしたもの（新しい主張を足さない）。写真はブランドの写真（b-。実際の宿ではない）。
-# 2026-12-05 第3段：宿の夜の焚き火（社長提供の写真・第3弾）。言葉は左下の闇の上、火は中央に残す（pos）。人の写らない写真
-STILL = dict(photo="b-bonfire-forest-night", alt="夜の森の焚き火", pos="50% 72%", en="Vision",
-             lines=["暮らすように旅する", "滞在を、全国のまちへ。"])
 # ホームページの最後の相談の一言（OPEN_MSG の前半だけ。ボタンが「ご相談はこちらから」なので、呼びかけの文は重ねない）
 TOP_CTA_MSG = OPEN_MSG.split("。")[0] + "。"
-
-
-def still_html():
-    """画面の幅いっぱいの写真1枚に、白い2行の言葉だけを重ねる（説明・ボタンは置かない。前後の節との息つぎ）"""
-    lines = "".join(f'<span class="ln"><span>{e(x)}</span></span>' for x in STILL["lines"])
-    return f"""    <section class="still" aria-label="{e("".join(STILL["lines"]))}">
-      {photo(STILL["photo"], cls="still__img", alt=STILL["alt"], width=1448, height=2172, sizes="100vw").replace("<img ", f'<img style="object-position:{STILL["pos"]}" ', 1)}
-      <div class="container still__inner reveal">
-        <p class="eyebrow still__en">{STILL["en"]}</p>
-        <p class="still__copy">{lines}</p>
-      </div>
-    </section>"""
 
 
 def careers_entry():
@@ -326,26 +265,19 @@ def index_page():
 
 {vision}
 
-    <section class="reel" aria-label="空き家の宿と、地方の暮らしの写真">
-      <div class="reel__view" tabindex="0">
-        <div class="reel__track">{reel_set()}{reel_set(hidden=True)}</div>
-      </div>
-    </section>
-
     <section class="section biz-sec" id="service">
       <div class="container">
         <div class="section-head section-head--split reveal">
           <div>
             <span class="eyebrow">Service</span>
             <h2 class="section-title">事業紹介</h2>
+            <p class="section-lead">この循環を、{len(SERVICES)}つの事業でつくっています。</p>
           </div>
           <a href="services.html" class="more-link">事業内容の一覧を見る {ARROW}</a>
         </div>
 {biz_html()}
       </div>
     </section>
-
-{still_html()}
 
     <section class="section section--soft reasons-sec">
       <div class="container">
@@ -370,7 +302,7 @@ def index_page():
 
 {media_pair()}
 
-{cta(text=TOP_CTA_MSG, stream=stream_html())}
+{cta(text=TOP_CTA_MSG)}
 
     <section class="section info">
       <div class="container info__grid">

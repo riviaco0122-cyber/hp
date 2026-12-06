@@ -276,19 +276,6 @@
       list.after(btn);
     });
   }
-  // 流れる写真の帯（ホームページ。横の .reel と上下の .stream）：画面に入っているときだけ流す。
-  // ページのスクロール中に止まらないよう、マウスが乗った・指が触れただけでは止めない。止めるのは、横の帯を指で送ったとき（送り終えて2秒で流しなおす）だけ（人の指摘 2026-12-03）
-  document.querySelectorAll('.reel, .stream').forEach(function (band) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (en) { band.classList.toggle('is-on', en.isIntersecting); }); }).observe(band);
-    } else band.classList.add('is-on');
-    var view = band.querySelector('.reel__view'), t;
-    if (!view) return;
-    view.addEventListener('scroll', function () {
-      view.classList.add('is-held'); clearTimeout(t);
-      t = setTimeout(function () { view.classList.remove('is-held'); }, 2000);
-    }, { passive: true });
-  });
   // お問い合わせ：電話番号は、お電話・オンライン面談を希望したときだけ必須にする（メールを希望する人の入力の手間を減らす）
   document.querySelectorAll('input[data-tel-when]').forEach(function (tel) {
     var form = tel.form, mark = form && form.querySelector('[data-tel-mark]');
