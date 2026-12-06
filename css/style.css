@@ -2154,7 +2154,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .inline-cta__plan { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--m-ink); }
 .inline-cta__plan { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--m-line); }
 /* 本文の中ほどの相談：主な行動（朱のボタン）は1つだけ。軽い一歩は文字のリンク。スマホでも左揃えで、ボタンは幅いっぱいにしない（デザイン部の講評 2026-12-06） */
-@media (max-width: 899px) { .inline-cta__text { font-size: 17px; } .inline-cta .mbtn { width: min(320px, 100%); } }
+@media (max-width: 899px) { .inline-cta__text { font-size: 17px; } .inline-cta .mbtn { width: 100%; } } /* 左右の余白をそろえる（点検 gutters.js） */
 
 /* 参考資料（折りたたみ。中身は HTML に残るので AI・検索エンジンにも読める） */
 .sources { margin-top: 72px; border-top: 1px solid var(--m-line); border-bottom: 1px solid var(--m-line); }
@@ -2201,7 +2201,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 /* 記事の最後の相談の案内：アキヤドのトップの相談ブロック（.mcta__box）と同じ形・同じ言葉 */
 /* 記事の最後の相談：会社のページの相談（cta()）と同じ組み方。生成りの地に、PC は左に写真・右に言葉とボタン、スマホは写真の下に言葉（左揃え）。
    安心材料は細い線で区切った行（デザイン部の講評 2026-12-06） */
-.article-cta { display: grid; grid-template-columns: 5fr 7fr; align-items: stretch; margin-top: 72px; background: var(--m-sand); text-align: left; }
+.article-cta { display: grid; grid-template-columns: 5fr 7fr; align-items: stretch; overflow: hidden; margin-top: 72px; background: var(--m-sand); text-align: left; }
 .article-cta__ph { position: relative; min-height: 100%; overflow: hidden; }
 .article-cta__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .article-cta__body { padding: 44px 36px 32px; }
@@ -2220,7 +2220,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
   .article-cta__ph { min-height: 0; aspect-ratio: 16 / 9; }
   .article-cta__body { padding: 28px 24px 20px; }
   .article-cta .mcta__title { font-size: 20px; }
-  .article-cta .mbtn { width: min(320px, 100%); }
+  .article-cta .mbtn { width: 100%; }
 }
 .article .guide-box { margin-top: 40px; }
 body.is-media .article__section > ul:not(.steps) li + li { margin-top: 10px; }
@@ -2318,8 +2318,8 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .article__section .stat__note { display: block; margin: 2px 0 0; font-size: 11px; line-height: 1.5; color: var(--m-mute); }
 .article__section .stat--accent .stat__num { font-size: 52px; }
 @media (max-width: 599px) {
-  .article__section .stat { padding: 14px 4px 2px; }
-  .article__section .stat__num { font-size: 24px; } .article__section .stats--2 .stat__num { font-size: 28px; } .article__section .stats--1 .stat__num { font-size: 30px; }
+  .article__section .stat { padding: 14px 2px 2px; }
+  .article__section .stat__num { font-size: clamp(19px, 5.6vw, 24px); } /* 3列の数字は、幅 360px でも1行に収まる大きさ */ .article__section .stats--2 .stat__num { font-size: 28px; } .article__section .stats--1 .stat__num { font-size: 30px; }
   .article__section .stat--accent .stat__num { font-size: 28px; }
   .article__section .stat__num small { font-size: 11px; } .article__section .stat__label { font-size: 12px; }
 }
