@@ -320,7 +320,7 @@ def index_page():
       <div class="container entry__inner">
         <p class="entry__label">ご相談の内容から選ぶ</p>
         <ul class="entry__list">{entries}</ul>
-        <p class="entry__check">どれが合うか迷ったら <a href="{CHECK_URL}" data-cta="check-top">空き家で民泊できる？1分診断（6問・約1分）{ARROW}</a></p>
+        <p class="entry__check"><span>どれが合うか迷ったら <a href="{CHECK_URL}" data-cta="check-top">空き家で民泊できる？1分診断（6問・約1分）{ARROW}</a></span><span>不動産会社様は <a href="{TOOL_URL["property"]}" data-cta="check-top-partner">その物件、宿に向く？物件診断{ARROW}</a></span></p>
       </div>
     </nav>
 
@@ -803,6 +803,7 @@ def contact_page():
           </div>
           <div class="form__submit"><button type="submit" class="btn btn--lg">送信する {ARROW}</button></div>
         </form>
+{memo_script("message")}
         </div>
       </div>
     </section>
