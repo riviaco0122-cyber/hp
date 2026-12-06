@@ -266,35 +266,38 @@ SIM_SELL_NOTE = ("売却代金", "金額は現地を拝見して査定")  # 買�
 # 「売上の20%」に置き換えて計算する。共同出資コースは、出資と利益の割合を物件ごとに決めるので、金額を出さない
 def _mgmt_sim():
     sm = MEDIA_SIM["side"]
-    parts = sm["split"][1]
-    sales = sum(v for _, v, _, _ in parts)                                   # 月の売上（45万円）
-    fee_name = "アキヤドの手数料"
-    other = sum(v for n, v, k, _ in parts if k == "cost" and n != fee_name)  # 手数料のほかの経費（予約サイト・清掃・光熱水費など）
-    init = -sm["chart"]["series"][0][1][0][1]                                 # 最初にかかる費用（400万円・仮定）
-    months = sm["chart"]["months"]                                            # 5年
+    sales = sum(v for _, v, _, _ in sm["split"][1])                          # 月の売上（45万円）
+    months = sm["chart"]["months"]                                           # 5年
+    init, end = (v for _, v in dict(sm["chart"]["series"])["us"])            # 標準の線：最初にかかる費用（-400万円・仮定）と5年後の手元
+    init = -init
+    base = (end + init) / months                                              # 伴走コースの毎月の手元（元の試算の、四捨五入する前の値）
     pay = PLAN_ROLES["management"]["pay"]
+    rate = {n: int(re.search(r"売上の(\d+)%", pay[n][0]).group(1)) / 100 for n in ("伴走コース", "運営代行コース")}
     out = {}
-    for name in ("伴走コース", "運営代行コース"):
-        rate = int(re.search(r"売上の(\d+)%", pay[name][0]).group(1)) / 100
-        keep = round(sales - other - sales * rate, 1)
-        out[name] = dict(rate=rate, keep=keep, total=round(keep * months - init), even=round(init / keep))
-    assert abs(out["伴走コース"]["keep"] - next(v for n, v, k, _ in parts if k == "keep")) < 0.05  # MEDIA_SIM["side"] と同じ結果になること
+    for name, r in rate.items():
+        keep = base - sales * (r - rate["伴走コース"])                         # 手数料の差だけ、毎月の手元が変わる
+        out[name] = dict(rate=r, keep=keep, total=round(keep * months - init), even=round(init / keep))
+    assert out["伴走コース"]["total"] == round(end) and f"約{out['伴走コース']['even']}か月" in sm["summary"]  # アキヤドの試算と同じ結果になること
     return dict(sales=sales, init=init, months=months, courses=out)
 
 
-MGMT_SIM = _mgmt_sim()
-_fmt1 = lambda v: f"{v:,.1f}".removesuffix(".0")
-PLAN_SIM_ROWS["management"] = [
-    ("最初に出すお金", {"伴走コース": ("約", f"{MGMT_SIM['init']:,.0f}", "万円", "改修・家具・申請など（仮定）"),
-                     "運営代行コース": ("約", f"{MGMT_SIM['init']:,.0f}", "万円", "改修・家具・申請など（仮定）"),
-                     "共同出資コース": ("", "一部", "", "アキヤドと共同出資")}),
-    ("毎月の手元", {n: ("約", _fmt1(c["keep"]), "万円", f"売上{MGMT_SIM['sales']:.0f}万円から、手数料{c['rate']:.0%}と経費を引く")
-                  for n, c in MGMT_SIM["courses"].items()} | {"共同出資コース": ("", "利益を分配", "", "出資の割合で分け合う")}),
-    ("future", None),
-    ("現場は", {"伴走コース": ("", "自分で", "", "ゲスト対応はオーナー様"),
-               "運営代行コース": ("", "任せる", "", "運営はRIVIA"),
-               "共同出資コース": ("", "任せる", "", "運営はRIVIA")}),
-]
+def _mgmt_rows(ms):
+    """開業・運営支援の試算の行。MEDIA_SIM は後のファイル（media_services.py）で決まるので、ページを作るときに組み立てる"""
+    fmt1 = lambda v: f"{math.floor(v * 10 + 1e-9) / 10:,.1f}".removesuffix(".0")  # 小数第2位を切り捨て（アキヤドの試算の「約23.5万円」と同じ書き方）
+    return [
+        ("最初に出すお金", {"伴走コース": ("約", f"{ms['init']:,.0f}", "万円", "改修・申請など（仮定）"),
+                         "運営代行コース": ("約", f"{ms['init']:,.0f}", "万円", "改修・申請など（仮定）"),
+                         "共同出資コース": ("", "一部", "", "アキヤドと共同出資")}),
+        ("毎月の手元", {n: ("約", fmt1(c["keep"]), "万円", f"売上{ms['sales']:.0f}万円から、手数料{c['rate']:.0%}と経費を引く")
+                      for n, c in ms["courses"].items()} | {"共同出資コース": ("", "利益を分配", "", "出資の割合で分け合う")}),
+        ("future", None),
+        ("現場は", {"伴走コース": ("", "自分で", "", "ゲスト対応はオーナー様"),
+                   "運営代行コース": ("", "任せる", "", "運営はRIVIA"),
+                   "共同出資コース": ("", "任せる", "", "運営はRIVIA")}),
+    ]
+
+
+PLAN_SIM_ROWS["management"] = _mgmt_rows  # ページを作るときに _mgmt_sim() の結果で組み立てる
 
 
 def plan_roles_html(key):
@@ -355,12 +358,13 @@ def _sim_setting(key):
         return dict(title=fut_t, label="10年後の手元", future=future, none=SIM_SELL_NOTE, ref=ref,
                     assum=sm["assumptions"] + [MEDIA_SERVICE_LP["sell"]["price"]["note"]], srcs=sm["srcs"])
     sm = MEDIA_SIM["side"]
-    c = MGMT_SIM["courses"]
+    ms = _mgmt_sim()
+    c = ms["courses"]
     future = {n: (x["total"], f"約{x['even']}か月で元が取れる", True) for n, x in c.items()}
     assum = sm["assumptions"] + [
         f"運営代行コースは、手数料を売上の{c['運営代行コース']['rate']:.0%}（プランの例）に置き換え、そのほかの前提は伴走コースと同じにしています。どちらのコースも、清掃は外に頼む（実費）と仮定しています。",
         "共同出資コースは、出資と利益の割合を物件ごとに決めるため、金額を出していません。"]
-    return dict(title=sm["future"][0], label=f"{MGMT_SIM['months'] // 12}年後の手元", future=future,
+    return dict(title=sm["future"][0], label=f"{ms['months'] // 12}年後の手元", future=future,
                 none=("出資の割合で決まる", "物件ごとに試算"), ref="", assum=assum, srcs=sm["srcs"])
 
 
@@ -373,16 +377,20 @@ def plan_sim_html(key):
     by_name = {p["name"]: p for p in PLANS[key]["plans"]}
     order = [(n, v, by_name[n]) for n, v, *_ in PLAN_DIAGRAM[key]["plans"]]
     top = max(v for v, _, _ in st["future"].values())
-    head = "".join(f'<th scope="col" class="psim__col{" is-rec" if p["rec"] else ""}">{'<span class="psim__rec">おすすめ</span>' if p["rec"] else ""}<span class="psim__colv">{e(v)}</span><span class="psim__coln">{e(n)}</span></th>'
+    # プラン名は「アキヤド」と残りで折り返す（スマホの狭い列で「プラ|ン」のように切れないように）
+    coln = lambda n: "".join(f'<span class="psim__w">{e(w)}</span>' for w in re.split(r"(?<=^アキヤド)", n) if w)
+    head = "".join(f'<th scope="col" class="psim__col{" is-rec" if p["rec"] else ""}">{'<span class="psim__rec">おすすめ</span>' if p["rec"] else ""}<span class="psim__colv">{e(v)}</span><span class="psim__coln">{coln(n)}</span></th>'
                    for n, v, p in order)
 
     def val(pre, num, unit, note):
         big = num[0].isdigit()
+        long = big and len(num) >= 5  # 「1,013」など5字以上の数字は、スマホで1行に収まるよう少し小さくする
         # 数字・言葉は同じ高さの枠（psim__vbox）に下そろえで入れ、説明はその下から始める（列ごとに上下がずれないように。人の指摘 2026-12-04）
-        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
+        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}{" is-long" if long else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
                 + (f'<p class="psim__note">{e(note)}</p>' if note else ""))
     rows = []
-    for label, cells in PLAN_SIM_ROWS[key]:
+    src = PLAN_SIM_ROWS[key]
+    for label, cells in (src(_mgmt_sim()) if callable(src) else src):
         future = label == "future"
         tds = []
         for n, _, p in order:
