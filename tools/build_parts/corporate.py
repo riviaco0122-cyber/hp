@@ -158,6 +158,24 @@ CORP_NAV_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "R
 TOP_CTA_MSG = OPEN_MSG.split("。")[0] + "。"
 
 
+# お知らせ：会社のお知らせ（すべて）に、アキヤドの新しい記事（公開日を迎えたもの）を足して4件にし、日付の新しい順に並べる（会社の動きが止まって見えないように）
+CORP_NEWS = [("2026-09-01", "合同会社RIVIA&CO.を設立いたしました。", "")]
+NEWS_COUNT = 4
+
+
+def news_items_html():
+    items = [(d, "News", t, u) for d, t, u in CORP_NEWS]
+    arts = sorted((a for a in ARTICLES if a["date"] <= BUILD_DATE), key=lambda a: a["date"], reverse=True)
+    items += [(a["date"], "アキヤドの新しい記事", a["title"].split("｜")[0], f"media/{a['slug']}.html")
+              for a in arts[:max(0, NEWS_COUNT - len(items))]]
+    items.sort(key=lambda x: x[0], reverse=True)
+    def li(d, tag, t, url):
+        title = f'<a href="{url}" class="news__link">{e(t)}</a>' if url else e(t)
+        return (f'            <li class="news__item">\n              <time class="news__date" datetime="{d}">{d.replace("-", ".")}</time>\n'
+                f'              <span class="tag">{tag}</span>\n              <p class="news__title">{title}</p>\n            </li>')
+    return "\n".join(li(*x) for x in items)
+
+
 def careers_entry():
     """採用の入り口（ページの最後、お知らせの右）。写真1枚と1行の呼びかけ。写真はブランドの写真（b-）"""
     return f"""        <a href="careers.html" class="careers reveal" data-delay="1">
@@ -226,10 +244,10 @@ def index_page():
     # 1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src・data-srcset）
     def slide(i, en, ja, pc, pos, sp, box):
         pc_url, pw, ph = webp_cover(pc, 1920)
-        sp_url, _, _ = webp_cover(sp, 1080, box=box, tag="sp" if box else "")
+        sp_set = sp_cover_srcset(sp, box)
         a = "src" if i == 0 else "data-src"
         b = "srcset" if i == 0 else "data-srcset"
-        return (f'        <picture><source media="(max-width: 899px)" {b}="{sp_url}">'
+        return (f'        <picture><source media="(max-width: 899px)" {b}="{sp_set}" sizes="100vw">'
                 f'<img class="hero__bg{" is-active is-first" if i == 0 else ""}" {a}="{pc_url}" alt="" width="{pw}" height="{ph}" style="--pos:{pos}" data-season="{en}" data-season-ja="{ja}"'
                 + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async"></picture>')
     slides = "\n".join(slide(i, *s_) for i, s_ in enumerate(HERO_SLIDES))
@@ -309,11 +327,7 @@ def index_page():
         <div class="info__news reveal">
           <h2 class="info__title"><span class="eyebrow">News &amp; Topics</span>お知らせ</h2>
           <ul class="news__list">
-            <li class="news__item">
-              <time class="news__date" datetime="2026-09-01">2026.09.01</time>
-              <span class="tag">News</span>
-              <p class="news__title">合同会社RIVIA&amp;CO.を設立いたしました。</p>
-            </li>
+{news_items_html()}
           </ul>
         </div>
 {careers_entry()}

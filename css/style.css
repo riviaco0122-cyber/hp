@@ -300,6 +300,8 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 .news__item { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px 16px; padding: 22px 0; border-bottom: 1px solid var(--c-line); font-size: 14px; }
 .news__date { font-family: var(--font-en); font-size: 16px; letter-spacing: 0.1em; color: var(--c-muted); }
 .news__title { grid-column: 1 / -1; }
+.news__link { color: inherit; text-decoration: none; transition: color .2s; }
+.news__link:hover { color: var(--c-accent); }
 .tag { display: inline-block; border: 1px solid var(--c-line-strong); padding: 2px 14px; font-family: var(--font-en); font-size: 12px; letter-spacing: 0.12em; text-align: center; }
 
 /* Project */

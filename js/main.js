@@ -1081,14 +1081,13 @@
     var cur = 0, ms = 6000;
     slides[0].classList.add('is-active');
     if (!reduce && slides.length > 1) {
-      // 2枚目以降の写真は、ページを読み終えてから読む（最初の表示を速くする。画質はそのまま）
-      var later = function () {
-        slides.forEach(function (im) {
-          var src = im.previousElementSibling, ds = src && src.getAttribute('data-srcset');
-          if (ds) { src.srcset = ds; src.removeAttribute('data-srcset'); }
-          var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); }
-        });
+      // 2枚目以降の写真は、次に出す1枚だけを先に読む（ページを読み終えてから。見ない写真まで読まず、スマホの通信を軽くする。画質はそのまま）
+      var load = function (i) {
+        var im = slides[i], src = im.previousElementSibling, ds = src && src.getAttribute('data-srcset');
+        if (ds) { src.srcset = ds; src.removeAttribute('data-srcset'); }
+        var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); }
       };
+      var later = function () { load(1); };
       if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
       var num = count && count.querySelector('.hero__count-n');
       var season = document.querySelector('.hero__season');
@@ -1108,6 +1107,7 @@
         slides[cur].classList.remove('is-active');
         img.classList.add('is-active');
         cur = next;
+        load((cur + 1) % slides.length);  // その次の1枚を読んでおく
         if (num) num.textContent = ('0' + (cur + 1)).slice(-2);
         if (season) {  // 季節の名前（英字と漢字）を、写真に合わせて替える
           season.children[0].textContent = img.getAttribute('data-season');

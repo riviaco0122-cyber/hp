@@ -195,13 +195,22 @@ def webp_cover(name, width, box=None, tag=""):
     return rel, tw, th
 
 
+def sp_cover_srcset(sp, box=None):
+    """スマホの表紙の写真の srcset（幅720と1080）。画面の細かさ（2倍・3倍）に合わせて、ブラウザが軽い方を選ぶ（スマホで画像が重くならないように）"""
+    urls = {}
+    for w in (720, 1080):
+        url, tw, _ = webp_cover(sp, w, box=box, tag=(f"sp-{w}" if w != 1080 else "sp") if box else "")
+        urls.setdefault(tw, url)  # 元の写真が720より狭いときは1つだけ
+    return ", ".join(f"{u} {w}w" for w, u in sorted(urls.items()))
+
+
 def cover_picture(pc, sp, alt="", pos="50% 50%", sp_box=None, cls="hero__bg", pc_zoom=""):
     """表紙の写真1枚（PC は横長、スマホは縦長の写真を出し分ける。どちらも原寸以下で、拡大しない）。最初の画面なので遅延読み込みにしない。
     pc_zoom="1.3 0% 62%"：PC で写真を少し寄せて、主役を文字のない側へずらす（倍率と寄せる基点。写真の主役を文字と重ねない。docs/design-guide.md 3章）"""
     pc_url, pw, ph = webp_cover(pc, 1920)
-    sp_url = webp_cover(sp, 1080, box=sp_box, tag="sp" if sp_box else "")[0]
+    sp_set = sp_cover_srcset(sp, sp_box)
     zoom = f";--zoom:{pc_zoom.split(' ', 1)[0]};--zoom-at:{pc_zoom.split(' ', 1)[1]}" if pc_zoom else ""
-    return (f'<picture><source media="(max-width: 899px)" srcset="{sp_url}">'
+    return (f'<picture><source media="(max-width: 899px)" srcset="{sp_set}" sizes="100vw">'
             f'<img class="{cls}" src="{pc_url}" alt="{e(alt)}" width="{pw}" height="{ph}" style="--pos:{pos}{zoom}" fetchpriority="high" decoding="async"></picture>')
 
 
