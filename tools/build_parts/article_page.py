@@ -3,6 +3,17 @@
 # 単独では動かない。build.py が決まった順番で読み込み、1つのファイルとして実行する
 # （ほかの部分の関数・定数はそのまま使える。import は不要）。
 
+
+# 相談の案内の2つ目のボタン（相談はまだ早い読み手への低い一歩）。物件を持つ・探す読み手の記事（売る・貸す・物件・開業・お金）は
+# 「民泊できる？1分診断」へ、集客・採用など運営中の読み手の記事は資料請求へ（戦略 2026-12-05。docs/seo/strategy-2026-12.md 9章）
+_CHECK_TOPICS = {"sell", "lend", "house", "start", "money"}
+
+
+def _second_cta(a, cta):
+    if a["services"][0] not in ("marketing", "recruit") and _CHECK_TOPICS & set(a["topics"]):
+        return f'<a href="media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
+    return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
+
 def source_li(s):
     """参考資料の1行。末尾に URL があれば、その資料名をリンクにする（URL は画面に出さない）。"""
     m = re.match(r"^(.*?)\s*(https?://\S+)$", s)
@@ -314,7 +325,7 @@ def article_page(a):
           <p class="inline-cta__text">{e(cv_text)}</p>
           <div class="inline-cta__actions">
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
-            <a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="media-inline-doc">資料をもらう（無料） {ARROW}</a>
+            {_second_cta(a, "media-inline")}
             <a href="{cv_href}" class="inline-cta__plan">サービスとプランを見る {ARROW}</a>
           </div>
         </aside>
@@ -354,7 +365,7 @@ def article_page(a):
             <div class="credit__body">
               <p class="credit__label">この記事を書いた人</p>
               <p class="credit__name">アキヤド編集部</p>
-              <p class="credit__text">合同会社RIVIA&amp;CO.のメディア編集部。空き家の再生から宿泊施設の運営・開業支援、WEB集客・採用支援まで、自ら宿を運営する当事者の視点で、地域の価値を活かすための情報をお届けします。</p>
+              <p class="credit__text">合同会社RIVIA&amp;CO.のメディア編集部。空き家の再生から宿泊施設の運営・開業支援、WEB集客・採用支援まで、自ら宿を運営する当事者の視点で、地域の価値を活かすための情報をお届けします。調べもの・下書き・点検には AI を使い、公開する前に人が内容を確かめています（<a href="media/company.html#how">記事の作り方</a>）。</p>
               <p class="credit__text">実績：「NODE Shimoda」（静岡県下田市）を開業・運営。アキヤドの運営チームが関わる3物件では、ゲストの質問408件とレビュー79件を分析して記事にまとめています（2026年）。</p>
             </div>
           </div>
@@ -376,7 +387,7 @@ def article_page(a):
           <ul class="mcta__points"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
           <div class="article-cta__actions">
             <a href="contact.html?category={svc}&amp;from=akiyado" class="mbtn" data-cta="media-article-bottom">無料で相談する {ARROW}</a>
-            <a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="media-article-bottom-doc">資料をもらう（無料） {ARROW}</a>
+            {_second_cta(a, "media-article-bottom")}
           </div>
           <div class="article-cta__svc">
             <p class="article-cta__title">この記事に関連するサービス</p>
