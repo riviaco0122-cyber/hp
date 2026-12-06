@@ -109,6 +109,7 @@ def media_search_page():
         <h2 class="visually-hidden">検索結果</h2>
         <p class="msearch-status" aria-live="polite"></p>
         <div class="media-grid" id="search-results"></div>
+        <p class="msearch-more" hidden><button type="button" class="btn btn--ghost"></button></p>
         <div class="msearch-empty" hidden>
           <p>ぴったりの記事が見つかりませんでした。別のキーワードで試すか、状況に合ったガイドから読んでみてください。具体的なご相談には、アキヤドが無料でお答えします。</p>
           <ul>{"".join(f'<li><a href="media/guide-{g["key"]}.html">{e(g["title"])} {ARROW}</a></li>' for g in MEDIA_GUIDES)}</ul>
@@ -180,7 +181,7 @@ def media_index_page():
           <span class="mway__text">{e(sv["lead"])}</span><span class="mway__more">詳しく見る {ARROW}</span></a></li>""" for i, sv in enumerate(MEDIA_SERVICES))
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
     body = f"""    <section class="hero hero--photo hero--x hero--media">
-      <div class="hero__slides">{cover_picture("u-thatched-terraces", "b-autumn-stream-houses", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", pos="50% 62%")}</div>
+      <div class="hero__slides">{cover_picture("u-thatched-terraces", "b-autumn-stream-houses", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", pos="50% 62%", pc_zoom="1.42 0% 62%")}</div>
       <div class="container hero__inner">
         <p class="hero__eyebrow reveal">空き家と民泊のメディア「アキヤド」</p>
         <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>空き家を</span></span><span class="ln"><span>売る。<em>活かす。</em></span></span><span class="ln"><span>民泊をはじめる。</span></span></h1>

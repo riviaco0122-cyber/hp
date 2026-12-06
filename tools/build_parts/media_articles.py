@@ -195,12 +195,14 @@ def webp_cover(name, width, box=None, tag=""):
     return rel, tw, th
 
 
-def cover_picture(pc, sp, alt="", pos="50% 50%", sp_box=None, cls="hero__bg"):
-    """表紙の写真1枚（PC は横長、スマホは縦長の写真を出し分ける。どちらも原寸以下で、拡大しない）。最初の画面なので遅延読み込みにしない"""
+def cover_picture(pc, sp, alt="", pos="50% 50%", sp_box=None, cls="hero__bg", pc_zoom=""):
+    """表紙の写真1枚（PC は横長、スマホは縦長の写真を出し分ける。どちらも原寸以下で、拡大しない）。最初の画面なので遅延読み込みにしない。
+    pc_zoom="1.3 0% 62%"：PC で写真を少し寄せて、主役を文字のない側へずらす（倍率と寄せる基点。写真の主役を文字と重ねない。docs/design-guide.md 3章）"""
     pc_url, pw, ph = webp_cover(pc, 1920)
     sp_url = webp_cover(sp, 1080, box=sp_box, tag="sp" if sp_box else "")[0]
+    zoom = f";--zoom:{pc_zoom.split(' ', 1)[0]};--zoom-at:{pc_zoom.split(' ', 1)[1]}" if pc_zoom else ""
     return (f'<picture><source media="(max-width: 899px)" srcset="{sp_url}">'
-            f'<img class="{cls}" src="{pc_url}" alt="{e(alt)}" width="{pw}" height="{ph}" style="--pos:{pos}" fetchpriority="high" decoding="async"></picture>')
+            f'<img class="{cls}" src="{pc_url}" alt="{e(alt)}" width="{pw}" height="{ph}" style="--pos:{pos}{zoom}" fetchpriority="high" decoding="async"></picture>')
 
 
 def photo(name, cls="", alt="", width=1600, height=1000, sizes="100vw", lazy=True, priority=False):

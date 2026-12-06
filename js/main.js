@@ -506,7 +506,19 @@
     };
     var strong = hits.filter(function (h) { return h.strong; });
     var weak = hits.filter(function (h) { return !h.strong; });
-    results.innerHTML = strong.map(card).join('');
+    // 写真つきのカードは12件ずつ出す（全部を一度に出すと、スマホで写真を数MB読むため）
+    var PAGE = 12, shown = 0, more = document.querySelector('.msearch-more');
+    var showMore = function () {
+      results.insertAdjacentHTML('beforeend', strong.slice(shown, shown + PAGE).map(card).join(''));
+      shown = Math.min(strong.length, shown + PAGE);
+      if (more) {
+        more.hidden = shown >= strong.length;
+        more.firstChild.textContent = 'さらに表示する（残り' + (strong.length - shown) + '件）';
+      }
+      document.dispatchEvent(new Event('riv:content'));
+    };
+    if (more) more.firstChild.addEventListener('click', showMore);
+    showMore();
     var weakBox = document.querySelector('.msearch-weak');
     if (weakBox) {
       weakBox.hidden = !weak.length;
