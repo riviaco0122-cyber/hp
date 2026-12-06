@@ -2407,7 +2407,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 /* 表紙：写真が主役（ブランドの写真。design-system.md 2章）。言葉は2行だけ置き、暗くするのは文字の下だけ */
 .hero--x::before {
   background:
-    linear-gradient(180deg, rgba(10, 14, 10, 0.42) 0, rgba(10, 14, 10, 0) 160px), /* 透明のヘッダーの文字を、明るい空の上でも読めるように */
+    linear-gradient(180deg, rgba(10, 14, 10, 0.66) 0, rgba(10, 14, 10, 0.36) 100px, rgba(10, 14, 10, 0) 190px), /* 透明のヘッダーの文字を、明るい空（春の桜の写真）の上でも読めるように */
     linear-gradient(0deg, rgba(10, 14, 10, 0.72) 0%, rgba(10, 14, 10, 0.36) 40%, rgba(10, 14, 10, 0) 66%),
     linear-gradient(90deg, rgba(10, 14, 10, 0.6) 0%, rgba(10, 14, 10, 0.38) 40%, rgba(10, 14, 10, 0) 64%); /* 見出しの下（左側）は、写真が明るく細かくても読めるまで暗くする（人の指摘 2026-12-06。点検 photo_text_contrast.js） */
 }
