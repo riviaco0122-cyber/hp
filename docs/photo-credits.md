@@ -38,6 +38,7 @@
 | `u-laptop-night.jpg` | case-owner-rental-side-business | Avtar Singh（@avtar9w） | https://unsplash.com/photos/PaCrOFNNBz4 |
 | `u-laptop-notepad.jpg` | akiyado-consultation-flow | Nick Morrison（@nickmorrison） | https://unsplash.com/photos/FHnnjk1Yj7Y |
 | `u-waterside-house.jpg` | akiyado-what-we-do | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
+| `u-snow-cedar-path.jpg` | 会社のホームページの表紙（冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
 | `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
 | `u-irori-hearth.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
@@ -103,13 +104,13 @@
 | ファイル | 内容 | 使う場所 |
 |---|---|---|
 | `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 会社のホームページの表紙（春・PC） |
-| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 会社のホームページの表紙（冬・PC と スマホ。スマホは中央を縦に切り取った版 `w/b-snow-gassho-village-sp.webp`） |
+| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 会社のホームページの表紙（冬・PC）。スマホは集落が文字に重なるので使わない（2026-12-06） |
 | `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` を、会社のホームページの写真の帯に使う |
 | `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 会社のホームページの表紙（秋・PC） |
 | `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | アキヤドのトップの表紙（スマホ） |
 | `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 会社のホームページの写真の帯 |
 | `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 会社のホームページの表紙（春・スマホ） |
-| `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 会社のホームページの表紙（夏・スマホ） |
+| `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 未使用（2026-12-06、スマホの表紙で鹿が文字に隠れたため外す。主役が上半分に来る場所なら使える） |
 | `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 会社のホームページの写真の帯（表紙のスマホでは赤い傘が言葉に重なるため帯に移した） |
 | `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 会社のホームページの表紙（秋・スマホ） |
 | `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 会社のホームページの表紙（夏・PC。最初に出る1枚。いちばん軽い） |
