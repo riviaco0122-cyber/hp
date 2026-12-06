@@ -14,6 +14,10 @@
   var panel = document.getElementById('mchk-panel');
   var result = document.getElementById('mchk-result');
   var send = T.sender('yado-check');
+  var C = T.charts(D, result), seasonO = null, lastW = 0;
+  var drawSeason = function () { if (seasonO && !result.hidden) { C.drawOcc(out('season'), seasonO); lastW = result.clientWidth; } };
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (result.clientWidth !== lastW) drawSeason(); }, 150); });
   var out = function (k) { return result.querySelector('[data-out="' + k + '"]'); };
   var num = function (v) { var x = parseFloat(v); return isNaN(x) ? null : x; };
   var yen = function (v) { return Math.round(v).toLocaleString('ja-JP'); };
@@ -64,6 +68,7 @@
     var L = levels(a, o);
     render(a, o, L);
     panel.hidden = true; result.hidden = false; root.classList.add('is-done');
+    drawSeason();
     T.toResult(result, true);
     send('tool_complete', { top: L.order[0], level: L.res[L.order[0]].lv, route: D.goals[a.goal].svc });
   }
@@ -77,18 +82,39 @@
     // ① まとめ：いちばん大きい伸びしろ（大がなければ中、どれも測れなければ数字を集めるところから）
     var anyBig = res[top].lv === 'big', anyMid = res[top].lv === 'mid';
     out('verdict').innerHTML = anyBig || anyMid
-      ? '<span class="mchk-top__pre">' + (anyBig ? '伸びしろがいちばん大きいのは、' : '大きな穴はありません。次の伸びしろは、') + '</span><span class="mtool-key">「' + esc(name(top)) + '」</span><span class="mchk-top__post">です</span>'
+      ? '<span class="mchk-top__pre">' + (anyBig ? clauses('伸びしろがいちばん大きいのは、') : '大きな穴はありません。<br>次の伸びしろは、') + '</span><span class="mtool-key">「' + esc(name(top)) + '」</span><span class="mchk-top__post">です</span>'
       : '<span class="mchk-top__pre is-only">' + clauses(res[top].lv === 'small' ? 'どれもよく伸ばせています、次は細かな磨き込みです' : '数字がそろうと、伸びしろを測れます') + '</span>';
     out('verdictNote').textContent = '5つの伸びしろを、' + (occ != null ? o.pref + 'の宿の稼働率（観光庁の統計）と比べて' : 'いただいた答えから') + '判定しました。将来の売上を約束するものではありません。';
 
-    // 伸びしろをお金にした目安（答えの数字と県の統計で計算できるときだけ）
+    // 伸びしろをお金にした目安（答えの数字と県の統計で計算できるときだけ）。部屋の数をかけて、宿全体の年の売上にする
+    var rooms = Math.max(1, Math.round(num(a.rooms) || 1)), capOcc = function (v) { return a.law === 'minpaku' ? Math.min(v, CAP) : v; };
+    var yr = function (oc, p) { return oc / 100 * 365 * p * rooms / 10000; };
     var gain = '';
     if (occ != null && adr != null && res.occ.lv === 'big') {
-      var g = (o.kani - occ) / 100 * 365 * adr / 10000;
-      gain = ['県の簡易宿所の平均（' + pct(o.kani) + '%）まで埋まると', '年 +約' + yen(g) + '万円', '1室・1棟あたり。いまの1泊の料金のまま計算'];
+      var g = yr(capOcc(o.kani), adr) - yr(occ, adr);
+      gain = ['県の簡易宿所の平均（' + pct(o.kani) + '%）まで埋まると', '年 +約' + yen(g) + '万円', rooms + '室で計算。いまの1泊の料金のまま'];
     } else if (occ != null && adr != null && res.price.lv === 'big') {
-      var h = occ / 100 * 365 * adr * 0.1 / 10000;
-      gain = ['1泊の料金を1割上げて、埋まり方が変わらなければ', '年 +約' + yen(h) + '万円', '1室・1棟あたりの計算の例'];
+      gain = ['1泊の料金を1割上げて、埋まり方が変わらなければ', '年 +約' + yen(yr(occ, adr) * 0.1) + '万円', rooms + '室で計算した例'];
+    }
+    // 伸びしろを、年の売上の棒で並べる（いま／県の簡易宿所の平均まで／すべての宿の平均まで／料金を1割上げる）
+    if (occ != null && adr != null) {
+      var now = yr(occ, adr), rows = [['いまの年の売上', now, 'is-now']];
+      if (capOcc(o.kani) > occ + 0.5) rows.push([capOcc(o.kani) < o.kani ? '民泊新法の上限（年180日・約49%）まで埋まると' : o.pref + 'の簡易宿所の平均（' + pct(o.kani) + '%）まで埋まると', yr(capOcc(o.kani), adr), '']);
+      if (capOcc(o.all) > occ + 0.5) rows.push([capOcc(o.all) < o.all ? '民泊新法の上限（年180日・約49%）まで埋まると' : o.pref + 'のすべての宿の平均（' + pct(o.all) + '%）まで埋まると', yr(capOcc(o.all), adr), '']);
+      rows.push(['1泊の料金を1割上げて、埋まり方が同じなら', yr(occ, adr * 1.1), '']);
+      var top2 = Math.max.apply(null, rows.map(function (r) { return r[1]; })) * 1.04;
+      out('up').innerHTML = '<ul class="mtool-up__list" role="img" aria-label="' + esc(rows.map(function (r) { return r[0] + ' 年 約' + yen(r[1]) + '万円'; }).join('、')) + '">' +
+        rows.map(function (r) {
+          var d = r[1] - now;
+          return '<li class="' + r[2] + '"><p class="mtool-up__t">' + esc(r[0]) + '</p><span class="mtool-up__track"><i style="width:' + (r[1] / top2 * 100).toFixed(1) + '%"></i>' +
+            (r[2] ? '' : '<i class="is-now" style="width:' + (now / top2 * 100).toFixed(1) + '%"></i>') + '</span>' +
+            '<p class="mtool-up__v"><small>年 約</small><b>' + yen(r[1]) + '</b><small>万円</small>' + (r[2] ? '' : '<em>+' + yen(d) + '万円</em>') + '</p></li>';
+        }).join('') + '</ul>';
+      out('upSrc').textContent = '売上 ＝ 稼働率 × 365日 × 1泊の平均の料金 × ' + rooms + '室。県の数字は観光庁「宿泊旅行統計調査」' + D.year + '年。' +
+        (a.law === 'minpaku' ? '民泊新法は年180日（稼働率 約49%）までで計算しています。' : '') + '料金を上げると埋まり方が変わることがあるので、目安です。';
+    } else {
+      out('up').innerHTML = '<p class="mchk-plot__empty">稼働率と1泊の平均の料金がわかると、伸びしろを年の売上で出せます。予約サイトの管理画面で確かめられます。</p>';
+      out('upSrc').textContent = '';
     }
     out('gain').innerHTML = gain ? '<p class="mtool-gain__t">' + clauses(gain[0]) + '</p><p class="mtool-gain__n">' + esc(gain[1]) + '</p><p class="mtool-gain__d">' + esc(gain[2]) + '</p>' : '';
     out('gain').hidden = !gain;
@@ -115,6 +141,7 @@
     var memo = ['【宿の伸びしろ診断の結果】'].concat(D.order.map(function (k) {
       var v = a[k];
       if (k === 'occ') v = v === 'unknown' ? 'わからない' : v + '%';
+      else if (k === 'rooms') v = v === 'unknown' ? 'わからない' : v + '室';
       else if (k === 'adr') v = v === 'unknown' ? 'わからない' : yen(num(v)) + '円';
       else v = label(k, v);
       return '・' + D.short[k] + '：' + v;
@@ -144,10 +171,8 @@
     var mo = o.monthly.map(function (v) { return v != null ? v : o.kani; });
     var peak = mo.indexOf(Math.max.apply(null, mo)), low = mo.indexOf(Math.min.apply(null, mo)), top100 = Math.max.apply(null, mo);
     out('seasonTitle').textContent = o.pref + 'の簡易宿所は、' + (peak + 1) + '月がいちばん埋まり、' + (low + 1) + '月がいちばん空きます';
-    out('season').innerHTML = '<ol role="img" aria-label="' + esc(o.pref + 'の簡易宿所の月ごとの客室稼働率。' + mo.map(function (v, i) { return (i + 1) + '月 ' + pct(v) + '%'; }).join('、')) + '">' +
-      mo.map(function (v, i) {
-        return '<li class="' + (i === peak ? 'is-peak' : i === low ? 'is-low' : '') + '"><span class="mtool-months__v">' + Math.round(v) + '</span><span class="mtool-months__bar"><i style="height:' + (v / top100 * 100).toFixed(1) + '%"></i></span><span class="mtool-months__m">' + (i + 1) + '<small>月</small></span></li>';
-      }).join('') + '</ol>';
+    // グラフは1分診断・物件の診断と同じ部品（js/tool-core.js の charts().drawOcc。見えてから幅を測って描く）
+    seasonO = { pref: o.pref, monthly: mo };
     var gap = o.monthly.some(function (v) { return v == null; });
     out('seasonSrc').textContent = '数字は客室稼働率（%）。観光庁「宿泊旅行統計調査」' + D.year + '年。' + (gap ? '公表のない月は、年の値で描いています。' : '') + '空く月の打ち手は、上の「埋まり方」と「料金」で。';
 

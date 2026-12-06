@@ -18,7 +18,8 @@ YADO_QUESTIONS = [
       [("ryokan", "旅館業の許可｜簡易宿所など。1年中営業できる"), ("minpaku", "民泊新法の届出｜営業は年180日まで"),
        ("other", "わからない・そのほか｜特区民泊など")])],
     [("occ", "直近1年の稼働率", "occ", ("num", "%", 0, 100, "0.1", "例：45")),
-     ("adr", "1泊の平均の料金", "adr", ("num", "円", 1000, 1000000, "1", "例：18000"))],
+     ("adr", "1泊の平均の料金", "adr", ("num", "円", 1000, 1000000, "1", "例：18000")),
+     ("rooms", "貸している部屋の数", "yrooms", ("num", "室", 1, 200, "1", "例：1"))],
     [("channel", "予約は、どこから入っていますか？", "",
       [("one90", "ほぼ1つの予約サイトから｜予約の9割以上"), ("one60", "1つの予約サイトが中心｜予約の6〜9割"),
        ("mix", "いくつかの予約サイトに分かれている"), ("direct", "自社のサイト・直接の予約が多い"), ("unknown", "わからない")])],
@@ -34,6 +35,7 @@ YADO_QUESTIONS = [
 YADO_TITLES = {3: "いまの数字を|教えてください", 6: "料金と、|運営の手間は？"}
 YADO_HELP = {
     "place": "同じ県の宿の埋まり方（観光庁の統計）と比べます。",
+    "yrooms": "一棟貸しなら1です。伸びしろを金額にするときに使います。",
     "occ": "1年（365日）のうち、泊まりが入った日の割合です。予約サイトの管理画面で確かめられます。",
     "adr": '1室（一棟貸しなら1棟）・1泊あたりの、清掃料を除いた平均です。見方は<a href="media/inn-kpi-basics.html" target="_blank" rel="noopener">宿の稼働率・客室単価の基本</a>で。',
 }
@@ -194,7 +196,7 @@ def yado_check_page():
     n = len(YADO_QUESTIONS)
     names = dict(SERVICES)
     order = [name for groups in YADO_QUESTIONS for name, _, _, _ in groups]
-    short = dict(place="場所", law="営業の形", occ="直近1年の稼働率", adr="1泊の平均の料金", channel="予約の入口", review="レビュー",
+    short = dict(place="場所", law="営業の形", occ="直近1年の稼働率", adr="1泊の平均の料金", rooms="部屋の数", channel="予約の入口", review="レビュー",
                  pricing="料金の決め方", work="清掃・ゲスト対応", goal="伸ばしたいこと")
     data = dict(labels=tool_labels(YADO_QUESTIONS), order=order, short=short, levers=YADO_LEVERS, goals=YADO_GOALS,
                 svc={k: dict(name=names[k], href=f"../service-{k}.html") for k in ("marketing", "recruit", "management")},
@@ -232,9 +234,16 @@ def yado_check_page():
               <ol class="mtool-lever-list" data-out="levers"></ol>
             </section>
 
+            <section class="mchk-card mtool-money" aria-labelledby="mtool-up-title">
+              <p class="mchk-ways__en">Simulation</p>
+              <h3 class="mchk-ways__title" id="mtool-up-title">伸びしろを、年の売上にすると</h3>
+              <div class="mtool-up" data-out="up"></div>
+              <p class="mchk-plot__src" data-out="upSrc"></p>
+            </section>
+
             <section class="mchk-card mtool-season" aria-labelledby="mtool-season-title">
               <h3 class="mchk-more__h" id="mtool-season-title" data-out="seasonTitle"></h3>
-              <div class="mtool-months" data-out="season"></div>
+              <figure class="mchk-plot" data-out="season"></figure>
               <p class="mchk-plot__src" data-out="seasonSrc"></p>
             </section>
 
