@@ -105,7 +105,8 @@ _state = ("state", "建物の状態は？", "", [("ready", "今すぐ使える")
 PROP_QUESTIONS = [
     [("place", "物件のある都道府県は？", "pplace", "select")],
     [("type", "物件の種類は？", "",
-      [("house", "一戸建て"), ("condo", "マンション・アパートの1室"), ("bldg", "一棟の建物｜アパート・ビル・店舗など")])],
+      [("house", "一戸建て"), ("condo", "マンション・アパートの1室"), ("bldg", "一棟の建物｜アパート・ビル・店舗など")]),
+     ("rooms", "宿として貸す部屋の数は？", "prooms", ("num", "室", 1, 100, 1, "例：1"))],
     [_zone],
     [("area", "延べ床面積は？", "parea", [("lt60", "約60㎡まで"), ("m60", "約60〜150㎡"), ("m150", "約150〜200㎡"), ("gt200", "約200㎡より広い")]), _state],
     [("built", "建てた時期は？", "pbuilt", [("new", "1981年6月以降｜新耐震基準"), ("old", "1981年5月以前｜旧耐震基準"), ("unknown", "未確認")]),
@@ -117,15 +118,17 @@ PROP_QUESTIONS = [
     [_hazard],
     [("sales", "いまの物件の状況は？", "",
       [("slow", "売り出しているが、動きが鈍い"), ("before", "これから売り出す"), ("held", "管理・保有している")]),
-     ("price", "売り出し価格（予定）は？", "", [("lt10", "1,000万円未満"), ("m10", "1,000万〜3,000万円"), ("m30", "3,000万〜1億円"), ("gt100", "1億円以上"), ("tbd", "未定")])],
+     ("price", "売り出し価格（予定）は？", "pprice", ("num", "万円", 10, 100000, 10, "例：1800"))],
 ]
-PROP_TITLES = {4: "広さと状態は？", 5: "建物の書類は？", 6: "道路と排水は？", 7: "立地と駐車場は？", 9: "物件の状況と価格は？"}
+PROP_TITLES = {2: "物件の種類と部屋の数は？", 4: "広さと状態は？", 5: "建物の書類は？", 6: "道路と排水は？", 7: "立地と駐車場は？", 9: "物件の状況と価格は？"}
 PROP_HELP = dict(CHECK_HELP, pplace="県の宿の埋まり方（観光庁の統計）を添えます。",
                  parea="一戸建てなどを宿に用途変更するとき、200㎡を超えると建築確認の手続きが要ります。",
                  pbuilt="旧耐震の建物は、宿にする前に耐震の診断と補強を検討します。",
                  pkensa="用途変更の手続きでは、建てたときの検査済証があるかで、確かめる量が大きく変わります。",
                  proad="再建築と、工事のしやすさに関わります。",
-                 psewer="浄化槽は、定員に合う大きさかを確かめます。")
+                 psewer="浄化槽は、定員に合う大きさかを確かめます。",
+                 prooms="丸ごと貸す一戸建てなら1、アパート一棟なら戸数です。",
+                 pprice="入れると、表面利回りの目安を出します。")
 # ご紹介のあとに RIVIA が確かめること（答えに合わせて、確かめる所に印を付ける）と、協業の流れ（plans.py の TRIANGLES と同じ言葉）
 PROP_CHECKS = [
     ("zone", "用途地域", "営業できる制度が、これで決まります。"),
@@ -254,12 +257,13 @@ def yado_check_page():
 
 def property_check_page():
     order = [name for groups in PROP_QUESTIONS for name, _, _, _ in groups]
-    short = dict(place="所在地", type="物件の種類", zone="用途地域", area="延べ床面積", state="建物の状態", built="建てた時期", kensa="検査済証",
+    short = dict(place="所在地", type="物件の種類", rooms="貸す部屋の数", zone="用途地域", area="延べ床面積", state="建物の状態", built="建てた時期", kensa="検査済証",
                  road="接道", sewer="排水", access="駅や観光地からの距離", parking="駐車場", hazard="災害の心配", sales="物件の状況", price="売り出し価格（予定）")
     flow = [txt for _, lines, _ in TRIANGLES["partnership"]["edges"] for txt, _ in lines]
     data = dict(labels=tool_labels(PROP_QUESTIONS), order=order, short=short, checks=PROP_CHECKS, flow=flow,
                 send="../service-partnership.html", contact="../contact.html", year=CHECK_LODGING["year"],
-                slowNote=FLOWS["partnership"]["note"],
+                slowNote=FLOWS["partnership"]["note"], occAvg=CHECK_OCC_AVG, base=CHECK_BASE_PREF, adr=CHECK_ADR,
+                margin=CHECK_MARGIN, cost=CHECK_START_COST, yields=[6, 8, 10, 12],
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
     body = f"""{tool_hero("その物件、宿に向く？|不動産会社様向け|物件診断", "用途地域・耐震・検査済証・接道など、物件資料でわかることに答えると、旅館業・民泊新法で営業できそうかと、ご紹介のあとに確かめる所がわかります。結果は、そのまま物件の情報として送れます。",
                 ["全14問", "約3分", "名前・連絡先の入力なし"], "物件の宿向き診断")}
@@ -279,6 +283,7 @@ def property_check_page():
               <p class="mchk-top__meta" data-out="meta"></p>
               <p class="mchk-top__verdict" data-out="verdict"></p>
               <p class="mchk-top__note" data-out="verdictNote"></p>
+              <dl class="mtool-kpi mtool-kpi--prop" data-out="kpi"></dl>
               <div class="mtool-ctas">
                 <a class="mbtn mchk-top__cta" data-out="topCta" href="contact.html">この物件の情報を送る</a>
                 <a class="mtool-sublink" data-out="subCta" href="contact.html">協業について相談する</a>
@@ -288,6 +293,29 @@ def property_check_page():
                 <p class="mtool-stat" data-out="stat"></p>
               </div>
               <div class="mchk-top__foot"><p class="mchk-score" data-out="score"></p></div>
+            </section>
+
+            <section class="mchk-card mtool-money" data-out="moneySec" aria-labelledby="mtool-money-title">
+              <p class="mchk-ways__en">Simulation</p>
+              <h3 class="mchk-ways__title" id="mtool-money-title">売上と利回りの目安</h3>
+              <form class="mtool-sim" onsubmit="return false" aria-label="前提を変えて計算する">
+                <p class="mtool-sim__h">前提を変えて計算する</p>
+                <label><span>1泊の料金（1室）</span><span class="mtool-sim__in"><input type="number" name="adr" min="3000" max="300000" step="1000" inputmode="numeric"><small>円</small></span></label>
+                <label><span>貸す部屋の数</span><span class="mtool-sim__in"><input type="number" name="rooms" min="1" max="100" step="1" inputmode="numeric"><small>室</small></span></label>
+                <label><span>売り出し価格</span><span class="mtool-sim__in"><input type="number" name="price" min="10" max="100000" step="10" inputmode="numeric" placeholder="未定"><small>万円</small></span></label>
+              </form>
+              <h4 class="mchk-more__h" data-out="monthTitle"></h4>
+              <ul class="mchk-legend" aria-hidden="true">
+                <li><i class="is-keep"></i>売上（うまく運営できた場合）</li><li><i class="is-line"></i>県の平均の埋まり方での売上</li>
+              </ul>
+              <figure class="mchk-plot" data-out="month"></figure>
+              <p class="mchk-plot__src" data-out="monthSrc"></p>
+              <h4 class="mchk-more__h mtool-money__h">利回りから見た、価格の目安</h4>
+              <div class="mtool-yield" data-out="yield"></div>
+              <p class="mchk-plot__src" data-out="yieldSrc"></p>
+              <h4 class="mchk-more__h mtool-money__h" data-out="occTitle"></h4>
+              <figure class="mchk-plot" data-out="occ"></figure>
+              <p class="mchk-plot__src" data-out="occSrc"></p>
             </section>
 
             <section class="mtool-steps" aria-labelledby="mtool-steps-title">
