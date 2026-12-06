@@ -343,7 +343,7 @@ MEDIA_CAT_TITLE = {
 MEDIA_GUIDES = [
     # 4つのガイドは「宿を誰が運営するか」で分ける（人の方針 2026-11-01。重なり・漏れのない分け方）。
     # 運営しない持ち主＝手放す（sell）／任せる（use）、自分で運営する人＝はじめる（side）／伸ばす（run）。プラン（買取・借り上げ・開業運営・WEB集客）と1対1
-    dict(key="sell", label="空き家を手放したい", title="空き家を手放したい方へ", service="operation", photo="u-mountain-house", photo_alt="山あいの斜面に建つ、瓦屋根の古い家（イメージ）",
+    dict(key="sell", label="空き家を手放したい", title="空き家を手放したい方へ", service="operation", photo="u-mountain-house", photo_pos="50% 64%", photo_alt="山あいの斜面に建つ、瓦屋根の古い家（イメージ）",
          who="相続した実家や使っていない家を、売ることも含めて手放したい方",
          worries=["放っておくとどうなる？", "売るときの税金は？", "売る前に比べる道は？"],
          lead="相続した実家や、使っていない家を手放したい。そう考えたときに知っておきたいことを、悩みが生まれる順に並べました。",

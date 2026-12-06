@@ -751,7 +751,7 @@ def media_company_page():
           </div>
         </div>"""
     crumbs = media_crumbs([("アキヤド", "media.html"), ("運営者情報", "")])
-    # 運営者情報：読み手は「だれが書いているのか」を確かめたい人。表紙 → 会社概要 → 運営する理由と監修者 → 相談できること → 運営している宿の一例。
+    # 運営者情報：読み手は「だれが書いているのか」を確かめたい人。表紙 → 会社概要 → 運営する理由と監修者 → 記事の作り方（AI の使い方と人の確認。Google の「誰が・どう・なぜ」の勧めに沿う。人の了承 2026-12-05）→ 相談できること → 運営している宿の一例。
     # 節はどれも「左に見出し・右に中身」の同じ組み方（ガイドの Step と同じ）
     body = f"""{media_hero("About us", "運営者情報", "アキヤドは、宿泊施設の運営と空き家の再生を行う、合同会社RIVIA&CO.が運営しています。", crumbs)}
 
@@ -787,6 +787,21 @@ def media_company_page():
       </div>
     </section>
 
+    <section class="section msec mcomp" id="how">
+      <div class="container mcomp__grid">
+        <div class="msec__head reveal"><div><p class="msec__en">How we write</p><h2 class="msec__title">記事の作り方</h2></div></div>
+        <div class="mcomp__body">
+          <div class="mcomp-why reveal">
+            <p><strong>題材は、読み手の悩みから選びます。</strong>空き家を持つ方、宿をはじめたい方、宿を運営している方が、判断に迷うことを取り上げます。</p>
+            <p><strong>調べもの・下書き・点検に AI を使っています。</strong>RIVIA は、マーケティングを AI 社員のチームで運営しています。記事も、そのチームが資料を調べ、下書きを書き、決まった基準で点検します。</p>
+            <p><strong>数字と制度には、出典を付けます。</strong>公的な資料を優先し、記事の最後に出典をまとめています。私たちの運営の経験は、社内で確かめたことだけを書きます。</p>
+            <p><strong>公開する前に、人が内容を確かめます。</strong>新しい記事は、社内で確認してから公開します。制度や数字が変わったときは記事を直し、更新日を記事の上に表示します。</p>
+            <p>記事の誤りに気づかれたときは、<a href="contact.html?from=akiyado-company">お問い合わせ</a>からお知らせください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section msec">
       <div class="container">
         <div class="msec__head reveal"><div><p class="msec__en">Services</p><h2 class="msec__title">{lines_html("アキヤドに|ご相談いただけること")}</h2></div></div>
@@ -816,7 +831,7 @@ def media_company_page():
               {"@type": "ListItem", "position": 2, "name": "運営者情報"}]}]
     # 会社概要の本体はコーポレートの about.html。ここは「メディアを誰が・どう書いているか」のページとして、名前と説明を分ける
     page("media/company.html", "アキヤドの運営者情報｜記事の書き手と監修",
-         "空き家と民泊のメディア「アキヤド」の運営者情報です。記事を書く理由と監修者、運営している宿の一例、アキヤドに相談できることを紹介します。運営は合同会社RIVIA&CO.です。",
+         "空き家と民泊のメディア「アキヤド」の運営者情報です。記事を書く理由と監修者、記事の作り方、運営している宿の一例、アキヤドに相談できることを紹介します。運営は合同会社RIVIA&CO.です。",
          body, current="media", jsonld=ld)
 
 

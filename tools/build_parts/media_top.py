@@ -66,11 +66,14 @@ def search_form(action, value=""):
         </form>"""
 
 
-def media_hero(en, title, lead, crumbs="", search="", photo_name="", photo_alt="", aside=""):
+def media_hero(en, title, lead, crumbs="", search="", photo_name="", photo_alt="", aside="", photo_pos=""):
     """アキヤドのページの表紙（記事ページ・トップと同じ型：小さな英字 → 大きな見出し → リード）。写真がないページの PC は、左に見出し・右にリードと検索。
     title は「|」で折ってよい位置を決める（lines_html。語の途中で折らない）。photo_name があれば、PC は右に写真、スマホは見出しの下に端までの写真。
     aside は見出しの下に置く短い補足（ガイドの「こんな悩みに答えます」など）"""
-    figure = (f'\n          <figure class="mhead__photo reveal" data-delay="2">{photo(photo_name, alt=photo_alt, width=1600, height=1067, sizes="(max-width: 899px) 100vw, 560px", lazy=False, priority=True)}</figure>'
+    img = photo_name and photo(photo_name, alt=photo_alt, width=1600, height=1067, sizes="(max-width: 899px) 100vw, 560px", lazy=False, priority=True)
+    if img and photo_pos:  # 切り取っても写真の主役が切れない位置（例 "50% 66%"。縦長の写真で、主役が真ん中にないとき）
+        img = img.replace("<img ", f'<img style="object-position:{photo_pos}" ', 1)
+    figure = (f'\n          <figure class="mhead__photo reveal" data-delay="2">{img}</figure>'
               if photo_name else "")
     return f"""    <section class="mhead{" mhead--photo" if photo_name else ""}">
       <div class="container">{crumbs}
@@ -384,7 +387,7 @@ def media_guide_page(g):
         </div>
       </div>
     </section>""" if gcases else ""
-    body = f"""{media_hero("Guide", MEDIA_INTRO_WHO[g["key"]], g["lead"], crumbs, photo_name=g["photo"], photo_alt=g["photo_alt"], aside=aside)}
+    body = f"""{media_hero("Guide", MEDIA_INTRO_WHO[g["key"]], g["lead"], crumbs, photo_name=g["photo"], photo_alt=g["photo_alt"], aside=aside, photo_pos=g.get("photo_pos", ""))}
 
     <nav class="gtoc-wrap" aria-label="このガイドの Step">
       <div class="container"><ol class="gtoc gtoc--{len(toc)} reveal">{"".join(toc)}</ol></div>
