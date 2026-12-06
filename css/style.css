@@ -1264,6 +1264,7 @@ a.guide-box__item:hover .guide-box__name { text-decoration: underline; text-unde
 .msearch__input::placeholder { color: var(--c-muted); }
 .msearch__btn { flex-shrink: 0; padding: 0 26px; background: var(--c-text); color: #fff; font-size: 13px; letter-spacing: 0.14em; transition: opacity .2s; }
 .msearch__btn:hover { opacity: 0.85; }
+.msearch-more { margin-top: 40px; text-align: center; }
 .msearch-words { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 40px; }
 .msearch-words__label { font-size: 12px; letter-spacing: 0.1em; color: var(--c-muted); }
 .msearch-words ul { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -2411,6 +2412,8 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .hero--x .hero__bg { opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 9s linear; }
 .hero--x .hero__bg.is-active { opacity: 1; transform: scale(1); }
 .hero--x .hero__bg.is-first, .hero--media .hero__bg { opacity: 1; transform: none; } /* JS が動く前・動かないときは1枚目を表示。アキヤドの表紙は1枚だけ */
+@media (min-width: 900px) { .hero--x.hero--media .hero__bg { transform: scale(var(--zoom, 1)); transform-origin: var(--zoom-at, 50% 50%); } }
+@media (min-width: 1400px) { .hero--x.hero--media .hero__bg { transform: scale(calc(var(--zoom, 1) * 1.14)); } } /* 広い画面は見出しが中央へ寄るので、もう一段寄せる */ /* PC で写真を寄せ、主役を見出しのない右へずらす（cover_picture の pc_zoom） */
 .js .hero--x .hero__bg.is-first:not(.is-active) { opacity: 0; }
 /* 表紙：写真が主役（ブランドの写真。design-system.md 2章）。言葉は2行だけ置き、暗くするのは文字の下だけ */
 .hero--x::before {
