@@ -250,7 +250,7 @@ PLAN_SIM_ROWS = {
         ("毎月の受け取り", {"アキヤド買取プラン": ("", "なし", "", "売却代金をまとめて受け取る"),
                          "アキヤドおまかせプラン": ("毎月", "3", "万円", "決まった額の家賃（例）"),
                          "アキヤド売上シェアプラン": ("約", "7", "万円", "最低保証2.5万円＋売上の10%")}),
-        ("10年後の手元", "future"),
+        ("future", None),
         ("家は", {"アキヤド買取プラン": ("", "手放す", "", "RIVIAに売却"),
                  "アキヤドおまかせプラン": ("", "残る", "", "オーナー様のまま"),
                  "アキヤド売上シェアプラン": ("", "残る", "", "オーナー様のまま")}),
@@ -258,6 +258,46 @@ PLAN_SIM_ROWS = {
 }
 SIM_FUTURE_NAME = {"アキヤドおまかせプラン": "おまかせプラン", "アキヤド売上シェアプラン": "売上シェアプラン"}  # MEDIA_SIM の行の名前
 SIM_SELL_NOTE = ("売却代金", "金額は現地を拝見して査定")  # 買取は未来の収支を出さない（MEDIA_SIM の方針）。代金は査定で決まる
+
+
+# 開業・運営支援（人の依頼 2026-12-06：空き家再生と同じく、オーナー様から見た収益シミュレーションを）。
+# 新しい数字は作らない。モデル物件・売上・経費・初期費用・期間は、アキヤドの「開業・運営プラン」のページの試算 MEDIA_SIM["side"]
+# （伴走コース＝手数料10%で計算済み）と同じ。運営代行コースは、そこから手数料だけを PLAN_ROLES["management"]["pay"] の
+# 「売上の20%」に置き換えて計算する。共同出資コースは、出資と利益の割合を物件ごとに決めるので、金額を出さない
+def _mgmt_sim():
+    sm = MEDIA_SIM["side"]
+    sales = sum(v for _, v, _, _ in sm["split"][1])                          # 月の売上（45万円）
+    months = sm["chart"]["months"]                                           # 5年
+    init, end = (v for _, v in dict(sm["chart"]["series"])["us"])            # 標準の線：最初にかかる費用（-400万円・仮定）と5年後の手元
+    init = -init
+    base = (end + init) / months                                              # 伴走コースの毎月の手元（元の試算の、四捨五入する前の値）
+    pay = PLAN_ROLES["management"]["pay"]
+    rate = {n: int(re.search(r"売上の(\d+)%", pay[n][0]).group(1)) / 100 for n in ("伴走コース", "運営代行コース")}
+    out = {}
+    for name, r in rate.items():
+        keep = base - sales * (r - rate["伴走コース"])                         # 手数料の差だけ、毎月の手元が変わる
+        out[name] = dict(rate=r, keep=keep, total=round(keep * months - init), even=round(init / keep))
+    assert out["伴走コース"]["total"] == round(end) and f"約{out['伴走コース']['even']}か月" in sm["summary"]  # アキヤドの試算と同じ結果になること
+    return dict(sales=sales, init=init, months=months, courses=out)
+
+
+def _mgmt_rows(ms):
+    """開業・運営支援の試算の行。MEDIA_SIM は後のファイル（media_services.py）で決まるので、ページを作るときに組み立てる"""
+    fmt1 = lambda v: f"{math.floor(v * 10 + 1e-9) / 10:,.1f}".removesuffix(".0")  # 小数第2位を切り捨て（アキヤドの試算の「約23.5万円」と同じ書き方）
+    return [
+        ("最初に出すお金", {"伴走コース": ("約", f"{ms['init']:,.0f}", "万円", "改修・申請など（仮定）"),
+                         "運営代行コース": ("約", f"{ms['init']:,.0f}", "万円", "改修・申請など（仮定）"),
+                         "共同出資コース": ("", "一部", "", "アキヤドと共同出資")}),
+        ("毎月の手元", {n: ("約", fmt1(c["keep"]), "万円", f"売上{ms['sales']:.0f}万円から、手数料{c['rate']:.0%}と経費を引く")
+                      for n, c in ms["courses"].items()} | {"共同出資コース": ("", "利益を分配", "", "出資の割合で分け合う")}),
+        ("future", None),
+        ("現場は", {"伴走コース": ("", "自分で", "", "ゲスト対応はオーナー様"),
+                   "運営代行コース": ("", "任せる", "", "運営はRIVIA"),
+                   "共同出資コース": ("", "任せる", "", "運営はRIVIA")}),
+    ]
+
+
+PLAN_SIM_ROWS["management"] = _mgmt_rows  # ページを作るときに _mgmt_sim() の結果で組み立てる
 
 
 def plan_roles_html(key):
@@ -305,55 +345,79 @@ def plan_roles_html(key):
         </div>"""
 
 
+def _sim_setting(key):
+    """試算の表の設定。見出し・10年後（5年後）の手元の行・前提・出典を、元の試算（MEDIA_SIM）から引く"""
+    if key == "operation":
+        sm = MEDIA_SIM["use"]
+        fut_t, fut_rows = sm["future"]
+        mark = {c: t for _, _, t, c, _ in sm["chart"]["marks"] if t}  # 元が取れる月の言葉は、グラフの印から引く
+        fut = {n: (v, mark.get(c, "毎月の家賃が積み上がる"), c in mark) for (n, v, _, _), (c, _) in zip(fut_rows, sm["chart"]["series"])}
+        future = {pn: fut[fn] for pn, fn in SIM_FUTURE_NAME.items()}
+        keep_n, keep_u, *_ = next(x for x in MEDIA_SERVICE_LP["use"]["risk"] if "10年で出ていく" in x[2])  # 空き家のままの10年（約63万円）
+        ref = f"参考：空き家のまま持ち続けると、10年で<b>{e(keep_n)}{e(keep_u)}</b>が出ていきます（土地の固定資産税と見回りの費用）。"
+        return dict(title=fut_t, label="10年後の手元", future=future, none=SIM_SELL_NOTE, ref=ref,
+                    assum=sm["assumptions"] + [MEDIA_SERVICE_LP["sell"]["price"]["note"]], srcs=sm["srcs"])
+    sm = MEDIA_SIM["side"]
+    ms = _mgmt_sim()
+    c = ms["courses"]
+    future = {n: (x["total"], f"約{x['even']}か月で元が取れる", True) for n, x in c.items()}
+    assum = sm["assumptions"] + [
+        f"運営代行コースは、手数料を売上の{c['運営代行コース']['rate']:.0%}（プランの例）に置き換え、そのほかの前提は伴走コースと同じにしています。どちらのコースも、清掃は外に頼む（実費）と仮定しています。",
+        "共同出資コースは、出資と利益の割合を物件ごとに決めるため、金額を出していません。"]
+    return dict(title=sm["future"][0], label=f"{ms['months'] // 12}年後の手元", future=future,
+                none=("出資の割合で決まる", "物件ごとに試算"), ref="", assum=assum, srcs=sm["srcs"])
+
+
 def plan_sim_html(key):
-    """プランごとの試算：最初に出すお金・毎月の受け取り・10年後の手元・家。モデル物件と前提は MEDIA_SIM["use"] と共通"""
+    """プランごとの試算：最初に出すお金・毎月の受け取り・10年後（5年後）の手元・家（現場）。
+    モデル物件と前提は、アキヤドのプランのページの試算と共通（空き家再生＝MEDIA_SIM["use"]、開業・運営支援＝MEDIA_SIM["side"]）"""
     if key not in PLAN_SIM_ROWS:
         return ""
-    sm = MEDIA_SIM["use"]
+    st = _sim_setting(key)
     by_name = {p["name"]: p for p in PLANS[key]["plans"]}
     order = [(n, v, by_name[n]) for n, v, *_ in PLAN_DIAGRAM[key]["plans"]]
-    fut_t, fut_rows = sm["future"]
-    # 元が取れる月の言葉は、グラフの印（marks）から引く。行の順番＝線（series）の順番
-    mark = {c: t for _, _, t, c, _ in sm["chart"]["marks"] if t}
-    fut = {n: (v, mark.get(c, "毎月の家賃が積み上がる")) for (n, v, _, _), (c, _) in zip(fut_rows, sm["chart"]["series"])}
-    top = max(v for v, _ in fut.values())
-    head = "".join(f'<th scope="col" class="psim__col{" is-rec" if p["rec"] else ""}">{'<span class="psim__rec">おすすめ</span>' if p["rec"] else ""}<span class="psim__colv">{e(v)}</span><span class="psim__coln">{e(n)}</span></th>'
+    top = max(v for v, _, _ in st["future"].values())
+    # プラン名は「アキヤド」と残りで折り返す（スマホの狭い列で「プラ|ン」のように切れないように）
+    coln = lambda n: "".join(f'<span class="psim__w">{e(w)}</span>' for w in re.split(r"(?<=^アキヤド)", n) if w)
+    head = "".join(f'<th scope="col" class="psim__col{" is-rec" if p["rec"] else ""}">{'<span class="psim__rec">おすすめ</span>' if p["rec"] else ""}<span class="psim__colv">{e(v)}</span><span class="psim__coln">{coln(n)}</span></th>'
                    for n, v, p in order)
 
     def val(pre, num, unit, note):
         big = num[0].isdigit()
+        long = big and len(num) >= 5  # 「1,013」など5字以上の数字は、スマホで1行に収まるよう少し小さくする
         # 数字・言葉は同じ高さの枠（psim__vbox）に下そろえで入れ、説明はその下から始める（列ごとに上下がずれないように。人の指摘 2026-12-04）
-        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
+        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}{" is-long" if long else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
                 + (f'<p class="psim__note">{e(note)}</p>' if note else ""))
     rows = []
-    for label, cells in PLAN_SIM_ROWS[key]:
+    src = PLAN_SIM_ROWS[key]
+    for label, cells in (src(_mgmt_sim()) if callable(src) else src):
+        future = label == "future"
         tds = []
         for n, _, p in order:
             rec = " is-rec" if p["rec"] else ""
-            if cells == "future":
-                if n in SIM_FUTURE_NAME:
-                    v, nt = fut[SIM_FUTURE_NAME[n]]
-                    tag = f'<span class="psim__tag">{e(nt)}</span>' if nt in mark.values() else f'<p class="psim__note">{e(nt)}</p>'
+            if future:
+                if n in st["future"]:
+                    v, nt, is_mark = st["future"][n]
+                    tag = f'<span class="psim__tag">{e(nt)}</span>' if is_mark else f'<p class="psim__note">{e(nt)}</p>'
                     tds.append(f'<td class="psim__c{rec}"><span class="psim__barbox" aria-hidden="true"><span class="psim__bar" style="--r:{v / top:.2f}"></span></span>{val("＋", f"{v:,}", "万円", "")}{tag}</td>')
                 else:
-                    tds.append(f'<td class="psim__c{rec}"><span class="psim__barbox" aria-hidden="true"></span>{val("", SIM_SELL_NOTE[0], "", SIM_SELL_NOTE[1])}</td>')
+                    tds.append(f'<td class="psim__c{rec}"><span class="psim__barbox" aria-hidden="true"></span>{val("", st["none"][0], "", st["none"][1])}</td>')
             else:
                 tds.append(f'<td class="psim__c{rec}">{val(*cells[n])}</td>')
-        rows.append(f'<tr class="psim__row{" psim__row--future" if cells == "future" else ""}"><th scope="row">{e(label)}</th>{"".join(tds)}</tr>')
+        rows.append(f'<tr class="psim__row{" psim__row--future" if future else ""}"><th scope="row">{e(st["label"] if future else label)}</th>{"".join(tds)}</tr>')
     specs = "".join(f"<li>{e(x)}</li>" for x in MEDIA_SIM_MODEL)
-    assum = "".join(f"<li>{e(x)}</li>" for x in sm["assumptions"] + [MEDIA_SERVICE_LP["sell"]["price"]["note"]])
-    srcs = "".join(f'<a href="media/{sl}.html">{e(ARTICLE_BY_SLUG[sl]["title"])} {ARROW}</a>' for sl in sm["srcs"])
+    assum = "".join(f"<li>{e(x)}</li>" for x in st["assum"])
+    srcs = "".join(f'<a href="media/{sl}.html">{e(ARTICLE_BY_SLUG[sl]["title"])} {ARROW}</a>' for sl in st["srcs"])
     a, b, c = SIM_DISCLAIMER
-    keep_n, keep_u, *_ = next(x for x in MEDIA_SERVICE_LP["use"]["risk"] if "10年で出ていく" in x[2])  # 空き家のままの10年（約63万円）
+    ref = f'\n          <p class="psim__ref">{st["ref"]}</p>' if st["ref"] else ""
     return f"""        <div class="psim reveal">
           <p class="plans__en">Simulation</p>
-          <h3 class="plans__h">{lines_html(fut_t.replace("、", "、|"))}</h3>
+          <h3 class="plans__h">{lines_html(st["title"].replace("、", "、|"))}</h3>
           <div class="psim__model"><span class="psim__badge">モデル物件（架空）</span><ul>{specs}</ul></div>
           <table class="psim__table">
             <thead><tr><td></td>{head}</tr></thead>
             <tbody>{"".join(rows)}</tbody>
-          </table>
-          <p class="psim__ref">参考：空き家のまま持ち続けると、10年で<b>{e(keep_n)}{e(keep_u)}</b>が出ていきます（土地の固定資産税と見回りの費用）。</p>
+          </table>{ref}
           <details class="psim__fold"><summary>試算の前提</summary><ul>{assum}</ul><p class="psim__srcs">{srcs}</p></details>
           <p class="psim__disclaim">{e(a)}<strong>{e(b)}</strong>{e(c)}</p>
         </div>"""
