@@ -1,4 +1,5 @@
-/* アキヤド：民泊できる？1分診断（media/minpaku-check.html だけで読む）
+/* アキヤドの診断（media/minpaku-check.html・yado-check.html・property-check.html だけで読む）
+   質問の枠・結果のまとめは3つで共通。下の「宿の伸びしろ診断・物件の宿向き診断」の節は、その2つだけの部品（mtool-*）。
    色・文字・余白・角丸・影は css/style.css の body.is-media の変数（--m-*）だけを使う（docs/design-guide.md 9章）。 */
 
 /* ---------- 最初の画面（診断がすぐ見えるよう、ふつうの見出しより詰める） ---------- */
@@ -22,13 +23,15 @@
 .mchk__progress i { display: block; height: 100%; border-radius: inherit; background: var(--m-green); transition: width .4s var(--ease); }
 .mchk__step { margin-top: calc(var(--m-head) * 0.75); }
 .mchk__q { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: var(--m-fs-h2); line-height: 1.5; color: var(--m-ink); outline: none; }
+.mchk__q .ml-s > span, .mchk-ways__title .ml-s > span { display: inline-block; } /* 見出しは「|」の区切りで折り、語の途中で折らない（lines_html） */
 .mchk__subq { margin-top: 28px; font-weight: 500; font-size: var(--m-fs-h3); color: var(--m-ink); }
 .mchk__q + .mchk__group .mchk__subq { margin-top: 20px; }
 .mchk__help { margin-top: 8px; color: var(--m-sub); font-size: var(--m-fs-small); line-height: 1.8; }
 .mchk__help a { color: var(--m-green); text-decoration: underline; text-underline-offset: 3px; }
 .mchk__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .mchk__opts--6 { grid-template-columns: 1fr 1fr; }
-.mchk__opts--5 { grid-template-columns: 1fr; }
+/* 奇数の選択肢は2列にせず1列に（最後の1つだけを余らせない。design-guide 5章） */
+.mchk__opts--3, .mchk__opts--5 { grid-template-columns: 1fr; }
 .mchk__opt { position: relative; display: block; cursor: pointer; }
 .mchk__select { position: relative; margin-top: 20px; }
 .mchk__select select { width: 100%; min-height: 56px; padding: 12px 44px 12px 16px; border: 1.5px solid var(--m-line); border-radius: var(--m-r-s); background: var(--m-card); color: var(--m-ink); font: inherit; font-size: var(--m-fs-body); appearance: none; cursor: pointer; }
@@ -43,8 +46,24 @@
 @media (hover: hover) { .mchk__opt:hover > span { border-color: var(--m-green); } }
 .mchk__opt-main { display: flex; flex-direction: column; gap: 2px; font-weight: inherit; }
 .mchk__opt-main small { color: var(--m-sub); font-size: var(--m-fs-small); font-weight: 400; line-height: 1.6; }
+/* 数字の欄（稼働率・料金）と「わからない」 */
+.mchk__numrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
+.mchk__field { position: relative; display: flex; align-items: center; width: 240px; max-width: 100%; }
+.mchk__field input { width: 100%; min-height: 56px; padding: 12px 52px 12px 16px; border: 1.5px solid var(--m-line); border-radius: var(--m-r-s); background: var(--m-card); color: var(--m-ink); font: inherit; font-family: var(--font-en); font-weight: 600; font-size: 22px; letter-spacing: 0.02em; -moz-appearance: textfield; }
+.mchk__field input::-webkit-outer-spin-button, .mchk__field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.mchk__field input::placeholder { color: #a7a99f; font-family: var(--font-sans); font-weight: 400; font-size: 15px; }
+.mchk__field input:focus-visible { outline: 2px solid var(--m-green); outline-offset: 2px; border-color: var(--m-green); }
+.mchk__field input:disabled { background: var(--m-sand); }
+.mchk__unit { position: absolute; right: 16px; color: var(--m-sub); font-size: 15px; pointer-events: none; }
+.mchk__unk { position: relative; display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--m-ink); font-size: var(--m-fs-body); }
+.mchk__unk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mchk__unk span::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 10px; vertical-align: -4px; border: 1.5px solid var(--m-line); border-radius: 3px; background: var(--m-card) center / 12px no-repeat; }
+.mchk__unk input:checked + span::before { border-color: var(--m-green); background-color: var(--m-green); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5'/%3E%3C/svg%3E"); }
+.mchk__unk input:focus-visible + span { outline: 2px solid var(--m-green); outline-offset: 3px; }
 .mchk__nav { display: flex; justify-content: flex-end; margin-top: calc(var(--m-head) * 0.75); }
-.mchk__next { min-width: 200px; }
+/* 「次へ」は相談ではないので朱にしない（朱は相談・資料請求だけ。design-system 0-5）。墨の地に白 */
+.mchk__next { min-width: 200px; background: var(--m-ink); }
+.mchk__next:hover { background: #000; }
 .mchk__next:disabled { opacity: .4; box-shadow: none; cursor: default; transform: none; }
 
 /* ---------- 結果（第2版 2026-12-05：①まとめ → ②3つの道の比べる表 → ③くわしい数字のタブ。仕様 3-3c） ---------- */
@@ -219,8 +238,148 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mchk-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: calc(var(--m-head) * 1.25); padding: 28px 0; border-top: 1px solid var(--m-ink); border-bottom: 1px solid var(--m-line); }
 .mchk-next__lead { font-family: var(--font-serif); font-size: 18px; line-height: 1.7; letter-spacing: 0.04em; color: var(--m-ink); }
 
+/* ---------- 宿の伸びしろ診断・物件の宿向き診断（mtool-*。仕様 docs/tools/yado-check.md・property-check.md） ---------- */
+/* ① まとめ：PC は左に結論・伸びしろのお金・相談、右に稼働率の比べ（物件診断は、旅館業・民泊新法の判定） */
+.mchk-top--yado { grid-template-areas: "meta cmp" "verdict cmp" "note cmp" "gain cmp" "cta cmp" "src src"; }
+.mchk-top--prop { grid-template-areas: "meta law" "verdict law" "kpi law" "cta law" "note law" "foot foot"; }
+.mtool-key { display: block; margin: 2px 0; color: var(--m-green); font-size: 44px; line-height: 1.3; }
+.mtool-verdict { display: block; font-size: 30px; line-height: 1.5; }
+.mchk-top__src { grid-area: src; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--m-line); color: var(--m-mute); font-size: 12px; line-height: 1.7; }
+.mtool-gain { grid-area: gain; margin-top: 20px; padding: 16px 20px; border-left: 3px solid var(--m-green); background: var(--m-green-soft); }
+.mtool-gain[hidden] { display: none; }
+.mtool-gain__t { color: var(--m-ink); font-size: var(--m-fs-small); line-height: 1.7; }
+.mtool-gain__n { margin-top: 2px; color: var(--m-green); font-family: var(--font-en); font-weight: 600; font-size: 34px; line-height: 1.2; }
+.mtool-gain__d { margin-top: 2px; color: var(--m-mute); font-size: 12px; }
+.mtool-cmp { grid-area: cmp; padding: 24px; border-radius: var(--m-r-s); background: var(--m-sand); }
+.mtool-cmp__h { color: var(--m-sub); font-weight: 500; font-size: 13px; }
+.mtool-cmp__list { position: relative; margin-top: 12px; }
+.mtool-cmp__list > li:not(.mtool-cmp__cap) { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 4.2em; align-items: center; gap: 12px; padding: 7px 0; font-size: 13px; color: var(--m-ink); }
+.mtool-cmp__track { position: relative; height: 14px; border-radius: 2px; background: rgba(35, 38, 31, 0.07); }
+.mtool-cmp__track i { position: absolute; inset: 0 auto 0 0; border-radius: 2px 3px 3px 2px; background: #b9ab8f; }
+.mtool-cmp__track i.is-none { width: 100%; background: repeating-linear-gradient(-45deg, transparent 0 5px, rgba(35, 38, 31, 0.09) 5px 7px); }
+.mtool-cmp__list > li.is-you .mtool-cmp__track i { background: var(--m-green); }
+.mtool-cmp__list > li.is-you .mtool-cmp__name { font-weight: 700; }
+.mtool-cmp__v { font-family: var(--font-en); font-weight: 600; font-size: 18px; text-align: right; }
+.mtool-cmp__v small { margin-left: 1px; font-family: var(--font-sans); font-weight: 500; font-size: 11px; }
+/* 民泊新法の上限（年180日）の縦線。棒の列（名前の列のあと）の中の位置に引く */
+.mtool-cmp__cap { position: absolute; top: 0; bottom: 0; left: calc(9.5em + 12px + (100% - 9.5em - 4.2em - 24px) * var(--cap) / 100); width: 0; border-left: 1.5px dashed var(--m-ink); pointer-events: none; }
+.mtool-cmp__cap span { position: absolute; bottom: 100%; left: -1px; padding-bottom: 2px; white-space: nowrap; color: var(--m-sub); font-size: 11px; transform: translateX(-50%); }
+.mtool-cmp__list.has-cap { margin-top: 26px; }
+.mtool-kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(35, 38, 31, 0.12); }
+.mtool-kpi dt { color: var(--m-sub); font-size: 12px; line-height: 1.5; }
+.mtool-kpi dd { margin-top: 2px; color: var(--m-ink); }
+.mtool-kpi dd b { font-family: var(--font-en); font-weight: 600; font-size: 28px; line-height: 1.2; }
+.mtool-kpi dd small { margin-left: 2px; font-size: 12px; }
+.mtool-kpi__none { display: block; color: var(--m-mute); font-size: 12px; line-height: 1.6; }
+.mtool-kpi__d { display: block; margin-top: 2px; color: var(--m-sub); font-size: 12px; line-height: 1.6; }
+.mtool-kpi--prop { grid-area: kpi; margin: 18px 0 4px; }
+.mtool-kpi--prop dd b { color: var(--m-green); font-size: 34px; }
+/* 物件の宿向き診断：売上と利回りの目安（前提を変える欄・月ごとの売上・利回りから見た価格・県の埋まり方） */
+.mtool-money { margin-top: 24px; }
+.mtool-money__h { margin-top: 40px; }
+.mtool-sim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; margin: 20px 0 28px; padding: 16px; border-radius: var(--m-r); background: var(--m-green-soft); }
+.mtool-sim__h { grid-column: 1 / -1; color: var(--m-green); font-weight: 700; font-size: 13px; }
+.mtool-sim label { display: grid; gap: 6px; color: var(--m-sub); font-size: 12px; }
+.mtool-sim__in { display: flex; align-items: center; gap: 6px; }
+.mtool-sim__in input { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--m-line); border-radius: 8px; background: var(--m-card); color: var(--m-ink); font-size: 16px; font-family: var(--font-en); }
+.mtool-sim__in input:focus-visible { outline: 2px solid var(--m-green); outline-offset: 2px; border-color: var(--m-green); }
+.mtool-sim__in small { flex: none; color: var(--m-ink); font-size: 13px; }
+/* 運営中の宿の伸びしろ診断：伸びしろを年の売上の棒で並べる（いまの売上を濃い色で重ね、伸びた分を明るい色で見せる） */
+.mtool-up__list { display: grid; gap: 18px; margin-top: 20px; }
+.mtool-up__list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 16px; }
+.mtool-up__t { color: var(--m-ink); font-size: 14px; line-height: 1.6; }
+.mtool-up__track { position: relative; grid-column: 1 / -1; grid-row: 2; height: 16px; border-radius: 2px; background: rgba(35, 38, 31, 0.07); }
+.mtool-up__track i { position: absolute; inset: 0 auto 0 0; border-radius: 2px 3px 3px 2px; background: var(--m-green-light); }
+.mtool-up__track i.is-now, .mtool-up__list > li.is-now .mtool-up__track i { background: var(--m-green); }
+.mtool-up__v { color: var(--m-sub); font-size: 12px; text-align: right; white-space: nowrap; }
+.mtool-up__v b { margin: 0 2px; color: var(--m-ink); font-family: var(--font-en); font-size: 22px; font-weight: 600; }
+.mtool-up__v em { margin-left: 8px; color: var(--m-green); font-style: normal; font-weight: 700; font-size: 13px; }
+.mtool-yield__key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; color: var(--m-sub); font-size: 12px; }
+.mtool-yield__key li { display: inline-flex; align-items: center; gap: 6px; }
+.mtool-yield__key i { width: 12px; height: 12px; border-radius: 3px; background: var(--m-green); }
+.mtool-yield__key i.is-avg { background: #b9ab8f; }
+.mtool-yield__key i.is-price { width: 0; height: 14px; border-radius: 0; border-left: 2px dashed var(--m-label); background: none; }
+.mtool-yield__list { display: grid; gap: 14px; margin-top: 16px; }
+.mtool-yield__list > li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 150px; align-items: center; gap: 12px; }
+.mtool-yield__y { color: var(--m-sub); font-size: 13px; white-space: nowrap; }
+.mtool-yield__y b { color: var(--m-ink); font-family: var(--font-en); font-size: 20px; font-weight: 600; }
+.mtool-yield__track { position: relative; height: 14px; border-radius: 2px; background: rgba(35, 38, 31, 0.07); }
+.mtool-yield__track i { position: absolute; inset: 0 auto 0 0; border-radius: 2px 3px 3px 2px; }
+.mtool-yield__track i.is-good { background: var(--m-green); }
+.mtool-yield__track i.is-avg { z-index: 1; background: #b9ab8f; }
+/* 入れた価格の印（どの棒にも同じ位置に点線。位置は --price） */
+.mtool-yield__list[style] .mtool-yield__track::after { content: ""; position: absolute; z-index: 2; top: -5px; bottom: -5px; left: var(--price); border-left: 2px dashed var(--m-label); }
+.mtool-yield__v { color: var(--m-sub); font-size: 13px; text-align: right; white-space: nowrap; }
+.mtool-yield__v b { color: var(--m-ink); font-family: var(--font-en); font-size: 17px; font-weight: 600; }
+.mtool-yield__v small { margin-left: 2px; }
+
+/* ② 伸びしろの大きい順（1行＝1つの伸びしろ。PC は 名前と大きさ｜いまの状態｜打ち手 の3つの列） */
+.mtool-levers { margin-top: calc(var(--m-head) * 1.5); }
+.mtool-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; color: var(--m-sub); font-size: 12px; }
+.mtool-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.mtool-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.mtool-meter b { width: 4px; border-radius: 1px; background: var(--m-line); }
+.mtool-meter b:nth-child(1) { height: 6px; }
+.mtool-meter b:nth-child(2) { height: 10px; }
+.mtool-meter b:nth-child(3) { height: 14px; }
+.mtool-meter.is-small b:nth-child(1), .mtool-meter.is-mid b:nth-child(-n+2), .mtool-meter.is-big b { background: var(--m-green); }
+.mtool-meter.is-unknown b { background: none; box-shadow: inset 0 0 0 1px var(--m-mute); }
+.mtool-lever-list { margin-top: 20px; border-top: 1px solid var(--m-ink); }
+.mtool-lever { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--m-line); }
+.mtool-lever.is-top { margin: 0 -20px; padding: 24px 20px; background: var(--m-green-soft); }
+.mtool-lever__head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px 14px; }
+.mtool-lever__no { grid-row: span 2; color: var(--m-mute); font-family: var(--font-en); font-weight: 600; font-size: 14px; line-height: 2; }
+.mtool-lever__name { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 21px; line-height: 1.4; color: var(--m-ink); }
+.mtool-lever__en { display: block; color: var(--m-green); font-family: var(--font-en); font-weight: 600; font-size: 11px; letter-spacing: 0.08em; }
+.mtool-lever__lv { display: inline-flex; align-items: center; gap: 8px; color: var(--m-sub); font-weight: 500; font-size: 13px; }
+.mtool-lever.is-big .mtool-lever__lv { color: var(--m-green); font-weight: 700; }
+.mtool-lever__msg { color: var(--m-ink); font-size: 14px; line-height: 1.9; }
+.mtool-lever__note { display: block; margin-top: 8px; color: var(--m-sub); font-size: 12.5px; line-height: 1.8; }
+.mtool-lever__act { color: var(--m-ink); font-size: 14px; line-height: 1.9; }
+.mtool-lever__act-h { color: var(--m-sub); font-weight: 500; font-size: 12px; }
+.mtool-lever.is-small .mtool-lever__msg, .mtool-lever.is-small .mtool-lever__act { color: var(--m-sub); }
+.mtool-lever__arts { margin-top: 6px; }
+.mtool-lever__arts a { display: inline-flex; align-items: center; min-height: 32px; color: var(--m-green); font-size: 13px; line-height: 1.6; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ③ 県の季節の波（12か月の棒。いちばん埋まる月は緑、いちばん空く月は数字を濃く） */
+.mtool-season { margin-top: calc(var(--m-head) * 1.25); }
+
+/* 物件の宿向き診断：相談のボタンと副の行き先、判定と県の数字、送ったあとの流れ */
+.mtool-ctas { grid-area: cta; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 24px; }
+.mtool-ctas .mchk-top__cta { margin-top: 0; }
+.mtool-sublink { display: inline-flex; align-items: center; min-height: 44px; color: var(--m-green); font-weight: 500; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.mtool-law { grid-area: law; padding: 8px 24px 20px; border-radius: var(--m-r-s); background: var(--m-sand); }
+.mtool-law .mchk-law__mark { background: var(--m-card); }
+.mtool-stat { margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(35, 38, 31, 0.12); color: var(--m-ink); font-size: 13px; line-height: 1.7; }
+.mtool-stat b { margin-left: 4px; font-family: var(--font-en); font-weight: 600; font-size: 22px; }
+.mtool-stat small { font-size: 11px; }
+.mtool-stat i { font-style: normal; white-space: nowrap; }
+.mtool-stat span { display: block; color: var(--m-mute); font-size: 11.5px; }
+.mtool-steps { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 56px; margin-top: calc(var(--m-head) * 1.5); }
+.mtool-steps > .mchk-ways__en, .mtool-steps > .mchk-ways__title { grid-column: 1 / -1; }
+.mtool-checks { margin-top: 20px; border-top: 1px solid var(--m-ink); }
+.mtool-checks li { position: relative; padding: 16px 0 16px 28px; border-bottom: 1px solid var(--m-line); }
+.mtool-checks li::before { content: ""; position: absolute; left: 2px; top: 23px; width: 12px; height: 12px; border: 1.5px solid var(--m-mute); border-radius: 50%; }
+.mtool-checks li.is-need::before { border-color: var(--m-green); background: var(--m-green-soft); }
+.mtool-checks__t { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--m-ink); font-weight: 500; font-size: 15px; line-height: 1.6; }
+.mtool-checks__tag { padding: 1px 10px; border-radius: 999px; background: var(--m-green); color: var(--m-card); font-weight: 500; font-size: 11px; }
+.mtool-checks__d { margin-top: 2px; color: var(--m-sub); font-size: 13px; line-height: 1.8; }
+.mtool-flow { align-self: start; margin-top: 20px; padding: 20px 24px; border-radius: var(--m-r-s); background: var(--m-sand); }
+.mtool-flow li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 8px 0; color: var(--m-ink); font-size: 14px; line-height: 1.7; }
+.mtool-flow li + li { border-top: 1px solid rgba(35, 38, 31, 0.1); }
+.mtool-flow .mtool-flow__h { display: block; padding: 0 0 8px; color: var(--m-sub); font-weight: 500; font-size: 13px; }
+.mtool-flow__no { color: var(--m-green); font-weight: 700; }
+
 /* ---------- スマホ（PC の縮小にしない：選択肢は1列。結果は、まとめを1画面目に収め、比べる表は3列のまま） ---------- */
 @media (max-width: 899px) {
+  .mtool-sim { grid-template-columns: 1fr; padding: 14px; }
+  .mtool-up__list > li { grid-template-columns: minmax(0, 1fr); }
+  .mtool-up__v { text-align: left; }
+  .mtool-sim label { grid-template-columns: 9em minmax(0, 1fr); align-items: center; }
+  .mtool-kpi--prop { grid-template-columns: 1fr; }
+  .mtool-yield__list { gap: 18px; }
+  .mtool-yield__list > li { grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+  .mtool-yield__track { grid-column: 1 / -1; grid-row: 2; }
   .mchk-hero .crumbs { margin-bottom: 20px; }
   .mchk-hero .mhead__grid { padding-bottom: 28px; }
   .mchk-hero .mhead__lead { margin-top: 14px; }
@@ -263,6 +422,40 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk-ways__table tfoot td { padding: 10px 4px 12px; }
   .mchk-ways__table .mbtn { padding: 8px 4px; font-size: 12.5px; letter-spacing: 0.02em; }
   .mchk-ways__more { font-size: 11.5px; }
+  .mchk__field { width: 100%; }
+  .mchk__numrow { gap: 4px 16px; margin-top: 12px; }
+  /* 伸びしろ診断・物件診断：1画面目に、結論・伸びしろのお金・相談のボタン。比べと判定はその下 */
+  .mchk-top--yado { grid-template-areas: "meta" "verdict" "gain" "cta" "note" "cmp" "src"; }
+  .mchk-top--prop { grid-template-areas: "meta" "verdict" "kpi" "cta" "note" "law" "foot"; }
+  .mtool-key { font-size: 32px; }
+  .mtool-verdict { font-size: 22px; }
+  .mtool-gain { margin-top: 14px; padding: 12px 14px; }
+  .mtool-gain__n { font-size: 28px; }
+  .mtool-cmp { margin: 20px -18px 0; padding: 18px; border-radius: 0; }
+  .mtool-cmp__list > li:not(.mtool-cmp__cap) { grid-template-columns: minmax(0, 1fr) 4.2em; gap: 4px 12px; padding: 6px 0; }
+  .mtool-cmp__track { grid-column: 1 / -1; grid-row: 2; height: 10px; }
+  .mtool-cmp__cap { left: calc(100% * var(--cap) / 100); }
+  .mtool-kpi dd b { font-size: 24px; }
+  .mchk-top__src { margin-top: 16px; }
+  .mtool-ctas { margin-top: 14px; gap: 0; }
+  .mtool-ctas .mchk-top__cta { width: 100%; }
+  .mtool-sublink { width: 100%; justify-content: center; }
+  .mtool-law { margin: 16px -18px 0; padding: 4px 18px 16px; border-radius: 0; }
+  /* 伸びしろ：1つを1つのかたまりに。名前と大きさを1行に、いまの状態、打ち手は砂色の箱に */
+  .mtool-lever-list { margin-top: 16px; }
+  .mtool-lever { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 0; }
+  .mtool-lever.is-top { margin: 0 calc(-1 * var(--gutter)); padding: 20px var(--gutter); }
+  .mtool-lever__head { grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; }
+  .mtool-lever__no { grid-row: auto; line-height: 1.6; }
+  .mtool-lever__name { font-size: 19px; }
+  .mtool-lever__lv { justify-self: end; padding-bottom: 2px; font-size: 12.5px; }
+  .mtool-lever__act { padding: 12px 14px; border-radius: var(--m-r-s); background: var(--m-sand); font-size: 13.5px; }
+  .mtool-lever.is-top .mtool-lever__act { background: var(--m-card); }
+  .mtool-lever.is-small .mtool-lever__act { padding: 0; background: none; }
+  .mtool-steps { grid-template-columns: minmax(0, 1fr); }
+  .mtool-checks li { padding: 14px 0 14px 26px; }
+  .mtool-checks li::before { top: 21px; }
+  .mtool-flow { margin: 20px calc(-1 * var(--gutter)) 0; padding: 18px var(--gutter); border-radius: 0; }
   /* くわしい数字：タブは1行に3つ並べる */
   .mchk-more__title { font-size: 18px; }
   .mchk-tabs { display: flex; }

@@ -124,6 +124,107 @@ def quick_form(key, name):
         </form>"""
 
 
+# 不動産会社様が物件の情報を送る専用の入口（協業のページの中。2026-12-06 社長の判断「進めて」）。
+# 送り先は、ほかのフォームと同じ Google Apps Script（tools/forms/Code.gs は変えない）。不動産会社からの物件情報だと分かるよう、
+# 件名（_subject）とご相談カテゴリに書く。項目は最小限（所在地は市区町村まで・種類・広さ・状態・相談したいこと）。
+# 物件の宿向き診断（media/property-check.html）から来たときは、診断の答え（?memo=）と項目（?p_place= など）を先に入れておく
+PSEND_TYPES = ["一戸建て", "マンション・アパートの1室", "一棟の建物（アパート・ビル・店舗など）", "土地", "その他"]
+PSEND_AREAS = ["約60㎡まで", "約60〜150㎡", "約150〜200㎡", "約200㎡より広い", "わからない"]
+PSEND_STATES = ["今すぐ使える", "掃除や小さな修理が必要", "雨もり・傾きなど、大きな修理が必要", "わからない"]
+PSEND_ASKS = ["宿に向くかを見てほしい", "利回りを出してほしい", "投資家様への販売を一緒に考えたい", "購入後の運営を任せたい"]
+
+
+def property_send_section():
+    def sel(id_, name, label, options):
+        opts = "".join(f'<option value="{e(o)}">{e(o)}</option>' for o in options)
+        return f"""          <div class="form__field">
+            <label for="{id_}">{label} <span class="opt">任意</span></label>
+            <div class="select"><select id="{id_}" name="{name}"><option value="" selected>選択してください</option>{opts}</select></div>
+          </div>"""
+    asks = "".join(f'<label class="check"><input type="checkbox" name="ご相談の内容" value="{e(a)}"><span>{e(a)}</span></label>' for a in PSEND_ASKS)
+    # 診断から来たときに、項目を先に選んでおく（選択肢の言葉の先頭が同じものを選ぶ）
+    prefill = """
+            var pick = function (id, v) { var s = document.getElementById(id); if (!s || !v) return; for (var i = 0; i < s.options.length; i++) if (s.options[i].value && s.options[i].value.indexOf(v) === 0) { s.selectedIndex = i; return; } };
+            var place = document.getElementById('p-place');
+            if (q && place && q.get('p_place') && !place.value) place.value = q.get('p_place');
+            if (q) { pick('p-type', q.get('p_type')); pick('p-area', q.get('p_area')); pick('p-state', q.get('p_state')); }"""
+    return f"""    <section class="cpage psend" id="send">
+      <div class="container cpage__grid">
+        <div class="cpage__head">
+          <p class="eyebrow reveal">Send a property</p>
+          <h2 class="psend__title reveal" data-delay="1">{lines_html("宿に活かせる物件を、|ご紹介ください。")}</h2>
+          <p class="psend__lead reveal" data-delay="2">図面・写真などの資料を添付してお送りいただけます。わかる範囲の項目だけで大丈夫です。</p>
+          <ul class="assure reveal" data-delay="2">
+            <li>ご紹介・ご相談は無料</li>
+            <li>2営業日以内にご連絡</li>
+            <li>宿に向くかを、利回りとあわせてお返しします</li>
+          </ul>
+          <p class="psend__check reveal" data-delay="3">送る前に確かめたいときは <a href="{TOOL_URL["property"]}" data-cta="check-partnership">物件の宿向き診断（14問・約3分）{ARROW}</a></p>
+        </div>
+        <div class="cpage__body">
+        <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
+          <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
+          <input type="hidden" name="_subject" value="【RIVIA&amp;CO.】不動産会社様からの物件情報">
+          <input type="hidden" name="ご相談カテゴリ" value="不動産協業（物件情報の送信）">
+          <input type="hidden" name="流入元" id="from-field" value="">
+          <div class="form__step">
+            <p class="form__step-head"><span>01</span>物件について</p>
+            <div class="form__grid">
+          <div class="form__field form__field--wide">
+            <label for="p-place">物件の所在地 <span class="req">必須</span></label>
+            <input type="text" id="p-place" name="物件の所在地" placeholder="例：静岡県下田市（市区町村まで）" required>
+          </div>
+{sel("p-type", "物件の種類", "物件の種類", PSEND_TYPES)}
+{sel("p-area", "広さ", "延べ床面積", PSEND_AREAS)}
+{sel("p-state", "物件の状態", "建物の状態", PSEND_STATES)}
+            </div>
+          </div>
+          <div class="form__step">
+            <p class="form__step-head"><span>02</span>ご相談の内容</p>
+          <fieldset class="form__field form__fieldset">
+            <legend class="form__legend">相談したいこと <span class="opt">複数選択可</span></legend>
+            <div class="psend__checks">{asks}</div>
+          </fieldset>
+          <div class="form__field">
+            <label for="p-message">くわしく <span class="opt">任意</span></label>
+            <textarea id="p-message" name="message" rows="4" placeholder="販売の状況や、気になっていることなど"></textarea>
+          </div>
+          <fieldset class="form__field form__fieldset">
+            <legend class="form__legend">図面・写真 <span class="opt">任意</span></legend>
+{file_box("attachment", "ファイルを添付する", "図面・写真・販売資料など（複数可・合計10MBまで）", ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.heic", attrs="multiple", cls="file--compact")}
+          </fieldset>
+          </div>
+          <div class="form__step">
+            <p class="form__step-head"><span>03</span>ご連絡先</p>
+            <div class="form__grid">
+          <div class="form__field">
+            <label for="p-company">会社名 <span class="req">必須</span></label>
+            <input type="text" id="p-company" name="company" placeholder="株式会社〇〇不動産" autocomplete="organization" required>
+          </div>
+          <div class="form__field">
+            <label for="p-name">ご担当者のお名前 <span class="req">必須</span></label>
+            <input type="text" id="p-name" name="name" placeholder="山田 太郎" autocomplete="name" required>
+          </div>
+          <div class="form__field">
+            <label for="p-email">メールアドレス <span class="req">必須</span></label>
+            <input type="email" id="p-email" name="email" placeholder="your@email.com" autocomplete="email" required>
+          </div>
+          <div class="form__field">
+            <label for="p-tel">電話番号 <span class="opt">任意</span></label>
+            <input type="tel" id="p-tel" name="tel" placeholder="03-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：03-1234-5678）">
+          </div>
+            </div>
+          </div>
+{consent("p-agree")}
+          <div class="form__submit"><button type="submit" class="btn btn--lg">物件の情報を送る {ARROW}</button></div>
+          <p class="form__notes psend__notes">フォームで送りにくい場合は、<a href="contact.html?category=partnership">お問い合わせ</a>からご連絡ください。</p>
+        </form>
+{memo_script("p-message", prefill)}
+        </div>
+      </div>
+    </section>"""
+
+
 def services_page():
     """事業内容の一覧ページ。メニューの「事業内容」と同じ名前の1ページを置き、5つの事業をその下の階層として見せる"""
     body = f"""{page_head("Service", "事業内容", '<span class="pc-only">宿泊施設の運営・開業と、WEBマーケティング支援。<br>2つの軸で、5つの事業を行っています。</span><span class="sp-only">宿の運営・開業と、WEBマーケティング支援。2つの軸で、5つの事業を行っています。</span>')}
@@ -268,7 +369,7 @@ def service_page(key, name):
       </div>
     </section>
 
-{cta(key, title="宿に活かせる物件を、ご紹介ください。", text="図面・写真などの資料を添付してお送りいただけます。", btn="物件情報を送る") if key == "partnership" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
+{property_send_section() if key == "partnership" else corp_tool_band("yado", "service-marketing") + cta(key) if key == "marketing" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
 
     <section class="section" id="faq">
       <div class="container container--narrow">

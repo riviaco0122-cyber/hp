@@ -403,7 +403,7 @@ def media_guide_page(g):
     <section class="section msec gstages">
       <div class="container">
 {chr(10).join(stages)}
-{check_promo("guide-" + g["key"]) if g["key"] in ("sell", "use", "side") else ""}
+{check_promo("guide-" + g["key"], "yado" if g["key"] == "run" else "minpaku")}
       </div>
     </section>
 

@@ -29,6 +29,7 @@ BUILD_PARTS = [
     "media_contact.py",  # アキヤド：お問い合わせ・送信完了のページ
     "media_top.py",  # アキヤド：ナビ・トップ・テーマ別・ガイド・検索のページ
     "media_check.py",  # アキヤド：民泊できる？1分診断（minpaku-check.html。動きは js/check.js、見た目は css/check.css）
+    "media_tools.py",  # アキヤド：宿の伸びしろ診断（yado-check.html）・物件の宿向き診断（property-check.html）と、診断への案内の部品
     "article_page.py",  # アキヤド：記事ページの組み立て（出典の欄を含む）
     "seo_files.py",  # 404 ページ・llms.txt・sitemap.xml・robots.txt
 ]
@@ -56,6 +57,8 @@ if __name__ == "__main__":
     media_company_page()
     media_learn_page()
     media_check_page()
+    yado_check_page()
+    property_check_page()
     media_contact_page()
     media_thanks_page()
     for k, n in MEDIA_CATEGORIES:
