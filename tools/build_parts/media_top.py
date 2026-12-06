@@ -9,7 +9,7 @@
 MRECORD_FACTS = [
     ("約", "53", "%", "1年目の稼働率", "開業1年目（8月〜翌3月）の月ごとの稼働率の平均。開業月を除く"),
     ("約", "14", "か月", "初期投資をほぼ回収", "家具・家電・設備工事などの初期投資の約98%を、開業から約14か月の営業利益で回収（2026年9月時点。改修工事 約410万円は含まない）"),
-    ("数か月に", "1", "回ほど", "現地に行くのは、いま", "清掃は近隣の方、入室はスマートロック。遠方から運営しています"),
+    ("数か月に", "1", "回ほど", "現地に行くのは、いま", "遠方から運営しています"),
 ]
 # 3つの道（サービス）：道の名前と、何の見込みを出すか。MEDIA_SERVICES と同じ順番（買取・借り上げ・開業運営）
 MWAYS = {"sell": ("売る", "売却額の目安"), "use": ("借り上げ", "家を残して収入"), "side": ("自分で運営", "宿の収支見込み")}
@@ -133,8 +133,9 @@ def media_crumbs(items):
     return f'\n        <nav class="crumbs" aria-label="パンくずリスト">{sep.join(parts)}</nav>'
 
 
-def mcase_item(a, lead=False):
-    """事例の1本。lead=True は大きな写真と要約つきの1本（特集）、それ以外は小さな写真の一覧の1行"""
+def mcase_item(a, lead=False, text=True):
+    """事例の1本。lead=True は大きな写真と要約つきの1本（特集）、それ以外は小さな写真の一覧の1行。
+    text=False は要約の文を出さない（アキヤドのトップ。文字を減らす。人の指摘 2026-12-06）"""
     name, alt = ARTICLE_PHOTOS[a["slug"]]
     title = e("".join(l.strip() for l in a["short"].split("\n")))
     cat = f'<span class="mcase__cat">{e(MEDIA_CAT_NAMES[a["category"]])}</span>'
@@ -142,7 +143,7 @@ def mcase_item(a, lead=False):
     if lead:
         return f"""<a href="media/{a["slug"]}.html" class="mcase mcase--lead reveal">
           <span class="mcase__photo">{photo(name, alt=alt, width=1200, height=900, sizes="(max-width: 899px) 100vw, 680px")}</span>
-          <span class="mcase__body">{cat}<span class="mcase__title">{title}</span><span class="mcase__text">{e(a["description"])}</span>{date}</span>
+          <span class="mcase__body">{cat}<span class="mcase__title">{title}</span>{f'<span class="mcase__text">{e(a["description"])}</span>' if text else ""}{date}</span>
         </a>"""
     return f"""<li data-date="{a["date"]}"><a href="media/{a["slug"]}.html" class="mcase">
             <span class="mcase__photo">{photo(name, alt="", width=360, height=270, sizes="120px")}</span>
@@ -160,7 +161,7 @@ def media_index_page():
     index = "\n".join(f"""          <li class="reveal" data-delay="{i - 1}"><a href="media/guide-{g["key"]}.html" class="mindex__item" data-cta="media-fv-guide">
             <span class="mindex__ph">{photo(g["photo"], alt="", width=800, height=533, sizes="(max-width: 899px) 112px, 300px")}</span>
             <span class="mindex__no" aria-hidden="true">{i:02d}</span><span class="mindex__label">{e(g["label"])}</span>
-            <span class="mindex__who">{e(g["who"])}</span><span class="mindex__go">{ARROW}</span></a></li>""" for i, g in enumerate(MEDIA_GUIDES, 1))
+            <span class="mindex__go">{ARROW}</span></a></li>""" for i, g in enumerate(MEDIA_GUIDES, 1))
     # 2. 当事者の記録：実物の写真と、大きな数字。数字ごとに、どの宿の・いつの数字かを添える
     facts = "\n".join(f"""            <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num">{f'<small class="mrecord__pre">{e(pre)}</small>' if pre else ""}{num}{f"<small>{e(unit)}</small>" if unit else ""}</dd><dd class="mrecord__note">{e(note)}</dd></div>"""
                       for pre, num, unit, label, note in MRECORD_FACTS)
@@ -170,7 +171,7 @@ def media_index_page():
     # 4. はじめての方へ：体系的に学ぶコースと、よくある悩み（どちらも目次の形）
     courses = "".join(f"""<li class="reveal"><a href="media/learn.html#{c["key"]}" class="mcourse">
             <span class="mcourse__no" aria-hidden="true">{i:02d}</span><span class="mcourse__title">{e(c["title"])}</span>
-            <span class="mcourse__text">{e(c["lead"])}</span><span class="mcourse__count">全{len(c["chapters"])}章</span></a></li>""" for i, c in enumerate(MEDIA_COURSES, 1))
+            <span class="mcourse__count">全{len(c["chapters"])}章</span></a></li>""" for i, c in enumerate(MEDIA_COURSES, 1))
     labels = {g["key"]: g["label"] for g in MEDIA_GUIDES}
     questions = "\n".join(f"""          <li data-date="{ARTICLE_BY_SLUG[slug]["date"]}"><a href="media/{slug}.html" class="mq__item">
             <span class="mq__who">{e(labels[k])}</span><span class="mq__q">{e(q)}</span><span class="mq__arrow">{ARROW}</span></a></li>""" for k, q, slug in MEDIA_QUESTIONS)
@@ -178,7 +179,7 @@ def media_index_page():
     ways = "".join(f"""<li class="reveal" data-delay="{i}"><a href="media/{sv["slug"]}.html" class="mway">
           <span class="mway__no" aria-hidden="true">{i + 1:02d}</span><span class="mway__word">{e(MWAYS[sv["key"]][0])}</span><span class="mway__what">{e(MWAYS[sv["key"]][1])}</span>
           <span class="mway__who">{e(sv["eyebrow"])}</span><span class="mway__name">{e(sv["name"])}</span>
-          <span class="mway__text">{e(sv["lead"])}</span><span class="mway__more">詳しく見る {ARROW}</span></a></li>""" for i, sv in enumerate(MEDIA_SERVICES))
+          <span class="mway__more">詳しく見る {ARROW}</span></a></li>""" for i, sv in enumerate(MEDIA_SERVICES))
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
     body = f"""    <section class="hero hero--photo hero--x hero--media">
       <div class="hero__slides">{cover_picture("u-thatched-terraces", "b-autumn-stream-houses", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", pos="50% 62%", pc_zoom="1.42 0% 62%")}</div>
@@ -190,18 +191,16 @@ def media_index_page():
           <a href="contact.html?category=operation&amp;from=akiyado-fv" class="btn" data-cta="media-fv">無料で相談する {ARROW}</a>
           <a href="contact.html?category=document&amp;from=akiyado-fv" class="btn btn--ghost btn--on-photo" data-cta="media-fv-doc">資料をダウンロード</a>
         </div>
-        <p class="hero__note reveal" data-delay="3">まだ決めていない段階でも大丈夫です。</p>
       </div>
     </section>
 
     <section class="section mindex-sec" aria-labelledby="mindex-title">
       <div class="container">
         <div class="msec__head reveal"><div><p class="msec__en">Guide</p><h2 class="msec__title" id="mindex-title">ご自身の状況から読む</h2></div></div>
-        <p class="msec__lead reveal">{lines_html("いまの状況に近いものを選んでください。|悩みが生まれる順に、記事を並べたガイドです。")}</p>
         <nav aria-label="ご自身の状況から読む"><ol class="mindex__list">
 {index}
         </ol></nav>
-{check_promo("media-top")}
+{check_promo("media-top", lead=CHECK_LEAD_SHORT)}
       </div>
     </section>
 
@@ -213,11 +212,10 @@ def media_index_page():
         </figure>
         <div class="mrecord__body">
           <div class="msec__head reveal"><div><p class="msec__en">Our record</p><h2 class="msec__title">{lines_html("宿を運営する当事者が、|書いています。")}</h2></div></div>
-          <p class="mrecord__lead reveal">記事の数字もご提案の見込みも、私たちの運営記録が元です。</p>
           <dl class="mrecord__facts reveal">
 {facts}
           </dl>
-          <p class="mrecord__src">数字はすべて、写真の宿（静岡県下田市）の運営記録です。収益を保証するものではありません。</p>
+          <p class="mrecord__src">収益を保証するものではありません。</p>
           <a href="media/{shimoda["slug"]}.html" class="mrecord__link">この宿の運営事例を読む {ARROW}</a>
         </div>
       </div>
@@ -226,9 +224,8 @@ def media_index_page():
     <section class="section msec mcases" id="cases">
       <div class="container">
         {msec_head("Cases", "民泊オーナーの事例")}
-        <p class="msec__lead">{lines_html("実際に民泊を運営しているオーナーへの取材です。初期費用・月商・純利益と、うまくいかなかったことまで、自分に近い事例から読めます。")}</p>
         <div class="mcases__grid">
-        {mcase_item(cases[0], lead=True)}
+        {mcase_item(cases[0], lead=True, text=False)}
         <ul class="mcases__list reveal" data-fold-sp="4">
 {case_rest}
         </ul>
@@ -254,9 +251,8 @@ def media_index_page():
     <section class="section msec mways-sec" id="services">
       <div class="container">
         {msec_head("Services", "アキヤドのサービス", more("media/plans.html", "プランの条件を見る"))}
-        <p class="msec__lead">{lines_html("空き家の状況とご希望に合わせて、個別にご提案しています。売却・借り上げ・自分で運営の見込みを、並べてお出しします。")}</p>
         <ol class="mways">{ways}</ol>
-        <p class="mways__note reveal">※ 収益を保証するものではありません。相談から開業までの流れは「<a href="media/akiyado-consultation-flow.html">相談から開業までの流れ</a>」で紹介しています。</p>
+        <p class="mways__note reveal">※ 収益を保証するものではありません。<br><a href="media/akiyado-consultation-flow.html">相談から開業までの流れ {ARROW}</a></p>
       </div>
     </section>
 
