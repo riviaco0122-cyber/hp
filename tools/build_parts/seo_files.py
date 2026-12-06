@@ -42,7 +42,7 @@ def llms_txt():
     lines += [f"- [{n}]({SITE}/service-{k}.html)" for k, n in SERVICES]
     lines += ["", "## アキヤド（診断）", f"- [空き家で民泊できる？1分診断]({SITE}/media/{CHECK_SLUG}.html): 6つの質問で、旅館業・民泊新法で営業できそうか、宿としての目安の点数、事例の売上・稼働率がわかる",
               f"- [運営中の宿の伸びしろ診断]({SITE}/media/{YADO_SLUG}.html): 運営中の宿の稼働率・1泊の料金などを、同じ県の宿の稼働率（観光庁「宿泊旅行統計調査」）と比べ、伸びしろの大きい順に次の打ち手がわかる",
-              f"- [不動産会社様向け 物件の宿向き診断]({SITE}/media/{PROP_SLUG}.html): 扱う物件が旅館業・民泊新法で営業できそうかを6問で確かめ、そのまま物件の情報として送れる"]
+              f"- [不動産会社様向け 物件の宿向き診断]({SITE}/media/{PROP_SLUG}.html): 扱う物件が旅館業・民泊新法で営業できそうかを、用途地域・耐震・接道など14問で確かめ、そのまま物件の情報として送れる"]
     lines += ["", "## アキヤド（ガイド）"]
     lines += [f"- [{g['title']}]({SITE}/media/guide-{g['key']}.html): {g['lead']}" for g in MEDIA_GUIDES]
     lines += ["", "## アキヤド（記事）"]

@@ -64,7 +64,10 @@
     sub.href = D.contact + '?category=partnership&from=property-check&memo=' + encodeURIComponent(memo); sub.setAttribute('data-cta', 'property-check-consult');
 
     // ご紹介のあとに確かめること（答えでまだわからない所に「要確認」）と、協業の流れ
-    var need = { zone: a.zone === 'unknown' || a.zone === 'chosei', city: true, rules: a.type === 'condo', repair: a.state !== 'ready', market: true };
+    // 耐震と用途変更：旧耐震・未確認、検査済証がない・未確認（とくに 200㎡ を超える用途変更で効く）。接道と排水：接道に心配・未確認、浄化槽・くみ取り
+    var need = { zone: a.zone === 'unknown' || a.zone === 'chosei', city: true, rules: a.type === 'condo',
+      build: a.built !== 'new' || a.kensa !== 'yes', road: a.road !== 'ok' || a.sewer !== 'public',
+      repair: a.state !== 'ready', market: true };
     out('checks').innerHTML = D.checks.filter(function (c) { return c[0] !== 'rules' || a.type === 'condo'; }).map(function (c) {
       return '<li class="' + (need[c[0]] ? 'is-need' : '') + '"><p class="mtool-checks__t">' + esc(c[1]) + (need[c[0]] && c[0] !== 'city' && c[0] !== 'market' ? '<span class="mtool-checks__tag">この物件で要確認</span>' : '') + '</p><p class="mtool-checks__d">' + esc(c[2]) + '</p></li>';
     }).join('');

@@ -159,7 +159,7 @@ def property_send_section():
             <li>2営業日以内にご連絡</li>
             <li>宿に向くかを、利回りとあわせてお返しします</li>
           </ul>
-          <p class="psend__check reveal" data-delay="3">送る前に確かめたいときは <a href="{TOOL_URL["property"]}" data-cta="check-partnership">物件の宿向き診断（6問・約1分）{ARROW}</a></p>
+          <p class="psend__check reveal" data-delay="3">送る前に確かめたいときは <a href="{TOOL_URL["property"]}" data-cta="check-partnership">物件の宿向き診断（14問・約3分）{ARROW}</a></p>
         </div>
         <div class="cpage__body">
         <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
