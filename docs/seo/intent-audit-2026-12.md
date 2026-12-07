@@ -37,3 +37,17 @@
 
 - A・B は、語り口の書き直し（社長の確認後）と同じ回で直す（1本を1回読むだけで済むように）。
 - C は、まず A の縮小で重なりを減らし、それでも同じ検索語で2本が出るようになったら、統合（301 リダイレクトつき）を人に提案する。
+
+## D. 4分類（playbook 11-1）で見た記事の段階
+
+| 分類 | 記事 |
+|---|---|
+| 取引・行動型（Do/Buy） | akiyado-consultation-flow、akiyado-what-we-do（どちらも記事というより相談の入口。サービスページ・プランへの導線をいちばん強く） |
+| 比較検討型（Commercial） | akiya-utilization-options、akiya-demolish-or-renovate、akiya-lease-types、akiya-minpaku-suitability、inherited-house-family-talk、minpaku-vs-ryokan-law、new-build-vs-used-house-inn、minpaku-management-company、minpaku-remote-operation、minpaku-seisou-kojin-kakunin、ota-vs-direct-booking、minpaku-vs-rental-income、minpaku-investment-yield、inn-startup-funding、small-inn-subsidies |
+| 情報収集型（Know） | 上記以外の41本（制度・税・手続き・運営のやり方・市場データ） |
+| 案内型（Go） | 記事は該当なし。ホーム・会社概要・アキヤドのトップが受け皿 |
+
+**見つかった穴**
+- 取引・行動型の言葉（運営代行・借り上げ・開業支援）で受け止めるページがない：サービスページの題が社内の事業名（「開業・運営支援事業」など）だけだった → 検索結果の題（`seo_title`）を検索する人の言葉に（PR #292 に入れた）。
+- 案内型：「rivia」で平均5位・クリック0、「りびあ」で平均8.9位・クリック0（2026-09-08〜12-06）→ ホームの題と説明文に読み「リビアアンドコー」を入れた（PR #292）。
+- 比較検討型の15本は、計画の CV の主な出どころ。語り口の書き直しと同じ回で、記事末の相談の導線（どのサービスへ向くか＝記事データの `services`）が合っているかを確かめる。
