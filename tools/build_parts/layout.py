@@ -243,7 +243,7 @@ def with_breadcrumbs(filename, title, jsonld, noindex):
     return jsonld
 
 
-def page(filename, title, description, body, current="", jsonld=None, og_type=None, og_image="images/ogp.jpg", noindex=False, mnav="", cv_category="operation"):
+def page(filename, title, description, body, current="", jsonld=None, og_type=None, og_image="images/ogp.jpg", noindex=False, mnav="", cv_category="operation", seo_title=None):
     # サービスページは、画面下に常に「無料で相談する」を表示する
     fixed_cta = (f'  <div class="fixed-cta"><a href="contact.html?category={current}" class="btn">無料で相談する {ARROW}</a></div>'
                  if current in SERVICE_NAMES else "")
@@ -261,7 +261,9 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
                 f'\n  <link rel="alternate" hreflang="x-default" href="{url_for(filename)}">') if has_en else ""
     lang_switch = (f'<a href="en/{filename}" class="lang-switch" hreflang="en" lang="en" aria-label="English">EN</a>\n      '
                    if has_en else "")
-    full_title = f"{title} | 合同会社RIVIA&CO." if title else "合同会社RIVIA&CO. 公式サイト | 空き家の再生と宿の開業・運営支援"
+    # 検索結果の題（seo_title）は、検索する人の言葉で書く。画面の見出し・パンくずは title のまま（playbook 11-1）
+    full_title = (f"{seo_title or title} | 合同会社RIVIA&CO." if title
+                  else "合同会社RIVIA&CO.（リビアアンドコー）| 空き家の再生と宿の開業・運営")
     if is_media:
         # メディアはサイトの一部（rivia-co.com/media/）だが、見え方は独立したメディアにする
         full_title = title if "アキヤド" in title else f"{title} | アキヤド"
@@ -483,6 +485,7 @@ def project_card(compact=False):
 
 SERVICE_DATA = {
     "operation": dict(
+        seo_title="空き家の買取・借り上げと、宿への再生｜空き家再生事業",  # 検索結果の題（検索する人の言葉。2026-12-07）
         message=["空き家を、", "宿に再生する。"],
         description="地方に眠る空き家や遊休不動産を、自社で企画・リノベーションし、宿泊施設として運営する事業です。買取・借り上げから改修、運営までを担います。",
         overview="地方の空き家を自社で改修し、暮らすように旅する宿にします。",
@@ -519,6 +522,7 @@ SERVICE_DATA = {
         ],
     ),
     "marketing": dict(
+        seo_title="WEB集客支援｜地方の事業者のSEO・Googleマップ・広告・SNS",  # 検索結果の題（検索する人の言葉。2026-12-07）
         message=["WEBで、", "集客と売上を伸ばす。"],
         description="業種を問わず、地方の事業者様の集客をWEBマーケティングで支援する事業です。自社サイト、SEO、Googleマップ、WEB広告、SNS、予約・ECサイトなど手段を限定せず、問い合わせと売上が伸びる集客の仕組みをつくります。",
         overview="自社サイト・広告・SNSで、問い合わせと売上を伸ばします。",
@@ -556,6 +560,7 @@ SERVICE_DATA = {
         ],
     ),
     "recruit": dict(
+        seo_title="WEB採用支援｜地方企業の採用計画から応募・定着まで",  # 検索結果の題（検索する人の言葉。2026-12-07）
         message=["WEBで、", "地方の採用を支える。"],
         description="地方企業の「人材不足」という経営課題を、WEBマーケティングの手法で解決する採用支援事業です。業種を問わず、採用計画から採用ブランディング、母集団形成、定着までを一貫して支援します。",
         overview="地方企業の人材不足を、採用から定着まで解決します。",
@@ -593,6 +598,7 @@ SERVICE_DATA = {
         ],
     ),
     "management": dict(
+        seo_title="民泊・小さな宿の開業支援と運営代行｜開業・運営支援事業",  # 検索結果の題（検索する人の言葉。2026-12-07）
         message=["宿の開業から、", "運営までを支える。"],
         description="個人・法人を問わず、宿泊施設の開業から運営代行までを支援する事業です。立地選定・許認可・開業準備から、日々の運営・収益管理まで、必要な範囲でRIVIAが担います。",
         overview="宿の開業から運営まで、オーナー様と一緒に育てます。",
@@ -631,6 +637,7 @@ SERVICE_DATA = {
         ],
     ),
     "partnership": dict(
+        seo_title="民泊に向く物件の選定・利回り算出と運営｜不動産会社様との協業",  # 検索結果の題（検索する人の言葉。2026-12-07）
         message=["保有物件を、", "民泊用に販売する。"],
         description="不動産会社様との協業事業です。保有物件の中から民泊に適した物件をRIVIAが選定・利回りを算出し、不動産会社様が投資家様へ販売。購入後はRIVIAが開業・運営を担い、家賃や収益を投資家様へお返しします。",
         overview="保有物件を、民泊の投資物件に。選定から運営まで担います。",
