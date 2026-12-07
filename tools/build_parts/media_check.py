@@ -95,40 +95,88 @@ def _opt_text(t):
     return f'<span class="mchk__opt-main">{e(main)}<small>{e(sub)}</small></span>' if sub else e(main)
 
 
-def _check_select(name, qid):
+# ---------------------------------------------------------------- 診断の共通の部品（民泊できる？1分診断・宿の伸びしろ診断・物件の宿向き診断）
+# 質問は [(名前, 質問, 補足, 選択肢)] の並び（1画面に1つ以上）。選択肢は [(値, 文言)]、"select"（都道府県のプルダウン）、
+# ("num", 単位, 最小, 最大, 刻み, 入力の例)（数字の欄と「わからない」）のどれか。動きは js/tool-core.js の wizard()
+def tool_select(name, qid):
     groups = "".join(f'<optgroup label="{e(r)}">' + "".join(f'<option value="{p}">{p}</option>' for p in ps.split()) + "</optgroup>"
                      for r, ps in CHECK_REGIONS)
     return (f'<div class="mchk__select"><select name="{name}" aria-labelledby="{qid}">'
             f'<option value="" selected disabled>選んでください</option>{groups}</select></div>')
 
 
-def _check_step(i, groups):
-    n = len(CHECK_QUESTIONS)
+def tool_step(i, n, groups, helps, title=""):
+    """質問の1画面。title は、1画面で2つ以上を聞くときの見出し"""
     multi = len(groups) > 1
     inner = []
-    for gi, (name, q, help_key, opts) in enumerate(groups):
+    for name, q, help_key, opts in groups:
         qid = f"mchk-q-{name}"
-        if opts == "select":
-            help_html = f'<p class="mchk__help">{CHECK_HELP[help_key]}</p>'
-            inner.append(f'<div class="mchk__group"><h2 class="mchk__q" id="{qid}" tabindex="-1">{e(q)}</h2>{help_html}{_check_select(name, qid)}</div>')
-            continue
-        items = "".join(f'<label class="mchk__opt"><input type="radio" name="{name}" value="{v}"><span>{_opt_text(t)}</span></label>' for v, t in opts)
-        help_html = f'<p class="mchk__help">{CHECK_HELP[help_key]}</p>' if help_key else ""
-        head = (f'<h2 class="mchk__q" id="{qid}" tabindex="-1">{e(q)}</h2>' if gi == 0 and not multi else
+        help_html = f'<p class="mchk__help">{helps[help_key]}</p>' if help_key else ""
+        head = (f'<h2 class="mchk__q" id="{qid}" tabindex="-1">{e(q)}</h2>' if not multi else
                 f'<p class="mchk__subq" id="{qid}">{e(q)}</p>')
-        inner.append(f"""<div class="mchk__group" role="radiogroup" aria-labelledby="{qid}">{head}{help_html}
+        if opts == "select":
+            inner.append(f'<div class="mchk__group">{head}{help_html}{tool_select(name, qid)}</div>')
+        elif opts[0] == "num":
+            _, unit, lo, hi, step, ph = opts
+            inner.append(f"""<div class="mchk__group mchk__num">{head}{help_html}
+            <div class="mchk__numrow"><label class="mchk__field"><input type="number" name="{name}" min="{lo}" max="{hi}" step="{step}" inputmode="decimal" placeholder="{e(ph)}" aria-labelledby="{qid}"><span class="mchk__unit">{e(unit)}</span></label>
+            <label class="mchk__unk"><input type="checkbox" name="{name}_unknown"><span>わからない</span></label></div></div>""")
+        else:
+            items = "".join(f'<label class="mchk__opt"><input type="radio" name="{name}" value="{v}"><span>{_opt_text(t)}</span></label>' for v, t in opts)
+            inner.append(f"""<div class="mchk__group" role="radiogroup" aria-labelledby="{qid}">{head}{help_html}
             <div class="mchk__opts mchk__opts--{len(opts)}">{items}</div></div>""")
-    title = (f'<h2 class="mchk__q" tabindex="-1">間取りと状態は？</h2>' if multi else "")
+    title_html = f'<h2 class="mchk__q" tabindex="-1">{lines_html(title)}</h2>' if multi else ""
     return f"""          <section class="mchk__step" data-step="{i}" data-multi="{1 if multi else 0}"{"" if i == 1 else " hidden"} aria-label="質問 {i} / {n}">
-            {title}{"".join(inner)}
+            {title_html}{"".join(inner)}
           </section>"""
+
+
+def tool_panel(questions, helps, titles=None):
+    """質問の枠（戻る・何問目・進み具合・質問・次へ）"""
+    n = len(questions)
+    titles = titles or {}
+    steps = "\n".join(tool_step(i, n, g, helps, titles.get(i, "")) for i, g in enumerate(questions, 1))
+    return f"""          <noscript><p class="mchk__noscript">この診断は JavaScript を使います。ブラウザの設定で有効にしてください。</p></noscript>
+          <div class="mchk__panel" id="mchk-panel">
+            <div class="mchk__top">
+              <button type="button" class="mchk__back" hidden><span aria-hidden="true">←</span> 戻る</button>
+              <p class="mchk__count" aria-live="polite">質問 <b>1</b> / {n}</p>
+            </div>
+            <div class="mchk__progress" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="{n}" aria-valuenow="1"><i style="width:{100 / n:.2f}%"></i></div>
+            <form class="mchk__form" onsubmit="return false">
+{steps}
+              <div class="mchk__nav"><button type="button" class="mbtn mchk__next" disabled>次へ</button></div>
+            </form>
+          </div>"""
+
+
+def tool_labels(questions):
+    """答えの値 → 選択肢の言葉（結果の文と、相談のメッセージ欄に入れる）"""
+    out = {}
+    for groups in questions:
+        for name, _, _, opts in groups:
+            if opts == "select":
+                out[name] = {p: p for p in CHECK_PREFS}
+            elif opts[0] != "num":
+                out[name] = {v: t.partition("｜")[0] for v, t in opts}
+    return out
+
+
+def tool_assets(js):
+    """診断のページだけで読む見た目（css/check.css。本文の先頭）と動き（js/tool-core.js のあとに各診断の JS。本文の最後）"""
+    return (f'    <link rel="stylesheet" href="css/check.css?v={asset_version("css/check.css")}">\n',
+            f'    <script src="js/tool-core.js?v={asset_version("js/tool-core.js")}" defer></script>\n'
+            f'    <script src="js/{js}?v={asset_version("js/" + js)}" defer></script>')
+
+
+def tool_data(data):
+    """診断の文言と数字（JS が読む）"""
+    return f'    <script type="application/json" id="mchk-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n'
 
 
 def media_check_page():
     n = len(CHECK_QUESTIONS)
-    steps = "\n".join(_check_step(i, g) for i, g in enumerate(CHECK_QUESTIONS, 1))
-    labels = {name: ({p: p for p in CHECK_PREFS} if opts == "select" else {v: t.partition("｜")[0] for v, t in opts})
-              for groups in CHECK_QUESTIONS for name, _, _, opts in groups}
+    labels = tool_labels(CHECK_QUESTIONS)
     order = [name for groups in CHECK_QUESTIONS for name, _, _, _ in groups]
     short = dict(place="場所", type="建物", zone="用途地域", hazard="災害の心配", area="間取り", state="建物の状態", goal="ご希望")  # 相談のメッセージ欄に入れる見出し
     plans = {sv["key"]: dict(name=sv["name"], who=sv["eyebrow"], title=sv["title"].replace("\n", ""), href=f"{sv['slug']}.html")
@@ -155,18 +203,7 @@ def media_check_page():
     <section class="mchk-sec">
       <div class="container">
         <div class="mchk" id="mchk">
-          <noscript><p class="mchk__noscript">この診断は JavaScript を使います。ブラウザの設定で有効にしてください。</p></noscript>
-          <div class="mchk__panel" id="mchk-panel">
-            <div class="mchk__top">
-              <button type="button" class="mchk__back" hidden><span aria-hidden="true">←</span> 戻る</button>
-              <p class="mchk__count" aria-live="polite">質問 <b>1</b> / {n}</p>
-            </div>
-            <div class="mchk__progress" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="{n}" aria-valuenow="1"><i style="width:{100 / n:.2f}%"></i></div>
-            <form class="mchk__form" onsubmit="return false">
-{steps}
-              <div class="mchk__nav"><button type="button" class="mbtn mchk__next" disabled>次へ</button></div>
-            </form>
-          </div>
+{tool_panel(CHECK_QUESTIONS, CHECK_HELP, {5: "間取りと状態は？"})}
 
           <div class="mchk__result" id="mchk-result" hidden>
             <div class="mchk-res__head">
@@ -259,10 +296,10 @@ def media_check_page():
         <p class="mchk-doc__disclaim">この診断は、答えをもとにした目安です。<strong>将来の収益や金額を保証・約束するものではありません。</strong>表示する数字は事例で、実際の収支は、物件・立地・季節・運営によって大きく変わります。営業できるかどうかは、保健所・市町村・消防への相談で決まります。</p>
       </div>
     </section>
-    <script type="application/json" id="mchk-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
-    <script src="js/check.js?v={asset_version("js/check.js")}" defer></script>"""
-    # このページだけの見た目（css/check.css）。本文の先頭で読み込む（共通の <head> は layout.py が作るため）
-    body = f'    <link rel="stylesheet" href="css/check.css?v={asset_version("css/check.css")}">\n' + body
+"""
+    # このページだけの見た目は本文の先頭で、文言と数字・動きは最後に読み込む（共通の <head> は layout.py が作るため）
+    css, js = tool_assets("check.js")
+    body = css + body + "\n" + tool_data(data) + js
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "空き家で民泊できる？1分診断", "applicationCategory": "UtilitiesApplication",
            "operatingSystem": "Web", "url": f"{SITE}/media/{CHECK_SLUG}.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}},
           {"@context": "https://schema.org", "@type": "FAQPage",

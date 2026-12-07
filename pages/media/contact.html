@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=980bd371">
+  <link rel="stylesheet" href="../../css/style.css?v=3535f6bd">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -187,9 +187,8 @@
           <p class="mform__note"><n-w class="h">ご提案までは<wbr>すべて<wbr><n-b>無料<n-b>です。</n-b></n-b><br class="sb">内容を<wbr>見てから、<wbr>進めるかどうかを<wbr>決めていただ<n-b>け<n-b>ます。</n-b></n-b></n-w></p>
         </form>
         <script>
-          // 1分診断（media/minpaku-check.html）から来たときは、診断の答え（?memo=）を詳細欄に先に入れておく（js/main.js より先に動き、書き方の例で上書きされない）
           (function () {
-            var m = window.URLSearchParams && new URLSearchParams(location.search).get('memo'), t = document.getElementById('m-message');
+            var q = window.URLSearchParams && new URLSearchParams(location.search), m = q && q.get('memo'), t = document.getElementById('m-message');
             if (m && t && !t.value) t.value = m.slice(0, 800) + '\n\n・聞いてみたいこと：';
           })();
         </script>

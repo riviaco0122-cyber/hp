@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=980bd371">
+  <link rel="stylesheet" href="../css/style.css?v=3535f6bd">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -262,12 +262,107 @@
       </div>
     </section>
 
-    <section class="section cta cta--photo">
-      <img class="cta__bg" src="../images/photos/garden-boat.jpg" alt="" width="1617" height="1079" loading="lazy" decoding="async">
-      <div class="container reveal">
-        <h2 class="cta__title"><n-w class="h">宿に<wbr>活かせる<wbr><n-b>物件を、</n-b></n-w><br class="sp-only"><n-b><n-w class="h">ご紹介く<n-b>だ<n-b>さい。</n-b></n-b></n-w></n-b></h2>
-        <div class="cta__btn"><a href="contact.html?category=partnership" class="btn btn--lg"><n-w class="h"><n-b>物件情報を送る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-        <p class="cta__text"><n-w class="h"><n-b><n-b>図面・写真</n-b>などの</n-b><wbr>資料を<wbr>添付してお送りいただ<n-b>け<n-b>ます。</n-b></n-b></n-w></p>
+    <section class="cpage psend" id="send">
+      <div class="container cpage__grid">
+        <div class="cpage__head">
+          <p class="eyebrow reveal">Send a property</p>
+          <h2 class="psend__title reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">宿に<wbr>活かせる<wbr><n-b>物件を、</n-b></n-w></span><span><n-w class="h">ご紹介く<n-b>だ<n-b>さい。</n-b></n-b></n-w></span></span></h2>
+          <p class="psend__lead reveal" data-delay="2"><n-w class="h"><n-b><n-b>図面・写真</n-b>などの</n-b><wbr>資料を<wbr>添付してお送りいただ<n-b>け<n-b>ます。</n-b></n-b><br class="sb">わかる<wbr>範囲の<wbr>項目だけで<wbr><n-b>大丈夫<n-b>です。</n-b></n-b></n-w></p>
+          <ul class="assure reveal" data-delay="2">
+            <li><n-w class="h">ご<n-b>紹介・ご</n-b><n-b>相談は無料</n-b></n-w></li>
+            <li><n-w class="h">2営業日以内<n-b>にご連絡</n-b></n-w></li>
+            <li><n-w class="h">宿に<wbr>向くかを、<wbr>利回りと<wbr>あわせて<wbr>お返<n-b>しします</n-b></n-w></li>
+          </ul>
+          <p class="psend__check reveal" data-delay="3"><n-w class="h">送る<wbr>前に<wbr>確かめた<n-b>いときは</n-b></n-w> <a href="media/property-check.html" data-cta="check-partnership"><n-w class="h">物件の<wbr>宿向き診断<wbr><n-b>（1</n-b>4問・<n-b>約3分）</n-b></n-w><span class="arrow" aria-hidden="true"></span></a></p>
+        </div>
+        <div class="cpage__body">
+        <form class="form form--steps reveal" action="https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec" method="POST" enctype="multipart/form-data" data-thanks="thanks.html?form=contact">
+          <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
+          <input type="hidden" name="_subject" value="【RIVIA&amp;CO.】不動産会社様からの物件情報">
+          <input type="hidden" name="ご相談カテゴリ" value="不動産協業（物件情報の送信）">
+          <input type="hidden" name="流入元" id="from-field" value="">
+          <div class="form__step">
+            <p class="form__step-head"><span>01</span><n-w class="h">物件について</n-w></p>
+            <div class="form__grid">
+          <div class="form__field form__field--wide">
+            <label for="p-place"><n-w class="h">物件の所在地</n-w> <span class="req"><n-w class="h">必須</n-w></span></label>
+            <input type="text" id="p-place" name="物件の所在地" placeholder="例：静岡県下田市（市区町村まで）" required>
+          </div>
+          <div class="form__field">
+            <label for="p-type"><n-w class="h">物件の種類</n-w> <span class="opt"><n-w class="h">任意</n-w></span></label>
+            <div class="select"><select id="p-type" name="物件の種類"><option value="" selected>選択してください</option><option value="一戸建て">一戸建て</option><option value="マンション・アパートの1室"><n-b><n-b class="num">マンション・</n-b><n-b class="num">アパート</n-b></n-b>の1室</option><option value="一棟の建物（アパート・ビル・店舗など）">一棟の建<n-b>物（ア</n-b><n-b><n-b class="num">パート・</n-b><n-b class="num">ビル・</n-b><n-b class="num">店舗</n-b></n-b>など）</option><option value="土地">土地</option><option value="その他">その他</option></select></div>
+          </div>
+          <div class="form__field">
+            <label for="p-area"><n-w class="h">延べ床面積</n-w> <span class="opt"><n-w class="h">任意</n-w></span></label>
+            <div class="select"><select id="p-area" name="広さ"><option value="" selected>選択してください</option><option value="約60㎡まで">約60㎡まで</option><option value="約60〜150㎡">約60〜150㎡</option><option value="約150〜200㎡">約150〜200㎡</option><option value="約200㎡より広い">約200㎡より広い</option><option value="わからない">わからない</option></select></div>
+          </div>
+          <div class="form__field">
+            <label for="p-state"><n-w class="h">建物の状態</n-w> <span class="opt"><n-w class="h">任意</n-w></span></label>
+            <div class="select"><select id="p-state" name="物件の状態"><option value="" selected>選択してください</option><option value="今すぐ使える">今すぐ使える</option><option value="掃除や小さな修理が必要">掃除や小さな修理が必要</option><option value="雨もり・傾きなど、大きな修理が必要">雨も<n-b>り・傾</n-b>きなど、大きな修理が必要</option><option value="わからない">わからない</option></select></div>
+          </div>
+            </div>
+          </div>
+          <div class="form__step">
+            <p class="form__step-head"><span>02</span><n-w class="h">ご相談の内容</n-w></p>
+          <fieldset class="form__field form__fieldset">
+            <legend class="form__legend">相談したいこと <span class="opt"><n-w class="h">複数選択可</n-w></span></legend>
+            <div class="psend__checks"><label class="check"><input type="checkbox" name="ご相談の内容" value="宿に向くかを見てほしい"><span><n-w class="h">宿に<wbr>向くかを<wbr>見<n-b>てほしい</n-b></n-w></span></label><label class="check"><input type="checkbox" name="ご相談の内容" value="利回りを出してほしい"><span><n-w class="h">利回りを<wbr>出し<n-b>てほしい</n-b></n-w></span></label><label class="check"><input type="checkbox" name="ご相談の内容" value="投資家様への販売を一緒に考えたい"><span><n-w class="h">投資家様への<wbr>販売を<wbr>一緒に<wbr><n-b>考えたい</n-b></n-w></span></label><label class="check"><input type="checkbox" name="ご相談の内容" value="購入後の運営を任せたい"><span><n-w class="h">購入後の<wbr>運営を<wbr><n-b>任せたい</n-b></n-w></span></label></div>
+          </fieldset>
+          <div class="form__field">
+            <label for="p-message"><n-w class="h">くわしく</n-w> <span class="opt"><n-w class="h">任意</n-w></span></label>
+            <textarea id="p-message" name="message" rows="4" placeholder="販売の状況や、気になっていることなど"></textarea>
+          </div>
+          <fieldset class="form__field form__fieldset">
+            <legend class="form__legend"><n-b>図面・写真</n-b> <span class="opt"><n-w class="h">任意</n-w></span></legend>
+            <label class="file file--compact">
+              <input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.heic" multiple>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>
+              <span class="file__title"><n-w class="h">ファイルを<wbr><n-b>添付する</n-b></n-w></span>
+              <span class="file__name" data-default="図面・写真・販売資料など（複数可・合計10MBまで）"><n-w class="h"><n-b><n-b><n-b class="num">図面・</n-b><n-b class="num">写真・</n-b><n-b class="num">販売資料</n-b></n-b>など</n-b><wbr><n-b>（複</n-b><n-b>数可・合計</n-b>10M<n-b>Bまで）</n-b></n-w></span>
+            </label>
+          </fieldset>
+          </div>
+          <div class="form__step">
+            <p class="form__step-head"><n-b><span>03</span>ご連絡先</n-b></p>
+            <div class="form__grid">
+          <div class="form__field">
+            <label for="p-company"><n-w class="h">会社名</n-w> <span class="req"><n-w class="h">必須</n-w></span></label>
+            <input type="text" id="p-company" name="company" placeholder="株式会社〇〇不動産" autocomplete="organization" required>
+          </div>
+          <div class="form__field">
+            <label for="p-name"><n-w class="h">ご担当者<n-b>のお名前</n-b></n-w> <span class="req"><n-w class="h">必須</n-w></span></label>
+            <input type="text" id="p-name" name="name" placeholder="山田 太郎" autocomplete="name" required>
+          </div>
+          <div class="form__field">
+            <label for="p-email"><n-w class="h"><n-b>メールアドレス</n-b></n-w> <span class="req"><n-w class="h">必須</n-w></span></label>
+            <input type="email" id="p-email" name="email" placeholder="your@email.com" autocomplete="email" required>
+          </div>
+          <div class="form__field">
+            <label for="p-tel"><n-w class="h">電話番号</n-w> <span class="opt"><n-w class="h">任意</n-w></span></label>
+            <input type="tel" id="p-tel" name="tel" placeholder="03-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\-－ー\(\)（） ]{10,}" title="電話番号を数字で入力してください（例：03-1234-5678）">
+          </div>
+            </div>
+          </div>
+          <div class="form__consent">
+            <label class="check" for="p-agree">
+              <input type="checkbox" id="p-agree" name="privacy_agree" value="同意する" required>
+              <span><a href="privacy.html" target="_blank" rel="noopener"><n-w class="h">プラ<n-b>イバシーポリシー</n-b></n-w></a><n-w class="h">に同意する</n-w> <span class="req"><n-w class="h">必須</n-w></span></span>
+            </label>
+          </div>
+          <div class="form__submit"><button type="submit" class="btn btn--lg"><n-w class="h">物件の<wbr><n-b>情報を送る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></button></div>
+          <p class="form__notes psend__notes"><n-w class="h">フォームで<wbr>送りにくい<wbr><n-b>場合は、</n-b></n-w><a href="contact.html?category=partnership"><n-w class="h">お問い合わせ</n-w></a><n-w class="h">から<wbr>ご連絡く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p>
+        </form>
+        <script>
+          (function () {
+            var q = window.URLSearchParams && new URLSearchParams(location.search), m = q && q.get('memo'), t = document.getElementById('p-message');
+            if (m && t && !t.value) t.value = m.slice(0, 800) + '\n\n・聞いてみたいこと：';
+            var pick = function (id, v) { var s = document.getElementById(id); if (!s || !v) return; for (var i = 0; i < s.options.length; i++) if (s.options[i].value && s.options[i].value.indexOf(v) === 0) { s.selectedIndex = i; return; } };
+            var place = document.getElementById('p-place');
+            if (q && place && q.get('p_place') && !place.value) place.value = q.get('p_place');
+            if (q) { pick('p-type', q.get('p_type')); pick('p-area', q.get('p_area')); pick('p-state', q.get('p_state')); }
+          })();
+        </script>
+        </div>
       </div>
     </section>
 
@@ -275,24 +370,24 @@
       <div class="container container--narrow">
         <div class="section-head section-head--center reveal">
           <span class="eyebrow">FAQ</span>
-          <h2 class="section-title"><n-w class="h">よく<wbr>あ<n-b>るご質問</n-b></n-w></h2>
+          <h2 class="section-title">よくあるご質問</h2>
         </div>
         <div class="faq reveal">
           <details class="faq__item">
-            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt"><n-w class="h">どのような<wbr>物件が<wbr>対象に<wbr>なり<n-b>ま<n-b>すか？</n-b></n-b></n-w></span><span class="faq__toggle" aria-hidden="true"></span></summary>
-            <div class="faq__a"><span class="faq__mark">A</span><p><n-w>戸建<n-b><n-b class="num">て・</n-b><n-b class="num">古民家・</n-b><n-b class="num">小規模</n-b></n-b>な<wbr>一棟アパートなど、<wbr>宿泊施設と<wbr>して<wbr>運営できる<wbr>可能性の<wbr>ある<wbr>物件が<wbr>対象<n-b>です。</n-b><wbr>地方や<wbr>築年数の<wbr>古い<wbr>物件でも、<wbr>まずは<wbr>一度<wbr>ご相談く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p><span></span></div>
+            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt">どのような物件が対象になりますか？</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <div class="faq__a"><span class="faq__mark">A</span><p>戸建て・古民家・小規模な一棟アパートなど、宿泊施設として運営できる可能性のある物件が対象です。地方や築年数の古い物件でも、まずは一度ご相談ください。</p><span></span></div>
           </details>
           <details class="faq__item">
-            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt"><n-w class="h">投資家様への<wbr>販売は、<wbr>どなたが<wbr>行い<n-b>ま<n-b>すか？</n-b></n-b></n-w></span><span class="faq__toggle" aria-hidden="true"></span></summary>
-            <div class="faq__a"><span class="faq__mark">A</span><p><n-w>投資家様への<wbr>ご案内と<wbr>販売は、<wbr>不動産会社様に<wbr>説明会や<wbr>メールマガジンなどで<wbr>行っていただき<n-b>ます。</n-b><wbr>RIVIAは<wbr>物件の<wbr>選定と<wbr>利回りの<wbr>算出、<wbr>販売資料の<wbr>ご用意を<wbr>担い、<wbr>ご要望に<wbr>応じて<wbr>説明会にも<wbr>登壇<n-b>し<n-b>ます。</n-b></n-b></n-w></p><span></span></div>
+            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt">投資家様への販売は、どなたが行いますか？</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <div class="faq__a"><span class="faq__mark">A</span><p>投資家様へのご案内と販売は、不動産会社様に説明会やメールマガジンなどで行っていただきます。RIVIAは物件の選定と利回りの算出、販売資料のご用意を担い、ご要望に応じて説明会にも登壇します。</p><span></span></div>
           </details>
           <details class="faq__item">
-            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt"><n-w class="h">投資家様への<wbr>利回りは<wbr>保証され<n-b>ま<n-b>すか？</n-b></n-b></n-w></span><span class="faq__toggle" aria-hidden="true"></span></summary>
-            <div class="faq__a"><span class="faq__mark">A</span><p><n-w>契約の<wbr>形に<wbr>よって<wbr>異なり<n-b>ます。</n-b><wbr>家賃を<wbr>固定で<wbr>お支払いする<wbr>形の<wbr>ほか、<wbr>売上に<wbr>連動して<wbr>収益を<wbr>お返しする<wbr>形も<wbr>あり<n-b>ます。</n-b><wbr>物件と<wbr>投資家様の<wbr>ご意向に<wbr>合わせて<wbr>ご提案<n-b>し<n-b>ます。</n-b></n-b></n-w></p><span></span></div>
+            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt">投資家様への利回りは保証されますか？</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <div class="faq__a"><span class="faq__mark">A</span><p>契約の形によって異なります。家賃を固定でお支払いする形のほか、売上に連動して収益をお返しする形もあります。物件と投資家様のご意向に合わせてご提案します。</p><span></span></div>
           </details>
           <details class="faq__item">
-            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt"><n-w class="h">RIVIAは<wbr>どのように<wbr>収益を<wbr>得るの<n-b>で<n-b>すか？</n-b></n-b></n-w></span><span class="faq__toggle" aria-hidden="true"></span></summary>
-            <div class="faq__a"><span class="faq__mark">A</span><p><n-w>物件の<wbr>購入後、<wbr>RIVIAが<wbr><n-b>開業・運営</n-b>を<wbr>担い、<wbr>宿泊の<wbr>売上の<wbr>一部を<wbr>運営の<wbr>対価と<wbr>していただき<n-b>ます。</n-b><wbr>投資家様には、<wbr>家賃や<wbr>収益の<wbr>分配と<wbr>いう<wbr>形で<wbr>お返し<n-b>し<n-b>ます。</n-b></n-b></n-w></p><span></span></div>
+            <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt">RIVIAはどのように収益を得るのですか？</span><span class="faq__toggle" aria-hidden="true"></span></summary>
+            <div class="faq__a"><span class="faq__mark">A</span><p>物件の購入後、RIVIAが開業・運営を担い、宿泊の売上の一部を運営の対価としていただきます。投資家様には、家賃や収益の分配という形でお返しします。</p><span></span></div>
           </details>
         </div>
       </div>
@@ -302,8 +397,8 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Media</span>
-          <h2 class="section-title"><n-w class="h">関連する記事</n-w></h2>
-          <p class="section-lead"><n-w class="h">この<wbr>サービスに<wbr>関連する<wbr>テーマを、<wbr><n-b>「ア</n-b>キヤド」で<wbr>詳しく<wbr>解説して<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+          <h2 class="section-title">関連する記事</h2>
+          <p class="section-lead">このサービスに関連するテーマを、「アキヤド」で詳しく解説しています。</p>
         </div>
         <div class="media-grid media-grid--scroll" data-limit="3">
           <a href="media/akiya-bank-guide.html" class="media-card reveal" data-category="house" data-date="2026-10-11">
@@ -311,8 +406,8 @@
               <img src="../images/photos/green-hills.jpg" srcset="../images/photos/w/green-hills-800.webp 800w, ../images/photos/green-hills.jpg 1620w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
             </div>
             <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b><n-b>物件・改修</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">空き家バンクの<wbr>仕組み<n-b>と使い方</n-b></n-w></h3>
+              <span class="ctags"><span class="ctag ctag--who">空き家を手放したい</span><span class="ctag">物件・改修</span></span>
+              <h3 class="media-card__title">空き家バンクの仕組みと使い方</h3>
               <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
             </div>
           </a>
@@ -321,8 +416,8 @@
               <img src="../images/photos/window-garden.jpg" srcset="../images/photos/w/window-garden-800.webp 800w, ../images/photos/window-garden.jpg 1079w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
             </div>
             <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b>貸<n-b>す・任</n-b>せる</n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">空き家を<wbr>貸す<wbr>ときの<wbr>契約の<wbr><n-b>種類と違い</n-b></n-w></h3>
+              <span class="ctags"><span class="ctag ctag--who">空き家を手放したい</span><span class="ctag">貸す・任せる</span></span>
+              <h3 class="media-card__title">空き家を貸すときの契約の種類と違い</h3>
               <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
             </div>
           </a>
@@ -331,8 +426,8 @@
               <img src="../images/photos/fuji-lupin.jpg" srcset="../images/photos/w/fuji-lupin-800.webp 800w, ../images/photos/fuji-lupin.jpg 1080w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
             </div>
             <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">小さな<wbr>宿の<wbr>開業資金は<wbr>どう<n-b>用意<n-b>する？</n-b></n-b></n-w></h3>
+              <span class="ctags"><span class="ctag ctag--who">宿をはじめたい</span><span class="ctag">お金・税金</span></span>
+              <h3 class="media-card__title">小さな宿の開業資金はどう用意する？</h3>
               <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
             </div>
           </a>
@@ -341,8 +436,8 @@
               <img src="../images/photos/cherry-river.jpg" srcset="../images/photos/w/cherry-river-800.webp 800w, ../images/photos/cherry-river.jpg 1080w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
             </div>
             <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span><span class="ctag"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">相続した<wbr>空き家を<wbr>売る<wbr>ときの<wbr>3,000<n-b>万円特別控除</n-b></n-w></h3>
+              <span class="ctags"><span class="ctag ctag--who">空き家を手放したい</span><span class="ctag">売る・手放す</span></span>
+              <h3 class="media-card__title">相続した空き家を売るときの3,000万円特別控除</h3>
               <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
             </div>
           </a>
@@ -351,13 +446,13 @@
               <img src="../images/photos/mountain-dawn.jpg" srcset="../images/photos/w/mountain-dawn-800.webp 800w, ../images/photos/mountain-dawn.jpg 1442w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
             </div>
             <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">不動産投資として<wbr>見る<wbr>小さな<wbr><n-b><n-b>宿・民泊</n-b></n-b></n-w></h3>
+              <span class="ctags"><span class="ctag ctag--who">宿をはじめたい</span><span class="ctag">お金・税金</span></span>
+              <h3 class="media-card__title">不動産投資として見る小さな宿・民泊</h3>
               <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
             </div>
           </a>
         </div>
-        <div class="media-more reveal"><a href="media.html" class="btn btn--ghost"><n-w class="h"><n-b>記事一覧を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+        <div class="media-more reveal"><a href="media.html" class="btn btn--ghost">記事一覧を見る <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </section>
 
@@ -365,31 +460,31 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Other Services</span>
-          <h2 class="section-title"><n-w class="h">その<wbr>ほかの<wbr><n-b>サービス</n-b></n-w></h2>
+          <h2 class="section-title">そのほかのサービス</h2>
         </div>
         <div class="related-group">
-          <p class="group-label"><span>Hospitality</span><n-w class="h">宿泊施設の<wbr><n-b><n-b>運営・開業</n-b></n-b></n-w></p>
+          <p class="group-label"><span>Hospitality</span>宿泊施設の運営・開業</p>
           <div class="related">
             <a href="service-operation.html" class="related__card reveal">
-              <span class="related__worry"><n-w class="h"><n-b><n-b>実家・空</n-b>き家の</n-b><wbr>処分や<wbr>利活用に<wbr>悩<n-b>んでいる</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">空き<n-b>家再生事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
+              <span class="related__worry">実家・空き家の処分や利活用に悩んでいる</span>
+              <span class="related__name">空き家再生事業</span><span class="arrow" aria-hidden="true"></span>
             </a>
             <a href="service-management.html" class="related__card reveal">
-              <span class="related__worry"><n-w class="h"><n-b><n-b><n-b class="num">民泊・</n-b><n-b class="num">小規模宿</n-b></n-b>を、</n-b><wbr>プロと<wbr><n-b>始めたい</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
+              <span class="related__worry">民泊・小規模宿を、プロと始めたい</span>
+              <span class="related__name">開業・運営支援事業</span><span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
         <div class="related-group">
-          <p class="group-label"><span>Web Marketing</span><n-w class="h">WEBマ<n-b>ーケティング支援</n-b></n-w></p>
+          <p class="group-label"><span>Web Marketing</span>WEBマーケティング支援</p>
           <div class="related">
             <a href="service-marketing.html" class="related__card reveal">
-              <span class="related__worry"><n-w class="h">集客を<wbr>強化して、<wbr>売上を<wbr>伸<n-b>ばしたい</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">WEB<n-b>集客支援事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
+              <span class="related__worry">集客を強化して、売上を伸ばしたい</span>
+              <span class="related__name">WEB集客支援事業</span><span class="arrow" aria-hidden="true"></span>
             </a>
             <a href="service-recruit.html" class="related__card reveal">
-              <span class="related__worry"><n-w class="h">人手が<wbr>足りず、<wbr>採用に<wbr>悩<n-b>んでいる</n-b></n-w></span>
-              <span class="related__name"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w></span><span class="arrow" aria-hidden="true"></span>
+              <span class="related__worry">人手が足りず、採用に悩んでいる</span>
+              <span class="related__name">WEB採用支援事業</span><span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
@@ -402,20 +497,20 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="/" class="logo"><img src="../images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy"></a>
-          <p class="footer__copy"><n-w class="h">地域に<wbr>眠る<wbr>価値を、<wbr>日本の<wbr><n-b>活力に。</n-b></n-w></p>
+          <p class="footer__copy">地域に眠る価値を、日本の活力に。</p>
         </div>
-        <a href="contact.html" class="footer__cta"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+        <a href="contact.html" class="footer__cta">無料で相談する <span class="arrow" aria-hidden="true"></span></a>
       </div>
-      <div class="footer__cols"><div class="footer__col"><p class="footer__label"><n-w class="h">個人のお客様</n-w></p><ul><li><a href="service-operation.html"><n-w class="h">空き家を<wbr>活かしたい・<n-b>売りたい</n-b></n-w></a></li><li><a href="service-management.html"><n-w class="h">民泊を<wbr>始めたい・<n-b>任せたい</n-b></n-w></a></li></ul></div><div class="footer__col"><p class="footer__label"><n-w class="h">法人のお客様</n-w></p><ul><li><a href="service-management.html"><n-w class="h">民泊を<wbr>始めたい・<n-b>任せたい</n-b></n-w></a></li><li><a href="service-partnership.html"><n-w class="h">物件を<wbr>民泊用に<wbr><n-b>売りたい</n-b></n-w></a></li><li><a href="service-marketing.html"><n-w class="h">集客を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li><li><a href="service-recruit.html"><n-w class="h">人材を<wbr><n-b>採用したい</n-b></n-w></a></li></ul></div><div class="footer__col"><p class="footer__label">RIVIA&amp;CO.</p><ul><li><a href="about.html"><n-w class="h">私たち<n-b>について</n-b></n-w></a></li><li><a href="services.html"><n-w class="h">事業内容</n-w></a></li><li><a href="/#project"><n-w class="h">実績</n-w></a></li><li><a href="media.html"><n-w class="h">アキヤド</n-w></a></li><li><a href="careers.html"><n-w class="h">採用情報</n-w></a></li><li><a href="contact.html"><n-w class="h">お問い合わせ</n-w></a></li><li><a href="/noki" hreflang="en"><span lang="en">Noki (English)</span></a></li></ul></div></div>
+      <div class="footer__cols"><div class="footer__col"><p class="footer__label">個人のお客様</p><ul><li><a href="service-operation.html">空き家を活かしたい・売りたい</a></li><li><a href="service-management.html">民泊を始めたい・任せたい</a></li></ul></div><div class="footer__col"><p class="footer__label">法人のお客様</p><ul><li><a href="service-management.html">民泊を始めたい・任せたい</a></li><li><a href="service-partnership.html">物件を民泊用に売りたい</a></li><li><a href="service-marketing.html">集客を伸ばしたい</a></li><li><a href="service-recruit.html">人材を採用したい</a></li></ul></div><div class="footer__col"><p class="footer__label">RIVIA&amp;CO.</p><ul><li><a href="about.html">私たちについて</a></li><li><a href="services.html">事業内容</a></li><li><a href="/#project">実績</a></li><li><a href="media.html">アキヤド</a></li><li><a href="careers.html">採用情報</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="/noki" hreflang="en"><span lang="en">Noki (English)</span></a></li></ul></div></div>
       <div class="footer__bottom">
-        <address class="footer__address">〒<n-b>121-</n-b>0012 東京都足立区青井六丁目<n-b>8番</n-b><n-b>8号</n-b> Grand Maison青井201</address>
-        <a href="privacy.html"><n-w class="h">プラ<n-b>イバシーポリシー</n-b></n-w></a>
-        <p><n-w class="h">© 2026 <n-b>合同会社RIVIA&amp;CO.</n-b></n-w></p>
+        <address class="footer__address">〒121-0012 東京都足立区青井六丁目8番8号 Grand Maison青井201</address>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <p>&copy; 2026 合同会社RIVIA&amp;CO.</p>
       </div>
     </div>
     <p class="footer__mark" aria-hidden="true">RIVIA&amp;CO.</p>
   </footer>
-  <div class="fixed-cta"><a href="contact.html?category=partnership" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+  <div class="fixed-cta"><a href="contact.html?category=partnership" class="btn">無料で相談する <span class="arrow" aria-hidden="true"></span></a></div>
   <script src="../js/main.js?v=98712be5"></script>
 </body>
 </html>
