@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=72dd52cc">
+  <link rel="stylesheet" href="../../css/style.css?v=d7e1f859">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -85,7 +85,7 @@
           <nav class="crumbs" aria-label="パンくずリスト"><a href="../media.html"><n-w class="h">アキヤド</n-w></a><span class="crumbs__sep">/</span><a href="../media/category-money.html"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></a></nav>
           <div class="article__cover">
             <div class="article__head">
-              <div class="article__cats"><a href="../media/category-money.html" class="tag article__cat"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></a><a href="../media/category-house.html" class="tag article__cat"><n-w class="h"><n-b><n-b>物件・改修</n-b></n-b></n-w></a></div>
+              <div class="article__cats"><a href="../media/category-money.html" class="article__cat"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></a><n-w class="h">・</n-w><a href="../media/category-house.html" class="article__cat"><n-w class="h"><n-b><n-b>物件・改修</n-b></n-b></n-w></a></div>
               <h1 class="article__title"><n-w class="h">里山の<wbr>古民家を<wbr>民泊に<wbr>｜<wbr>AirDNAの<wbr>データで<wbr>融資を<wbr>通した<wbr>総予算<n-b>350万円</n-b></n-w></h1>
               <div class="article__byline">
                 <a href="#credit" class="article__face" aria-hidden="true" tabindex="-1"><img src="../../images/founder-ishihara.jpg" alt="" width="600" height="600" decoding="async"></a>
@@ -98,7 +98,7 @@
               </p>
               <div class="article__for"><span><n-w class="h">こんな方に</n-w></span><ul><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>はじめ<n-b>たい方へ</n-b></n-w></a></li></ul></div>
             </div>
-            <figure class="article__photo article__photo--eyecatch"><img src="../../images/eyecatch/case-owner-satoyama-airdna.jpg?v=db5f8e18" srcset="../../images/eyecatch/w/case-owner-satoyama-airdna-800.webp?v=1c6484d3 800w, ../../images/eyecatch/w/case-owner-satoyama-airdna-1200.webp?v=cacf95d1 1200w" sizes="(max-width: 899px) 100vw, 800px" alt="里山の古民家を宿に。データで融資を通す" width="1200" height="630" fetchpriority="high"></figure>
+            <figure class="article__photo"><img src="../../images/photos/u-satoyama-farmhouse.jpg" srcset="../../images/photos/w/u-satoyama-farmhouse-800.webp 800w, ../../images/photos/u-satoyama-farmhouse.jpg 1920w" sizes="(max-width: 899px) 100vw, 800px" alt="山と田んぼに囲まれた里山の古民家（イメージ）" width="1600" height="700" fetchpriority="high" decoding="async"></figure>
           </div>
         </div>
       </header>
@@ -180,8 +180,7 @@
           <p class="inline-cta__text"><n-w class="h">物件選び、<wbr>許可、<wbr>収支の<wbr><n-b>見通し。</n-b><br class="sb">民泊を<wbr>始める<wbr>前の<wbr>疑問に、<wbr>アキヤドが<wbr>無料で<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
           <div class="inline-cta__actions">
             <a href="../media/contact.html?category=operation&amp;from=akiyado" class="mbtn" data-cta="media-inline"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="media-inline-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/service-kaigyo.html" class="inline-cta__plan"><n-w class="h">サービスと<wbr><n-b>プランを見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+            <a href="../media/minpaku-check.html" class="inline-cta__plan" data-cta="media-inline-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </aside>
 
@@ -190,12 +189,12 @@
 <div class="talk talk--q"><span class="talk__img talk__img--logo"><svg class="amark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1a472a"/><circle cx="32" cy="32" r="24.9" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M21.6 21.6 32 14.84l10.4 6.76" fill="none" stroke="#fff" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="43.6" text-anchor="middle" font-family="'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif" font-size="21" fill="#fff">ア</text></svg></span><div class="talk__body"><p class="talk__name"><n-w class="h">編集部</n-w></p><p><n-w class="h">総額350万円は、<wbr>主に<wbr>何に<wbr>かけたの<n-b>で<n-b>すか？</n-b></n-b></n-w></p></div></div>
 <div class="talk"><img class="talk__img" src="../../images/portraits/w/user_02-192.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><div class="talk__body"><p class="talk__name"><n-w class="h">Iさんご夫婦</n-w></p><p><strong>調達した資金の大部分は、古民家の水回りの全面改修に充てま<n-b>した。</n-b></strong><n-w>お<n-b class="num">風呂・</n-b><n-b class="num">トイレ・</n-b><n-b class="num">キッチン</n-b><n-b>です。</n-b><wbr>ここは<wbr>プロの<wbr>職人さんに<wbr>入れて<wbr>もらい、<wbr>ゲストが<wbr>不便を<wbr>感じない、<wbr>清潔な<wbr>最新設備に<wbr>入れ替え<n-b>ま<n-b>した。</n-b></n-b></n-w></p></div></div>
 <div class="talk"><img class="talk__img" src="../../images/portraits/w/user_02-192.webp" alt="" width="48" height="48" loading="lazy" decoding="async"><div class="talk__body"><p class="talk__name"><n-w class="h">Iさんご夫婦</n-w></p><p><n-w>逆に、<wbr>立派な<wbr>梁や<wbr>土間などの<wbr>味わい<wbr>深い<wbr>部分は、<wbr>そのまま<wbr>活かしま<n-b>した。</n-b><wbr>壁の<wbr>補修などは<wbr>自分たちで<wbr>行って、<wbr>コストを<wbr>調整して<n-b>い<n-b>ます。</n-b></n-b></n-w></p></div></div>
-<p class="table-hint" aria-hidden="true"><n-w class="h">表は<wbr>左右に<wbr>スライドで<n-b>きます →</n-b></n-w></p><div class="table-scroll table-scroll--wide"><table class="table table--wide">
+<div class="table-scroll table-scroll--stack"><table class="table table--stack">
 <thead><tr><th><n-w class="h">かけた<n-b>・抑えた</n-b></n-w></th><th><n-w class="h">場所</n-w></th><th><n-w class="h">やり方</n-w></th></tr></thead>
 <tbody>
-<tr><td><n-w class="h">お金をかけた</n-w></td><td><n-w class="h">お<n-b>風呂・トイレ</n-b>・<n-b>キッチン</n-b></n-w></td><td><n-w class="h">プロの<wbr>職人に<wbr>任せ、<wbr>清潔な<wbr>最新設備に<wbr>入<n-b>れ替えた</n-b></n-w></td></tr>
-<tr><td><n-w class="h">そのまま<wbr><n-b>活かした</n-b></n-w></td><td><n-w class="h"><n-b><n-b>梁・土間</n-b></n-b></n-w></td><td><n-w class="h">古民家の<wbr>味わいとし<n-b>て残した</n-b></n-w></td></tr>
-<tr><td><n-w class="h">自分たち<n-b>でやった</n-b></n-w></td><td><n-w class="h">壁の補修など</n-w></td><td><n-w class="h">手を<wbr>動かして<wbr>費用を<wbr><n-b>調整した</n-b></n-w></td></tr>
+<tr><td><n-w class="h">お金をかけた</n-w></td><td data-label="場所"><n-w class="h">お<n-b>風呂・トイレ</n-b>・<n-b>キッチン</n-b></n-w></td><td data-label="やり方"><n-w class="h">プロの<wbr>職人に<wbr>任せ、<wbr>清潔な<wbr>最新設備に<wbr>入<n-b>れ替えた</n-b></n-w></td></tr>
+<tr><td><n-w class="h">そのまま<wbr><n-b>活かした</n-b></n-w></td><td data-label="場所"><n-w class="h"><n-b><n-b>梁・土間</n-b></n-b></n-w></td><td data-label="やり方"><n-w class="h">古民家の<wbr>味わいとし<n-b>て残した</n-b></n-w></td></tr>
+<tr><td><n-w class="h">自分たち<n-b>でやった</n-b></n-w></td><td data-label="場所"><n-w class="h">壁の補修など</n-w></td><td data-label="やり方"><n-w class="h">手を<wbr>動かして<wbr>費用を<wbr><n-b>調整した</n-b></n-w></td></tr>
 </tbody>
 </table></div>
 <p class="table-note"><n-w class="h">※ <wbr>水回りの<wbr>工事費の<wbr>内訳と、<wbr>壁の<wbr>補修に<wbr>かけた<wbr>費用は、<wbr>取材では<wbr>確認してい<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
@@ -299,6 +298,8 @@
         </div>
 
         <aside class="article-cta">
+          <span class="article-cta__ph"><img src="../../images/photos/b-morning-tea-engawa.jpg" srcset="../../images/photos/w/b-morning-tea-engawa-800.webp 800w, ../../images/photos/b-morning-tea-engawa.jpg 1672w" sizes="(max-width: 899px) 100vw, 300px" alt="古い家の居間で、庭を眺めてお茶を飲む人" width="1672" height="941" loading="lazy" decoding="async"></span>
+          <div class="article-cta__body">
           <p class="mcta__en">Consultation</p>
           <p class="mcta__title"><n-w class="h">空き家のこ</n-w><span class="pe pe--c pe--sp"><n-w class="h">と</n-w><span>、</span></span><br class="sp-only"><n-w class="h">まずは<wbr>気軽に<wbr>ご<n-b>相談くださ</n-b></n-w><span class="pe pe--c"><n-w class="h">い</n-w><span>。</span></span></p>
           <ul class="mcta__points"><li><n-w class="h"><n-b>相談・お</n-b>見積<n-b>りは無料</n-b></n-w></li><li><n-w class="h">全国対応・<n-b>オンライン可</n-b></n-w></li><li><n-w class="h">しつこい<wbr>営業は<wbr><n-b>しません</n-b></n-w></li></ul>
@@ -309,6 +310,7 @@
           <div class="article-cta__svc">
             <p class="article-cta__title"><n-w class="h">この<wbr>記事に<wbr>関連する<wbr><n-b>サービス</n-b></n-w></p>
             <ul class="article-cta__links"><li><a href="../service-operation.html"><n-w class="h">空き<n-b>家再生事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></li><li><a href="../service-management.html"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></li></ul>
+          </div>
           </div>
         </aside>
 
@@ -1020,6 +1022,6 @@
     <p class="footer__mark" aria-hidden="true">Akiyado</p>
   </footer>
   <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=operation&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=98712be5"></script>
+  <script src="../../js/main.js?v=ea496a46"></script>
 </body>
 </html>

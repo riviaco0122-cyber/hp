@@ -357,10 +357,15 @@ def memo_script(field_id, extra=""):
         </script>"""
 
 
-def check_promo(cta, kind="minpaku"):
+# アキヤドのトップに置くときの短い案内（文字を減らしたい場所。ただし、何がわかるかは残す。人の指摘 2026-12-06）
+CHECK_LEAD_SHORT = "宿として営業できそうかと、売上の目安がわかります。6問・約1分、名前・連絡先の入力はいりません。"
+
+
+def check_promo(cta, kind="minpaku", lead=None):
     """診断への案内。相談・資料請求より軽い一歩として置く（docs/brand/design-system.md 0章）。
     主なボタンの朱は相談・資料請求だけに使うので、ここは線のボタン。計測は data-cta="check-<置き場所>"（cta_click）"""
-    title, lead = TOOL_PROMO[kind]
+    title, base = TOOL_PROMO[kind]
+    lead = lead or base
     return f"""        <aside class="mcheck reveal" aria-label="{e(title.replace("|", ""))}">
           <div class="mcheck__head"><p class="mcheck__en">Check</p><p class="mcheck__title">{lines_html(title)}</p></div>
           <p class="mcheck__lead">{lead}</p>
