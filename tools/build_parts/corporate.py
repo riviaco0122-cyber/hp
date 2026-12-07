@@ -334,7 +334,7 @@ def index_page():
       </div>
     </section>"""
     org_ld = org_entity()
-    page("index.html", "", "地域に眠る価値を、日本の活力に。空き家の再生や民泊の開業・運営から、集客・採用、まちづくりまでを担う合同会社RIVIA&CO.のコーポレートサイトです。", body, jsonld=[org_ld, {"@context": "https://schema.org", "@type": "WebSite", "@id": WEBSITE_ID, "name": "RIVIA&CO.", "alternateName": ["合同会社RIVIA&CO.", "リビアアンドコー"], "url": f"{SITE}/", "inLanguage": "ja", "publisher": {"@id": ORG_ID}}, CORP_NAV_LD])
+    page("index.html", "", "合同会社RIVIA&CO.の公式サイトです。「地域に眠る価値を、日本の活力に。」を掲げ、空き家の再生や民泊の開業・運営から、集客・採用、まちづくりまでを担っています。空き家と民泊のメディア「アキヤド」も運営しています。", body, jsonld=[org_ld, {"@context": "https://schema.org", "@type": "WebSite", "@id": WEBSITE_ID, "name": "RIVIA&CO.", "alternateName": ["合同会社RIVIA&CO.", "リビアアンドコー"], "url": f"{SITE}/", "inLanguage": "ja", "publisher": {"@id": ORG_ID}}, CORP_NAV_LD])
 
 
 # ---------------------------------------------------------------- about
