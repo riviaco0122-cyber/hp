@@ -104,7 +104,7 @@
 
 | キーワード（検索意図） | 柱 | 読み手 | 型 | 担当記事 | 状態 | メモ（需要・注意） |
 |---|---|---|---|---|---|---|
-| 民泊 節税／民泊 節税対策／サラリーマン 民泊 節税／民泊経営 節税（「経費で消える支出」と「収益を生む資産」の違い。節税だけを目的にした購入の落とし穴まで） | ⑤ | 本業の利益がある経営者・会社員 | お金と事業性（気づき） | — | 候補（優先度: 高。⑤の入口＝ハブ候補） | サジェスト「民泊 節税」4候補・「法人 節税 不動産」10候補。共食い注意: `minpaku-investment-yield`（利回り）。「節税になる」と言い切らない。税は人の確認対象 |
+| 民泊 節税／民泊 節税対策／サラリーマン 民泊 節税／民泊経営 節税（「経費で消える支出」と「収益を生む資産」の違い。節税だけを目的にした購入の落とし穴まで） | ⑤ | 本業の利益がある経営者・会社員 | お金と事業性（気づき） | `media/minpaku-setsuzei.html` | 記事化予定（公開予定 2026-12-08。構成案 `briefs/2026-12-07-minpaku-setsuzei.md`、リサーチ `sources/research/2026-12-07_民泊と節税.md`。ハブ `minpaku-break-even` の深掘り・⑤の入口） | サジェスト「民泊 節税」4候補・「法人 節税 不動産」10候補。共食い注意: `minpaku-investment-yield`（利回り）。「節税になる」と言い切らない。税は人の確認対象 |
 | 民泊 法人／民泊 法人 化／民泊 法人 運営／民泊 法人税（個人で始めるか、会社で持つか。融資・税・手間の違い） | ⑤ | 経営者・法人・副業の個人 | 判断する | — | 候補（優先度: 高） | サジェスト「民泊 法人」10候補。一次情報: experience.md の確認済みの節（法人名義の融資相談が見送られ、個人名義で決まった）。法人税の数字は国税庁の本文で |
 | 民泊 減価償却／耐用年数／建物 減価償却／リフォーム 減価償却（中古の家・改修・家具の費用が毎年どう経費になるか） | ⑤ | 経営者・投資家・開業する個人 | お金と事業性 | — | 候補（優先度: 高） | サジェスト「民泊 減価償却」4候補。中古資産の耐用年数（簡便法）は国税庁の本文で確かめる |
 | 民泊 経費／経費 一覧／経費 計上／家具 経費（どこまで経費になるか、家事按分） | ⑤ | 開業する個人・副業 | お金と事業性 | — | 候補（優先度: 中） | サジェスト「民泊 経費」10候補。以前「民泊の確定申告」を素材不足で見送った（log 2026-10）。手続きの記事にせず、「お金の流れを読む」記事にする |
@@ -122,7 +122,7 @@
 |---|---|---|
 | `minpaku-start-steps`（民泊を始めるには何から？） | 民泊 始め方、空き家 民泊 | minpaku-vs-ryokan-law／minpaku-180days-rule／kani-shukusho-kyoka-guide／minpaku-fire-safety／minpaku-management-company／minpaku-chintai-start／kaishain-minpaku-fukugyo／inn-startup-funding／small-inn-subsidies／accommodation-tax／minpaku-bihin-priority／minpaku-house-guide／minpaku-kotei-shisanzei／minpaku-haigyo-todoke |
 | `akiya-utilization-options`（空き家の使い道） | 空き家 活用、空き家 どうする | akiya-holding-costs／akiya-law-kanri-fuzen／souzoku-touki-gimuka／akiya-3000man-deduction／akiya-bank-guide／akiya-demolish-or-renovate／akiya-lease-types／inherited-house-family-talk／akiya-minpaku-suitability／why-minpaku-for-akiya／why-akiya-utilization-now／minpaku-vs-rental-income／akiya-inherited-house-to-inn |
-| `minpaku-break-even`（民泊の収支と運営） | 民泊 収支、民泊 運営 | inn-kpi-basics／minpaku-off-season／minpaku-investment-yield／ota-vs-direct-booking／listing-photo-tips／guest-review-tips／minpaku-shukyaku-first-steps／minpaku-neighbor-rules／cleaning-linen-operations／minpaku-seisou-kojin-kakunin／minpaku-remote-operation／long-stay-travel-demand／long-stay-guest-equipment／minpaku-bihin-priority／minpaku-house-guide／minpaku-mujin-checkin／minpaku-google-map |
+| `minpaku-break-even`（民泊の収支と運営） | 民泊 収支、民泊 運営 | inn-kpi-basics／minpaku-off-season／minpaku-investment-yield／ota-vs-direct-booking／listing-photo-tips／guest-review-tips／minpaku-shukyaku-first-steps／minpaku-neighbor-rules／cleaning-linen-operations／minpaku-seisou-kojin-kakunin／minpaku-remote-operation／long-stay-travel-demand／long-stay-guest-equipment／minpaku-bihin-priority／minpaku-house-guide／minpaku-mujin-checkin／minpaku-google-map／minpaku-setsuzei |
 
 - リンクの確認は、2026-10-31 に機械的に行い、足りなかった6か所に足した。新しい記事を足したら、同じ確認（ハブ→クラスタ、クラスタ→ハブ）を行う。
 - ハブは、広い検索語に1本で答える作りにする（定義・比較表・条件の表・メリット・デメリット・補助金・FAQ。`minpaku-start-steps` が最初の例）。`akiya-utilization-options` と `minpaku-break-even` は、次の底上げ（水曜）で、同じ作りに強化する。
