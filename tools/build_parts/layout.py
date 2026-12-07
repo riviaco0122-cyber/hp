@@ -261,7 +261,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
                 f'\n  <link rel="alternate" hreflang="x-default" href="{url_for(filename)}">') if has_en else ""
     lang_switch = (f'<a href="en/{filename}" class="lang-switch" hreflang="en" lang="en" aria-label="English">EN</a>\n      '
                    if has_en else "")
-    full_title = f"{title} | 合同会社RIVIA&CO." if title else "合同会社RIVIA&CO. | 地域に眠る価値を、日本の活力に。"
+    full_title = f"{title} | 合同会社RIVIA&CO." if title else "合同会社RIVIA&CO. 公式サイト | 空き家の再生と宿の開業・運営支援"
     if is_media:
         # メディアはサイトの一部（rivia-co.com/media/）だが、見え方は独立したメディアにする
         full_title = title if "アキヤド" in title else f"{title} | アキヤド"
