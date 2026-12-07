@@ -1092,6 +1092,7 @@ strong.hl { font-weight: 600; color: var(--c-text); background: linear-gradient(
 .role__table thead td, .psim__table thead td { width: 24%; }
 .role__table thead th, .psim__table thead th { padding: 0 12px 18px; text-align: center; vertical-align: bottom; font-weight: 400; }
 .role__colv, .psim__colv { display: block; font-family: var(--font-serif); font-size: 26px; letter-spacing: 0.06em; }
+.psim__w { display: inline-block; }
 .role__coln, .psim__coln { display: block; margin-top: 4px; font-size: 12px; color: var(--c-muted); letter-spacing: 0.04em; }
 .role__table .is-rec, .psim__table .is-rec { background: #f6f3ec; }
 .role__table thead .is-rec, .psim__table thead .is-rec { border-radius: var(--radius) var(--radius) 0 0; padding-top: 18px; }
@@ -1115,7 +1116,7 @@ strong.hl { font-weight: 600; color: var(--c-text); background: linear-gradient(
 /* 列ごとに上下をそろえる：棒は決まった高さの枠に下そろえ、数字・言葉も同じ高さの枠に下そろえ、説明はその下から（人の指摘 2026-12-04） */
 .psim__barbox { display: flex; align-items: flex-end; justify-content: center; height: 154px; margin-bottom: 14px; }
 .psim__vbox { display: flex; align-items: flex-end; justify-content: center; min-height: 49px; }
-.psim__v { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; letter-spacing: 0.04em; }
+.psim__v { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; letter-spacing: 0.04em; white-space: nowrap; }
 .psim__v.is-num { font-size: 44px; line-height: 1.1; letter-spacing: 0; }
 .psim__v small { margin: 0 2px; font-size: 13px; letter-spacing: 0.04em; }
 .psim__bar { display: block; width: 64px; height: calc(4px + 150px * var(--r)); border-radius: 2px 2px 0 0; background: var(--c-rivia); }
@@ -1170,11 +1171,12 @@ strong.hl { font-weight: 600; color: var(--c-text); background: linear-gradient(
   .psim__table thead .is-rec { padding-top: 14px; }
   .psim__colv { font-size: 16px; letter-spacing: 0; white-space: nowrap; }
   .psim__rec { margin-bottom: 6px; font-size: 10px; letter-spacing: 0.04em; }
-  .psim__coln { display: none; }
+  .psim__coln { margin-top: 2px; font-size: 10.5px; line-height: 1.4; letter-spacing: 0; text-align: center; }
   .psim__row th { grid-column: 1 / -1; padding: 16px 0 6px; border-bottom: 0; font-size: 12px; font-weight: 500; color: var(--c-rivia); letter-spacing: 0.1em; }
   .psim__c { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 6px 4px 14px; }
   .psim__v { font-size: 15px; }
   .psim__v.is-num { font-size: 30px; }
+  .psim__v.is-long { font-size: 24px; }
   .psim__tag { padding: 1px 8px; font-size: 10.5px; letter-spacing: 0; }
   .psim__v small { margin: 0 1px; font-size: 11px; }
   .psim__note { font-size: 11px; line-height: 1.6; }
