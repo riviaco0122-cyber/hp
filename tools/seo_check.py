@@ -297,6 +297,9 @@ def check():
         text = file.read_text(encoding="utf-8")
         p = PageParser()
         p.feed(text)
+        # 書き換えの途中の印（差分・衝突の印）が本文に残っていないか（2026-12-08 の見落としから）
+        if re.search(r"^(?:<{3,7}|>{3,7}|={3,7})(?: .*)?$", text, re.M):
+            add("error", pp, "書き換えの途中の印（<<< / >>> / ===）がページに残っています。記事データの該当行を直す")
         robots = p.meta.get("robots", "")
         noindex = "noindex" in robots
         english = p.lang.lower().startswith("en")
