@@ -7,7 +7,7 @@ from figures import cycle as fig_cycle  # 記事の図解
 
 ARTICLES_BASE = [
     dict(
-        slug="akiya-inherited-house-to-inn", related=['why-akiya-utilization-now'],
+        slug="akiya-inherited-house-to-inn", related=['akiya-utilization-options'],
         category="akiya",
         tone="sand",
         date="2026-09-29",

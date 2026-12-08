@@ -416,7 +416,7 @@ ARTICLES_AUTO = [
         ],
     ),
     dict(
-        slug="minpaku-break-even", related=['case-owner-pricing-mistake', 'minpaku-off-season', 'minpaku-seisou-kojin-kakunin', 'minpaku-house-guide', 'minpaku-start-steps'],
+        slug="minpaku-break-even", related=['case-owner-pricing-mistake', 'minpaku-off-season', 'cleaning-linen-operations', 'minpaku-house-guide', 'minpaku-start-steps'],
         keyword="民泊 損益分岐点",
         date="2026-10-17", updated="2026-12-07", topics=["money", "operate"], photo=("analytics-paper", "収支をまとめた資料"),
         title='民泊は稼働率何%で黒字？損益分岐点を自分で計算するやり方',
@@ -512,7 +512,7 @@ ARTICLES_AUTO = [
         ],
     ),
     dict(
-        slug="kaishain-minpaku-fukugyo", related=['minpaku-management-company', 'inn-startup-funding', 'minpaku-vs-rental-income', 'minpaku-chintai-start'],
+        slug="kaishain-minpaku-fukugyo", related=['minpaku-management-company', 'inn-startup-funding', 'minpaku-investment-yield', 'minpaku-chintai-start'],
         keyword="会社員 民泊 副業",
         date="2026-10-18", updated="2026-12-07", topics=["money", "start"], photo=("u-tokyo-city", "高いビルから見た東京の街"),
         title='会社員の民泊副業｜始める前の確認手順（就業規則・20万円ルール）',
@@ -747,7 +747,7 @@ ARTICLES_AUTO = [
 </table>
 <p>下田の宿では、マットレスとワークデスクにお金をかけ、小物はコストを抑えました。泊まった人は、洗濯機と乾燥機、調理器具をレビューで評価してくれました。相手を絞ったことで設備の優先順位が決まり、レビューでの評価につながったと感じています。</p>
 <p class="table-note">※ 絞れば必ず評価される、とは言い切れません。</p>
-<p>反対に、実績のない強みは約束に入れないほうが無難です。私たちも、レビューが0件の開業直後は、料金を抑えて評価を集めました。設備の細かい選び方は<a href="media/long-stay-guest-equipment.html">長期滞在ゲストの設備の記事</a>にあります。</p>
+<p>反対に、実績のない強みは約束に入れないほうが無難です。私たちも、レビューが0件の開業直後は、料金を抑えて評価を集めました。設備の細かい選び方は<a href="media/long-stay-travel-demand.html">長期滞在のゲストを迎える記事</a>にあります。</p>
 """),
             ('where', '手順3：どこで見つけてもらうか選ぶ', """
 <p>選ぶのは、泊まってほしい人がもう宿を探している場所です。開業直後は見つけてもらうことが課題なので、はやっているかより、日程と行き先が決まった旅行者が集まる予約サイトを先にするのがおすすめです。</p>
@@ -2024,7 +2024,7 @@ dict(
     keyword="民泊 廃業届",
     date="2026-12-05", updated="2026-12-07", topics=["start", "money"], photo=("fuji-train", "線路に止まる電車と、その向こうの富士山"),
     guides=[("run", 3)],
-    related=["minpaku-start-steps", "minpaku-vs-ryokan-law", "minpaku-management-company", "kani-shukusho-kyoka-guide", "akiya-lease-types", "minpaku-vs-rental-income", "akiyado-consultation-flow"],
+    related=["minpaku-start-steps", "minpaku-vs-ryokan-law", "minpaku-management-company", "kani-shukusho-kyoka-guide", "akiya-lease-types", "minpaku-investment-yield", "akiyado-consultation-flow"],
     title='民泊をやめるときの廃業届｜出し方・期限・税務署の手続きを順番に',
     short="民泊をやめるときの\n廃業届",
     blurb='期限・出し方・税務署の届出',

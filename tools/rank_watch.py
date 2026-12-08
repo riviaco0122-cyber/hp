@@ -22,17 +22,17 @@ BASELINE = ROOT / "docs/seo/data/rewrite-baseline.json"
 # 2026-10-30・31 に読みやすさを書き直した記事（効果測定の対象）。ページ名は /media/<slug>.html
 REWRITTEN = """
 akiya-inherited-house-to-inn akiya-demolish-or-renovate minpaku-shukyaku-first-steps kani-shukusho-kyoka-guide
-minpaku-break-even kaishain-minpaku-fukugyo minpaku-chintai-start minpaku-seisou-kojin-kakunin minpaku-180days-rule
+minpaku-break-even kaishain-minpaku-fukugyo minpaku-chintai-start minpaku-180days-rule
 japan-tourism-market-data minpaku-vs-ryokan-law airdna-revenue-simulation small-inn-subsidies new-build-vs-used-house-inn
 shizuoka-yaizu-akiya-inn case-rental-house-inn-first-year case-owner-pricing-mistake case-owner-diy-cottage
 case-owner-subsidy-akiya case-owner-fishing-port case-owner-rental-side-business case-owner-licensed-akiya
 minpaku-start-steps inn-kpi-basics long-stay-travel-demand minpaku-fire-safety ota-vs-direct-booking
 kominka-renovation-points cleaning-linen-operations minpaku-management-company akiya-lease-types listing-photo-tips
 inn-startup-funding guest-review-tips accommodation-tax akiya-3000man-deduction minpaku-investment-yield
-why-akiya-utilization-now akiya-law-kanri-fuzen souzoku-touki-gimuka akiya-holding-costs akiya-utilization-options
-inherited-house-family-talk why-minpaku-for-akiya minpaku-vs-rental-income akiya-minpaku-suitability
+akiya-law-kanri-fuzen souzoku-touki-gimuka akiya-holding-costs akiya-utilization-options
+inherited-house-family-talk why-minpaku-for-akiya akiya-minpaku-suitability
 minpaku-hard-truth minpaku-neighbor-rules minpaku-off-season minpaku-remote-operation akiyado-what-we-do
-akiyado-consultation-flow remote-renovation-tips long-stay-guest-equipment
+akiyado-consultation-flow remote-renovation-tips
 """.split()
 
 

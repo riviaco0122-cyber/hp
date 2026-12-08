@@ -237,7 +237,8 @@ def parse_article(a):
 
 def stale_fields(data, html):
     """記事データから作った採点用データと、HTML から読んだものの食い違い（build のし忘れの検出）"""
-    norm = lambda x: re.sub(r"\s+", "", x)
+    # 参考資料の URL は HTML では &amp; になるので、文字参照を戻してから比べる
+    norm = lambda x: re.sub(r"\s+", "", htmllib.unescape(x))
     out = []
     for key, label in (("title", "title"), ("description", "説明文"), ("keypoints", "この記事のポイント"),
                        ("h2", "見出し"), ("faq", "よくある質問"), ("sources", "参考資料")):

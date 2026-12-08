@@ -6,7 +6,7 @@ D = "2026-10-11"
 
 ARTICLES_SERIES1 = [
     dict(
-        slug="akiya-data-9-million", related=['akiya-holding-costs', 'akiya-utilization-options', 'why-akiya-utilization-now'],
+        slug="akiya-data-9-million", related=['akiya-holding-costs', 'akiya-utilization-options'],
         date=D, updated="2026-10-13", topics=["trend", "house"], photo=("rural-station", "田園の中の地方の駅"),
         title="データで見る日本の空き家｜約900万戸・空き家率13.8%が意味すること",
         short="データで見る\n日本の空き家",
@@ -382,7 +382,7 @@ ARTICLES_SERIES1 = [
         ],
     ),
     dict(
-        slug="akiya-holding-costs", related=['why-akiya-utilization-now', 'akiya-3000man-deduction'],
+        slug="akiya-holding-costs", related=['akiya-utilization-options', 'akiya-3000man-deduction'],
         keyword="空き家 維持費",
         date=D, updated="2026-12-07", topics=["sell", "money"], photo=("autumn-garden", "紅葉した庭"),
         title="空き家の維持費はいくら？税金・見回りの内訳と、民泊・賃貸で賄う考え方",
@@ -475,7 +475,7 @@ ARTICLES_SERIES1 = [
         ],
     ),
     dict(
-        slug="akiya-utilization-options", related=['akiya-bank-guide', 'why-minpaku-for-akiya', 'minpaku-vs-rental-income'],
+        slug="akiya-utilization-options", related=['akiya-bank-guide', 'why-minpaku-for-akiya', 'minpaku-investment-yield'],
         keyword="空き家 活用方法",
         date=D, updated="2026-12-07", topics=["house", "lend"], photo=("u-old-wooden-house", "古い木造の家"),
         title="空き家の活用方法を比べる｜売る・貸す・民泊にするの向き不向き",
@@ -590,7 +590,7 @@ ARTICLES_SERIES1 = [
         ],
     ),
     dict(
-        slug="inherited-house-family-talk", related=['why-akiya-utilization-now'],
+        slug="inherited-house-family-talk", related=['akiya-utilization-options'],
         keyword="相続 実家 話し合い",
         date=D, updated="2026-12-07", topics=["sell", "lend"], photo=("u-old-living-room", "ちゃぶ台のある古い家の居間"),
         title="相続した実家を売る・貸す・民泊にする？家族での話し合いの進め方",
@@ -778,7 +778,7 @@ ARTICLES_SERIES1 = [
 </div>
 <p>毎月の運営費は計18万円でした。内訳は、家賃5万円・清掃の委託2万円・予約サイトの手数料など8万円・光熱水費や消耗品など3万円です。この3か月は本格営業前の試運転期間で、月の売上は最大で約60万円。本格稼働のあとは、売上も利益もさらに伸びました。</p>
 <p class="table-note">※ 物件は人から借りた賃貸なので、家賃を運営費に含めています。試運転期間の資料の値で、通年の数字や、ほかの家の見込みとしては使えません。</p>
-<p>持ち家の空き家なら、家賃の5万円は要りません。それでも、改修と備品の初期費用はかかります。下田では、改修工事が約410万円、家具・家電・備品が約240万円でした。普通に貸したときとの違いは「<a href="media/minpaku-vs-rental-income.html">民泊と普通の賃貸、収入の仕組みはどう違う？</a>」で比べています。</p>
+<p>持ち家の空き家なら、家賃の5万円は要りません。それでも、改修と備品の初期費用はかかります。下田では、改修工事が約410万円、家具・家電・備品が約240万円でした。普通に貸したときとの違いは「<a href="media/minpaku-investment-yield.html">不動産投資として見る小さな宿・民泊</a>」で比べています。</p>
 """),
             ("caution", "遠くに住んでいても、手間と許可の壁は越えられる？", """
 <p>静岡市に住む創業メンバーにとって、下田は車で片道約2時間。それでもいま現地に行くのは数か月に1回ほどです。壁になる許可と日々の運営を、先に順番と仕組みで決めたからです。</p>
