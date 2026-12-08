@@ -153,6 +153,16 @@ def _share(title, items, note, val, total, mark):
     return _figure("share", title, inner, note)
 
 
+def tax_premise(factors):
+    """税金の前提の注記（voice.md 2-6・人の指摘 2026-12-07）。税の説明を始める節の頭に1つだけ置く。
+    factors = 何によって変わるか（例: "所得の種類やほかの収入、個人か会社か"）。短く1文で（長い断り書きにしない）"""
+    return f"""<div class="callout callout--note">
+<p class="callout__label">税金は、人によって変わります</p>
+<p>{e(factors)}で、使える決まりや税額は変わります。ここで書くのは一般的なしくみなので、自分の場合は税理士か税務署に確かめてください。</p>
+</div>
+"""
+
+
 def points(title, items, note=""):
     """要点の一覧：アイコンつきのカードを並べる。items = [(icon, 見出し, 一言)]"""
     cards = "\n".join(

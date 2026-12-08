@@ -311,6 +311,25 @@ def ja_style(text):
             continue
         if re.match(r"(この|なお、この|ただし、この)(約?[0-9０-９.,]+[%％件]|数字|割合|数|件数|集計)(は|には)", s) and re.search(r"ではありません|ではない|出ていません|分かりません", s):
             hits.append(("数字の読み方の断りが本文の段落にある（図・表の下の※注にまとめる）", s[:30] + "…"))
+    # 税金のしくみを説明しているのに、「人によって変わる」前提がない（一般的なしくみが、読み手に当てはまる答えに読める。
+    # 税の説明を始める節の頭に tools/figures.py の tax_premise() を置く。voice.md 2-6・人の指摘 2026-12-07）
+    tax_words = ("所得税", "住民税", "法人税", "控除", "減価償却", "損益通算", "譲渡所得", "雑所得", "事業所得", "不動産所得", "確定申告", "経費にでき")
+    n_tax = sum(text_.count(w) for w in tax_words)
+    if n_tax >= 6 and "税金は、人によって変わります" not in text_:
+        hits.append(("税金のしくみの説明に「人によって変わる」前提がない（税の節の頭に tax_premise() を置く）", f"税の語 {n_tax} か所"))
+    return hits
+
+
+def length_style(d):
+    """文章の量（voice.md 1章「短く、話すように」・人の指摘 2026-12-07）。調べたことを全部並べると、説明書のように長くなる。
+    1つの節（図・表・折りたたみの文字を含む）は1,000字まで、本文の合計は4,500字までを目安にし、超えたら削るか節を分ける"""
+    hits = []
+    for h, n in zip(d.get("h2", []), d.get("sec_lens", [])):
+        if n > 1000:
+            hits.append(("節が長い（1,000字が目安。別の検索意図の話・繰り返しがないかを見て、削るか節を分ける）", f"{h[:20]}… {n}字"))
+    total = sum(d.get("sec_lens", []))
+    if total > 4500:
+        hits.append(("本文が長い（合計4,500字が目安。別の検索意図の話・繰り返し・判断に要らない細部を削る。同じ意図の疑問への答えは残す）", f"合計 {total}字"))
     return hits
 
 
@@ -394,7 +413,7 @@ def score(d):
     total = sum(i["得点"] for i in items)
     return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
-            "日本語の自然さ（参考）": [f"{n}：{t}" for n, t in ja_style(full)]}
+            "日本語の自然さ（参考）": [f"{n}：{t}" for n, t in ja_style(full) + length_style(d)]}
 
 
 def main():
