@@ -49,6 +49,7 @@ YouTube 班（`.claude/agents/yt-analyst.md`・`yt-planner.md`・`yt-scriptwrite
 
 - サイトの仕様（文言・構成・デザイン方針）: `docs/site-spec.md` ← ページを変えたらここも一致させる
 - **デザインの仕事は、毎回デザイン部（`.claude/agents/designer.md`）に渡す**（人の方針 2026-11-27）。新しいページ・節・部品・図解・ビジュアル、見た目の直し、デザインの講評が対象。**内容（文言・数字・事実・体験・URL）が変わらないデザインの変更は、人の確認を待たずに進めてよい**（人の方針 2026-11-27：前提からデザイン部に任せる）。デザイン部の自己講評と編集長の確認（一流の水準か、PC とスマホを目で見る）と点検（seo_check・site_check・line_quality・short_lines・check_secrets）を通したら自分でマージし、PC とスマホの画面を添えてあとで報告する。内容が変わる場合だけ、人の確認を待つ。文言だけの小さな直しは対象外
+- **記事の執筆指示書（いちばん上に置く決まり）**: `docs/seo/writing-master.md`（人の方針 2026-12-08。読者の疑問を本質的に解決する専門記事を、実務家として自然な文章で書く。説明書のような文章・定型導入・箇条書きの乱用・AI 特有の冗長表現・中身のない一般論を避ける。`docs/brand/`・playbook と食い違うときはこちらを優先）
 - **デザイン・文言の決まり**（見出し・数字・改行・色・表・フォーム）: `docs/design-guide.md` ← 人の指摘を一般化して足していく。ページや図を作る・直すときは必ず守る
 - SEO/AIO の基準と品質の採点基準: `docs/seo/playbook.md`
 - **外部ツール（プラグイン）の使い分け**（OpenSEO・OpenRush・Firecrawl・Figma・Higgsfield・Mobbin など。クレジットの上限つき）: playbook 17章。図・グラフは playbook 15-4（dataviz スキル）
