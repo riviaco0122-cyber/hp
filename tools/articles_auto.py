@@ -3507,7 +3507,7 @@ dict(
 dict(
     slug="minpaku-setsuzei",
     keyword="民泊 節税",
-    date="2026-12-08", updated="2026-12-08", topics=["money", "start"], photo=("u-sunlit-house", "夕方の光が当たる、木造2階建ての日本の家"),
+    date="2026-12-09", updated="2026-12-09", topics=["money", "start"], photo=("u-sunlit-house", "夕方の光が当たる、木造2階建ての日本の家"),
     guides=[("side", 1)],
     related=["minpaku-break-even", "minpaku-investment-yield", "case-rental-house-inn-first-year", "minpaku-bihin-priority", "minpaku-vs-rental-income", "minpaku-kotei-shisanzei"],
     title='民泊で節税はできる？｜経費で消える支出と、利益を生む宿の違い',
@@ -3681,7 +3681,7 @@ dict(
 dict(
     slug="minpaku-ai-katsuyou",
     keyword="民泊 AI 活用",
-    date="2026-12-08", updated="2026-12-08", topics=["operate"], photo=("u-guest-room-beds", "白いシーツのベッドが並ぶ、明るい客室"),
+    date="2026-12-09", updated="2026-12-09", topics=["operate"], photo=("u-guest-room-beds", "白いシーツのベッドが並ぶ、明るい客室"),
     guides=[("run", 3)],
     related=["minpaku-break-even", "minpaku-house-guide", "minpaku-guest-question-report", "minpaku-remote-operation", "inn-kpi-basics", "minpaku-ryokin-kimekata"],
     title='民泊・小さな宿のAI活用｜任せること・任せないことの線引き',
