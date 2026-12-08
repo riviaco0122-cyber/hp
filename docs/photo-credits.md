@@ -60,7 +60,7 @@
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
 | `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
-| `u-guest-room-beds.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
+| `u-guest-room-beds.jpg` | minpaku-ai-katsuyou（2026-12-07） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
