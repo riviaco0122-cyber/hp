@@ -118,13 +118,13 @@ def article_page(a):
                     return "".join(f'<td{a}>{v}</td>' if i == 0 or "data-label" in a else f'<td{a} data-label="{e(heads[i])}">{v}</td>' for i, (a, v) in enumerate(cells))
                 body = re.sub(r"<tr>(.*?)</tr>", lambda r: f"<tr>{lab(r.group(1))}</tr>", t.split("</thead>")[-1], flags=re.S)
                 t = t.split("</thead>")[0] + "</thead>" + body
-                return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):]
+                return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):] + "</div>"
             if len(heads) >= 3:
                 return ('<p class="table-hint" aria-hidden="true">表は左右にスライドできます →</p>'
-                        '<div class="table-scroll table-scroll--wide"><table class="table table--wide">' + t[len('<table class="table">'):])
+                        '<div class="table-scroll table-scroll--wide"><table class="table table--wide">' + t[len('<table class="table">'):] + "</div>")
             if first <= 12 and other <= 24:
                 return t
-            return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):]
+            return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):] + "</div>"
         return re.sub(r'<table class="table">.*?</table>', conv, html, flags=re.S)
     def label_cards(html):
         """「<strong>見出し</strong>：説明」だけが2〜6個並ぶ箇条書きを、カード型の図（fig-cards）にする（人の指摘 2026-11-27：
@@ -205,8 +205,18 @@ def article_page(a):
     def tables(html):
         html = talk_questions(talk_lists(html))
         html = calc_lists(label_lists(html))
+        # 表を包む（<div class="table-scroll…">）のはここだけにし、閉じタグは自分で開けた包みの分だけ足す。
+        # 記事データ側で手書きした包みは外して作り直す（表の直後の </div> は包みの閉じタグとして一緒に外す）
+        # （以前はすべての </table> に </div> を足していたため、手書きの包みと重なって本文の枠が途中で閉じ、
+        #   スマホで本文が画面の端に張り付いた。2026-12-10 の採点で見つかった。seo_check で検出する）
+        html = re.sub(r'<div class="table-scroll[^"]*">\s*(<table class="table[^"]*">.*?</table>)(?:</div>)?', r"\1", html, flags=re.S)
         html = auto_stack_tables(html)
-        html = html.replace('<table class="table">', '<div class="table-scroll"><table class="table">').replace("</table>", "</table></div>")
+        def wrap(m):
+            if m.group(1):  # auto_stack_tables が包んだもの
+                return m.group(0)
+            mod = re.search(r"table--(stack|wide)", m.group(2))
+            return f'<div class="table-scroll{" table-scroll--" + mod.group(1) if mod else ""}">{m.group(2)}</div>'
+        html = re.sub(r'(<div class="table-scroll[^"]*">)?(<table class="table[^"]*">.*?</table>)', wrap, html, flags=re.S)
         # 数字のマス（改行しない）は、かっこ書きが4字まで（「（推計）」など）。長い注記つきのマスは改行できるようにする
         # （iPhone の Safari は改行しないマスを1行のまま隣のマスへはみ出させる。「約30%（開業前の準備期間を含む）」で起きた。人の指摘 2026-11-15）
         return re.sub(r"<td>((?:約|―|—)?[0-9０-９.,]+(?:%|倍|か月)?(?:（[^<]{0,4}）)?)</td>", r'<td class="num">\1</td>', html)
