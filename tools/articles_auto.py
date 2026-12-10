@@ -1952,7 +1952,7 @@ ARTICLES_AUTO = [
 <tr><td>津波警報・大津波警報</td><td>ただちに、高台や避難ビルへ向かう</td><td>宿の周辺で、どの高台・避難ビルを案内するか（事前に調べておく）</td></tr>
 </tbody>
 </table>
-<p class="table-note">※ 運営者が決めることの列は編集部の整理で、決まりではありません。</p></div>
+<p class="table-note">※ 運営者が決めることの列は編集部の整理で、決まりではありません。</p>
 <p>動く順番は、次の4ステップです。</p>
 <ol class="steps">
 <li><strong>情報を見る</strong>：気象庁と、宿がある自治体の発表を確かめます。</li>
@@ -1982,7 +1982,7 @@ ARTICLES_AUTO = [
 <tr><td>解除されたとき</td><td>津波注意報が解除されました。このあとのことは、あらためて連絡します。</td><td>The tsunami advisory has been lifted. I will contact you again about the rest of your stay.</td></tr>
 </tbody>
 </table>
-<p class="table-note">※ 文例は、自分の宿に合わせて書き換えるための例で、RIVIA&amp;CO. が実際に送った文面ではありません。避難先の名前は、宿の周辺に合わせて足してください。実際の避難は、気象庁と自治体の発表・指示を最優先にしてください。</p></div>
+<p class="table-note">※ 文例は、自分の宿に合わせて書き換えるための例で、RIVIA&amp;CO. が実際に送った文面ではありません。避難先の名前は、宿の周辺に合わせて足してください。実際の避難は、気象庁と自治体の発表・指示を最優先にしてください。</p>
 <p>外出中のゲストには、海にいるかどうかが分からないので、「いま海の近くにいますか」と聞く一文を添えるのがおすすめです。</p>
 <details class="fold">
 <summary>やさしい英語に書き換えるコツ</summary>

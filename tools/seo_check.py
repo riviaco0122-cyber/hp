@@ -297,6 +297,20 @@ def check():
         text = file.read_text(encoding="utf-8")
         p = PageParser()
         p.feed(text)
+        # 記事の本文の枠（article__body）が途中で閉じて、残りの本文が枠の外に出ていないか
+        # （閉じタグが1つ余ると、スマホで本文の左右の余白が 0 になる。site_check では見つからない。2026-12-10 の採点から）
+        mb = re.search(r'<div class="[^"]*\barticle__body\b[^"]*"[^>]*>', text)
+        if mb:
+            depth, leaked = 0, None
+            for t in re.finditer(r"<(/?)div\b", text[mb.start():]):
+                depth += -1 if t.group(1) else 1
+                if depth == 0:
+                    e = mb.start() + t.end()
+                    end = text.find("</article>", e)
+                    leaked = len(re.findall(r"<(?:h2|h3|table|p)\b", text[e:end if end >= 0 else len(text)]))
+                    break
+            if leaked is None or leaked:
+                add("error", pp, "本文の枠（article__body）の <div> の数が合わず、本文が枠の外に出ています（スマホで余白が消える）。記事データの表を包む <div> を確かめる")
         robots = p.meta.get("robots", "")
         noindex = "noindex" in robots
         english = p.lang.lower().startswith("en")
