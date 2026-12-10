@@ -2,7 +2,7 @@
 
 このリポジトリは合同会社RIVIA&CO.のサイト（静的 HTML/CSS/JS、GitHub → Vercel で公開）。オウンドメディア「アキヤド（旧・暮らす旅の手帖）」（空き家と民泊のメディア）の SEO/AIO 運用を、AI社員のチームで自動化している。
 
-## 組織（AI社員9部署）
+## 組織（AI社員10部署）
 
 | 部署 | 実体 | 役割 |
 |---|---|---|
@@ -12,6 +12,7 @@
 | 企画・マーケ部 | `.claude/agents/marketer.md` | GA4/Search Console の分析、キーワード選定、構成案 |
 | 執筆・編集担当 | `.claude/agents/writer.md` | 原稿の執筆・書き直し |
 | エンジニア部 | `.claude/agents/engineer.md` | HTML化・組み込み、テクニカルSEO/AIO |
+| 編集・校閲部 | `.claude/agents/editor.md` | 原稿を書いた本人とは別の視点で読み、実際に書き直して仕上げる。事実の照合と編集品質レポート（人の方針 2026-12-10） |
 | 品質管理部 | `.claude/agents/qa.md` | 採点と差し戻し（評価者） |
 | ブランド学習係 | `.claude/agents/brand-learner.md` | `docs/brand/` の作成・更新 |
 | デザイン部 | `.claude/agents/designer.md` | UI/UX・図解・ビジュアルの設計（一流のデザイナーの水準）。Figma で方向性と画面を PC・スマホの両方で作り、人に見せてから実装する |
@@ -49,8 +50,7 @@ YouTube 班（`.claude/agents/yt-analyst.md`・`yt-planner.md`・`yt-scriptwrite
 
 - サイトの仕様（文言・構成・デザイン方針）: `docs/site-spec.md` ← ページを変えたらここも一致させる
 - **デザインの仕事は、毎回デザイン部（`.claude/agents/designer.md`）に渡す**（人の方針 2026-11-27）。新しいページ・節・部品・図解・ビジュアル、見た目の直し、デザインの講評が対象。**内容（文言・数字・事実・体験・URL）が変わらないデザインの変更は、人の確認を待たずに進めてよい**（人の方針 2026-11-27：前提からデザイン部に任せる）。デザイン部の自己講評と編集長の確認（一流の水準か、PC とスマホを目で見る）と点検（seo_check・site_check・line_quality・short_lines・check_secrets）を通したら自分でマージし、PC とスマホの画面を添えてあとで報告する。内容が変わる場合だけ、人の確認を待つ。文言だけの小さな直しは対象外
-- **記事の執筆指示書（いちばん上に置く決まり）**: `docs/seo/writing-master.md`（人の方針 2026-12-08。読者の疑問を本質的に解決する専門記事を、実務家として自然な文章で書く。説明書のような文章・定型導入・箇条書きの乱用・AI 特有の冗長表現・中身のない一般論を避ける。`docs/brand/`・playbook と食い違うときはこちらを優先）
-- **執筆・編集工程の指示書**: `docs/seo/writing-editing-process.md`（人の方針 2026-12-10。執筆の STEP 1〜5、外部の編集者として読み直す編集・校正工程、過剰編集の禁止、最終品質基準、記事ごとの編集品質レポート）。`writing-master.md` とあわせて、`docs/brand/`・playbook より優先する
+- **記事の執筆・編集指示書（いちばん上に置く決まり）**: `docs/seo/writing-master.md`（人の方針 2026-12-08・12-10。読者の疑問を本質的に解決する専門記事を、実務家として自然な文章で書き、別の視点で編集して仕上げる。説明書調・定型導入・箇条書きの乱用・AI 特有の表現・一般論・同じことの言い直しを避ける。`docs/brand/`・playbook と食い違うときはこちらを優先）
 - **デザイン・文言の決まり**（見出し・数字・改行・色・表・フォーム）: `docs/design-guide.md` ← 人の指摘を一般化して足していく。ページや図を作る・直すときは必ず守る
 - SEO/AIO の基準と品質の採点基準: `docs/seo/playbook.md`
 - **外部ツール（プラグイン）の使い分け**（OpenSEO・OpenRush・Firecrawl・Figma・Higgsfield・Mobbin など。クレジットの上限つき）: playbook 17章。図・グラフは playbook 15-4（dataviz スキル）

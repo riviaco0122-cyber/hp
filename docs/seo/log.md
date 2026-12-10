@@ -6,9 +6,19 @@
 ## 2026-12-10（人の依頼：AIを活用した民泊のWEBサイト制作の記事／人の方針：執筆・編集工程の指示書）
 - 人の依頼（12/8）「AIを活用した民泊のWEBサイト制作について記事を書いてほしい」（前の AI 活用の記事は「イマイチ分かりづらい」）→ 新規記事 `minpaku-homepage-ai`「民泊のホームページをAIで作る方法｜載せること・頼み方・注意点」（公開予定 2026-12-11、柱⑥×③、guide-run Step 2、学ぶページ「集客と評価」）。需要: 「民泊 ホームページ」→ 作成・制作、「ホームページ ai 作成」10（2026-12-08 サジェスト）
 - 採点: 原稿 76点（英語ページと外国語の案内のミスリード、出典のない言い切り、仲介の節が意図の外、言い直しと定型の橋渡し）→ 編集長が書き直し → HTML 91点（ゲート0）→ 文言6か所を反映。編集品質レポート `docs/seo/reviews/2026-12-10-minpaku-homepage-ai-edit.md`
-- 人の方針: 執筆指示書（12/8、`docs/seo/writing-master.md`）と執筆・編集工程の指示書（12/10、`docs/seo/writing-editing-process.md`）を、記事づくりの最上位の決まりに。別セッションと同じ指示書を二重に置いていたので `docs/seo/` に一本化
+- 人の方針: 執筆指示書（12/8、`docs/seo/writing-master.md`）と執筆・編集工程の指示書（12/10）を、記事づくりの最上位の決まりに。別セッションと同じ指示書を二重に置いていたので、`docs/seo/writing-master.md`（別セッションが統合した版）と編集・校閲部（`.claude/agents/editor.md`）に一本化
 - 未マージの新規3本（節税・AI 活用・ホームページ）の公開日を 2026-12-11 に付け直した
 - 次回への引き継ぎ: ①NODE Shimoda の公式サイトの作り方（AI を使ったか）と、トップの許可番号・プライバシーポリシーの表示を人に確認 ②「AI 活用」の記事（`minpaku-ai-katsuyou`）は人の評価が低いので、PR から外すか書き直すかを人に確認
+## 2026-12-10（人の指摘：同じことを言っている文章が多く冗長／人の共有：執筆・編集工程の指示書）
+- 人の指摘:「同じことを言ってる文章が多い。削減できるところは削減してほしい。冗長」
+  - 原則: 同じ結論・数字・断りを、ポイント・冒頭・節の頭・まとめで言い直すと冗長になる。同じことは必要な所に1回（ポイントと本文の答えで2回まで）、まとめは最終の答えと次の一歩だけ。原因の一つだった playbook 13-10（本文はポイントと同じ言い方に）に補足を入れた
+  - 点検: `article_score.py` の「同じ内容の言い直し」（本文の段落の文どうしで、3文字の並びが6割以上重なる組）を追加し、2026-12-07 に入れた文字数の目安（1節1,000字・本文4,500字）の点検はやめた（新しい指示書「一律の文字数制限は設けない」）
+  - 直したこと: 新記事2本（節税 15組→0、AI 活用 13組→0。「ポイント」と本文の答えの対応は残した）
+  - 残り（水曜の書き直し枠で editor が直す。かっこは組の数）: minpaku-haigyo-todoke（4）、minpaku-chintai-start（4）、minpaku-staff-atsumekata（3）、shizuoka-yaizu-akiya-inn（2）、minpaku-remote-operation（2）、minpaku-kotei-shisanzei（2）、minpaku-house-guide（2）、kani-shukusho-kyoka-guide（2）、inn-startup-funding（2）、guest-review-tips（2）、case-owner-pricing-mistake（2）、case-owner-fishing-port（2）、remote-renovation-tips（1）、minpaku-shukyaku-first-steps（1）、minpaku-ryokin-kimekata（1）、minpaku-break-even（1）、minpaku-180days-rule（1）、long-stay-guest-equipment（1）、kaishain-minpaku-fukugyo（1）、inherited-house-family-talk（1）、cleaning-linen-operations（1）、case-owner-subsidy-akiya（1）、case-owner-satoyama-airdna（1）、case-owner-rental-side-business（1）、case-owner-licensed-akiya（1）、case-owner-diy-cottage（1）、akiyado-what-we-do（1）、akiya-lease-types（1）、akiya-holding-costs（1）、akiya-demolish-or-renovate（1）、akiya-3000man-deduction（1）
+- 人の共有:「WRITING & EDITING MASTER INSTRUCTIONS（⑤執筆・⑥編集／校正）」
+  - `docs/seo/writing-master.md` を、12/8 の指示書と統合して重複を除いた版に作り直した（役割と優先順位／立場とトーン／内容の原則／一次資料の扱い／書き方と抑える表現の表／SEO／執筆の手順／編集・校正の手順と編集品質レポート／完成基準）
+  - 編集・校正は書いた本人とは別の視点で行うため、**編集・校閲部（`.claude/agents/editor.md`）を新設**し、seo-daily の流れを writer → editor → qa にした。editor は実際に書き直し、`docs/seo/reviews/<日付>-<スラッグ>-edit.md` に編集品質レポートを書く
+  - voice.md の 12/7 の「短く、話すように」の6項目を、1段落の原則と writing-master への参照にまとめた（決まり自体の重複を減らした）。article_score に抑える表現（「大きなポイントとなります」「が求められます」「いかがでしたでしょうか」など）を追加（全70記事で0件）
 
 ## 2026-12-08（人の共有：RIVIA SEO 記事の執筆指示書）
 - 人が「RIVIA SEO CONTENT WRITING MASTER INSTRUCTIONS」（読者の疑問を本質的に解決する専門記事を、実務家として自然な文章で書く。優先順位・人格・避ける表現 3-1〜3-5・展開・構成・専門性・SEO・ブランド・編集・完成基準の8問）を共有

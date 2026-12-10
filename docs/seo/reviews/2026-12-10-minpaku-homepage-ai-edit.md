@@ -1,4 +1,4 @@
-# 編集品質レポート：minpaku-homepage-ai（writing-editing-process.md 9章）
+# 編集品質レポート：minpaku-homepage-ai（writing-master.md 8章）
 
 対象：「民泊のホームページをAIで作る方法｜載せること・頼み方・注意点」（公開予定 2026-12-11）
 採点：原稿 76点（不合格）→ HTML 91点（合格・ゲート0。`2026-12-08-minpaku-homepage-ai-html.md`）→ 指摘の文言6か所を反映。機械採点 40/40
