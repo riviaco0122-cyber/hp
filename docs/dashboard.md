@@ -1,6 +1,6 @@
 # アキヤド 運用ダッシュボード
 
-> 自動生成（`python3 tools/build_dashboard.py`）／最終更新 2026-12-09。手で編集しないでください。
+> 自動生成（`python3 tools/build_dashboard.py`）／最終更新 2026-12-11。手で編集しないでください。
 
 ## いまの状況
 
