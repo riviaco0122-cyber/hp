@@ -18,7 +18,7 @@ description: 指定したテーマ（またはキーワード表の次の候補�
    - 最終チェック：**スマホ幅のスクリーンショットを自分の目で確認する**（Playwright で幅 390px、予約公開の記事は `?preview=1`。画像を Read で開いて見る）。対象は、新規・変更した記事と、**共通 CSS（`css/style.css`・`js/main.js`・`tools/figures.py`・`tools/build.py` の部品）を変えた日は全記事**。図（fig-point・fig-col・fig-step・fig-cyc・fig-flow・計算式の枠）・表・番号つきリスト・注意枠・折りたたみ・目次・画像について、**左右の余白（番号や文字が枠の左端にくっついていないか）・文字のはみ出し・重なり・固定の相談ボタンの被り**を見る。`site_check` の「見た目の崩れ」などの警告も 0 にする（出たら css・figures.py・記事データを直して作り直す）。
 8. 3回で90点に届かなければ PR に入れず、採点結果をログに残して終える
 9. `bash tools/sync_base.sh` で本番ブランチを取り込み衝突を自動解消（seo-daily と同じ）。`pm` → 記録と PR 説明（採点表の内訳を載せる） → コミット・push・本番ブランチ（GitHub のデフォルトブランチ）向け PR 作成（マージはしない）
-10. PR の説明に「編集・品質のレポート」（`docs/seo/content-engine.md` 5章）を付ける。
+10. PR の説明に、短い「編集・品質のレポート」（3〜5行。`docs/seo/content-engine.md` 5章）を付ける。
 11. PR の説明の冒頭に確認用リンク（`/media/<スラッグ>.html?preview=1`）を書く（予約公開の記事は `?preview=1` がないとプレビューで見えない。seo-daily と同じ）
 
 ## タイトル（人の方針 2026-10-17）
