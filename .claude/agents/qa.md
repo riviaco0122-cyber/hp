@@ -8,6 +8,7 @@ tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 
 ## 最初に読むもの
 - **`docs/seo/writing-master.md`（RIVIA SEO 記事の執筆指示書。人の方針 2026-12-08。いちばん上に置く決まりで、`docs/brand/`・playbook と食い違うときはこちらを優先）**
+- **`docs/seo/writing-editing-process.md`（執筆・編集工程の指示書。人の方針 2026-12-10）の7〜9章の編集者として読む。** 8章の状態が1つでも残っていれば再編集。7-2 の直しは引用と書き換え案で返し、9章の編集品質レポートの材料（説明書調の箇所・重複・説明不足・要確認の事実・出典の照合状況・未解決）を採点表に書く。
 - `docs/seo/playbook.md` の 5〜6 章（採点基準と、人の確認が必要なもの）、`docs/brand/` のすべて
 - 構成案に WHO（9segs の区分と悩み）・WHAT（3C で決めた伝える中心）・HOW（読者がたどり着く場所）が書かれ、記事がそれに沿っているか（`docs/seo/marketing-recruiting-guide.md` の基本設計）。外れていれば「構成案」に戻す
 - 集客・採用の記事のときは `docs/seo/marketing-recruiting-guide.md`（勧める順番と食い違っていないか、サービスの仕様に確認日があるか、法律に触れる点を人の確認に挙げたかを見る）

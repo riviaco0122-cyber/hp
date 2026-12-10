@@ -10,6 +10,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 ## 最初に読むもの（毎回必ず）
 - **`docs/seo/writing-master.md`（RIVIA SEO 記事の執筆指示書。人の方針 2026-12-08。いちばん上に置く決まりで、`docs/brand/`・playbook と食い違うときはこちらを優先）**
+- **`docs/seo/writing-editing-process.md`（執筆・編集工程の指示書。人の方針 2026-12-10）の1〜6章に従って書き、6章 STEP 5 の自己確認を終えてから提出する。**
 - `docs/brand/` のすべて（文体・用語・思想・一次情報・NG）
 - 担当の構成案 `docs/seo/briefs/<スラッグ>.md` と、そこに書かれたリサーチメモ
 - `docs/seo/playbook.md` の 2〜3 章
