@@ -334,8 +334,10 @@ ARTICLES_SCHED2 = [
 <tr><td><a href="media/case-owner-rental-side-business.html">Eさん</a></td><td>賃貸マンションの1室（敷金・礼金・家具家電）</td><td>約200万円</td><td>自己資金50万円＋公庫150万円</td></tr>
 <tr><td><a href="media/case-owner-licensed-akiya.html">Fさん</a></td><td>相続した築45年の家。水回り・消防設備・許可申請</td><td>約400万円</td><td>自己資金150万円＋公庫250万円</td></tr>
 <tr><td><a href="media/case-owner-satoyama-airdna.html">Iさんご夫婦</a></td><td>借りた里山の古い農家住宅。水回りの全面改修</td><td>約350万円</td><td>自己資金100万円＋公庫250万円</td></tr>
+<tr><td><a href="media/case-owner-setouchi-cycling.html">Gさんご夫婦</a></td><td>借りた空き店舗。水回りの新設・間取りの変更</td><td>約400万円</td><td>自己資金100万円＋公庫300万円</td></tr>
 <tr><td><a href="media/case-owner-subsidy-akiya.html">Cさん</a></td><td>購入した古民家の改装</td><td>約450万円</td><td>自己資金100万円＋補助金150万円＋公庫200万円</td></tr>
 <tr><td><a href="media/case-owner-castle-town-nagaya.html">Hさんご夫婦</a></td><td>買い受けた古い木造長屋</td><td>約450万円</td><td>自己資金150万円＋公庫300万円</td></tr>
+<tr><td><a href="media/case-owner-fishing-port.html">Dさんご夫婦</a></td><td>借りた元・仕出し屋。水回り・消防設備</td><td>約500万円（工事費）</td><td>自己資金100万円＋公庫400万円</td></tr>
 <tr><td><a href="media/case-rental-house-inn-first-year.html">創業メンバー</a></td><td>借りたアパートの一室。和室を洋室に改修</td><td>約650万円（改修約410万円、家具・家電・備品約240万円）</td><td>公庫200万円＋補助金50万円＋残りは自己資金</td></tr>
 </tbody>
 </table>
