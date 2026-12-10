@@ -1,7 +1,7 @@
 # 品質管理部の採点：minpaku-homepage-ai（原稿 1回目・2026-12-08）
 
 対象: `docs/seo/drafts/minpaku-homepage-ai.md`（HTML 化の前。seo_check・site_check・スマホの目視は HTML 化の後に行う）
-基準: `docs/brand/writing-master.md`（最上位）→ playbook 5章
+基準: `docs/seo/writing-master.md`（最上位）→ playbook 5章
 
 ```
 判定: 不合格（1回目）→ 戻る工程: リサーチ（小）→ 構成案 → 執筆
