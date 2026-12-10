@@ -51,3 +51,21 @@
 - 取引・行動型の言葉（運営代行・借り上げ・開業支援）で受け止めるページがない：サービスページの題が社内の事業名（「開業・運営支援事業」など）だけだった → 検索結果の題（`seo_title`）を検索する人の言葉に（PR #292 に入れた）。
 - 案内型：「rivia」で平均5位・クリック0、「りびあ」で平均8.9位・クリック0（2026-09-08〜12-06）→ ホームの題と説明文に読み「リビアアンドコー」を入れた（PR #292）。
 - 比較検討型の15本は、計画の CV の主な出どころ。語り口の書き直しと同じ回で、記事末の相談の導線（どのサービスへ向くか＝記事データの `services`）が合っているかを確かめる。
+
+## E. 需要のない記事の統合・削除（人の方針 2026-12-08）
+
+判断に使った数字：Search Console の表示（2026-09-01〜12-06）と、主キーワードの月間検索数（OpenSEO・日本）。
+
+| 消す記事 | 表示 | 主キーワードの検索数 | 移す先（301） | 理由 |
+|---|---|---|---|---|
+| minpaku-vs-rental-income | 0 | 「民泊 賃貸 比較」ほぼなし | minpaku-investment-yield（表示170） | 賃貸との比べ方が重なる |
+| long-stay-guest-equipment | 0 | 「民泊 長期滞在」40 | long-stay-travel-demand（表示85） | 長期滞在の設備が重なる |
+| why-akiya-utilization-now | 1 | 「空き家 活用」は options で受ける | akiya-utilization-options | 空き家の活用の入口が3本に分かれていた |
+| minpaku-seisou-kojin-kakunin | 2 | 「民泊 清掃 外注」10 | cleaning-linen-operations（「民泊 清掃」880） | 清掃の検索を2本で分け合っていた |
+
+**消さない記事（表示がなくても需要がある）**
+- akiya-demolish-or-renovate：「空き家 解体 費用」1,000
+- minpaku-management-company：「住宅宿泊管理業者」1,000
+- minpaku-kotei-shisanzei：「民泊 固定資産税」70
+- minpaku-haigyo-todoke：「民泊 廃業届」40。公開から3日
+- 公開から1か月たたない記事（guest-question-report・google-map・mujin-checkin・staff-atsumekata・ryokin-kimekata）：まだ判断しない
