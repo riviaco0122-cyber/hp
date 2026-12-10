@@ -39,7 +39,6 @@ DESIGNS = {
     "akiya-inherited-house-to-inn": dict(layout="boxes", lines=["放置された実家が", "[「小さな宿」]に変わる", "理由"]),
     "akiya-3000man-deduction": dict(layout="number", big="3,000", unit="万円", lines=["相続した空き家を売るときの", "[特別控除]"], color="deep"),
     "akiya-law-kanri-fuzen": dict(layout="poster", big="空家法", lines=["改正で、", "[何が変わった？]"], color="mustard"),
-    "souzoku-touki-gimuka": dict(layout="frame", lines=["相続登記の[義務化]と", "最初にやること"], color="navy"),
     "akiya-holding-costs": dict(layout="giant", big="維持費", lines=["空き家、持っているだけで", "[毎年いくらかかる？]"]),
     "inherited-house-family-talk": dict(layout="mincho", lines=["相続した実家を", "家族で決める"], sub="話し合いの順番と、決めておくこと"),
 

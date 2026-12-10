@@ -62,6 +62,7 @@
 | long-stay-guest-equipment | 0 | 「民泊 長期滞在」40 | long-stay-travel-demand（表示85） | 長期滞在の設備が重なる |
 | why-akiya-utilization-now | 1 | 「空き家 活用」は options で受ける | akiya-utilization-options | 空き家の活用の入口が3本に分かれていた |
 | minpaku-seisou-kojin-kakunin | 2 | 「民泊 清掃 外注」10 | cleaning-linen-operations（「民泊 清掃」880） | 清掃の検索を2本で分け合っていた |
+| souzoku-touki-gimuka | 7 | 平均掲載順位43 | inherited-house-family-talk | 書き直しても採点が2回とも86点（一次情報がない）。期限と過料は、家族での話し合いの記事の表で説明している |
 
 **消さない記事（表示がなくても需要がある）**
 - akiya-demolish-or-renovate：「空き家 解体 費用」1,000

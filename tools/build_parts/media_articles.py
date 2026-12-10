@@ -67,6 +67,7 @@ DELETED_ARTICLES = {
     "long-stay-guest-equipment": "long-stay-travel-demand",
     "why-akiya-utilization-now": "akiya-utilization-options",
     "minpaku-seisou-kojin-kakunin": "cleaning-linen-operations",
+    "souzoku-touki-gimuka": "inherited-house-family-talk",
 }
 ARTICLES = [_a for _a in ARTICLES if _a["slug"] not in DELETED_ARTICLES]
 # 民泊オーナーへの取材事例（slug が case-owner- で始まる記事）。新しい順に自動で並ぶので、事例を足しても一覧の手直しは要らない
@@ -353,7 +354,7 @@ MEDIA_GUIDES = [
          worries=["放っておくとどうなる？", "売るときの税金は？", "売る前に比べる道は？"],
          lead="相続した実家や、使っていない家を手放したい。そう考えたときに知っておきたいことを、悩みが生まれる順に並べました。",
          stages=[
-             ("放っておくと、どうなる？", "維持費と税金、空き家をめぐる制度の変化、家族での話し合い。", ["akiya-holding-costs", "akiya-law-kanri-fuzen", "souzoku-touki-gimuka", "akiya-inherited-house-to-inn", "inherited-house-family-talk"]),
+             ("放っておくと、どうなる？", "維持費と税金、空き家をめぐる制度の変化、家族での話し合い。", ["akiya-holding-costs", "akiya-law-kanri-fuzen", "akiya-inherited-house-to-inn", "inherited-house-family-talk"]),
              ("売る前に、ほかの道と比べる", "売る・壊す・貸す・宿にする。手取りと、家が残るかを比べて判断します。", ["akiya-utilization-options", "akiya-demolish-or-renovate", "akiya-lease-types"]),
              ("売るときのお金と相談先", "売却の税金の特例と、空き家バンク、買取の相談。", ["akiya-3000man-deduction", "akiya-bank-guide", "akiyado-what-we-do"]),
          ]),

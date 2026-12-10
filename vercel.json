@@ -205,6 +205,11 @@
       "source": "/media/minpaku-seisou-kojin-kakunin.html",
       "destination": "/media/cleaning-linen-operations.html",
       "permanent": true
+    },
+    {
+      "source": "/media/souzoku-touki-gimuka.html",
+      "destination": "/media/inherited-house-family-talk.html",
+      "permanent": true
     }
   ],
   "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in seo/daily) exit 1;; seo/*) exit 0;; *) exit 1;; esac"

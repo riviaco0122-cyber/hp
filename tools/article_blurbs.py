@@ -42,7 +42,6 @@ BLURBS = {
     "case-rental-house-inn-first-year": "伊豆・下田の運営事例",
     "akiya-data-9-million": "約900万戸・空き家率13.8%",
     "akiya-law-kanri-fuzen": "管理不全空家と固定資産税の特例",
-    "souzoku-touki-gimuka": "相続したら最初にやること",
     "akiya-holding-costs": "維持費の内訳と見落としがちな費用",
     "akiya-utilization-options": "売る・貸す・宿・地域の場",
     "inherited-house-family-talk": "話し合いの進め方",

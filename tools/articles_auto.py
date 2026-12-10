@@ -1680,7 +1680,7 @@ dict(
     keyword="民泊 固定資産税",
     date="2026-11-16", updated="2026-12-07", topics=["money", "start"], photo=("u-calculator-red", "電卓とペン"),
     guides=[("use", 3)],
-    related=["minpaku-start-steps", "minpaku-vs-ryokan-law", "akiya-holding-costs", "akiya-demolish-or-renovate", "akiya-law-kanri-fuzen", "souzoku-touki-gimuka", "minpaku-break-even", "akiya-lease-types"],
+    related=["minpaku-start-steps", "minpaku-vs-ryokan-law", "akiya-holding-costs", "akiya-demolish-or-renovate", "akiya-law-kanri-fuzen", "minpaku-break-even", "akiya-lease-types"],
     title='民泊にすると固定資産税は上がる？｜上がる場合・計算例・確かめ方',
     short="民泊にすると\n固定資産税は上がる？",
     blurb='上がる場合と確かめ方',

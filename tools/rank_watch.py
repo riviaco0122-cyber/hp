@@ -29,7 +29,7 @@ case-owner-subsidy-akiya case-owner-fishing-port case-owner-rental-side-business
 minpaku-start-steps inn-kpi-basics long-stay-travel-demand minpaku-fire-safety ota-vs-direct-booking
 kominka-renovation-points cleaning-linen-operations minpaku-management-company akiya-lease-types listing-photo-tips
 inn-startup-funding guest-review-tips accommodation-tax akiya-3000man-deduction minpaku-investment-yield
-akiya-law-kanri-fuzen souzoku-touki-gimuka akiya-holding-costs akiya-utilization-options
+akiya-law-kanri-fuzen akiya-holding-costs akiya-utilization-options
 inherited-house-family-talk why-minpaku-for-akiya akiya-minpaku-suitability
 minpaku-hard-truth minpaku-neighbor-rules minpaku-off-season minpaku-remote-operation akiyado-what-we-do
 akiyado-consultation-flow remote-renovation-tips
