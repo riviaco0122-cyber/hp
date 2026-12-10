@@ -201,13 +201,22 @@ def webp_cover(name, width, box=None, tag=""):
     return rel, tw, th
 
 
+def sp_cover_srcset(sp, box=None):
+    """スマホの表紙の写真の srcset（幅720と1080）。画面の細かさ（2倍・3倍）に合わせて、ブラウザが軽い方を選ぶ（スマホで画像が重くならないように）"""
+    urls = {}
+    for w in (720, 1080):
+        url, tw, _ = webp_cover(sp, w, box=box, tag=(f"sp-{w}" if w != 1080 else "sp") if box else "")
+        urls.setdefault(tw, url)  # 元の写真が720より狭いときは1つだけ
+    return ", ".join(f"{u} {w}w" for w, u in sorted(urls.items()))
+
+
 def cover_picture(pc, sp, alt="", pos="50% 50%", sp_box=None, cls="hero__bg", pc_zoom=""):
     """表紙の写真1枚（PC は横長、スマホは縦長の写真を出し分ける。どちらも原寸以下で、拡大しない）。最初の画面なので遅延読み込みにしない。
     pc_zoom="1.3 0% 62%"：PC で写真を少し寄せて、主役を文字のない側へずらす（倍率と寄せる基点。写真の主役を文字と重ねない。docs/design-guide.md 3章）"""
     pc_url, pw, ph = webp_cover(pc, 1920)
-    sp_url = webp_cover(sp, 1080, box=sp_box, tag="sp" if sp_box else "")[0]
+    sp_set = sp_cover_srcset(sp, sp_box)
     zoom = f";--zoom:{pc_zoom.split(' ', 1)[0]};--zoom-at:{pc_zoom.split(' ', 1)[1]}" if pc_zoom else ""
-    return (f'<picture><source media="(max-width: 899px)" srcset="{sp_url}">'
+    return (f'<picture><source media="(max-width: 899px)" srcset="{sp_set}" sizes="100vw">'
             f'<img class="{cls}" src="{pc_url}" alt="{e(alt)}" width="{pw}" height="{ph}" style="--pos:{pos}{zoom}" fetchpriority="high" decoding="async"></picture>')
 
 
@@ -227,28 +236,6 @@ def eyecatch_path(a):
     return f"{rel}?v={asset_version(rel)}"
 
 
-EYECATCH_WEBP_WIDTHS = (800, 1200)
-
-
-def eyecatch_srcset(a):
-    """アイキャッチの軽い版（WebP・幅800と1200）を images/eyecatch/w/ に作り、srcset を返す。
-    記事トップの写真は、JPEG（平均約100KB）より WebP（幅1200で約50KB・幅800で約28KB）のほうが速く出る（人の指摘 2026-11-16）。
-    元の JPEG は OGP（SNS で共有したときの画像）にそのまま使う"""
-    from PIL import Image
-    src = os.path.join(OUT, "images", "eyecatch", f"{a['slug']}.jpg")
-    out_dir = os.path.join(OUT, "images", "eyecatch", "w")
-    os.makedirs(out_dir, exist_ok=True)
-    parts = []
-    for w in EYECATCH_WEBP_WIDTHS:
-        rel = f"images/eyecatch/w/{a['slug']}-{w}.webp"
-        dst = os.path.join(OUT, rel)
-        if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
-            im = Image.open(src).convert("RGB")
-            im.resize((w, round(im.size[1] * w / im.size[0])), Image.LANCZOS).save(dst, "WEBP", quality=80, method=6)
-        parts.append(f"{rel}?v={asset_version(rel)} {w}w")
-    return ", ".join(parts)
-
-
 def has_eyecatch(a):
     """tools/eyecatch.py で作ったアイキャッチ（記事トップ・OGP用）があるか"""
     return os.path.exists(os.path.join(OUT, "images", "eyecatch", a["slug"] + ".jpg"))
@@ -258,8 +245,7 @@ def thumb(a, size=""):
     """記事のサムネイル（写真）。カードは軽量版、記事トップは原寸を使う"""
     name, alt = ARTICLE_PHOTOS[a["slug"]]
     if size == "hero":
-        if has_eyecatch(a):
-            return f"""<figure class="article__photo article__photo--eyecatch"><img src="{eyecatch_path(a)}" srcset="{eyecatch_srcset(a)}" sizes="(max-width: 899px) 100vw, 800px" alt="{e(a["short"].replace(chr(10), ""))}" width="1200" height="630" fetchpriority="high"></figure>"""
+        # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
         return f"""<figure class="article__photo">{photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)}</figure>"""
     return f"""<div class="thumb thumb--photo">
               {photo(name, width=720, height=450, sizes="(max-width: 899px) 90vw, 400px")}

@@ -64,11 +64,11 @@ def br(lines):
 # PC は横長の写真、スマホは縦長の写真（または横長の写真を原寸のまま縦に切り取ったもの）を出し分け、どちらも拡大しない（人の指摘 2026-12-04：スマホで引き伸ばされて粗かった）。
 # 風景だけで、人の顔・看板・建物の名前が写らない写真。
 # スマホでは下半分に文字が重なるので、写真の主役（動物・建物・集落）が下半分にある写真・切り取りは使わない（人の指摘 2026-12-06：鹿が文字で隠れていた）。RIVIA の宿・物件に見える写真は使わない。
-HERO_SLIDES = [  # 最初の1枚は、軽い写真（夏の竹林・森の緑）にする（最初の表示を速く）。そこから季節の順にめくる
+HERO_SLIDES = [  # 春夏秋冬の順にめくる（人の指摘 2026-12-06：「春夏秋冬」と言うなら春から始まってほしい）
+    ("Spring", "春", "b-sakura-canal-dusk", "50% 55%", "b-kawazu-sakura-sky", None),
     ("Summer", "夏", "b-bamboo-grove", "50% 50%", "b-bamboo-grove", (0.3, 0, 0.7, 1)),
     ("Autumn", "秋", "b-maple-stone-path", "50% 60%", "b-autumn-garden-stream", None),
     ("Winter", "冬", "b-snow-gassho-village", "50% 55%", "u-snow-cedar-path", None),
-    ("Spring", "春", "b-sakura-canal-dusk", "50% 55%", "b-kawazu-sakura-sky", None),
 ]
 
 

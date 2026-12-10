@@ -9,10 +9,11 @@
 _CHECK_TOPICS = {"sell", "lend", "house", "start", "money"}
 
 
-def _second_cta(a, cta):
+def _second_cta(a, cta, cls="mbtn mbtn--sub"):
+    """相談の次の、軽い一歩（診断か資料）。本文の中ほどでは文字のリンク（cls="inline-cta__plan"）にして、相談のボタンより軽く見せる"""
     if a["services"][0] not in ("marketing", "recruit") and _CHECK_TOPICS & set(a["topics"]):
-        return f'<a href="media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
-    return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
+        return f'<a href="media/minpaku-check.html" class="{cls}" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
+    return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="{cls}" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
 
 def source_li(s):
     """参考資料の1行。末尾に URL があれば、その資料名をリンクにする（URL は画面に出さない）。"""
@@ -94,7 +95,8 @@ def article_page(a):
         """スマホで1列目が細く縦に伸びる表を、見やすい形に変える（人の方針 2026-10-12。比べる表は design-guide 6章）。
         見出し行があり、1列目の文字が長い（12字超）か、ほかのマスが長い（24字超）表が対象。
         - 2列の表（項目と内容）：文字が長いときだけ、1行ずつのカード（table--stack）に積み替える。項目名がカードの見出しになるので、ラベルは付けない
-        - 3列以上の表：比べるための表なので、文字の長さによらずカードにせず、1列目を止めて左右にスライドする表（table--wide）にする
+        - 3列の表で、2列目からが文のもの：項目ごとに積み上げ（table--stack）、各マスに列の名前のラベル（data-label）を付ける
+        - 4列以上の表と、数字を比べる表：1列目を止めて左右にスライドする表（table--wide）にする
           （短い表もスマホで潰れないように。表が画面に収まるときは、js/main.js がスライドの案内を隠す）"""
         def conv(m):
             t = m.group(0)
@@ -107,6 +109,16 @@ def article_page(a):
                 return t
             first = max(len(re.sub(r"<[^>]+>", "", c[0][1]).strip()) for c in parsed)
             other = max(len(re.sub(r"<[^>]+>", "", x[1]).strip()) for c in parsed for x in c[1:])
+            # 3列で、2列目からが文（数字だけではない）の表は、項目ごとに積み上げる（スマホで3列目が画面の外に出て読まれないため。
+            # 列の名前を小さなラベルとして各マスに付ける。デザイン部の講評 2026-12-06）。4列以上と、数字を比べる表は、左右にスライドする
+            numeric = all(re.search(r"\d", re.sub(r"<[^>]+>", "", x[1])) and len(re.sub(r"<[^>]+>", "", x[1]).strip()) <= 12 for c in parsed for x in c[1:])
+            if len(heads) == 3 and not numeric:
+                def lab(r):
+                    cells = re.findall(r"<td([^>]*)>(.*?)</td>", r, re.S)
+                    return "".join(f'<td{a}>{v}</td>' if i == 0 or "data-label" in a else f'<td{a} data-label="{e(heads[i])}">{v}</td>' for i, (a, v) in enumerate(cells))
+                body = re.sub(r"<tr>(.*?)</tr>", lambda r: f"<tr>{lab(r.group(1))}</tr>", t.split("</thead>")[-1], flags=re.S)
+                t = t.split("</thead>")[0] + "</thead>" + body
+                return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):] + "</div>"
             if len(heads) >= 3:
                 return ('<p class="table-hint" aria-hidden="true">表は左右にスライドできます →</p>'
                         '<div class="table-scroll table-scroll--wide"><table class="table table--wide">' + t[len('<table class="table">'):] + "</div>")
@@ -262,7 +274,7 @@ def article_page(a):
     for_links = "".join(f'<li><a href="media/guide-{x["key"]}.html">{e(x["title"])}</a></li>' for x in guides_of(a["slug"]))
     for_html = f'<div class="article__for"><span>こんな方に</span><ul>{for_links}</ul></div>' if for_links else ""
     g = guide_of(a["slug"])
-    cv_text, cv_href = inline_cta_parts(a, g)
+    cv_text = inline_cta_parts(a, g)[0]
     guide_box = ""
     if g:
         idx = g["slugs"].index(a["slug"])
@@ -293,7 +305,7 @@ def article_page(a):
           {media_crumbs([("アキヤド", "media.html"), (MEDIA_CAT_NAMES[a["category"]], f"media/category-{a['category']}.html")]).strip()}
           <div class="article__cover">
             <div class="article__head">
-              <div class="article__cats">{"".join(f'<a href="media/category-{t}.html" class="tag article__cat">{e(MEDIA_CAT_NAMES[t])}</a>' for t in a["topics"])}</div>
+              <div class="article__cats">{"・".join(f'<a href="media/category-{t}.html" class="article__cat">{e(MEDIA_CAT_NAMES[t])}</a>' for t in a["topics"])}</div>
               <h1 class="article__title">{e(a["title"])}</h1>
               <div class="article__byline">
                 <a href="#credit" class="article__face" aria-hidden="true" tabindex="-1"><img src="images/{sup["photo"]}" alt="" width="600" height="600" decoding="async"></a>
@@ -335,8 +347,7 @@ def article_page(a):
           <p class="inline-cta__text">{e(cv_text)}</p>
           <div class="inline-cta__actions">
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
-            {_second_cta(a, "media-inline")}
-            <a href="{cv_href}" class="inline-cta__plan">サービスとプランを見る {ARROW}</a>
+            {_second_cta(a, "media-inline", "inline-cta__plan")}
           </div>
         </aside>
 
@@ -392,6 +403,8 @@ def article_page(a):
         </div>
 
         <aside class="article-cta">
+          <span class="article-cta__ph">{photo(CTA_PHOTO[0], alt=CTA_PHOTO[1], width=CTA_PHOTO[2], height=CTA_PHOTO[3], sizes="(max-width: 899px) 100vw, 300px")}</span>
+          <div class="article-cta__body">
           <p class="mcta__en">Consultation</p>
           <p class="mcta__title">{media_cta_title("marketing" if svc in ("marketing", "recruit") else "")}</p>
           <ul class="mcta__points"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
@@ -402,6 +415,7 @@ def article_page(a):
           <div class="article-cta__svc">
             <p class="article-cta__title">この記事に関連するサービス</p>
             <ul class="article-cta__links">{svc_links}</ul>
+          </div>
           </div>
         </aside>
 {guide_box}

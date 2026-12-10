@@ -401,10 +401,10 @@ ARTICLES_SERIES2 = [
     dict(
         slug="minpaku-remote-operation", related=['minpaku-vs-ryokan-law', 'minpaku-mujin-checkin'],
         date=D, updated="2026-12-07", topics=["operate", "lend"], photo=("u-smart-lock", "スマートフォンで開け閉めするスマートロック"),
-        title="遠方の物件でも民泊を運営できる？スマートロック・清掃の外注・遠隔運営の仕組み",
+        title="遠方の物件でも民泊は運営できる？現地へは数か月に1回で回す仕組み",
         keyword="民泊 遠隔運営",
         short="遠方の物件でも\n運営できる？",
-        description="住んでいる場所から遠い空き家でも、仕組みを整えれば宿として運営できます。鍵の受け渡し・清掃・問い合わせ・緊急時の対応を遠くから回す方法と、法律上の注意、人に任せる場合の考え方を紹介します。",
+        description="遠くに住んでいても、鍵はスマートロック、問い合わせはメッセージ、清掃は地域の外注先に任せれば宿は回せます。下田の宿で現地に通う回数が月1回ほどから数か月に1回ほどに減った仕組みと、家主がいない民泊新法の宿は管理業者に任せるのが原則という注意点を紹介します。",
         services=["management"],
         kp_sections=["pieces", "law", "delegate"],
         keypoints=[

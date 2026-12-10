@@ -261,7 +261,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
                 f'\n  <link rel="alternate" hreflang="x-default" href="{url_for(filename)}">') if has_en else ""
     lang_switch = (f'<a href="en/{filename}" class="lang-switch" hreflang="en" lang="en" aria-label="English">EN</a>\n      '
                    if has_en else "")
-    full_title = f"{title} | 合同会社RIVIA&CO." if title else "合同会社RIVIA&CO. | 地域に眠る価値を、日本の活力に。"
+    full_title = f"{title} | 合同会社RIVIA&CO." if title else "合同会社RIVIA&CO. 公式サイト | 空き家の再生と宿の開業・運営支援"
     if is_media:
         # メディアはサイトの一部（rivia-co.com/media/）だが、見え方は独立したメディアにする
         full_title = title if "アキヤド" in title else f"{title} | アキヤド"
@@ -387,28 +387,28 @@ def relative_to_root(html, filename):
 OPEN_MSG = "観光地でなくても、収益物件になり得ます。お気軽にお問い合わせください。"
 
 
-def cta(category="", title="まずは、現状をお聞かせください。", text="", stream="", btn="ご相談はこちらから"):
+# 最後の相談の写真（会社のすべてのページで共通の部品。1枚だけ）。古い家の居間で、庭を眺めてお茶を飲む人。
+# 一言「観光地でなくても、収益物件になり得ます。」と並べて、相談の先にある「ふつうの古い家が、人の過ごす場所になる」姿を見せる。
+# ブランドの写真（b-。RIVIA の実際の宿ではない）なので、宿の名前・数字のそばには置かない（docs/brand/design-system.md 2章）
+CTA_PHOTO = ("b-morning-tea-engawa", "古い家の居間で、庭を眺めてお茶を飲む人", 1672, 941)
+
+
+def cta(category="", title="まずは、現状をお聞かせください。", text="", btn="ご相談はこちらから"):
+    """最後の相談（会社のページで共通）。PC は左に写真1枚・右に言葉とボタン、スマホは写真を端まで出して、その下に言葉。
+    写真に言葉を重ねない（写真の人と庭を隠さない。design-guide 3章）"""
     q = f"?category={category}" if category else ""
-    # 見出しは読点の後で改行（スマホ）。一言は文ごとに改行して、変な位置で折り返さないようにする
+    # 見出しは読点の後で改行する。一言は文ごとに改行して、変な位置で折り返さないようにする
     head_, sep_, rest_ = e(title).partition("、")
-    title_html = f'{head_}{sep_}<br class="sp-only"><n-b>{rest_}</n-b>' if sep_ else e(title)
-    sub = ("\n        " + f'<p class="cta__text">{"<br>".join(e(t) + "。" for t in text.split("。") if t)}</p>') if text else ""
-    if stream:
-        # 写真が上下に流れる帯を右（スマホは上）に置く形（ホームページの最後。人の参考 2026-11-28：SANU）
-        return f"""    <section class="section cta cta--stream">
+    title_html = f'{head_}{sep_}<br><n-b>{rest_}</n-b>' if sep_ else e(title)
+    sub = ("\n          " + f'<p class="cta__text">{"<br>".join(e(t) + "。" for t in text.split("。") if t)}</p>') if text else ""
+    ph, alt, w, h = CTA_PHOTO
+    return f"""    <section class="section cta cta--side">
       <div class="container cta__grid">
-{stream}
+        <span class="cta__ph">{photo(ph, alt=alt, width=w, height=h, sizes="(max-width: 899px) 100vw, 640px")}</span>
         <div class="cta__body reveal">
-          <h2 class="cta__title">{f'{head_}{sep_}<br><n-b>{rest_}</n-b>' if sep_ else e(title)}</h2>
+          <h2 class="cta__title">{title_html}</h2>
           <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">{e(btn)} {ARROW}</a></div>{sub}
         </div>
-      </div>
-    </section>"""
-    return f"""    <section class="section cta cta--photo">
-      <img class="cta__bg" src="images/photos/garden-boat.jpg" alt="" width="1617" height="1079" loading="lazy" decoding="async">
-      <div class="container reveal">
-        <h2 class="cta__title">{title_html}</h2>
-        <div class="cta__btn"><a href="contact.html{q}" class="btn btn--lg">{e(btn)} {ARROW}</a></div>{sub}
       </div>
     </section>"""
 

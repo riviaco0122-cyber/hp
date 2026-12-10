@@ -276,19 +276,6 @@
       list.after(btn);
     });
   }
-  // 流れる写真の帯（ホームページ。横の .reel と上下の .stream）：画面に入っているときだけ流す。
-  // ページのスクロール中に止まらないよう、マウスが乗った・指が触れただけでは止めない。止めるのは、横の帯を指で送ったとき（送り終えて2秒で流しなおす）だけ（人の指摘 2026-12-03）
-  document.querySelectorAll('.reel, .stream').forEach(function (band) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (en) { band.classList.toggle('is-on', en.isIntersecting); }); }).observe(band);
-    } else band.classList.add('is-on');
-    var view = band.querySelector('.reel__view'), t;
-    if (!view) return;
-    view.addEventListener('scroll', function () {
-      view.classList.add('is-held'); clearTimeout(t);
-      t = setTimeout(function () { view.classList.remove('is-held'); }, 2000);
-    }, { passive: true });
-  });
   // お問い合わせ：電話番号は、お電話・オンライン面談を希望したときだけ必須にする（メールを希望する人の入力の手間を減らす）
   document.querySelectorAll('input[data-tel-when]').forEach(function (tel) {
     var form = tel.form, mark = form && form.querySelector('[data-tel-mark]');
@@ -444,11 +431,19 @@
   var hideTargets = document.querySelectorAll('.qform, .mcta__box, .msv-band, .inline-cta, .article-cta');
   if (hideTargets.length && fixedMedia && 'IntersectionObserver' in window) {
     var visible = new Set();
+    // 記事では、「この記事のポイント」を読み終えるまで出さない（何の記事か分かる前に相談を出さない。デザイン部の講評 2026-12-06）
+    var kp = document.querySelector('.keypoints'), before = !!kp;
+    var update = function () { fixedMedia.classList.toggle('is-hidden', visible.size > 0 || before); };
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
-      fixedMedia.classList.toggle('is-hidden', visible.size > 0);
+      en.forEach(function (x) {
+        if (x.target === kp) { before = x.isIntersecting || x.boundingClientRect.top > 0; return; }
+        if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target);
+      });
+      update();
     }, { threshold: 0.05 });
     hideTargets.forEach(function (t) { io.observe(t); });
+    if (kp) io.observe(kp);
+    update();
   }
   // お問い合わせフォーム：流入元（例：アキヤドの記事）を一緒に送る
   var fromField = document.getElementById('from-field');
@@ -1094,14 +1089,13 @@
     var cur = 0, ms = 6000;
     slides[0].classList.add('is-active');
     if (!reduce && slides.length > 1) {
-      // 2枚目以降の写真は、ページを読み終えてから読む（最初の表示を速くする。画質はそのまま）
-      var later = function () {
-        slides.forEach(function (im) {
-          var src = im.previousElementSibling, ds = src && src.getAttribute('data-srcset');
-          if (ds) { src.srcset = ds; src.removeAttribute('data-srcset'); }
-          var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); }
-        });
+      // 2枚目以降の写真は、次に出す1枚だけを先に読む（ページを読み終えてから。見ない写真まで読まず、スマホの通信を軽くする。画質はそのまま）
+      var load = function (i) {
+        var im = slides[i], src = im.previousElementSibling, ds = src && src.getAttribute('data-srcset');
+        if (ds) { src.srcset = ds; src.removeAttribute('data-srcset'); }
+        var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); }
       };
+      var later = function () { load(1); };
       if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
       var num = count && count.querySelector('.hero__count-n');
       var season = document.querySelector('.hero__season');
@@ -1121,6 +1115,7 @@
         slides[cur].classList.remove('is-active');
         img.classList.add('is-active');
         cur = next;
+        load((cur + 1) % slides.length);  // その次の1枚を読んでおく
         if (num) num.textContent = ('0' + (cur + 1)).slice(-2);
         if (season) {  // 季節の名前（英字と漢字）を、写真に合わせて替える
           season.children[0].textContent = img.getAttribute('data-season');
