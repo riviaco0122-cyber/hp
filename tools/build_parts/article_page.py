@@ -324,7 +324,7 @@ def article_page(a):
       </header>
 
       <div class="container container--article article__body" style="--toc-rows: {toc_rows}">
-        <p class="article__lead">{lines_html(a["description"])}</p>
+        <p class="article__lead">{lines_html(a.get("lead") or a["description"])}</p>
 
         <section class="keypoints" aria-labelledby="keypoints-title">
           <p class="keypoints__en" aria-hidden="true">Summary</p>

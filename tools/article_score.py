@@ -240,10 +240,10 @@ def parse_article(a):
     d = {"title": a["title"], "description": a["description"], "keypoints": list(a["keypoints"]),
          "h2": [h for _, h, _ in secs],
          "sec_lens": [len(strip_tags(body).strip()) for _, _, body in secs]}
-    d["body_text"] = a["description"] + "\n" + strip_tags(body_html)
+    d["body_text"] = (a.get("lead") or a["description"]) + "\n" + strip_tags(body_html)
     d["text_runs"] = text_runs(body_html)
     unq = re.sub(r"<blockquote\b.*?</blockquote>", "\n", body_html, flags=re.S)
-    d["check_text"] = a["description"] + "\n" + strip_tags(unq)
+    d["check_text"] = (a.get("lead") or a["description"]) + "\n" + strip_tags(unq)
     d["format"] = "html"  # 参考資料は HTML の記事と同じ数え方（URL なしも数え、根拠欄に明記）
     d["faq"] = [q for q, _ in a["faq"]]
     d["faq_text"] = strip_tags(" ".join(ans for _, ans in a["faq"]))
