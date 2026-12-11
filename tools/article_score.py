@@ -158,7 +158,7 @@ def parse_html(text):
     d["faq_ld"] = len(json.loads(faq_ld.group(1))) if faq_ld else 0
     m = re.search(r'<section class="sources">.*?</section>', text, re.S)
     # リンクの href（資料名がリンクになっている参考資料）も、URL ありと数える
-    d["sources"] = [(strip_tags(x).strip() + " " + " ".join(re.findall(r'href="(https?://[^"]+)"', x))).strip() for x in re.findall(r"<li>(.*?)</li>", m.group(0), re.S)] if m else []
+    d["sources"] = [(strip_tags(x).strip() + " " + " ".join(htmllib.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', x))).strip() for x in re.findall(r"<li>(.*?)</li>", m.group(0), re.S)] if m else []
     links = re.findall(r'href="([^"]+)"', body)
     rel = re.search(r'(?:<span class="eyebrow">|<p class="msec__en">)Related<.*?</section>', text, re.S)  # 記事の最後の「あわせて読みたい」
     links += re.findall(r'href="([^"]+)"', rel.group(0)) if rel else []
@@ -274,6 +274,7 @@ JA_STYLE = [
     ("行き先が抜けている（どこへ？）", r"(?<![にへ])(?<!現地)(?<!宿)(?:行かなく|行く必要|行けなく|通わなく|来なくても|戻らなく)"),
     ("全角の英数字（半角にする）", r"[０-９Ａ-Ｚａ-ｚ]"),
     ("半角の！？（）（全角にする）", r"(?<=[ぁ-んァ-ン一-龯])[!?()]|[()](?=[ぁ-んァ-ン一-龯])"),
+    ("AI の定型の言い回し（場面・理由で言い直す。docs/seo/content-engine.md 4章・人の方針 2026-12-10）", r"いかがでしたでしょうか|ここで重要なのは|を押さえておきましょう|という点に注意が必要です|まずは[^。]{0,12}を理解しましょう"),
 ]
 
 
@@ -290,6 +291,10 @@ def ja_style(text):
             hits.append(("読点が多い（1文に5つ以上。並べ挙げは「・」か箇条書きに、それ以外は文を分ける）", x[:30] + "…"))
         if x.count("が、") >= 2:
             hits.append(("「〜が、」が1文に2回（文を分ける）", x[:30] + "…"))
+    # 文頭の接続の言葉を機械的に足していないか（つながりが分かれば省く。docs/seo/content-engine.md 4章・人の方針 2026-12-10）
+    conj = [x for x in sents if re.match(r"(?:また|さらに|なお|一方で|そのため|つまり)、", x)]
+    if len(conj) >= 6:
+        hits.append(("文頭の「また・さらに・なお・一方で・そのため・つまり」が多い（6文以上。つながりが分かれば省く）", f"{len(conj)}文"))
     for i in range(len(sents) - 2):  # 同じ文末が3文続く（「〜します。〜します。〜します。」）
         ends = {re.sub(r"[。！？]$", "", x)[-4:] for x in sents[i:i + 3]}
         if len(ends) == 1 and sents[i].endswith("。"):
