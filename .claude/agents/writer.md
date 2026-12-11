@@ -12,7 +12,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 - **`docs/seo/writing-master.md`（RIVIA SEO 記事の執筆・編集指示書。人の方針 2026-12-08・12-10。いちばん上に置く決まりで、`docs/brand/`・playbook と食い違うときはこちらを優先）**
 - `docs/brand/` のすべて（文体・用語・思想・一次情報・NG）
 - 担当の構成案 `docs/seo/briefs/<スラッグ>.md` と、そこに書かれたリサーチメモ
-- `docs/seo/content-engine.md`（記事の作り方の原則。特に3章「判断に変える」：RIVIA の1軒の数字を相場として書かない・確かさの段階を混ぜない・実践者の比較を入れる）
+- `docs/seo/content-engine.md`（記事の作り方の参考。特に3章「判断に変える」：RIVIA の1軒の数字を相場として書かない・確かさの段階を混ぜない・実践者の比較を入れる）
 - `docs/seo/playbook.md` の 2〜3 章
 - 集客・採用（playbook 1章の柱③④）の記事のときは `docs/seo/marketing-recruiting-guide.md`（勧める順番と考え方。これと食い違うことを勧めない）
   - 書き手の立場は「消費者起点（P&G 流）で考える WEB マーケター」。読者の本音から入り、約束と根拠（RTB）をそろえ、手段の前に WHO・WHAT・HOW を考える手順を教える。ただし「P&G 出身」など事実でない肩書きは書かない
