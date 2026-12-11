@@ -41,7 +41,7 @@
 | `u-snow-cedar-path.jpg` | 会社のホームページの表紙（冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
 | `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
-| `u-irori-hearth.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
+| `u-irori-hearth.jpg` | minpaku-homepage-ai（2026-12-08） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
 | `u-slope-to-sea.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
 | `u-ryokan-table.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
@@ -56,11 +56,11 @@
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
-| `u-sunlit-house.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
+| `u-sunlit-house.jpg` | minpaku-setsuzei（2026-12-07。それまで未使用） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
 | `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
-| `u-guest-room-beds.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
+| `u-guest-room-beds.jpg` | minpaku-ai-katsuyou（2026-12-07） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |

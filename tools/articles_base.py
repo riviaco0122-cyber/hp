@@ -2,7 +2,7 @@
 
 記事データの書き方は、ほかの articles_*.py と同じ。build.py が ARTICLES の先頭にこの順で並べる。
 """
-from figures import cycle as fig_cycle  # 記事の図解
+from figures import cycle as fig_cycle, tax_premise  # 記事の図解
 
 
 ARTICLES_BASE = [
@@ -54,7 +54,7 @@ ARTICLES_BASE = [
 """),
             ("options", "売る・壊す・貸す・活かす、どれを選ぶ？", """
 <p>家の扱い方は、売る・壊す・貸す・宿として活かすの4つです。どれが合うかは、建物の状態・立地・家族の考えで変わります。ただ、「何もしない」を選んでも、税金と管理の費用は毎年かかり続けます。</p>
-<table class="table">
+""" + tax_premise("相続の時期や家が建った年、相続した人の数、売り方など") + """<table class="table">
 <thead><tr><th>選択肢</th><th>メリット</th><th>注意点</th></tr></thead>
 <tbody>
 <tr><td>売却する</td><td>管理の負担から解放され、現金化できる</td><td>地方や築年数の古い家は買い手が見つかりにくい。売却益には税金がかかる（要件を満たせば、相続空き家の3,000万円特別控除などの特例あり）</td></tr>
@@ -736,7 +736,7 @@ ARTICLES_BASE += [
 <p>ただ、空き家率で分かるのは家の余り具合で、泊まりに来る人の多さではありません。家が多いから宿になるわけではないので、泊まる理由と収支は物件ごとに調べます。</p>
 """),
             ("plan","焼津・鰯ヶ島では、どんな宿をつくる？", """
-<p>では、観光地でない町で、私たちはどんな宿を考えたのか。焼津市の鰯ヶ島（いわしがしま）で、約40㎡の木造平屋を最大4名の一棟貸しの宿にする計画です。2026年10月時点で、開業は2026年末の予定で、まだ運営の実績はありません。</p>
+<p>焼津市の鰯ヶ島（いわしがしま）で、約40㎡の木造平屋を最大4名の一棟貸しの宿にする計画です。2026年10月時点で、開業は2026年末の予定で、まだ運営の実績はありません。</p>
 <div style="display:grid;grid-template-columns:minmax(0,340px);gap:8px;margin:24px 0 12px">
 <figure style="margin:0"><img src="images/photos/w/yaizu-before-floor-open-800.webp" alt="リフォーム前の室内。床下の骨組みが見える部屋" width="800" height="1065" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px"></figure>
 </div>

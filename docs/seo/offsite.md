@@ -34,6 +34,7 @@ GA4 で、note から来た人を「Organic Social」として見分けるため
 | 民泊のゲストからの質問を減らす方法 | `https://rivia-co.com/media/minpaku-house-guide.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=minpaku-house-guide` |
 | 民泊は稼働率何%で黒字？ | `https://rivia-co.com/media/minpaku-break-even.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=minpaku-break-even` |
 | 民泊新法の年180日ルール | `https://rivia-co.com/media/minpaku-180days-rule.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=minpaku-180days-rule` |
+| 民泊で節税はできる？ | `https://rivia-co.com/media/minpaku-setsuzei.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=minpaku-setsuzei` |
 | 簡易宿所の許可を取るには？ | `https://rivia-co.com/media/kani-shukusho-kyoka-guide.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=kani-shukusho-kyoka-guide` |
 | 空き家の活用方法を比べる | `https://rivia-co.com/media/akiya-utilization-options.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=akiya-utilization-options` |
 | 空き家の維持費はいくら？ | `https://rivia-co.com/media/akiya-holding-costs.html?utm_source=note&utm_medium=social&utm_campaign=article-end&utm_content=akiya-holding-costs` |
