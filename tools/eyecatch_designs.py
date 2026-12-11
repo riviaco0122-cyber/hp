@@ -39,7 +39,6 @@ DESIGNS = {
     "akiya-inherited-house-to-inn": dict(layout="boxes", lines=["放置された実家が", "[「小さな宿」]に変わる", "理由"]),
     "akiya-3000man-deduction": dict(layout="number", big="3,000", unit="万円", lines=["相続した空き家を売るときの", "[特別控除]"], color="deep"),
     "akiya-law-kanri-fuzen": dict(layout="poster", big="空家法", lines=["改正で、", "[何が変わった？]"], color="mustard"),
-    "souzoku-touki-gimuka": dict(layout="frame", lines=["相続登記の[義務化]と", "最初にやること"], color="navy"),
     "akiya-holding-costs": dict(layout="giant", big="維持費", lines=["空き家、持っているだけで", "[毎年いくらかかる？]"]),
     "inherited-house-family-talk": dict(layout="mincho", lines=["相続した実家を", "家族で決める"], sub="話し合いの順番と、決めておくこと"),
 
@@ -72,7 +71,6 @@ DESIGNS = {
     "inn-startup-funding": dict(layout="type", lines=["小さな宿の開業資金は", "[どう用意する？]"], color="sand"),
     "accommodation-tax": dict(layout="poster", big="宿泊税", lines=["とは？", "[導入が広がる背景]"], color="navy"),
     "minpaku-investment-yield": dict(layout="marker", lines=["不動産投資として見る", "[小さな宿・民泊]"]),
-    "minpaku-vs-rental-income": dict(layout="duo", a="民泊", b="賃貸", lines=["[収入の仕組み]の違い"]),
 
     # ---- 集客・運営
     "airdna-revenue-simulation": dict(layout="giant", big="AirDNA", lines=["で読む、", "[小規模宿の収益と再現性]"]),
@@ -87,11 +85,9 @@ DESIGNS = {
     "minpaku-off-season": dict(layout="mincho", lines=["閑散期を、", "どう越える"], sub="売上の波をならす工夫", photo="own-fishing-bay", pos="50% 30%"),
     "minpaku-shukyaku-first-steps": dict(layout="boxes", lines=["民泊の集客は何から？", "[誰に・何を・どこで]", "インスタの前に決める"]),
     "minpaku-remote-operation": dict(layout="giant", big="遠隔運営", lines=["遠方の物件でも、", "[運営できる？]"]),
-    "minpaku-seisou-kojin-kakunin": dict(layout="boxes", lines=["清掃を個人に頼む前に", "[家主不在・雇用・欠員]", "3つ確かめる"]),
     "minpaku-180days-rule": dict(layout="number", big="180", unit="DAYS", lines=["民泊新法の年上限。", "[数え方と超えたとき]"], color="terra"),
     "minpaku-house-guide": dict(layout="number", big="408", unit="件", lines=["ゲストの質問を数えて分かった", "[先に送る案内の作り方]"], color="deep"),
     "minpaku-bihin-priority": dict(layout="number", big="3", unit="段階", lines=["民泊の備品は、買う順番で", "[買いすぎを防ぐ]"], color="terra"),
-    "long-stay-guest-equipment": dict(layout="marker", lines=["長期滞在のゲストに", "[選ばれる設備]"], photo="hotel-room", pos="60% 45%"),
 
     # ---- 観光と地域
     "japan-tourism-market-data": dict(layout="number", big="5", unit="つの課題", lines=["データで見る日本の観光市場と", "[地方が抱える課題]"], color="navy"),
@@ -102,7 +98,6 @@ DESIGNS = {
     "tourism-labor-shortage": dict(layout="quote", lines=["観光業の人手不足を", "[どう乗り越える？]"], color="sand"),
     "kankei-jinko-and-inns": dict(layout="poster", big="関係人口", lines=["と、", "[宿ができること]"], color="green"),
     "akiya-data-9-million": dict(layout="number", big="900", unit="万戸", lines=["データで見る", "[日本の空き家]"], color="ink"),
-    "why-akiya-utilization-now": dict(layout="giant", big="なぜ今", lines=["空き家の[活用]が", "注目されるのか"]),
     "akiya-local-resource": dict(layout="mincho", lines=["空き家は、", "地域の資源になる"], sub="まちに人の流れを生む仕組み"),
     "why-minpaku-for-akiya": dict(layout="boxes", lines=["空き家の活用で", "[なぜ民泊]が", "選ばれるのか"]),
     "kominka-stay-value": dict(layout="mincho", lines=["古い家だから", "こその価値"], sub="古民家に泊まるという体験"),

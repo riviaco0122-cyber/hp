@@ -121,7 +121,7 @@
 | ハブ（入口） | 狙う広い検索語 | 深掘り（クラスタ） |
 |---|---|---|
 | `minpaku-start-steps`（民泊を始めるには何から？） | 民泊 始め方、空き家 民泊 | minpaku-vs-ryokan-law／minpaku-180days-rule／kani-shukusho-kyoka-guide／minpaku-fire-safety／minpaku-management-company／minpaku-chintai-start／kaishain-minpaku-fukugyo／inn-startup-funding／small-inn-subsidies／accommodation-tax／minpaku-bihin-priority／minpaku-house-guide／minpaku-kotei-shisanzei／minpaku-haigyo-todoke |
-| `akiya-utilization-options`（空き家の使い道） | 空き家 活用、空き家 どうする | akiya-holding-costs／akiya-law-kanri-fuzen／souzoku-touki-gimuka／akiya-3000man-deduction／akiya-bank-guide／akiya-demolish-or-renovate／akiya-lease-types／inherited-house-family-talk／akiya-minpaku-suitability／why-minpaku-for-akiya／why-akiya-utilization-now／minpaku-vs-rental-income／akiya-inherited-house-to-inn |
+| `akiya-utilization-options`（空き家の使い道） | 空き家 活用、空き家 どうする | akiya-holding-costs／akiya-law-kanri-fuzen／akiya-3000man-deduction／akiya-bank-guide／akiya-demolish-or-renovate／akiya-lease-types／inherited-house-family-talk／akiya-minpaku-suitability／why-minpaku-for-akiya／why-akiya-utilization-now／minpaku-vs-rental-income／akiya-inherited-house-to-inn |
 | `minpaku-break-even`（民泊の収支と運営） | 民泊 収支、民泊 運営 | inn-kpi-basics／minpaku-off-season／minpaku-investment-yield／ota-vs-direct-booking／listing-photo-tips／guest-review-tips／minpaku-shukyaku-first-steps／minpaku-neighbor-rules／cleaning-linen-operations／minpaku-seisou-kojin-kakunin／minpaku-remote-operation／long-stay-travel-demand／long-stay-guest-equipment／minpaku-bihin-priority／minpaku-house-guide／minpaku-mujin-checkin／minpaku-google-map |
 
 - リンクの確認は、2026-10-31 に機械的に行い、足りなかった6か所に足した。新しい記事を足したら、同じ確認（ハブ→クラスタ、クラスタ→ハブ）を行う。
