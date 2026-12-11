@@ -441,7 +441,7 @@ ARTICLES_SERIES2 = [
     <div class="compare">
     <div class="compare__col"><p class="compare__head">民泊新法（家主不在型）</p>
     <p class="compare__row"><span>管理</span><span>原則、住宅宿泊管理業者に任せる</span></p>
-    <p class="compare__row"><span>家主が住んでいても</span><span>客室が6室以上なら同じ</span></p>
+    <p class="compare__row"><span>家主同居</span><span>客室が6室以上なら、同じく任せる</span></p>
     <p class="compare__row"><span>駆けつけ</span><span>苦情への対応などは、管理業者の仕事</span></p></div>
     <div class="compare__col compare__col--b"><p class="compare__head">旅館業法の簡易宿所（私たちの宿）</p>
     <p class="compare__row"><span>管理</span><span>民泊新法の委託の決まりとは別の制度</span></p>

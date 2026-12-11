@@ -553,9 +553,9 @@ ARTICLES_SERIES1 = [
 <p class="table-note">※ 取材時点のオーナー本人の申告です。収益を保証するものではありません。</p>
 <p>ただ、収入は季節で大きく動きます。創業メンバーが下田のアパートの一室を借りて開いた宿の数字です。</p>
 <div class="stats" role="group" aria-label="下田の宿の1年目の数字">
-<div class="stat"><span class="stat__num">53<small>%</small></span><span class="stat__label">1年目の稼働率</span><span class="stat__note">約53%</span></div>
-<div class="stat"><span class="stat__num">33〜71<small>%</small></span><span class="stat__label">月別の稼働率</span><span class="stat__note">11月33%・12月71%</span></div>
-<div class="stat stat--accent"><span class="stat__num">98<small>%</small></span><span class="stat__label">初期投資の回収</span><span class="stat__note">開業から約14か月で約98%</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>53<small>%</small></span><span class="stat__label">1年目の稼働率</span></div>
+<div class="stat"><span class="stat__num">33〜71<small>%</small></span><span class="stat__label">月別の稼働率</span><span class="stat__note">11月→12月</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>98<small>%</small></span><span class="stat__label">初期投資の回収</span><span class="stat__note">開業から約14か月</span></div>
 </div>
 <p>稼働率39%の1月は、備品の買い替えが重なって赤字でした。回収した初期投資は、家具・家電・設備工事などです。</p>
 <p class="table-note">※ 創業メンバーが個人事業として始めた宿の一例で、運営側の数字です。家主が受け取るお金ではありません。1年目は2025年7月中旬〜2026年3月の約8.5か月です。</p>

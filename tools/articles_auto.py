@@ -586,7 +586,7 @@ ARTICLES_AUTO = [
 <p class="compare__row"><span>宿</span><span>下田の宿。個人事業</span></p>
 <p class="compare__row"><span>任せる</span><span>清掃の外注とスマートロック</span></p>
 <p class="compare__row"><span>準備</span><span>約7か月</span></p>
-<p class="compare__row"><span>現地に行くのは</span><span>いまは数か月に1回ほど</span></p></div>
+<p class="compare__row"><span>現地に行く</span><span>いまは数か月に1回ほど</span></p></div>
 </div>
 <p>Eさんの経緯は<a href="media/case-owner-rental-side-business.html">賃貸で始めた副業オーナーの事例</a>にあります。創業メンバーは、準備中は気持ちのうえで「副業」ではなく「もう一つの本業」でした。本業のあとに家具を買いに行き、休憩時間に工務店と打ち合わせる。体力と気力をかなり使いました。</p>
 <p class="table-note">※ 2つの例は、どちらも本人の話です。会社への相談や税の申告をどうしたかは分かっていません。</p>
@@ -1662,7 +1662,7 @@ dict(
 <div class="compare">
 <div class="compare__col"><p class="compare__head">近くの知り合い</p>
 <p class="compare__row"><span>私たちの宿</span><span>近くの個人事業主や複業人材（本業を持ちながら別の仕事も受ける人）</span></p>
-<p class="compare__row"><span>知り合うきっかけ</span><span>開業前の近所へのあいさつ</span></p></div>
+<p class="compare__row"><span>きっかけ</span><span>開業前の近所へのあいさつ</span></p></div>
 <div class="compare__col compare__col--b"><p class="compare__head">シルバー人材センター</p>
 <p class="compare__row"><span>頼み方</span><span>清掃は「請負」で頼める仕事の例。料金はセンターに払う</span></p>
 <p class="compare__row"><span>できないこと</span><span>作業のやり方をその場で指示する</span></p>
