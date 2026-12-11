@@ -297,6 +297,9 @@ def check():
         text = file.read_text(encoding="utf-8")
         p = PageParser()
         p.feed(text)
+        # 書き換えの途中の印（差分・衝突の印）が本文に残っていないか（2026-12-08 の見落としから）
+        if re.search(r"^(?:<{3,7}|>{3,7}|={3,7})(?: .*)?$", text, re.M):
+            add("error", pp, "書き換えの途中の印（<<< / >>> / ===）がページに残っています。記事データの該当行を直す")
         # 記事の本文の枠（article__body）が途中で閉じて、残りの本文が枠の外に出ていないか
         # （閉じタグが1つ余ると、スマホで本文の左右の余白が 0 になる。site_check では見つからない。2026-12-10 の採点から）
         mb = re.search(r'<div class="[^"]*\barticle__body\b[^"]*"[^>]*>', text)

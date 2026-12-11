@@ -588,7 +588,7 @@ const VISUAL_PAGES = ['/', '/media.html', '/service-operation.html', '/service-m
   '/service-recruit.html', '/service-partnership.html', '/media/plans.html', '/media/service-kaitori.html', '/media/service-kariage.html',
   '/media/service-kaigyo.html', '/media/guide-sell.html', '/media/guide-use.html', '/media/guide-side.html', '/media/learn.html',
   '/media/category-house.html', '/media/category-operate.html', '/media/akiya-inherited-house-to-inn.html',
-  '/media/minpaku-vs-rental-income.html', '/media/case-rental-house-inn-first-year.html'];
+  '/media/minpaku-investment-yield.html', '/media/case-rental-house-inn-first-year.html'];
 
 async function screenshots(browser, srv, pages, widths, date, dir, concurrency) {
   fs.mkdirSync(dir, { recursive: true });
