@@ -58,6 +58,26 @@ NG_MINOR = [
     r"見逃せません", r"重要なポイントです", r"結論から言うと", r"することが(大切|重要)です",
     r"接続できず", r"本文を読めて", r"本文を取得", r"本文未照合", r"確認できませんでした", r"確認できていません",
 ]
+# 遠回しな言い方（禁止。見つけたら軽微なNGとして減点する。voice.md 1章「引き算で書く」・人の指摘 2026-11-20／2026-12-11）
+ROUNDABOUT = [
+    # 前置き・念押し・つなぎの決まり文句
+    r"と考えると分かりやすい|ざっと押さえ|あくまで目安|おもしろいことに|しておくと安心です|初めて聞く名前でも",
+    r"方も(?:いる|多い|少なくない)(?:かもしれません|と思います|でしょう)|方は多いと思います|意外かもしれませんが|参考になるかもしれません",
+    # 言い切らずに包む
+    r"というのが私たちの(?:考え|方針|実感|学び)です|と私たちは(?:考えて|見て|感じて)います|と私たちは受け取りました",
+    r"ということです。|というわけです|(?<!という)わけです。|ことになります|ことになるでしょう|という形にな|と言えます|といえます|と言えるでしょう",
+]
+TEXT_RUN_MAX = 1000  # 図・表・箇条書き・カード・折りたたみを挟まずに続けてよい本文の字数（playbook 15章・人の指摘 2026-12-11）
+_VISUAL = (r'<(?:table|figure|svg|ul|ol|details|img|blockquote)\b'
+           r'|<div class="(?:fig|stats|stat\b|carousel|compare|steps|calc|bars|chart|talk|timeline|cards|callout|flow|check)[^"]*"')
+
+
+def text_runs(html):
+    """図・表・箇条書き・カードなどを挟まずに続く段落（<p>）の字数の並び"""
+    return [sum(len(strip_tags(p)) for p in re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", chunk, re.S))
+            for chunk in re.split(_VISUAL, html)]
+
+
 # 表記ゆれ（使わない表記 → 統一表記）
 GLOSSARY = [
     (r"ヶ月|カ月|ヵ月", "か月"), (r"下さい", "ください"), (r"出来(る|ます|ない)", "できる"),
@@ -146,6 +166,7 @@ def parse_html(text):
     body = "".join(s for _, s in body_secs)
     lead = re.search(r'<p class="article__lead">(.*?)</p>', text, re.S)
     d["body_text"] = (strip_tags(lead.group(1)) if lead else "") + "\n" + strip_tags(body)
+    d["text_runs"] = text_runs(body)
     # NG・表記ゆれの判定用: <blockquote>（引用）を除いた本文
     unq = re.sub(r"<blockquote\b.*?</blockquote>", "\n", body, flags=re.S)
     d["check_text"] = (strip_tags(lead.group(1)) if lead else "") + "\n" + strip_tags(unq)
@@ -220,6 +241,7 @@ def parse_article(a):
          "h2": [h for _, h, _ in secs],
          "sec_lens": [len(strip_tags(body).strip()) for _, _, body in secs]}
     d["body_text"] = a["description"] + "\n" + strip_tags(body_html)
+    d["text_runs"] = text_runs(body_html)
     unq = re.sub(r"<blockquote\b.*?</blockquote>", "\n", body_html, flags=re.S)
     d["check_text"] = a["description"] + "\n" + strip_tags(unq)
     d["format"] = "html"  # 参考資料は HTML の記事と同じ数え方（URL なしも数え、根拠欄に明記）
@@ -261,7 +283,6 @@ def md_plain(s):
 # 日本語として自然か（参考。点数には入れず、見つけた箇所を知らせる。voice.md 2-7）。誤検出もあるので、最後は読んで判断する
 JA_STYLE = [
     ("「の」の3連続", r"(?<![こそあど])の[^。、！？「」（）\s]{1,8}?(?<![こそあど])の[^。、！？「」（）\s]{1,8}?(?<![こそあど])の"),
-    ("遠回し・前置き（結論から短く言い切る。voice.md 1章・人の指摘 2026-11-20）", r"と考えると分かりやすい|ざっと押さえ|あくまで目安|おもしろいことに|わけです。|しておくと安心です|初めて聞く名前でも"),
     ("直訳調（公式資料・英語の言い回しを持ち込んでいる。普段の言葉で言い直す。voice.md 2-7・人の指摘 2026-11-20）", r"のための仕組み|イメージとしては|という形です|区分に入|見立てです|効き目のある"),
     ("AI の決まり文句・決まった前置き（読み手の場面・問い・答えから入る。voice.md 0章・人の方針 2026-12-08）", r"非常に重要な|押さえておく必要があ|理解しておくこと(?:が|は)(?:大切|重要)|多くの方が気になる|について(?:詳しく)?(?:解説|説明)します|見ていきましょう|最後に(?:、)?まとめ|とは何でしょうか|のが答えです"),
     ("回りくどい言い方", r"することができ|することが可能|ことが可能です|を行(?:う|います|いましょう)|という形で|における|に関して|させていただ|と言えます|ことが重要です|ことが大切になります"),
@@ -269,7 +290,6 @@ JA_STYLE = [
     ("話し言葉の接続詞（書き言葉に）", r"(?:^|[。>])(?:だから|でも|なので|だけど)(?=[、ぁ-んァ-ン一-龯])"),
     ("ら抜き言葉", r"(?:見|来|寝|着|居|出)れ(?:る|ます|ない|ません)"),
     ("二重否定", r"ないことはない|なくはない|ないわけではない|なくもない"),
-    ("遠回しな言い方（言い切る）", r"というのが私たちの(?:考え|方針|実感|学び)です|と私たちは(?:考えて|見て|感じて)います|と私たちは受け取りました"),
     ("行き先が抜けている（どこへ？）", r"(?<![にへ])(?<!現地)(?<!宿)(?:行かなく|行く必要|行けなく|通わなく|来なくても|戻らなく)"),
     ("全角の英数字（半角にする）", r"[０-９Ａ-Ｚａ-ｚ]"),
     ("半角の！？（）（全角にする）", r"(?<=[ぁ-んァ-ン一-龯])[!?()]|[()](?=[ぁ-んァ-ン一-龯])"),
@@ -387,6 +407,8 @@ def score(d):
     full = remove_quotes("\n".join([title, d["description"], *d["keypoints"], check, *d["faq"], faq_plain]))
     severe = find_severe(full)
     minor = [m.group(0) for p in NG_MINOR for m in re.finditer(p, full)]
+    minor += [f"遠回し「{m.group(0)}」" for p in ROUNDABOUT for m in re.finditer(p, full)]
+    minor += [f"図や表なしで文章が{n}字続く" for n in d.get("text_runs", []) if n > TEXT_RUN_MAX]
     add("NG表現（軽微）なし", 4 - 2 * len(minor), 4, "、".join(minor) or "なし")
     if severe:
         gates.append("重大なNG表現（誇大・保証・断定）: " + "、".join(severe))
