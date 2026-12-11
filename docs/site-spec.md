@@ -57,14 +57,11 @@ rivia-hp/
 │       ├── akiya-3000man-deduction.html
 │       ├── minpaku-investment-yield.html
 │       ├── case-rental-house-inn-first-year.html
-│       ├── why-akiya-utilization-now.html
 │       ├── akiya-law-kanri-fuzen.html
-│       ├── souzoku-touki-gimuka.html
 │       ├── akiya-holding-costs.html
 │       ├── akiya-utilization-options.html
 │       ├── inherited-house-family-talk.html
 │       ├── why-minpaku-for-akiya.html
-│       ├── minpaku-vs-rental-income.html
 │       ├── akiya-minpaku-suitability.html
 │       ├── minpaku-hard-truth.html
 │       ├── minpaku-neighbor-rules.html
@@ -73,14 +70,12 @@ rivia-hp/
 │       ├── akiyado-what-we-do.html
 │       ├── akiyado-consultation-flow.html
 │       ├── remote-renovation-tips.html
-│       ├── long-stay-guest-equipment.html
 │       ├── akiya-demolish-or-renovate.html
 │       ├── kani-shukusho-kyoka-guide.html
 │       ├── minpaku-break-even.html
 │       ├── kaishain-minpaku-fukugyo.html
 │       ├── minpaku-chintai-start.html
 │       ├── minpaku-shukyaku-first-steps.html
-│       ├── minpaku-seisou-kojin-kakunin.html
 │       ├── minpaku-180days-rule.html
 │       ├── minpaku-house-guide.html
 │       ├── minpaku-bihin-priority.html
@@ -540,10 +535,10 @@ rivia-hp/
 * 不動産会社様向け 物件の宿向き診断（media/property-check.html）：仕様は docs/tools/property-check.md。6画面（都道府県・物件の種類・用途地域・延べ床面積と状態・災害の区域・物件の状況）に答えると、旅館業・民泊新法の判定と点数（1分診断と同じ判定）、県の簡易宿所の稼働率、ご紹介のあとに確かめること、協業の流れを出す。主なボタン「この物件の情報を送る」は、協業のページのフォーム（service-partnership.html#send）へ答えを入れて開く。判定は js/property-check.js。GA4 は tool_name=property-check。入口は会社のトップの「ご相談の内容から選ぶ」の下と、協業のページのフォームの左。
 * 物件の情報を送るフォーム（service-partnership.html#send）：不動産会社様が物件の情報を送る窓口。ほかのフォームと同じ Google Apps Script に送り、隠しの欄（件名「【RIVIA&CO.】不動産会社様からの物件情報」・ご相談カテゴリ「不動産協業（物件情報の送信）」）で区別する。欄は 物件の所在地（市区町村まで・必須）・物件の種類・延べ床面積・建物の状態・相談したいこと（複数選択）・くわしく・図面や写真の添付・会社名・お名前・メール（必須）・電話。物件診断から来たときは答えを先に入れる。お問い合わせのページ（contact.html・media/contact.html）も、?memo= をご相談内容の欄に入れる（memo_script()）。
 * ガイド（media/guide-○○.html）：空き家を手放したい方へ ／ 空き家を任せたい方へ ／ 宿をはじめたい方へ ／ 宿の運営を伸ばしたい方へ。読者の状況ごとに、悩みが生まれる順の「段階（Step）」に分けて記事を並べる。公開前の記事は「○月○日公開予定」と表示し、リンクにしない。
-    * 空き家を手放したい方へ：放っておくと、どうなる？（5本） → 売る前に、ほかの道と比べる（4本） → 売るときのお金と相談先（3本）
-    * 空き家を任せたい方へ：家を残して活かす道を知る（4本） → 宿に向く家か、確かめる（3本） → 貸し方と収入を比べる（5本）
-    * 宿をはじめたい方へ：始めるかどうかを決める（7本） → 物件とお金を準備する（7本） → 家を整える（6本） → 許可を取り、開業する（8本） → 先に始めた人に学ぶ（9本）
-    * 宿の運営を伸ばしたい方へ：数字で今を知る（3本） → 予約を増やす（9本） → 人手と運営を整える（12本）
+    * 空き家を手放したい方へ：放っておくと、どうなる？（4本） → 売る前に、ほかの道と比べる（3本） → 売るときのお金と相談先（3本）
+    * 空き家を任せたい方へ：家を残して活かす道を知る（3本） → 宿に向く家か、確かめる（3本） → 貸し方と収入を比べる（5本）
+    * 宿をはじめたい方へ：始めるかどうかを決める（7本） → 物件とお金を準備する（7本） → 家を整える（5本） → 許可を取り、開業する（8本） → 先に始めた人に学ぶ（9本）
+    * 宿の運営を伸ばしたい方へ：数字で今を知る（3本） → 予約を増やす（9本） → 人手と運営を整える（11本）
 * メディアトップの順：検索窓 → ご自身の状況から読む（ガイド3つ）→ よくある悩みから探す（読者の言葉の質問から記事へ）→ 新着記事 → すべての記事（上にテーマのタグ5つ）。カテゴリページにも同じタグを置き、いま見ているテーマを強調して他のテーマへ移れるようにする。
 * 記事ページの冒頭に「こんな方に」として、その記事を含むガイドを表示する。
 * 記事ページ：パンくず（TOP ／ アキヤド ／ カテゴリ）、ガイドに含まれる記事は「この記事を含むガイド」と前後の記事、シェア（X ／ LINE ／ Facebook ／ リンクをコピー）を表示。

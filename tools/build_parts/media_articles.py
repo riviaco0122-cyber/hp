@@ -50,18 +50,24 @@ for _a in ARTICLES_SCHED1 + ARTICLES_SCHED2 + ARTICLES_CASE + ARTICLES_SERIES1 +
     ARTICLES.append(_a)
 # 削除した記事（2026-10-14 人の依頼。読み手の必要度が低い・専門的すぎる記事）。旧URLは vercel.json で近い記事へ 301
 DELETED_ARTICLES = {
-    "akiya-rate-and-inn": "why-akiya-utilization-now",
-    "akiya-regional-revitalization": "why-akiya-utilization-now",
+    "akiya-rate-and-inn": "akiya-utilization-options",
+    "akiya-regional-revitalization": "akiya-utilization-options",
     "inbound-regional-dispersion": "long-stay-travel-demand",
     "tourism-labor-shortage": "cleaning-linen-operations",
     "kankei-jinko-and-inns": "why-minpaku-for-akiya",
-    "akiya-local-resource": "why-akiya-utilization-now",
+    "akiya-local-resource": "akiya-utilization-options",
     "inn-local-economy": "why-minpaku-for-akiya",
-    "akiya-data-9-million": "why-akiya-utilization-now",
+    "akiya-data-9-million": "akiya-utilization-options",
     "kominka-stay-value": "kominka-renovation-points",
     "minpaku-partner-choose": "minpaku-management-company",
     # 2026-10-22 人の依頼。事例は増え続けるため、項目をそろえて比べる一覧記事は持たない（事例はアキヤドのトップの「民泊オーナーの事例」に自動で並ぶ）。旧URLは /media.html へ 301
     "minpaku-case-list": "",
+    # 2026-12-08 人の方針「ニーズがない記事は削除してよい」。検索需要がなく、中身が近い記事と重なる4本。中身は移し先の記事に移した（docs/seo/intent-audit-2026-12.md E）
+    "minpaku-vs-rental-income": "minpaku-investment-yield",
+    "long-stay-guest-equipment": "long-stay-travel-demand",
+    "why-akiya-utilization-now": "akiya-utilization-options",
+    "minpaku-seisou-kojin-kakunin": "cleaning-linen-operations",
+    "souzoku-touki-gimuka": "inherited-house-family-talk",
 }
 ARTICLES = [_a for _a in ARTICLES if _a["slug"] not in DELETED_ARTICLES]
 # 民泊オーナーへの取材事例（slug が case-owner- で始まる記事）。新しい順に自動で並ぶので、事例を足しても一覧の手直しは要らない
@@ -334,8 +340,8 @@ MEDIA_GUIDES = [
          worries=["放っておくとどうなる？", "売るときの税金は？", "売る前に比べる道は？"],
          lead="相続した実家や、使っていない家を手放したい。そう考えたときに知っておきたいことを、悩みが生まれる順に並べました。",
          stages=[
-             ("放っておくと、どうなる？", "維持費と税金、空き家をめぐる制度の変化、家族での話し合い。", ["akiya-holding-costs", "akiya-law-kanri-fuzen", "souzoku-touki-gimuka", "akiya-inherited-house-to-inn", "inherited-house-family-talk"]),
-             ("売る前に、ほかの道と比べる", "売る・壊す・貸す・宿にする。手取りと、家が残るかを比べて判断します。", ["akiya-utilization-options", "akiya-demolish-or-renovate", "akiya-lease-types", "why-akiya-utilization-now"]),
+             ("放っておくと、どうなる？", "維持費と税金、空き家をめぐる制度の変化、家族での話し合い。", ["akiya-holding-costs", "akiya-law-kanri-fuzen", "akiya-inherited-house-to-inn", "inherited-house-family-talk"]),
+             ("売る前に、ほかの道と比べる", "売る・壊す・貸す・宿にする。手取りと、家が残るかを比べて判断します。", ["akiya-utilization-options", "akiya-demolish-or-renovate", "akiya-lease-types"]),
              ("売るときのお金と相談先", "売却の税金の特例と、空き家バンク、買取の相談。", ["akiya-3000man-deduction", "akiya-bank-guide", "akiyado-what-we-do"]),
          ]),
     dict(key="use", label="空き家を任せたい", title="空き家を任せたい方へ", service="operation", photo="b-chair-sunlit-forest", photo_alt="木漏れ日の入る部屋の椅子と、森の窓",
@@ -343,9 +349,9 @@ MEDIA_GUIDES = [
          worries=["古い家でも宿に向く？", "貸す？借り上げ？何が違う？", "賃貸と宿、収入はどう違う？"],
          lead="思い出のある家は残したい。でも、自分で宿を運営するのは難しい。貸す・任せる形で活かす道を、比べ方から順番に。",
          stages=[
-             ("家を残して活かす道を知る", "住まいとして貸しにくい家が、宿として選ばれる理由。", ["why-minpaku-for-akiya", "why-akiya-utilization-now", "akiya-utilization-options", "inherited-house-family-talk"]),
+             ("家を残して活かす道を知る", "住まいとして貸しにくい家が、宿として選ばれる理由。", ["why-minpaku-for-akiya", "akiya-utilization-options", "inherited-house-family-talk"]),
              ("宿に向く家か、確かめる", "立地・建物・法令で、宿に向くかを見るところ。", ["akiya-minpaku-suitability", "shizuoka-yaizu-akiya-inn", "kominka-renovation-points"]),
-             ("貸し方と収入を比べる", "普通の賃貸・定期借家・借り上げの違いと、収入の比べ方、相談の流れ。", ["akiya-lease-types", "minpaku-vs-rental-income", "akiyado-what-we-do", "akiyado-consultation-flow"]),
+             ("貸し方と収入を比べる", "普通の賃貸・定期借家・借り上げの違いと、収入の比べ方、相談の流れ。", ["akiya-lease-types", "minpaku-investment-yield", "akiyado-what-we-do", "akiyado-consultation-flow"]),
          ]),
     dict(key="side", label="宿をはじめたい", title="宿をはじめたい方へ", service="management", photo="b-kitchen-breakfast", photo_alt="朝の台所で朝食を用意する二人",
          who="持ち家でも借りた家でも、副業でも本業でも、自分で民泊や小さな宿を始めたい方",
@@ -354,7 +360,7 @@ MEDIA_GUIDES = [
          stages=[
              ("始めるかどうかを決める", "民泊の大変なところ、市場の見方、副業で始めるときの注意、年180日の決まり。", ["minpaku-hard-truth", "japan-tourism-market-data", "long-stay-travel-demand", "kaishain-minpaku-fukugyo", "minpaku-180days-rule", "minpaku-investment-yield"]),
              ("物件とお金を準備する", "物件の探し方、収益と赤字にならない線、資金の集め方と補助金。", ["akiya-bank-guide", "minpaku-chintai-start", "akiya-minpaku-suitability", "airdna-revenue-simulation", "minpaku-break-even", "inn-startup-funding", "small-inn-subsidies"]),
-             ("家を整える", "改修の進め方、消防設備、備品と設備。", ["kominka-renovation-points", "remote-renovation-tips", "new-build-vs-used-house-inn", "minpaku-fire-safety", "minpaku-bihin-priority", "long-stay-guest-equipment"]),
+             ("家を整える", "改修の進め方、消防設備、備品と設備。", ["kominka-renovation-points", "remote-renovation-tips", "new-build-vs-used-house-inn", "minpaku-fire-safety", "minpaku-bihin-priority"]),
              ("許可を取り、開業する", "民泊新法か旅館業か、管理の体制、案内の準備、最初の集客。", ["minpaku-start-steps", "minpaku-vs-ryokan-law", "kani-shukusho-kyoka-guide", "minpaku-management-company", "minpaku-house-guide", "minpaku-shukyaku-first-steps"]),
              ("先に始めた人に学ぶ", "空き家や借りた家で宿を始めた人の、費用・収支・つまずき。", ["case-rental-house-inn-first-year", "case-owner-subsidy-akiya", "case-owner-diy-cottage", "case-owner-fishing-port", "case-owner-rental-side-business", "case-owner-licensed-akiya", "case-owner-setouchi-cycling", "case-owner-castle-town-nagaya", "case-owner-satoyama-airdna"]),
          ]),
@@ -366,7 +372,7 @@ MEDIA_GUIDES = [
          stages=[
              ("数字で今を知る", "稼働率・客室単価の読み方、赤字にならない線、宿泊税。", ["inn-kpi-basics", "minpaku-break-even", "accommodation-tax"]),
              ("予約を増やす", "予約サイトと自社予約の使い分け、掲載ページ、レビュー、料金、閑散期。", ["ota-vs-direct-booking", "listing-photo-tips", "guest-review-tips", "case-owner-pricing-mistake", "minpaku-off-season", "minpaku-shukyaku-first-steps"]),
-             ("人手と運営を整える", "清掃の仕組み、離れた場所からの運営、近隣との関係、任せる先、ゲストへの案内。", ["cleaning-linen-operations", "minpaku-seisou-kojin-kakunin", "minpaku-remote-operation", "minpaku-neighbor-rules", "minpaku-management-company", "minpaku-house-guide"]),
+             ("人手と運営を整える", "清掃の仕組み、離れた場所からの運営、近隣との関係、任せる先、ゲストへの案内。", ["cleaning-linen-operations", "minpaku-remote-operation", "minpaku-neighbor-rules", "minpaku-management-company", "minpaku-house-guide"]),
          ]),
 ]
 # 記事は今後も増える前提。記事データに guides=[("sell", 2)]（ガイドのkey, Stepの番号）と書けば、

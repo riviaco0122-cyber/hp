@@ -103,12 +103,12 @@
     },
     {
       "source": "/media/akiya-rate-and-inn.html",
-      "destination": "/media/why-akiya-utilization-now.html",
+      "destination": "/media/akiya-utilization-options.html",
       "permanent": true
     },
     {
       "source": "/media/akiya-regional-revitalization.html",
-      "destination": "/media/why-akiya-utilization-now.html",
+      "destination": "/media/akiya-utilization-options.html",
       "permanent": true
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "source": "/media/akiya-local-resource.html",
-      "destination": "/media/why-akiya-utilization-now.html",
+      "destination": "/media/akiya-utilization-options.html",
       "permanent": true
     },
     {
@@ -138,7 +138,7 @@
     },
     {
       "source": "/media/akiya-data-9-million.html",
-      "destination": "/media/why-akiya-utilization-now.html",
+      "destination": "/media/akiya-utilization-options.html",
       "permanent": true
     },
     {
@@ -184,6 +184,31 @@
     {
       "source": "/seo/llms.txt",
       "destination": "/llms.txt",
+      "permanent": true
+    },
+    {
+      "source": "/media/minpaku-vs-rental-income.html",
+      "destination": "/media/minpaku-investment-yield.html",
+      "permanent": true
+    },
+    {
+      "source": "/media/long-stay-guest-equipment.html",
+      "destination": "/media/long-stay-travel-demand.html",
+      "permanent": true
+    },
+    {
+      "source": "/media/why-akiya-utilization-now.html",
+      "destination": "/media/akiya-utilization-options.html",
+      "permanent": true
+    },
+    {
+      "source": "/media/minpaku-seisou-kojin-kakunin.html",
+      "destination": "/media/cleaning-linen-operations.html",
+      "permanent": true
+    },
+    {
+      "source": "/media/souzoku-touki-gimuka.html",
+      "destination": "/media/inherited-house-family-talk.html",
       "permanent": true
     }
   ],
