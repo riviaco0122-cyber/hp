@@ -573,8 +573,8 @@ ARTICLES_SERIES1 = [
             ("keep", "決められないなら、持ち続けてもいい？", """
 <p>すぐに決められないなら、しばらく持ち続けることもできます。<strong>ただし、管理不全の状態にしないことが前提です。</strong>2023年12月の空家法の改正で、危険になる手前の家（管理不全空家等）も、市から指導を受けるようになりました。直さずに勧告まで進むと、土地の税を軽くする特例が外れます。</p>
 <div class="stats stats--2" role="group" aria-label="勧告で特例が外れたときの土地の税">
-<div class="stat stat--accent"><span class="stat__num">約4<small>倍</small></span><span class="stat__label">土地の税</span><span class="stat__note">静岡市の案内</span></div>
-<div class="stat stat--accent"><span class="stat__num">最大6<small>倍</small></span><span class="stat__label">土地の固定資産税</span><span class="stat__note">三島市の案内</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>4<small>倍</small></span><span class="stat__label">土地の税</span><span class="stat__note">静岡市の案内</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">最大</small>6<small>倍</small></span><span class="stat__label">土地の固定資産税</span><span class="stat__note">三島市の案内</span></div>
 </div>
 <p>どちらも「なる場合がある」という案内です。制度の中身は<a href="media/akiya-law-kanri-fuzen.html">空家法の改正で何が変わったのか</a>で説明しています。</p>
 <p>収入を目的にせず、地域の場にする道もあります。三島市は、地域コミュニティ用途への改修に、補助率2/3・上限100万円の補助を出しています。</p>

@@ -608,8 +608,8 @@ ARTICLES_SCHED1 = [
 <p>水回りは、壁の中を見てから、どこまで交換するかを決めるのが確実です。中が見えないまま見積もると、開けたあとで追加工事になりやすいからです。</p>
 <p>しかも水回りは、予算を大きく取りやすい工事です。相続した築45年の家を宿にしたオーナーは、キッチン・浴室・トイレの入れ替えと床・壁の補修が必要になり、最初の見込みより水回りに予算を取られました。</p>
 <div class="stats stats--2" role="group" aria-label="築45年の家を宿にした事例の費用">
-<div class="stat stat--accent"><span class="stat__num">約220<small>万円</small></span><span class="stat__label">改修</span><span class="stat__note">水回りの入れ替えを含む</span></div>
-<div class="stat"><span class="stat__num">約400<small>万円</small></span><span class="stat__label">初期費用</span><span class="stat__note">改修はその半分以上</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>220<small>万円</small></span><span class="stat__label">改修</span><span class="stat__note">水回りの入れ替えを含む</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>400<small>万円</small></span><span class="stat__label">初期費用</span><span class="stat__note">改修はその半分以上</span></div>
 </div>
 <p class="table-note">※ <a href="media/case-owner-licensed-akiya.html">築45年の家を旅館業の許可で宿にした事例</a>。オーナー本人の申告です。</p>
 <p>寒さ対策の断熱も、床・壁・天井の中の状態で工法が変わります。お客様が長く過ごす寝室や居間から優先すると、お金が効きます。内窓（今の窓の内側に足す窓）なら、見た目を変えずに足せます。</p>
@@ -617,8 +617,8 @@ ARTICLES_SCHED1 = [
             ("cost", "改修費はいくら？追加の請求にはどう備える？", """
 <p>改修費は、家の傷み具合と直す範囲で決まるので、相場では言い切れません。古民家ではない下田の賃貸の家でも、これだけかかりました。</p>
 <div class="stats stats--2" role="group" aria-label="下田の賃貸の家の改修費">
-<div class="stat stat--accent"><span class="stat__num">約410<small>万円</small></span><span class="stat__label">改修工事</span><span class="stat__note">古民家ではない賃貸の家</span></div>
-<div class="stat"><span class="stat__num">約240<small>万円</small></span><span class="stat__label">家具・家電・備品</span><span class="stat__note">同じ宿</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>410<small>万円</small></span><span class="stat__label">改修工事</span><span class="stat__note">古民家ではない賃貸の家</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>240<small>万円</small></span><span class="stat__label">家具・家電・備品</span><span class="stat__note">同じ宿</span></div>
 </div>
 <p>創業メンバーは3社の工務店から見積もりを取り、いちばん低かった会社に頼みました。ところが工事が終わって支払ったあと、想定外の追加請求が届きます。相談して一部だけ払いましたが、追加分を含めると、支払いは他社の見積もりと大差がなくなりました。学んだのは次の2つです。</p>
 <ul>

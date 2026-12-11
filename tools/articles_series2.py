@@ -453,8 +453,8 @@ ARTICLES_SERIES2 = [
     <p><strong>予約の管理と料金の設定は自分で、清掃は外注、のように分けてかまいません。</strong>運営をまるごと任せる方法もあるので、自分が関われる時間と、任せる費用のバランスで決めましょう。</p>
     <p>私たちの宿では、清掃を近くの個人事業主に任せ、手順書を作って一緒に掃除しました。すると開業2か月目には、私たちが現地に行かなくても回るようになりました。</p>
     <div class="stats stats--2" role="group" aria-label="下田の宿に現地へ行く頻度">
-    <div class="stat"><span class="stat__num">月1<small>回ほど</small></span><span class="stat__label">開業当時</span><span class="stat__note">現地に行く頻度</span></div>
-    <div class="stat stat--accent"><span class="stat__num">数か月に1<small>回ほど</small></span><span class="stat__label">いま</span><span class="stat__note">現地に行く頻度</span></div>
+    <div class="stat"><span class="stat__num"><small class="stat__pre">月</small>1<small>回ほど</small></span><span class="stat__label">開業当時</span><span class="stat__note">現地に行く頻度</span></div>
+    <div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">数か月に</small>1<small>回ほど</small></span><span class="stat__label">いま</span><span class="stat__note">現地に行く頻度</span></div>
     </div>
     <p>ただ、準備の段階は別でした。Wi-Fi の工事は繁忙期で申し込みから2か月以上かかり、据え置き型のホームルーターでしのぎました。設備を確かめるために、開業前は何度か現地に行くつもりで計画しておきましょう。夜や災害のときの連絡手段も、このときに決めておきます。</p>
     """),
