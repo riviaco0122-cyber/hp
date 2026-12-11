@@ -16,6 +16,8 @@ description: アキヤドの日次SEO/AIOサイクル（調査→企画→執筆
 - 休止日の判定は、日本時間の日付で行う（`TZ=Asia/Tokyo date +%F`）。2026-10-13 以外は、通常どおり以下を実行する。
 
 ## 0. 準備（ブランチの決め方）
+**記事の作業は `seo/daily` だけで行う（CLAUDE.md「記事の作業は1か所に集める」）。** 取り込んだら、直す予定の記事・決まりに他のセッションの直近24時間の変更がないかを `git log origin/seo/daily --since=24.hours -- <ファイル>` で確かめ、あればその版を土台にする。
+
 1. 本番ブランチ（GitHub のデフォルトブランチ）を調べ、最新を取得する。以下 `$BASE` と書く。
    ```bash
    BASE=$(git ls-remote --symref origin HEAD | awk '/^ref:/{sub("refs/heads/","",$2); print $2}')
