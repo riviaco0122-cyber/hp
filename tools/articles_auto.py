@@ -1356,7 +1356,7 @@ ARTICLES_AUTO = [
 <ol class="steps">
 <li><strong>情報を見る</strong>：気象庁と、宿がある自治体の発表を確かめる。</li>
 <li><strong>ゲストの居場所を確かめる</strong>：宿にいるか、外出中かを聞く。</li>
-<li><strong>4点を送る</strong>：種類・場所・行動・次の連絡を、予約サイトのメッセージで送る。</li>
+<li><strong>4点を送る</strong>：種類・場所・行動・次の連絡を、予約サイトのメッセージ1通にまとめて送る。</li>
 <li><strong>変わるたびに送り直す</strong>：注意報から警報に変わったときや、解除されたときに、同じ4点で送る。</li>
 </ol>
 """ + flow("ゲストに送る4点", [
@@ -1364,7 +1364,7 @@ ARTICLES_AUTO = [
             ("", "場所", "注意報：海岸を離れる／警報以上：高台へ"),
             ("", "行動", "いま、何をするか"),
             ("", "次の連絡", "次にいつ、どんなときに連絡するか"),
-        ], "※ 4点を1通にまとめるのがおすすめです。注意報から警報に変わったときなど、状況が変わったら同じ4点で送り直します。") + """
+        ]) + """
 <p>日本語を読めないゲストには、予約のやりとりで使った言語で送ります。英語の文例は次のとおりです。</p>
 <div class="table-scroll"><table class="table">
 <thead><tr><th>場面</th><th>日本語</th><th>English</th></tr></thead>
@@ -1420,9 +1420,9 @@ ARTICLES_AUTO = [
         ('注意報が解除されたら、すぐ普段どおりに戻していいですか？', '解除の発表を確かめてから、ゲストに連絡し、ゲストの無事と宿の様子を確かめたうえで、チェックインと清掃を再開します。'),
     ],
     sources=[
-        '気象庁「津波警報・注意報、津波情報、津波予報について」（2026年11月6日取得） https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html',
-        '観光庁「訪日外国人旅行者用災害時に役立つツール」（最終更新 2026年4月2日。2026年11月6日取得） https://www.mlit.go.jp/kankocho/seisaku_seido/kihonkeikaku/jizoku_kankochi/anzenkakuho/inbound/tool.html',
-        '観光庁 民泊制度ポータル「住宅宿泊事業者の業務」（2026年11月6日取得） https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility01.html',
+        '気象庁「津波警報・注意報、津波情報、津波予報について」（2026年11月6日確認） https://www.jma.go.jp/jma/kishou/know/jishin/joho/tsunamiinfo.html',
+        '観光庁「訪日外国人旅行者用災害時に役立つツール」（最終更新 2026年4月2日。2026年11月6日確認） https://www.mlit.go.jp/kankocho/seisaku_seido/kihonkeikaku/jizoku_kankochi/anzenkakuho/inbound/tool.html',
+        '観光庁 民泊制度ポータル「住宅宿泊事業者の業務」（2026年11月6日確認） https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility01.html',
     ],
 ),
 dict(
@@ -1968,7 +1968,7 @@ dict(
 <tr><td>スマートロック</td><td data-label="本人確認のあとに渡せるか">渡せる（確認が済むと番号が出る仕組みの例がある）</td><td data-label="ゲストが替わるたびに変えられるか">離れた場所から変えられる製品がある</td><td data-label="人が動く場面">機器に不具合が出たとき</td></tr>
 </tbody>
 </table></div>
-<p class="table-note">※ 4つの分け方と表の中身は、説明のための整理です。番号の変え方は、製品によって違います。</p>
+<p class="table-note">※ 番号の変え方は、製品によって違います。</p>
 <p>キーボックスや暗証番号の錠なら、前のゲストが知っている番号を残さないよう、番号を変える人を決めておきます。厚生労働省が紹介している香川県高松市の簡易宿所では、本人確認が終わると番号が画面に出て、チェックアウトのたびに番号が変わる仕組みにしています。</p>
 <p>民泊新法のガイドラインは、鍵の渡し方そのものを決めていません。ただ、自治体が手引きで決めている例はあります。東京都練馬区は、対面・スマートロックなどの機器・事業者による施錠と解錠のどれかで渡すよう求めていて、キーボックスは挙がっていません。キーボックスを考えているなら、使えるか、どこに置けばよいかを、届出先の自治体の民泊担当に聞いてください。</p>
 """),
