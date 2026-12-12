@@ -3,6 +3,12 @@
 各回の作業の最後に、進行管理部が**いちばん上に**追記する（新しいものが上）。書式:
 
 ```
+## 2026-12-12（人の共有：編集基準の改訂版）
+- 人が「RIVIA EDITORIAL & WRITING ENGINE」の改訂版を共有 → 正本 `docs/seo/editorial-engine.md` を差し替え（3章 日本語としての自然さ・4章 意味が一読で伝わる・5章 論理のつながり・11章 5つの視点・12章 新しい配点）。CLAUDE.md・writing-master・editor/qa/writer の参照先を更新
+- 点検: `article_score.py` に「中身の見えにくい言葉」（引っかかり・選ばれる理由・AIで作る得・つながる場所 など）を追加。全記事で6件（ホームページの記事5件・case-owner-setouchi-cycling 1件）
+- `minpaku-homepage-ai`・`minpaku-setsuzei` を改訂版の基準で書き直し（編集・校閲部→上限で止まったため編集長が仕上げ）。品質管理部 1回目 90・88 → 2回目 94・94（editorial-engine 12章 89・88）、ゲート0
+- 次回への引き継ぎ: case-owner-setouchi-cycling の「選ばれる理由」、記事の h2 がスマホで語の途中で折れる件（デザイン部）、98%の分母の書き方の統一（人の確認）
+
 ## 2026-12-12（人の共有：雑誌編集者・プロライターの編集基準）
 - 人が「RIVIA EDITORIAL & WRITING ENGINE」を共有 → `docs/seo/editorial-engine.md` に保存（文章表現と読者体験の編集基準。AI の文章とプロの文章の対比、導入と見出しの編集、3つの視点の最終レビュー、編集品質の100点採点）。writing-master（原則と工程）・content-engine（調べ方と判断）と役割を分け、editor・writer・qa・CLAUDE.md から参照
 - `minpaku-homepage-ai`（12/12 公開）を、編集・校閲部がこの基準で編集し直した：見出しを疑問の定型の連続から流れが見える言い方に、導入をゲストの行動から入る形に、段落の締めを要約から次の問いへ、重なった表を本文に。事実・数字・出典・体験・手順は変えていない。編集品質 87 → 90点、品質管理部 94点（ゲート0）。レポート `docs/seo/reviews/2026-12-11-minpaku-homepage-ai-editorial.md`・`-3.md`
