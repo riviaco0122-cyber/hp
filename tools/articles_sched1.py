@@ -530,8 +530,8 @@ ARTICLES_SCHED1 = [
             ("fee", "予約サイトの手数料は、売上のどれくらい？", """
 <p><strong>創業メンバーが下田で運営する宿では、予約サイト（OTA、Airbnb のようなオンライン旅行会社）の手数料が、売上の約14〜15%でした。</strong></p>
 <div class="stats stats--2" role="group" aria-label="下田の宿の予約サイトの手数料（売上に占める割合）">
-<div class="stat"><span class="stat__num">約14<small>%</small></span><span class="stat__label">1年目</span></div>
-<div class="stat stat--accent"><span class="stat__num">約15<small>%</small></span><span class="stat__label">2年目上半期</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>14<small>%</small></span><span class="stat__label">1年目</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>15<small>%</small></span><span class="stat__label">2年目上半期</span></div>
 </div>
 <p>1万円の宿泊なら、約1,400〜1,500円が引かれる計算です。清掃の委託（1年目で約16%）と並ぶ大きな費用で、2年目は客室単価（1泊の平均料金）が1年目の約1.4倍に上がったぶん、手数料の金額も増えました。</p>
 <p class="table-note">※ 使った予約サイトの手数料を合わせた率です。サイトごとの率は、各サイトの規定や料金の方式で違います。</p>

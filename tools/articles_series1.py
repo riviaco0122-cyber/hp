@@ -468,8 +468,8 @@ ARTICLES_SERIES1 = [
 <p>表のとおり、使い道を変えて減るのは、主に見回りの手間です。宿にする場合は、そのかわりに運営費がかかります。創業メンバーが下田市で、借りたアパートの一室を改修して開いた宿の、開業から3か月の試運転期間の数字が次です。</p>
 <div class="stats" role="group" aria-label="下田の宿の試運転期間（開業から3か月）">
 <div class="stat"><span class="stat__num">18<small>万円</small></span><span class="stat__label">月の運営費</span><span class="stat__note">家賃5万円を含む</span></div>
-<div class="stat"><span class="stat__num">約100<small>万円</small></span><span class="stat__label">3か月の売上</span><span class="stat__note">試運転期間</span></div>
-<div class="stat stat--accent"><span class="stat__num">約45<small>万円</small></span><span class="stat__label">3か月の営業利益</span><span class="stat__note">運営費を引いたあと</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>100<small>万円</small></span><span class="stat__label">3か月の売上</span><span class="stat__note">試運転期間</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>45<small>万円</small></span><span class="stat__label">3か月の営業利益</span><span class="stat__note">運営費を引いたあと</span></div>
 </div>
 <p>月18万円の内訳は、家賃5万円、清掃の委託2万円、予約サイトの手数料など8万円、光熱水費・消耗品など3万円です。持ち家なら家賃は要りませんが、清掃や手数料はかかります。維持費をまかなえるかは、売上ではなく、運営費を引いて残るお金で判断します。</p>
 <p>売る・貸す・宿にするのそれぞれに、どんな家が向くかは<a href="media/akiya-utilization-options.html">空き家の活用方法を比べる</a>で比べています。</p>

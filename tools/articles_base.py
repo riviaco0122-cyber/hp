@@ -69,9 +69,9 @@ ARTICLES_BASE = [
 <p>始め方は大きく2つです。民泊新法の届出は手続きが軽めですが、営業できるのは年180日までです。1年を通して営業したいなら、旅館業法の許可（簡易宿所。小さな宿でよく使われる許可）を取ります。私たち創業メンバーが下田で宿を開いたときも、180日の上限を避けて通年で営業するために、簡易宿所の許可を取りました。</p>
 <p>下田の宿は、賃貸アパートの一室を改装したものです。かかったお金と、取り戻すまでの期間は次のとおりでした。</p>
 <div class="stats" role="group" aria-label="下田の宿の初期費用と回収">
-<div class="stat"><span class="stat__num">約410<small>万円</small></span><span class="stat__label">改修工事</span><span class="stat__note">物件を買うお金は含まない</span></div>
-<div class="stat"><span class="stat__num">約240<small>万円</small></span><span class="stat__label">家具・家電・備品</span><span class="stat__note">開業前にそろえたもの</span></div>
-<div class="stat stat--accent"><span class="stat__num">約98<small>%</small></span><span class="stat__label">開業から約14か月の回収</span><span class="stat__note">改修を除いた初期投資を、営業利益で</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>410<small>万円</small></span><span class="stat__label">改修工事</span><span class="stat__note">物件を買うお金は含まない</span></div>
+<div class="stat"><span class="stat__num"><small class="stat__pre">約</small>240<small>万円</small></span><span class="stat__label">家具・家電・備品</span><span class="stat__note">開業前にそろえたもの</span></div>
+<div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>98<small>%</small></span><span class="stat__label">開業から約14か月の回収</span><span class="stat__note">改修を除いた初期投資を、営業利益で</span></div>
 </div>
 <p class="table-note">※ 創業メンバーが個人で始めた宿1軒の結果で、一般的な金額ではありません。</p>
 <p>実家なら、物件を買うお金も家賃もかかりません。その代わり、建物の傷み具合で改修費は大きく変わります。</p>
