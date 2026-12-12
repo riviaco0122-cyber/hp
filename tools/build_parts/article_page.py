@@ -140,17 +140,16 @@ def article_page(a):
             return f'<{tag} class="fig-cards fig-cards--{len(items)}{steps}">{lis}</{tag}>'
         return re.sub(r"<(ul|ol)>((?:(?!</\1>).)*)</\1>", conv, html, flags=re.S)
     def thin_strong(html):
-        """強調（太字）を絞る（playbook 13-4。人の方針 2026-10-12）。段落（<p>）の中の太字は、節の最初の太字（結論の1文）だけ残し、
-        あとは太字を外す。箇条書きの項目名・表・注意枠の見出しの太字は、構造なので残す。"""
-        first = [True]
+        """強調（黄色のマーカー＝太字）を絞る（playbook 13-4。人の指摘 2026-12-12 で「1節に1つ」から改めた）。段落（<p>）の中の太字は、
+        1つの段落に1つ・1つの節に3つまで残し、あとは外す（引きすぎると、どこが大事か分からなくなる）。箇条書きの項目名・表・注意枠の見出しの太字は、構造なので残す。"""
+        kept = [0]
         def p_fix(m):
             inner = m.group(2)
             if "<strong>" not in inner:
                 return m.group(0)
-            if first[0]:
-                first[0] = False
-                n = inner.count("<strong>")
-                if n <= 1:
+            if kept[0] < 3:
+                kept[0] += 1
+                if inner.count("<strong>") <= 1:
                     return m.group(0)
                 head, _, rest = inner.partition("</strong>")
                 rest = rest.replace("<strong>", "").replace("</strong>", "")
@@ -158,7 +157,7 @@ def article_page(a):
             inner = inner.replace("<strong>", "").replace("</strong>", "")
             return m.group(1) + inner + "</p>"
         html = re.sub(r"(<p(?: [^>]*)?>)(.*?)</p>", p_fix, html, flags=re.S)
-        return html if not first[0] else mark_answer(html)
+        return html if kept[0] else mark_answer(html)
     # 前置き（読み手の気持ち・場面の説明）に多い言い方。これを含む文は「答え」ではないので、印を付けない
     LEAD_IN = ("？", "?", "そんなとき", "そう期待", "迷って", "迷う", "でしょうか", "かもしれません", "と思う", "ありませんか", "ではないか",
                "もともと", "概要です", "まとめました", "紹介します", "見ていきます", "そのまま確認")
