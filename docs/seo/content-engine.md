@@ -78,7 +78,7 @@
 
 ## 5b. 編集者の目で仕上げる
 
-文章の編集・執筆・仕上げの基準は、人から共有された原文をそのまま置いた `docs/seo/editorial-engine.md`（RIVIA EDITORIAL & WRITING ENGINE。人の指示 2026-12-11「忠実に再現してほしい」）に従う。要約せず、全文を読む。
+文章の編集・執筆・仕上げの基準は、人から共有された原文をそのまま置いた `docs/seo/editorial-engine.md`（RIVIA EDITORIAL & WRITING ENGINE。人の指示 2026-12-11「忠実に再現してほしい」、2026-12-12 改訂版に差し替え）に従う。要約せず、全文を読む。
 
 ## 6. 迷ったときに立ち返る問い
 
