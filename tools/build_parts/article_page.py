@@ -219,7 +219,15 @@ def article_page(a):
         html = re.sub(r'(<div class="table-scroll[^"]*">)?(<table class="table[^"]*">.*?</table>)', wrap, html, flags=re.S)
         # 数字のマス（改行しない）は、かっこ書きが4字まで（「（推計）」など）。長い注記つきのマスは改行できるようにする
         # （iPhone の Safari は改行しないマスを1行のまま隣のマスへはみ出させる。「約30%（開業前の準備期間を含む）」で起きた。人の指摘 2026-11-15）
-        return re.sub(r"<td>((?:約|―|—)?[0-9０-９.,]+(?:%|倍|か月)?(?:（[^<]{0,4}）)?)</td>", r'<td class="num">\1</td>', html)
+        html = re.sub(r"<td>((?:約|―|—)?[0-9０-９.,]+(?:%|倍|か月)?(?:（[^<]{0,4}）)?)</td>", r'<td class="num">\1</td>', html)
+        # 数字のカードの並び（.stats）は、カードの数に合った列数の枠にする（3列の枠に2つだけ入れると右に空きが出る。人の指摘 2026-12-11）
+        def stats_cols(m):
+            n = len(re.findall(r'<div class="stat[ "]', m.group(2)))
+            cls = m.group(1)
+            if n in (1, 2) and "stats--" not in cls:
+                cls = cls.replace('class="stats"', f'class="stats stats--{n}"')
+            return cls + m.group(2)
+        return re.sub(r'(<div class="stats"[^>]*>)(.*?\n</div>)', stats_cols, html, flags=re.S)
     def card_headings(html):
         """カルーセル／比較カードの見出し（<p class="carousel__title"|"compare__head">）を本物の見出しにする。
         節内の先行する h3 の下なら h4、そうでなければ h3（見た目は CSS で <p> 時代と同じに固定）。"""
