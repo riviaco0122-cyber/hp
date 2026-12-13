@@ -105,7 +105,7 @@ PUBLIC_NAME = (
 URL_RE = r"https?://\S+"
 YEAR_RE = r"(?<![0-9])(19|20)[0-9]{2}(?![0-9])"
 # 見出しの形: 疑問・定義・結論・まとめ／比較・やり方の型
-HEADING_FORM = r"[？?]$|とは|(です|ます|ましょう|よう|べき)$|まとめ|違い|方法|手順|選び方|ポイント"
+HEADING_FORM = r"[？?]$|とは|(です|ます|ましょう|よう|べき)$|まとめ|違い|方法|手順|選び方|ポイント|[るうくすつむぶぐいたな]$"  # 末尾が動詞・形容詞の結論の形（「見せ方は変わる」「理由がある」）も数える（writing-master 5章。2026-12-11）
 
 
 def remove_quotes(s):
@@ -163,6 +163,7 @@ def parse_html(text):
     body_secs = [(i, s) for i, s in secs if i != "faq"]
     d["h2"] = [strip_tags(h).strip() for _, s in body_secs for h in re.findall(r"<h2[^>]*>(.*?)</h2>", s, re.S)]
     d["sec_lens"] = [len(strip_tags(re.sub(r"<h2[^>]*>.*?</h2>", "", s, flags=re.S)).strip()) for _, s in body_secs]
+    d["para_sents"] = para_sents("".join(s for _, s in body_secs))
     body = "".join(s for _, s in body_secs)
     lead = re.search(r'<p class="article__lead">(.*?)</p>', text, re.S)
     d["body_text"] = (strip_tags(lead.group(1)) if lead else "") + "\n" + strip_tags(body)
@@ -239,7 +240,8 @@ def parse_article(a):
     body_html = "".join(f"<h2>{htmllib.escape(h)}</h2>{body}" for _, h, body in secs)
     d = {"title": a["title"], "description": a["description"], "keypoints": list(a["keypoints"]),
          "h2": [h for _, h, _ in secs],
-         "sec_lens": [len(strip_tags(body).strip()) for _, _, body in secs]}
+         "sec_lens": [len(strip_tags(body).strip()) for _, _, body in secs],
+         "para_sents": para_sents("".join(body for _, _, body in secs))}
     d["body_text"] = (a.get("lead") or a["description"]) + "\n" + strip_tags(body_html)
     d["text_runs"] = text_runs(body_html)
     unq = re.sub(r"<blockquote\b.*?</blockquote>", "\n", body_html, flags=re.S)
@@ -288,9 +290,12 @@ JA_STYLE = [
     ("回りくどい言い方", r"することができ|することが可能|ことが可能です|を行(?:う|います|いましょう)|という形で|における|に関して|させていただ|と言えます|ことが重要です|ことが大切になります"),
     ("重ね言葉", r"まず最初に|一番最初|最後の最後|あらかじめ予約|返事を返|被害を被|後で後悔|必ず必要|過半数を超|今現在|約[0-9０-９,.万億]+[^。、]{0,4}(?:ほど|程度|前後|くらい|ぐらい)|製造メーカー|違和感を感じ|元旦の朝"),
     ("話し言葉の接続詞（書き言葉に）", r"(?:^|[。>])(?:だから|でも|なので|だけど)(?=[、ぁ-んァ-ン一-龯])"),
+    ("話し言葉の「要る」（「必要」「かかる」に。voice.md 1章・人の指摘 2026-12-11）", r"要(?:る|り|ら)"),
     ("ら抜き言葉", r"(?:見|来|寝|着|居|出)れ(?:る|ます|ない|ません)"),
     ("二重否定", r"ないことはない|なくはない|ないわけではない|なくもない"),
     ("行き先が抜けている（どこへ？）", r"(?<![にへ])(?<!現地)(?<!宿)(?:行かなく|行く必要|行けなく|通わなく|来なくても|戻らなく)"),
+    # 何を指すか読み手が推測しないと分からない言葉（文脈で具体的に言えているか、人が読んで確かめる。editorial-engine.md 3-1・3-3・4-2・人の共有 2026-12-12）
+    ("中身の見えにくい言葉（何が・誰に・何ができないのかを具体的に書く。editorial-engine.md 3〜4章）", r"引っかかり|選ばれる理由|接点を(?:つく|作|持)|価値を(?:可視化|届け|伝え)|魅力を届け|世界観を(?:伝え|届け|発信)|考え方(?:まで|が)伝わら|つながる場所|で作る得|使う得|持つ得"),
     ("全角の英数字（半角にする）", r"[０-９Ａ-Ｚａ-ｚ]"),
     ("半角の！？（）（全角にする）", r"(?<=[ぁ-んァ-ン一-龯])[!?()]|[()](?=[ぁ-んァ-ン一-龯])"),
     ("AI の定型の言い回し（場面・理由で言い直す。docs/seo/content-engine.md 4章・人の方針 2026-12-10）", r"いかがでしたでしょうか|ここで重要なのは|を押さえておきましょう|という点に注意が必要です|まずは[^。]{0,12}を理解しましょう"),
@@ -338,7 +343,68 @@ def ja_style(text):
             continue
         if re.match(r"(この|なお、この|ただし、この)(約?[0-9０-９.,]+[%％件]|数字|割合|数|件数|集計)(は|には)", s) and re.search(r"ではありません|ではない|出ていません|分かりません", s):
             hits.append(("数字の読み方の断りが本文の段落にある（図・表の下の※注にまとめる）", s[:30] + "…"))
+    # AI 特有の冗長表現（docs/seo/writing-master.md 3-4。人の方針 2026-12-08）
+    for pat in (r"非常に重要(なポイント|です)", r"大きなポイントとなります", r"重要な要素の一つです", r"押さえておく必要があります",
+                r"理解しておくことが(大切|重要)です", r"と言えるでしょう", r"が求められます", r"ではないでしょうか", r"することが可能です",
+                r"多くの方が気になる", r"いかがでしたでしょうか", r"ここまで解説してきました", r"以上のことから分かるように", r"これらを踏まえると",
+                r"今回は[^。\n]{1,20}について解説します", r"をご存じでしょうか", r"近年、[^。\n]{1,20}が注目されています", r"にはさまざまなメリットがあります", r"を意識しましょう"):
+        for m in re.finditer(pat, text_):
+            hits.append(("AI 特有の強調・まとめの表現（writing-master 5章。言い切るか、具体に置き換える）", text_[max(0, m.start() - 12):m.end()]))
+    # 不自然な定型導入の繰り返し（同 3-2。1回は許し、2回以上で出す）
+    intro_pats = (r"とは何でしょうか", r"まずは[^。\n]{1,20}について解説します", r"ここでは[^。\n]{1,20}について詳しく見ていきましょう",
+                  r"それでは、?[^。\n]{0,20}(について解説します|詳しく見ていきましょう)", r"次に、[^。\n]{1,20}について説明します", r"最後に、まとめます")
+    intro = [m.group(0) for pat in intro_pats for m in re.finditer(pat, text_)]
+    # 決まった言い回しの多用（writing-master 5章「決まった言い回しの多用」。同じ型を3回以上使うと均一な AI らしさが出る）
+    for pat, name in ((r"ここで重要なのが", "ここで重要なのが"), (r"ポイントは", "ポイントは"), (r"(^|。|\n)つまり、", "つまり、"), (r"(^|。|\n)このように、", "このように、")):
+        k = len(re.findall(pat, text_))
+        if k >= 3:
+            hits.append(("決まった言い回しの多用（writing-master 5章。言い方を変えるか、消す）", f"「{name}」{k}回"))
+    if len(intro) >= 2:
+        hits.append(("定型の導入が繰り返されている（writing-master 5章。前の話を受けて、次の話に進む理由を書く）", "／".join(x[:20] for x in intro[:4])))
+    # つなぎのためだけの文（読み手に何も渡さない。前の節の結論・次の節の答えにつながりを持たせる。voice.md 1章・人の指摘 2026-12-10）
+    for x in re.split(r"(?<=[。？])", text_):
+        x = x.strip()
+        if len(x) <= 40 and re.match(r"(ここまで|ここからは|次は|次に、|続いて|最後に|最後は|まずは|では、|それでは|もう一つ、|もうひとつ、)", x) and (
+                re.search(r"(見ていきます|見ていきましょう|見てみます|紹介します|説明します|整理します|まとめます|比べます|の話です|の話でした)。$", x)
+                or re.fullmatch(r"(次は|最後は|もう一つ、)[^。]{0,22}(です|あります)。", x) or re.fullmatch(r"では、[^。]{0,30}(でしょう|のでしょう|のか)[。？]", x)):
+            hits.append(("つなぎだけの文（消して、つながりは前の節の結論か次の節の答えに持たせる）", x))
+    # 税金のしくみを説明しているのに、「人によって変わる」前提がない（一般的なしくみが、読み手に当てはまる答えに読める。
+    # 税の説明を始める節の頭に tools/figures.py の tax_premise() を置く。voice.md 2-6・人の指摘 2026-12-07）
+    tax_words = ("所得税", "住民税", "法人税", "控除", "減価償却", "損益通算", "譲渡所得", "雑所得", "事業所得", "不動産所得", "確定申告", "経費にでき")
+    n_tax = sum(text_.count(w) for w in tax_words)
+    if n_tax >= 6 and "税金は、人によって変わります" not in text_:
+        hits.append(("税金のしくみの説明に「人によって変わる」前提がない（税の節の頭に tax_premise() を置く）", f"税の語 {n_tax} か所"))
     return hits
+
+
+def para_sents(html):
+    """本文の段落（<p>）の文だけを取り出す（表・箇条書き・図・注記は除く）。言い直しの点検用"""
+    out = []
+    for p in re.findall(r"<p(?![^>]*class=\"(?:table-note|fig__|carousel|callout__label|stat))[^>]*>(.*?)</p>", html, re.S):
+        for x in re.split(r"(?<=[。！？])", strip_tags(p)):
+            x = x.strip()
+            if len(x) >= 18:
+                out.append(x)
+    return out
+
+
+def _grams(x, n=3):
+    x = re.sub(r"[、。「」（）()\s・]", "", x)
+    return {x[i:i + n] for i in range(len(x) - n + 1)}
+
+
+def repeat_style(d):
+    """同じ内容の言い直し（docs/seo/writing-master.md「同じ説明の繰り返し」。人の指摘 2026-12-10）。
+    本文の段落の文どうしで、3文字の並びが6割以上重なる組を出す。文字数の上限は設けない（編集の基準は文字数ではなく読み手にとっての価値）"""
+    S = d.get("para_sents", [])
+    G = [_grams(x) for x in S]
+    hits = []
+    for i in range(len(S)):
+        for j in range(i + 1, len(S)):
+            a, b = G[i], G[j]
+            if a and b and len(a & b) / min(len(a), len(b)) >= 0.6:
+                hits.append(("同じ内容の言い直し（どちらかを消すか、1つにまとめる）", f"「{S[i][:24]}…」と「{S[j][:24]}…」"))
+    return hits[:8]
 
 
 def score(d):
@@ -423,7 +489,7 @@ def score(d):
     total = sum(i["得点"] for i in items)
     return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
-            "日本語の自然さ（参考）": [f"{n}：{t}" for n, t in ja_style(full)]}
+            "日本語の自然さ（参考）": [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d)]}
 
 
 def main():

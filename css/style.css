@@ -2331,7 +2331,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   body.is-media .article__section .table-hint { display: block; margin: 24px 0 -16px; font-size: 12px; color: var(--c-muted); text-align: right; }
   body.is-media .table-scroll--wide .table--wide { width: max-content; min-width: 100%; }
   body.is-media .article__section .table--wide th, body.is-media .article__section .table--wide td { min-width: 8.5em; max-width: 13em; }
-  body.is-media .article__section .table--wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; min-width: 10.5em; max-width: 11.5em; background: #fff; box-shadow: 1px 0 0 var(--m-line); } /* 項目名は細かく折らない（1行に8文字ほど入る幅） */
+  body.is-media .article__section .table--wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; min-width: 10.5em; max-width: 11.5em; background: #fff; box-shadow: 1px 0 0 var(--m-line), calc(var(--gutter) * -1) 0 0 var(--m-bg); } /* 左の影は、表の箱の左の余白（gutter）を背景色で隠し、スライドした文字が止めた列の左に透けないようにする（人の指摘 2026-12-11）。項目名は細かく折らない（1行に8文字ほど入る幅） */
 }
 /* 2列で文が長い表（項目と内容）は、スマホ幅では1行ずつのカードに積み替える（記事データで手書きした表は data-label が項目名） */
 @media (max-width: 639px) {

@@ -986,6 +986,8 @@
         short = lines.length > 1 && lines[lines.length - 1].n <= 3;
       }
       // 左揃えの本文・項目・表のマスは、両端揃えにして右端をそろえる（見出し・大きな文字・中央揃えは対象外。最後の行は左揃えのまま）
+      // 図・カードの見出し（fig-col__name など）は、h 要素でなくても見出しなので両端揃えにしない（字間が開いて読みにくい。人の指摘 2026-12-11）
+      if (blk.matches('.fig-col__name, .fig__title, .fig-point__name, .carousel__title, .compare__head, .callout__label, .stat__label')) return;
       if (fsz < 20 && !/^H[1-6]$/.test(blk.tagName) && cs.textAlign !== 'center' && cs.textAlign !== 'right' && !blk.querySelector('.ml-s, n-w.p') &&
           lines.length > 1 && maxGap(blk) <= 1.2) blk.classList.add('jfy'); // 1文字分を超える空きを両端揃えで埋めると、字間が目立って開くため
     })();

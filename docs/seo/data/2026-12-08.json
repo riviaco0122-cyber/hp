@@ -1,0 +1,4185 @@
+{
+ "generated": "2026-12-08",
+ "period": {
+  "start": "2026-11-08",
+  "end": "2026-12-05"
+ },
+ "prev_period": {
+  "start": "2026-10-11",
+  "end": "2026-11-07"
+ },
+ "errors": [],
+ "gsc": {
+  "pages": [
+   {
+    "page": "https://rivia-co.com/",
+    "clicks": 20,
+    "impressions": 116,
+    "ctr": 0.1724,
+    "position": 4.7
+   },
+   {
+    "page": "https://rivia-co.com/about.html",
+    "clicks": 5,
+    "impressions": 39,
+    "ctr": 0.1282,
+    "position": 5.5
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "clicks": 4,
+    "impressions": 117,
+    "ctr": 0.0342,
+    "position": 28.1
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "clicks": 2,
+    "impressions": 141,
+    "ctr": 0.0142,
+    "position": 32.3
+   },
+   {
+    "page": "https://rivia-co.com/contact.html",
+    "clicks": 1,
+    "impressions": 21,
+    "ctr": 0.0476,
+    "position": 9.0
+   },
+   {
+    "page": "https://rivia-co.com/media/accommodation-tax.html",
+    "clicks": 1,
+    "impressions": 64,
+    "ctr": 0.0156,
+    "position": 6.6
+   },
+   {
+    "page": "https://rivia-co.com/media/company.html",
+    "clicks": 1,
+    "impressions": 9,
+    "ctr": 0.1111,
+    "position": 11.4
+   },
+   {
+    "page": "https://rivia-co.com/media/guest-review-tips.html",
+    "clicks": 1,
+    "impressions": 14,
+    "ctr": 0.0714,
+    "position": 6.9
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "clicks": 1,
+    "impressions": 43,
+    "ctr": 0.0233,
+    "position": 21.4
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-break-even.html",
+    "clicks": 1,
+    "impressions": 28,
+    "ctr": 0.0357,
+    "position": 6.9
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-fire-safety.html",
+    "clicks": 1,
+    "impressions": 21,
+    "ctr": 0.0476,
+    "position": 53.4
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-house-guide.html",
+    "clicks": 1,
+    "impressions": 35,
+    "ctr": 0.0286,
+    "position": 7.3
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-start-steps.html",
+    "clicks": 1,
+    "impressions": 5,
+    "ctr": 0.2,
+    "position": 7.2
+   },
+   {
+    "page": "https://rivia-co.com/media/ota-vs-direct-booking.html",
+    "clicks": 1,
+    "impressions": 10,
+    "ctr": 0.1,
+    "position": 37.6
+   },
+   {
+    "page": "https://rivia-co.com/media/tsunami-advisory-guest-response.html",
+    "clicks": 1,
+    "impressions": 15,
+    "ctr": 0.0667,
+    "position": 5.9
+   },
+   {
+    "page": "https://rivia-co.com/service-marketing.html",
+    "clicks": 1,
+    "impressions": 16,
+    "ctr": 0.0625,
+    "position": 8
+   },
+   {
+    "page": "https://rivia-co.com/careers.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 7
+   },
+   {
+    "page": "https://rivia-co.com/media.html",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 16.4
+   },
+   {
+    "page": "https://rivia-co.com/media/airdna-revenue-simulation.html",
+    "clicks": 0,
+    "impressions": 19,
+    "ctr": 0,
+    "position": 6.3
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-bank-guide.html",
+    "clicks": 0,
+    "impressions": 8,
+    "ctr": 0,
+    "position": 6.2
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-holding-costs.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-inherited-house-to-inn.html",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 10.6
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-law-kanri-fuzen.html",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 5
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-minpaku-suitability.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 28.3
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-utilization-options.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "page": "https://rivia-co.com/media/akiyado-what-we-do.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 7.3
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-pricing-mistake.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-rental-side-business.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 25
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-satoyama-airdna.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "page": "https://rivia-co.com/media/case-rental-house-inn-first-year.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 9.5
+   },
+   {
+    "page": "https://rivia-co.com/media/cleaning-linen-operations.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-sell.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 73
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-use.html",
+    "clicks": 0,
+    "impressions": 19,
+    "ctr": 0,
+    "position": 40.2
+   },
+   {
+    "page": "https://rivia-co.com/media/inherited-house-family-talk.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 4
+   },
+   {
+    "page": "https://rivia-co.com/media/inn-kpi-basics.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 3
+   },
+   {
+    "page": "https://rivia-co.com/media/inn-startup-funding.html",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 13.8
+   },
+   {
+    "page": "https://rivia-co.com/media/japan-tourism-market-data.html",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 5.2
+   },
+   {
+    "page": "https://rivia-co.com/media/kaishain-minpaku-fukugyo.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 10.5
+   },
+   {
+    "page": "https://rivia-co.com/media/kani-shukusho-kyoka-guide.html",
+    "clicks": 0,
+    "impressions": 20,
+    "ctr": 0,
+    "position": 10.6
+   },
+   {
+    "page": "https://rivia-co.com/media/kominka-renovation-points.html",
+    "clicks": 0,
+    "impressions": 77,
+    "ctr": 0,
+    "position": 7.2
+   },
+   {
+    "page": "https://rivia-co.com/media/listing-photo-tips.html",
+    "clicks": 0,
+    "impressions": 8,
+    "ctr": 0,
+    "position": 15.5
+   },
+   {
+    "page": "https://rivia-co.com/media/long-stay-travel-demand.html",
+    "clicks": 0,
+    "impressions": 85,
+    "ctr": 0,
+    "position": 19.2
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "clicks": 0,
+    "impressions": 180,
+    "ctr": 0,
+    "position": 17.0
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-bihin-priority.html",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 4.2
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-chintai-start.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-hard-truth.html",
+    "clicks": 0,
+    "impressions": 16,
+    "ctr": 0,
+    "position": 19.7
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-neighbor-rules.html",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 8.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-remote-operation.html",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 6
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-seisou-kojin-kakunin.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 3
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-vs-ryokan-law.html",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 33.2
+   },
+   {
+    "page": "https://rivia-co.com/media/new-build-vs-used-house-inn.html",
+    "clicks": 0,
+    "impressions": 8,
+    "ctr": 0,
+    "position": 4.2
+   },
+   {
+    "page": "https://rivia-co.com/media/shizuoka-yaizu-akiya-inn.html",
+    "clicks": 0,
+    "impressions": 7,
+    "ctr": 0,
+    "position": 6.4
+   },
+   {
+    "page": "https://rivia-co.com/media/souzoku-touki-gimuka.html",
+    "clicks": 0,
+    "impressions": 5,
+    "ctr": 0,
+    "position": 34.6
+   },
+   {
+    "page": "https://rivia-co.com/media/why-akiya-utilization-now.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "page": "https://rivia-co.com/media/why-minpaku-for-akiya.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "page": "https://rivia-co.com/noki",
+    "clicks": 0,
+    "impressions": 9,
+    "ctr": 0,
+    "position": 6.1
+   },
+   {
+    "page": "https://rivia-co.com/privacy.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 5.5
+   },
+   {
+    "page": "https://rivia-co.com/service-management.html",
+    "clicks": 0,
+    "impressions": 28,
+    "ctr": 0,
+    "position": 4.9
+   },
+   {
+    "page": "https://rivia-co.com/service-operation.html",
+    "clicks": 0,
+    "impressions": 35,
+    "ctr": 0,
+    "position": 3.7
+   },
+   {
+    "page": "https://rivia-co.com/services.html",
+    "clicks": 0,
+    "impressions": 32,
+    "ctr": 0,
+    "position": 3.8
+   }
+  ],
+  "pages_prev": [
+   {
+    "page": "https://rivia-co.com/",
+    "clicks": 58,
+    "impressions": 131,
+    "ctr": 0.4427,
+    "position": 4.2
+   },
+   {
+    "page": "https://rivia-co.com/media/company.html",
+    "clicks": 5,
+    "impressions": 24,
+    "ctr": 0.2083,
+    "position": 4.3
+   },
+   {
+    "page": "https://rivia-co.com/about.html",
+    "clicks": 3,
+    "impressions": 33,
+    "ctr": 0.0909,
+    "position": 1.9
+   },
+   {
+    "page": "https://rivia-co.com/media/shizuoka-yaizu-akiya-inn.html",
+    "clicks": 3,
+    "impressions": 15,
+    "ctr": 0.2,
+    "position": 5.7
+   },
+   {
+    "page": "https://rivia-co.com/media/airdna-revenue-simulation.html",
+    "clicks": 2,
+    "impressions": 58,
+    "ctr": 0.0345,
+    "position": 9.4
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-shukyaku-first-steps.html",
+    "clicks": 2,
+    "impressions": 4,
+    "ctr": 0.5,
+    "position": 4.2
+   },
+   {
+    "page": "https://rivia-co.com/media.html",
+    "clicks": 1,
+    "impressions": 3,
+    "ctr": 0.3333,
+    "position": 16
+   },
+   {
+    "page": "https://rivia-co.com/media/accommodation-tax.html",
+    "clicks": 1,
+    "impressions": 106,
+    "ctr": 0.0094,
+    "position": 9.5
+   },
+   {
+    "page": "https://rivia-co.com/media/akiyado-what-we-do.html",
+    "clicks": 1,
+    "impressions": 4,
+    "ctr": 0.25,
+    "position": 15.8
+   },
+   {
+    "page": "https://rivia-co.com/media/inn-startup-funding.html",
+    "clicks": 1,
+    "impressions": 18,
+    "ctr": 0.0556,
+    "position": 5.5
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "clicks": 1,
+    "impressions": 73,
+    "ctr": 0.0137,
+    "position": 24.9
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-break-even.html",
+    "clicks": 1,
+    "impressions": 24,
+    "ctr": 0.0417,
+    "position": 9.4
+   },
+   {
+    "page": "https://rivia-co.com/media/why-minpaku-for-akiya.html",
+    "clicks": 1,
+    "impressions": 5,
+    "ctr": 0.2,
+    "position": 15.2
+   },
+   {
+    "page": "https://rivia-co.com/service-management.html",
+    "clicks": 1,
+    "impressions": 36,
+    "ctr": 0.0278,
+    "position": 2.4
+   },
+   {
+    "page": "https://rivia-co.com/careers.html",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 3.1
+   },
+   {
+    "page": "https://rivia-co.com/contact.html",
+    "clicks": 0,
+    "impressions": 22,
+    "ctr": 0,
+    "position": 1.5
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-3000man-deduction.html",
+    "clicks": 0,
+    "impressions": 5,
+    "ctr": 0,
+    "position": 32.4
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-bank-guide.html",
+    "clicks": 0,
+    "impressions": 59,
+    "ctr": 0,
+    "position": 11.0
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-holding-costs.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 2
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-inherited-house-to-inn.html",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 7.1
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-law-kanri-fuzen.html",
+    "clicks": 0,
+    "impressions": 16,
+    "ctr": 0,
+    "position": 43.1
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-minpaku-suitability.html",
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 62.7
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-utilization-options.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 5
+   },
+   {
+    "page": "https://rivia-co.com/media/akiyado-consultation-flow.html",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 9.8
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-castle-town-nagaya.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 6.3
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-diy-cottage.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 4
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-fishing-port.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 9.5
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-satoyama-airdna.html",
+    "clicks": 0,
+    "impressions": 5,
+    "ctr": 0,
+    "position": 8.8
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-setouchi-cycling.html",
+    "clicks": 0,
+    "impressions": 7,
+    "ctr": 0,
+    "position": 3.1
+   },
+   {
+    "page": "https://rivia-co.com/media/case-owner-subsidy-akiya.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 4.5
+   },
+   {
+    "page": "https://rivia-co.com/media/case-rental-house-inn-first-year.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 3.5
+   },
+   {
+    "page": "https://rivia-co.com/media/category-house.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 29
+   },
+   {
+    "page": "https://rivia-co.com/media/category-operate.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "page": "https://rivia-co.com/media/contact.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 20.5
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-side.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 12.5
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-use.html",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 16.4
+   },
+   {
+    "page": "https://rivia-co.com/media/inn-kpi-basics.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 7.3
+   },
+   {
+    "page": "https://rivia-co.com/media/japan-tourism-market-data.html",
+    "clicks": 0,
+    "impressions": 9,
+    "ctr": 0,
+    "position": 21.1
+   },
+   {
+    "page": "https://rivia-co.com/media/kaishain-minpaku-fukugyo.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 6.5
+   },
+   {
+    "page": "https://rivia-co.com/media/kani-shukusho-kyoka-guide.html",
+    "clicks": 0,
+    "impressions": 49,
+    "ctr": 0,
+    "position": 8.6
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-fire-safety.html",
+    "clicks": 0,
+    "impressions": 19,
+    "ctr": 0,
+    "position": 7
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-hard-truth.html",
+    "clicks": 0,
+    "impressions": 18,
+    "ctr": 0,
+    "position": 19.5
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "clicks": 0,
+    "impressions": 29,
+    "ctr": 0,
+    "position": 32.2
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-off-season.html",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-remote-operation.html",
+    "clicks": 0,
+    "impressions": 13,
+    "ctr": 0,
+    "position": 5.9
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-start-steps.html",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 50.1
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-vs-ryokan-law.html",
+    "clicks": 0,
+    "impressions": 29,
+    "ctr": 0,
+    "position": 8.9
+   },
+   {
+    "page": "https://rivia-co.com/media/new-build-vs-used-house-inn.html",
+    "clicks": 0,
+    "impressions": 13,
+    "ctr": 0,
+    "position": 6.3
+   },
+   {
+    "page": "https://rivia-co.com/media/ota-vs-direct-booking.html",
+    "clicks": 0,
+    "impressions": 9,
+    "ctr": 0,
+    "position": 20.9
+   },
+   {
+    "page": "https://rivia-co.com/media/plans.html",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 5
+   },
+   {
+    "page": "https://rivia-co.com/media/remote-renovation-tips.html",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 12
+   },
+   {
+    "page": "https://rivia-co.com/media/service-kariage.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 19
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 17.4
+   },
+   {
+    "page": "https://rivia-co.com/media/souzoku-touki-gimuka.html",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 64
+   },
+   {
+    "page": "https://rivia-co.com/service-marketing.html",
+    "clicks": 0,
+    "impressions": 37,
+    "ctr": 0,
+    "position": 1.5
+   },
+   {
+    "page": "https://rivia-co.com/service-operation.html",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "page": "https://rivia-co.com/services.html",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 1
+   }
+  ],
+  "queries": [
+   {
+    "query": "温泉地",
+    "clicks": 1,
+    "impressions": 1,
+    "ctr": 1,
+    "position": 13
+   },
+   {
+    "query": "180日とは",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "query": "airdna 料金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "query": "airdna 日本",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 10.3
+   },
+   {
+    "query": "airdna 日本語",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "query": "airdnaとは",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "query": "noki japan",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "query": "riovia",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 6
+   },
+   {
+    "query": "rivia",
+    "clicks": 0,
+    "impressions": 30,
+    "ctr": 0,
+    "position": 3.8
+   },
+   {
+    "query": "riviaa",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "query": "りびあ",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 7.8
+   },
+   {
+    "query": "エアビー 営業日数 上限",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 12
+   },
+   {
+    "query": "スムヤドスム",
+    "clicks": 0,
+    "impressions": 8,
+    "ctr": 0,
+    "position": 46.5
+   },
+   {
+    "query": "ホテル 利回り",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 6.8
+   },
+   {
+    "query": "リヴィア",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 30
+   },
+   {
+    "query": "不動産投資 ペンション",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 22.8
+   },
+   {
+    "query": "不動産投資 民泊",
+    "clicks": 0,
+    "impressions": 22,
+    "ctr": 0,
+    "position": 37.0
+   },
+   {
+    "query": "住宅宿泊事業 耐震",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 9.5
+   },
+   {
+    "query": "修学旅行 民泊 お金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "query": "宿泊税 民泊",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "query": "年間180日 週何日",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 14.5
+   },
+   {
+    "query": "旅館 業 民泊 違い",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 75.7
+   },
+   {
+    "query": "旅館 簡易宿所 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "query": "旅館 開業 資金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 31
+   },
+   {
+    "query": "旅館業 簡易宿所 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "query": "株式会社リヴィアクス",
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 24.8
+   },
+   {
+    "query": "民泊",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 9.5
+   },
+   {
+    "query": "民泊 180 日",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 60.5
+   },
+   {
+    "query": "民泊 180 日 ルール",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 34.8
+   },
+   {
+    "query": "民泊 180日",
+    "clicks": 0,
+    "impressions": 32,
+    "ctr": 0,
+    "position": 54.6
+   },
+   {
+    "query": "民泊 180日 数え方",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 14
+   },
+   {
+    "query": "民泊 180日ルール",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 25
+   },
+   {
+    "query": "民泊 デメリット",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 73
+   },
+   {
+    "query": "民泊 リノベーション",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 5
+   },
+   {
+    "query": "民泊 リフォーム",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 13.2
+   },
+   {
+    "query": "民泊 不動産投資",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 52.8
+   },
+   {
+    "query": "民泊 利回り",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 34.8
+   },
+   {
+    "query": "民泊 助成金",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 76.6
+   },
+   {
+    "query": "民泊 投資",
+    "clicks": 0,
+    "impressions": 39,
+    "ctr": 0,
+    "position": 51.8
+   },
+   {
+    "query": "民泊 消防設備",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 93.2
+   },
+   {
+    "query": "民泊 稼働率",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 32
+   },
+   {
+    "query": "民泊 空き家",
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 28
+   },
+   {
+    "query": "民泊 補助金",
+    "clicks": 0,
+    "impressions": 13,
+    "ctr": 0,
+    "position": 91
+   },
+   {
+    "query": "民泊 観光 地域活性",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 17
+   },
+   {
+    "query": "民泊 課題",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 18
+   },
+   {
+    "query": "民泊 賃貸 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 19
+   },
+   {
+    "query": "民泊 長期滞在",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "query": "民泊 開業支援",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 51
+   },
+   {
+    "query": "民泊 集客",
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 57.7
+   },
+   {
+    "query": "民泊 非常用照明",
+    "clicks": 0,
+    "impressions": 8,
+    "ctr": 0,
+    "position": 84.4
+   },
+   {
+    "query": "民泊利回り",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "query": "民泊新法 いつから",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "query": "民泊空き家",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 7
+   },
+   {
+    "query": "民泊経営",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 6
+   },
+   {
+    "query": "石原佑真",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 2
+   },
+   {
+    "query": "空き家 別荘 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 25
+   },
+   {
+    "query": "空き家 副業",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 22
+   },
+   {
+    "query": "空き家 名義変更 義務化",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 70
+   },
+   {
+    "query": "空き家 宿泊",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 18.5
+   },
+   {
+    "query": "空き家 宿泊 再生",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 16
+   },
+   {
+    "query": "空き家 旅館",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 20
+   },
+   {
+    "query": "空き家 民泊",
+    "clicks": 0,
+    "impressions": 34,
+    "ctr": 0,
+    "position": 31.3
+   },
+   {
+    "query": "空き家 民泊 デメリット",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 19
+   },
+   {
+    "query": "空き家 民泊 補助金",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 17.5
+   },
+   {
+    "query": "空き家 民泊補助金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 14
+   },
+   {
+    "query": "空き家 相続 義務",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 18
+   },
+   {
+    "query": "簡易宿所 旅館 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 21
+   },
+   {
+    "query": "簡易宿泊所 儲かる",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 30
+   },
+   {
+    "query": "簡易宿泊所 許可",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 58
+   },
+   {
+    "query": "長期滞在",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 14.8
+   },
+   {
+    "query": "長期滞在 民泊",
+    "clicks": 0,
+    "impressions": 44,
+    "ctr": 0,
+    "position": 30.3
+   }
+  ],
+  "page_queries": [
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "温泉地",
+    "clicks": 1,
+    "impressions": 1,
+    "ctr": 1,
+    "position": 13
+   },
+   {
+    "page": "https://rivia-co.com/",
+    "query": "riovia",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 6
+   },
+   {
+    "page": "https://rivia-co.com/",
+    "query": "rivia",
+    "clicks": 0,
+    "impressions": 30,
+    "ctr": 0,
+    "position": 3.8
+   },
+   {
+    "page": "https://rivia-co.com/",
+    "query": "riviaa",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "page": "https://rivia-co.com/",
+    "query": "りびあ",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 7.8
+   },
+   {
+    "page": "https://rivia-co.com/",
+    "query": "リヴィア",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 30
+   },
+   {
+    "page": "https://rivia-co.com/about.html",
+    "query": "石原佑真",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 2
+   },
+   {
+    "page": "https://rivia-co.com/media.html",
+    "query": "空き家 副業",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 22
+   },
+   {
+    "page": "https://rivia-co.com/media/accommodation-tax.html",
+    "query": "修学旅行 民泊 お金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "page": "https://rivia-co.com/media/accommodation-tax.html",
+    "query": "宿泊税 民泊",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "page": "https://rivia-co.com/media/airdna-revenue-simulation.html",
+    "query": "airdna 料金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "page": "https://rivia-co.com/media/airdna-revenue-simulation.html",
+    "query": "airdna 日本",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 10.3
+   },
+   {
+    "page": "https://rivia-co.com/media/airdna-revenue-simulation.html",
+    "query": "airdna 日本語",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "page": "https://rivia-co.com/media/airdna-revenue-simulation.html",
+    "query": "airdnaとは",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "page": "https://rivia-co.com/media/akiya-minpaku-suitability.html",
+    "query": "民泊 空き家",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 82
+   },
+   {
+    "page": "https://rivia-co.com/media/company.html",
+    "query": "スムヤドスム",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 70
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-sell.html",
+    "query": "スムヤドスム",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 73
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-use.html",
+    "query": "スムヤドスム",
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 38.2
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-use.html",
+    "query": "空き家 旅館",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 23.5
+   },
+   {
+    "page": "https://rivia-co.com/media/guide-use.html",
+    "query": "空き家 民泊",
+    "clicks": 0,
+    "impressions": 7,
+    "ctr": 0,
+    "position": 67.1
+   },
+   {
+    "page": "https://rivia-co.com/media/inn-startup-funding.html",
+    "query": "旅館 開業 資金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 31
+   },
+   {
+    "page": "https://rivia-co.com/media/kani-shukusho-kyoka-guide.html",
+    "query": "簡易宿泊所 許可",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 58
+   },
+   {
+    "page": "https://rivia-co.com/media/kominka-renovation-points.html",
+    "query": "住宅宿泊事業 耐震",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 9.5
+   },
+   {
+    "page": "https://rivia-co.com/media/kominka-renovation-points.html",
+    "query": "民泊 リノベーション",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 5
+   },
+   {
+    "page": "https://rivia-co.com/media/kominka-renovation-points.html",
+    "query": "民泊 リフォーム",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 13.2
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "民泊 空き家",
+    "clicks": 0,
+    "impressions": 5,
+    "ctr": 0,
+    "position": 17.2
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "民泊空き家",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 7
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "空き家 別荘 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 25
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "空き家 宿泊",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 18.5
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "空き家 旅館",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 13
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "空き家 民泊",
+    "clicks": 0,
+    "impressions": 27,
+    "ctr": 0,
+    "position": 22
+   },
+   {
+    "page": "https://rivia-co.com/media/learn.html",
+    "query": "空き家 民泊 デメリット",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 19
+   },
+   {
+    "page": "https://rivia-co.com/media/long-stay-travel-demand.html",
+    "query": "民泊 観光 地域活性",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 17
+   },
+   {
+    "page": "https://rivia-co.com/media/long-stay-travel-demand.html",
+    "query": "民泊 長期滞在",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
+   },
+   {
+    "page": "https://rivia-co.com/media/long-stay-travel-demand.html",
+    "query": "長期滞在",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 14.8
+   },
+   {
+    "page": "https://rivia-co.com/media/long-stay-travel-demand.html",
+    "query": "長期滞在 民泊",
+    "clicks": 0,
+    "impressions": 44,
+    "ctr": 0,
+    "position": 30.3
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "180日とは",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "エアビー 営業日数 上限",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 12
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "年間180日 週何日",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 14.5
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "民泊 180 日",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 60.5
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "民泊 180 日 ルール",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 34.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "民泊 180日",
+    "clicks": 0,
+    "impressions": 32,
+    "ctr": 0,
+    "position": 54.6
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "民泊 180日 数え方",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 14
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "民泊 180日ルール",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 25
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-180days-rule.html",
+    "query": "民泊新法 いつから",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-break-even.html",
+    "query": "民泊 稼働率",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 32
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-fire-safety.html",
+    "query": "民泊 消防設備",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 93.2
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-fire-safety.html",
+    "query": "民泊 非常用照明",
+    "clicks": 0,
+    "impressions": 8,
+    "ctr": 0,
+    "position": 84.4
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-hard-truth.html",
+    "query": "民泊 デメリット",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 73
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-hard-truth.html",
+    "query": "民泊 課題",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 18
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "ホテル 利回り",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 6.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "不動産投資 ペンション",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 22.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "不動産投資 民泊",
+    "clicks": 0,
+    "impressions": 22,
+    "ctr": 0,
+    "position": 37.0
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "民泊 不動産投資",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 52.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "民泊 利回り",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 34.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "民泊 投資",
+    "clicks": 0,
+    "impressions": 39,
+    "ctr": 0,
+    "position": 51.8
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "民泊 賃貸 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 19
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "民泊利回り",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-investment-yield.html",
+    "query": "簡易宿泊所 儲かる",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 30
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-vs-ryokan-law.html",
+    "query": "旅館 業 民泊 違い",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 75.7
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-vs-ryokan-law.html",
+    "query": "旅館 簡易宿所 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-vs-ryokan-law.html",
+    "query": "旅館業 簡易宿所 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
+    "page": "https://rivia-co.com/media/minpaku-vs-ryokan-law.html",
+    "query": "簡易宿所 旅館 違い",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 21
+   },
+   {
+    "page": "https://rivia-co.com/media/ota-vs-direct-booking.html",
+    "query": "民泊 集客",
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 57.7
+   },
+   {
+    "page": "https://rivia-co.com/media/shizuoka-yaizu-akiya-inn.html",
+    "query": "民泊",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 9.5
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "query": "民泊 助成金",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 76.6
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "query": "民泊 補助金",
+    "clicks": 0,
+    "impressions": 13,
+    "ctr": 0,
+    "position": 91
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "query": "民泊 開業支援",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 51
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "query": "民泊経営",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 6
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "query": "空き家 民泊 補助金",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 17.5
+   },
+   {
+    "page": "https://rivia-co.com/media/small-inn-subsidies.html",
+    "query": "空き家 民泊補助金",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 14
+   },
+   {
+    "page": "https://rivia-co.com/media/souzoku-touki-gimuka.html",
+    "query": "空き家 名義変更 義務化",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 70
+   },
+   {
+    "page": "https://rivia-co.com/media/souzoku-touki-gimuka.html",
+    "query": "空き家 相続 義務",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 18
+   },
+   {
+    "page": "https://rivia-co.com/noki",
+    "query": "noki japan",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 1
+   },
+   {
+    "page": "https://rivia-co.com/service-management.html",
+    "query": "株式会社リヴィアクス",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 27
+   },
+   {
+    "page": "https://rivia-co.com/service-marketing.html",
+    "query": "株式会社リヴィアクス",
+    "clicks": 0,
+    "impressions": 4,
+    "ctr": 0,
+    "position": 23.8
+   },
+   {
+    "page": "https://rivia-co.com/service-operation.html",
+    "query": "空き家 宿泊 再生",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 16
+   }
+  ],
+  "daily": [
+   {
+    "date": "2026-11-08",
+    "clicks": 1,
+    "impressions": 54,
+    "ctr": 0.0185,
+    "position": 8.1
+   },
+   {
+    "date": "2026-11-09",
+    "clicks": 2,
+    "impressions": 35,
+    "ctr": 0.0571,
+    "position": 9.1
+   },
+   {
+    "date": "2026-11-10",
+    "clicks": 2,
+    "impressions": 50,
+    "ctr": 0.04,
+    "position": 29.2
+   },
+   {
+    "date": "2026-11-11",
+    "clicks": 2,
+    "impressions": 41,
+    "ctr": 0.0488,
+    "position": 21.0
+   },
+   {
+    "date": "2026-11-12",
+    "clicks": 1,
+    "impressions": 43,
+    "ctr": 0.0233,
+    "position": 19.1
+   },
+   {
+    "date": "2026-11-13",
+    "clicks": 1,
+    "impressions": 26,
+    "ctr": 0.0385,
+    "position": 14.4
+   },
+   {
+    "date": "2026-11-14",
+    "clicks": 1,
+    "impressions": 27,
+    "ctr": 0.037,
+    "position": 11.6
+   },
+   {
+    "date": "2026-11-15",
+    "clicks": 1,
+    "impressions": 23,
+    "ctr": 0.0435,
+    "position": 12.7
+   },
+   {
+    "date": "2026-11-16",
+    "clicks": 0,
+    "impressions": 41,
+    "ctr": 0,
+    "position": 11.8
+   },
+   {
+    "date": "2026-11-17",
+    "clicks": 1,
+    "impressions": 58,
+    "ctr": 0.0172,
+    "position": 31.1
+   },
+   {
+    "date": "2026-11-18",
+    "clicks": 1,
+    "impressions": 58,
+    "ctr": 0.0172,
+    "position": 30.6
+   },
+   {
+    "date": "2026-11-19",
+    "clicks": 1,
+    "impressions": 35,
+    "ctr": 0.0286,
+    "position": 19.6
+   },
+   {
+    "date": "2026-11-20",
+    "clicks": 1,
+    "impressions": 26,
+    "ctr": 0.0385,
+    "position": 14.0
+   },
+   {
+    "date": "2026-11-21",
+    "clicks": 1,
+    "impressions": 21,
+    "ctr": 0.0476,
+    "position": 21.9
+   },
+   {
+    "date": "2026-11-22",
+    "clicks": 2,
+    "impressions": 29,
+    "ctr": 0.069,
+    "position": 11.8
+   },
+   {
+    "date": "2026-11-23",
+    "clicks": 2,
+    "impressions": 45,
+    "ctr": 0.0444,
+    "position": 11.1
+   },
+   {
+    "date": "2026-11-24",
+    "clicks": 4,
+    "impressions": 93,
+    "ctr": 0.043,
+    "position": 29.8
+   },
+   {
+    "date": "2026-11-25",
+    "clicks": 0,
+    "impressions": 42,
+    "ctr": 0,
+    "position": 19.8
+   },
+   {
+    "date": "2026-11-26",
+    "clicks": 2,
+    "impressions": 49,
+    "ctr": 0.0408,
+    "position": 9.4
+   },
+   {
+    "date": "2026-11-27",
+    "clicks": 1,
+    "impressions": 54,
+    "ctr": 0.0185,
+    "position": 9.9
+   },
+   {
+    "date": "2026-11-28",
+    "clicks": 5,
+    "impressions": 51,
+    "ctr": 0.098,
+    "position": 11.5
+   },
+   {
+    "date": "2026-11-29",
+    "clicks": 1,
+    "impressions": 54,
+    "ctr": 0.0185,
+    "position": 11.9
+   },
+   {
+    "date": "2026-11-30",
+    "clicks": 1,
+    "impressions": 50,
+    "ctr": 0.02,
+    "position": 12.4
+   },
+   {
+    "date": "2026-12-01",
+    "clicks": 1,
+    "impressions": 62,
+    "ctr": 0.0161,
+    "position": 15.9
+   },
+   {
+    "date": "2026-12-02",
+    "clicks": 2,
+    "impressions": 63,
+    "ctr": 0.0317,
+    "position": 19.6
+   },
+   {
+    "date": "2026-12-03",
+    "clicks": 2,
+    "impressions": 52,
+    "ctr": 0.0385,
+    "position": 9.4
+   },
+   {
+    "date": "2026-12-04",
+    "clicks": 3,
+    "impressions": 33,
+    "ctr": 0.0909,
+    "position": 13.1
+   },
+   {
+    "date": "2026-12-05",
+    "clicks": 0,
+    "impressions": 18,
+    "ctr": 0,
+    "position": 14
+   }
+  ]
+ },
+ "ga4": {
+  "pages": [
+   {
+    "page": "/",
+    "screenPageViews": 97.0,
+    "sessions": 77.0,
+    "engagementRate": 0.5714285714285714,
+    "averageSessionDuration": 97.1951964025974,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media.html",
+    "screenPageViews": 55.0,
+    "sessions": 39.0,
+    "engagementRate": 0.7435897435897436,
+    "averageSessionDuration": 97.43910679487179,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/about.html",
+    "screenPageViews": 42.0,
+    "sessions": 34.0,
+    "engagementRate": 0.8529411764705882,
+    "averageSessionDuration": 160.8775742352941,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/contact.html",
+    "screenPageViews": 25.0,
+    "sessions": 19.0,
+    "engagementRate": 0.9473684210526315,
+    "averageSessionDuration": 117.03285994736842,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/service-operation.html",
+    "screenPageViews": 20.0,
+    "sessions": 17.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 109.47626035294118,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/service-management.html",
+    "screenPageViews": 15.0,
+    "sessions": 13.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 104.93672546153847,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/search.html",
+    "screenPageViews": 12.0,
+    "sessions": 10.0,
+    "engagementRate": 0.9,
+    "averageSessionDuration": 38.9017449,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/service-partnership.html",
+    "screenPageViews": 12.0,
+    "sessions": 12.0,
+    "engagementRate": 0.8333333333333334,
+    "averageSessionDuration": 62.43991858333334,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/thanks.html",
+    "screenPageViews": 12.0,
+    "sessions": 12.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 21.2908905,
+    "keyEvents": 24.0
+   },
+   {
+    "page": "/service-recruit.html",
+    "screenPageViews": 11.0,
+    "sessions": 11.0,
+    "engagementRate": 0.8181818181818182,
+    "averageSessionDuration": 48.55419918181818,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-check.html",
+    "screenPageViews": 10.0,
+    "sessions": 6.0,
+    "engagementRate": 0.8333333333333334,
+    "averageSessionDuration": 95.688048,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-google-map.html",
+    "screenPageViews": 10.0,
+    "sessions": 9.0,
+    "engagementRate": 0.6666666666666666,
+    "averageSessionDuration": 90.59082477777777,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki",
+    "screenPageViews": 10.0,
+    "sessions": 7.0,
+    "engagementRate": 0.8571428571428571,
+    "averageSessionDuration": 99.61950057142857,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/privacy.html",
+    "screenPageViews": 10.0,
+    "sessions": 9.0,
+    "engagementRate": 0.5555555555555556,
+    "averageSessionDuration": 30.105930333333333,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/service-marketing.html",
+    "screenPageViews": 10.0,
+    "sessions": 10.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 48.990702299999995,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/careers.html",
+    "screenPageViews": 8.0,
+    "sessions": 7.0,
+    "engagementRate": 0.7142857142857143,
+    "averageSessionDuration": 7.474917285714286,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-rental-house-inn-first-year.html",
+    "screenPageViews": 8.0,
+    "sessions": 7.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 282.3167815714286,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/plans.html",
+    "screenPageViews": 8.0,
+    "sessions": 9.0,
+    "engagementRate": 0.8888888888888888,
+    "averageSessionDuration": 10.045243888888889,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/service-kaigyo.html",
+    "screenPageViews": 8.0,
+    "sessions": 3.0,
+    "engagementRate": 0.6666666666666666,
+    "averageSessionDuration": 177.34685933333333,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/small-inn-subsidies.html",
+    "screenPageViews": 8.0,
+    "sessions": 8.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 146.712486125,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-mujin-checkin.html",
+    "screenPageViews": 7.0,
+    "sessions": 5.0,
+    "engagementRate": 0.6,
+    "averageSessionDuration": 144.2561682,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-kotei-shisanzei.html",
+    "screenPageViews": 6.0,
+    "sessions": 4.0,
+    "engagementRate": 0.75,
+    "averageSessionDuration": 325.05111775,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-ryokin-kimekata.html",
+    "screenPageViews": 6.0,
+    "sessions": 4.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 210.09583875,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-start-steps.html",
+    "screenPageViews": 6.0,
+    "sessions": 5.0,
+    "engagementRate": 0.6,
+    "averageSessionDuration": 166.0385536,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-staff-atsumekata.html",
+    "screenPageViews": 5.0,
+    "sessions": 4.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 176.35256825,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-castle-town-nagaya.html",
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 0.6666666666666666,
+    "averageSessionDuration": 41.352420333333335,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-satoyama-airdna.html",
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 8.546035333333334,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/company.html",
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 237.16183666666666,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/guide-side.html",
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 12.827472666666667,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/service-kaitori.html",
+    "screenPageViews": 3.0,
+    "sessions": 4.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 217.313467,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/service-kariage.html",
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 104.51743,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/guides/akiya-try-before-you-buy.html",
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 43.584053000000004,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/accommodation-tax.html",
+    "screenPageViews": 2.0,
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "averageSessionDuration": 12.817500333333333,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-diy-cottage.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-setouchi-cycling.html",
+    "screenPageViews": 2.0,
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "averageSessionDuration": 2.9160106666666668,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/contact.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 5.809105,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/guest-review-tips.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 16.2493225,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/guide-run.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 1.632123,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/inn-kpi-basics.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 155.5033415,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/learn.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 24.163059,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-bihin-priority.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 380.317548,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-haigyo-todoke.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/guides/kinmedai.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 13.133601,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/guides/what-is-an-akiya.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/services.html",
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 8.018498,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-licensed-akiya.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 39.60861,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-pricing-mistake.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 5.674448,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-rental-side-business.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 21.713414,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/case-owner-subsidy-akiya.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 43.390734,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/guide-sell.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 0.872247,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-180days-rule.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 54.60795,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-break-even.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 10.135412,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-fire-safety.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 1.610465,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-guest-question-report.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-hard-truth.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 134.160626,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-house-guide.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-investment-yield.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-management-company.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 56.849785,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-seisou-kojin-kakunin.html",
+    "screenPageViews": 1.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "averageSessionDuration": 2.629122,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/minpaku-shukyaku-first-steps.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 276.814115,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/ota-vs-direct-booking.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 4.01968,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/shizuoka-yaizu-akiya-inn.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/tsunami-advisory-guest-response.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 3.895267,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/media/why-akiya-utilization-now.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 4.850207,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/about.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 86.169937,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/guides.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 1.642771,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/guides/monthly-rental-japan.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "averageSessionDuration": 0.0,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/izu-peninsula.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 11.019471,
+    "keyEvents": 0.0
+   },
+   {
+    "page": "/noki/stay.html",
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "averageSessionDuration": 1.734343,
+    "keyEvents": 0.0
+   }
+  ],
+  "channels": [
+   {
+    "channel": "Organic Search",
+    "sessions": 96.0,
+    "keyEvents": 0.0
+   },
+   {
+    "channel": "Direct",
+    "sessions": 78.0,
+    "keyEvents": 22.0
+   },
+   {
+    "channel": "Referral",
+    "sessions": 23.0,
+    "keyEvents": 0.0
+   },
+   {
+    "channel": "AI Assistant",
+    "sessions": 4.0,
+    "keyEvents": 2.0
+   },
+   {
+    "channel": "Organic Social",
+    "sessions": 1.0,
+    "keyEvents": 0.0
+   }
+  ],
+  "pages_detail": [
+   {
+    "screenPageViews": 97.0,
+    "sessions": 77.0,
+    "engagementRate": 0.5714285714285714,
+    "userEngagementDuration": 1833.0,
+    "activeUsers": 42.0,
+    "keyEvents": 0.0,
+    "page": "/",
+    "avgEngagementTime": 43.6,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 55.0,
+    "sessions": 39.0,
+    "engagementRate": 0.7435897435897436,
+    "userEngagementDuration": 1210.0,
+    "activeUsers": 19.0,
+    "keyEvents": 0.0,
+    "page": "/media.html",
+    "avgEngagementTime": 63.7,
+    "leadEvents": 0,
+    "ctaClicks": 2.0
+   },
+   {
+    "screenPageViews": 42.0,
+    "sessions": 34.0,
+    "engagementRate": 0.8529411764705882,
+    "userEngagementDuration": 1303.0,
+    "activeUsers": 18.0,
+    "keyEvents": 0.0,
+    "page": "/about.html",
+    "avgEngagementTime": 72.4,
+    "leadEvents": 0,
+    "ctaClicks": 1.0
+   },
+   {
+    "screenPageViews": 25.0,
+    "sessions": 19.0,
+    "engagementRate": 0.9473684210526315,
+    "userEngagementDuration": 805.0,
+    "activeUsers": 19.0,
+    "keyEvents": 0.0,
+    "page": "/contact.html",
+    "avgEngagementTime": 42.4,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 20.0,
+    "sessions": 17.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 686.0,
+    "activeUsers": 4.0,
+    "keyEvents": 0.0,
+    "page": "/service-operation.html",
+    "avgEngagementTime": 171.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 15.0,
+    "sessions": 13.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 492.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/service-management.html",
+    "avgEngagementTime": 164.0,
+    "leadEvents": 0,
+    "ctaClicks": 2.0
+   },
+   {
+    "screenPageViews": 12.0,
+    "sessions": 10.0,
+    "engagementRate": 0.9,
+    "userEngagementDuration": 379.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/search.html",
+    "avgEngagementTime": 126.3,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 12.0,
+    "sessions": 12.0,
+    "engagementRate": 0.8333333333333334,
+    "userEngagementDuration": 288.0,
+    "activeUsers": 4.0,
+    "keyEvents": 0.0,
+    "page": "/service-partnership.html",
+    "avgEngagementTime": 72.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 12.0,
+    "sessions": 12.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 45.0,
+    "activeUsers": 7.0,
+    "keyEvents": 24.0,
+    "page": "/thanks.html",
+    "avgEngagementTime": 6.4,
+    "leadEvents": 24.0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 11.0,
+    "sessions": 11.0,
+    "engagementRate": 0.8181818181818182,
+    "userEngagementDuration": 226.0,
+    "activeUsers": 6.0,
+    "keyEvents": 0.0,
+    "page": "/service-recruit.html",
+    "avgEngagementTime": 37.7,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 10.0,
+    "sessions": 6.0,
+    "engagementRate": 0.8333333333333334,
+    "userEngagementDuration": 122.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-check.html",
+    "avgEngagementTime": 61.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 10.0,
+    "sessions": 9.0,
+    "engagementRate": 0.6666666666666666,
+    "userEngagementDuration": 279.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-google-map.html",
+    "avgEngagementTime": 93.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 10.0,
+    "sessions": 7.0,
+    "engagementRate": 0.8571428571428571,
+    "userEngagementDuration": 276.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/noki",
+    "avgEngagementTime": 138.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 10.0,
+    "sessions": 9.0,
+    "engagementRate": 0.5555555555555556,
+    "userEngagementDuration": 41.0,
+    "activeUsers": 8.0,
+    "keyEvents": 0.0,
+    "page": "/privacy.html",
+    "avgEngagementTime": 5.1,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 10.0,
+    "sessions": 10.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 210.0,
+    "activeUsers": 4.0,
+    "keyEvents": 0.0,
+    "page": "/service-marketing.html",
+    "avgEngagementTime": 52.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 8.0,
+    "sessions": 7.0,
+    "engagementRate": 0.7142857142857143,
+    "userEngagementDuration": 37.0,
+    "activeUsers": 7.0,
+    "keyEvents": 0.0,
+    "page": "/careers.html",
+    "avgEngagementTime": 5.3,
+    "leadEvents": 0,
+    "ctaClicks": 1.0
+   },
+   {
+    "screenPageViews": 8.0,
+    "sessions": 7.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 318.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-rental-house-inn-first-year.html",
+    "avgEngagementTime": 106.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 8.0,
+    "sessions": 9.0,
+    "engagementRate": 0.8888888888888888,
+    "userEngagementDuration": 70.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/plans.html",
+    "avgEngagementTime": 23.3,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 8.0,
+    "sessions": 3.0,
+    "engagementRate": 0.6666666666666666,
+    "userEngagementDuration": 302.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/service-kaigyo.html",
+    "avgEngagementTime": 151.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 8.0,
+    "sessions": 8.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 508.0,
+    "activeUsers": 6.0,
+    "keyEvents": 0.0,
+    "page": "/media/small-inn-subsidies.html",
+    "avgEngagementTime": 84.7,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 7.0,
+    "sessions": 5.0,
+    "engagementRate": 0.6,
+    "userEngagementDuration": 215.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-mujin-checkin.html",
+    "avgEngagementTime": 107.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 6.0,
+    "sessions": 4.0,
+    "engagementRate": 0.75,
+    "userEngagementDuration": 324.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-kotei-shisanzei.html",
+    "avgEngagementTime": 108.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 6.0,
+    "sessions": 4.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-ryokin-kimekata.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 6.0,
+    "sessions": 5.0,
+    "engagementRate": 0.6,
+    "userEngagementDuration": 56.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-start-steps.html",
+    "avgEngagementTime": 18.7,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 5.0,
+    "sessions": 4.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-staff-atsumekata.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 0.6666666666666666,
+    "userEngagementDuration": 47.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-castle-town-nagaya.html",
+    "avgEngagementTime": 47.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 21.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-satoyama-airdna.html",
+    "avgEngagementTime": 10.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 89.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/company.html",
+    "avgEngagementTime": 44.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 35.0,
+    "activeUsers": 3.0,
+    "keyEvents": 0.0,
+    "page": "/media/guide-side.html",
+    "avgEngagementTime": 11.7,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 4.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 206.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/service-kaitori.html",
+    "avgEngagementTime": 103.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 303.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/service-kariage.html",
+    "avgEngagementTime": 151.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 3.0,
+    "sessions": 3.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 121.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/noki/guides/akiya-try-before-you-buy.html",
+    "avgEngagementTime": 60.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "userEngagementDuration": 66.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/accommodation-tax.html",
+    "avgEngagementTime": 33.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-diy-cottage.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "userEngagementDuration": 3.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-setouchi-cycling.html",
+    "avgEngagementTime": 1.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 10.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/contact.html",
+    "avgEngagementTime": 10.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 32.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/guest-review-tips.html",
+    "avgEngagementTime": 16.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 2.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/guide-run.html",
+    "avgEngagementTime": 1.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 311.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/inn-kpi-basics.html",
+    "avgEngagementTime": 155.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 13.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/learn.html",
+    "avgEngagementTime": 6.5,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 14.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-bihin-priority.html",
+    "avgEngagementTime": 7.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-haigyo-todoke.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 20.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/guides/kinmedai.html",
+    "avgEngagementTime": 20.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/guides/what-is-an-akiya.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 2.0,
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 14.0,
+    "activeUsers": 2.0,
+    "keyEvents": 0.0,
+    "page": "/services.html",
+    "avgEngagementTime": 7.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 39.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-licensed-akiya.html",
+    "avgEngagementTime": 39.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 5.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-pricing-mistake.html",
+    "avgEngagementTime": 5.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 21.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-rental-side-business.html",
+    "avgEngagementTime": 21.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 36.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/case-owner-subsidy-akiya.html",
+    "avgEngagementTime": 36.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/guide-sell.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 55.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-180days-rule.html",
+    "avgEngagementTime": 55.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 9.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-break-even.html",
+    "avgEngagementTime": 9.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 2.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-fire-safety.html",
+    "avgEngagementTime": 2.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-guest-question-report.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 11.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-hard-truth.html",
+    "avgEngagementTime": 11.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-house-guide.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-investment-yield.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 55.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-management-company.html",
+    "avgEngagementTime": 55.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-seisou-kojin-kakunin.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 126.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/minpaku-shukyaku-first-steps.html",
+    "avgEngagementTime": 126.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 4.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/ota-vs-direct-booking.html",
+    "avgEngagementTime": 4.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/shizuoka-yaizu-akiya-inn.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 3.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/tsunami-advisory-guest-response.html",
+    "avgEngagementTime": 3.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/media/why-akiya-utilization-now.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 84.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/about.html",
+    "avgEngagementTime": 84.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 1.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/guides.html",
+    "avgEngagementTime": 1.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "userEngagementDuration": 0.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/guides/monthly-rental-japan.html",
+    "avgEngagementTime": 0.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 10.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/izu-peninsula.html",
+    "avgEngagementTime": 10.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   },
+   {
+    "screenPageViews": 1.0,
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "userEngagementDuration": 1.0,
+    "activeUsers": 1.0,
+    "keyEvents": 0.0,
+    "page": "/noki/stay.html",
+    "avgEngagementTime": 1.0,
+    "leadEvents": 0,
+    "ctaClicks": 0
+   }
+  ],
+  "landing": [
+   {
+    "sessions": 67.0,
+    "engagementRate": 0.5223880597014925,
+    "keyEvents": 2.0,
+    "leadSessions": 1.0,
+    "leadEvents": 2.0,
+    "page": "/"
+   },
+   {
+    "sessions": 13.0,
+    "engagementRate": 0.3076923076923077,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media.html"
+   },
+   {
+    "sessions": 11.0,
+    "engagementRate": 0.9090909090909091,
+    "keyEvents": 10.0,
+    "leadSessions": 5.0,
+    "leadEvents": 10.0,
+    "page": "/contact.html"
+   },
+   {
+    "sessions": 10.0,
+    "engagementRate": 0.6,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/about.html"
+   },
+   {
+    "sessions": 9.0,
+    "engagementRate": 0.1111111111111111,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "(not set)"
+   },
+   {
+    "sessions": 8.0,
+    "engagementRate": 0.5,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/small-inn-subsidies.html"
+   },
+   {
+    "sessions": 6.0,
+    "engagementRate": 0.8333333333333334,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-check.html"
+   },
+   {
+    "sessions": 6.0,
+    "engagementRate": 0.8333333333333334,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/noki"
+   },
+   {
+    "sessions": 5.0,
+    "engagementRate": 1.0,
+    "keyEvents": 10.0,
+    "leadSessions": 5.0,
+    "leadEvents": 10.0,
+    "page": "/thanks.html"
+   },
+   {
+    "sessions": 4.0,
+    "engagementRate": 0.25,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-google-map.html"
+   },
+   {
+    "sessions": 4.0,
+    "engagementRate": 0.5,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-start-steps.html"
+   },
+   {
+    "sessions": 4.0,
+    "engagementRate": 0.5,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/service-recruit.html"
+   },
+   {
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/careers.html"
+   },
+   {
+    "sessions": 3.0,
+    "engagementRate": 0.6666666666666666,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-kotei-shisanzei.html"
+   },
+   {
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-mujin-checkin.html"
+   },
+   {
+    "sessions": 3.0,
+    "engagementRate": 0.3333333333333333,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-ryokin-kimekata.html"
+   },
+   {
+    "sessions": 3.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/privacy.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/accommodation-tax.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/case-owner-diy-cottage.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.5,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/guest-review-tips.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/inn-kpi-basics.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-haigyo-todoke.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-staff-atsumekata.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/noki/guides/what-is-an-akiya.html"
+   },
+   {
+    "sessions": 2.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/service-partnership.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/case-owner-castle-town-nagaya.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/case-owner-setouchi-cycling.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/company.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/guide-run.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/learn.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-180days-rule.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-break-even.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-fire-safety.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-guest-question-report.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-hard-truth.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-house-guide.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/minpaku-investment-yield.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/ota-vs-direct-booking.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/plans.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/search.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/service-kaigyo.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/shizuoka-yaizu-akiya-inn.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/tsunami-advisory-guest-response.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/media/why-akiya-utilization-now.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/noki/guides/akiya-try-before-you-buy.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/noki/guides/kinmedai.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 0.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/noki/guides/monthly-rental-japan.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 2.0,
+    "leadSessions": 1.0,
+    "leadEvents": 2.0,
+    "page": "/service-management.html"
+   },
+   {
+    "sessions": 1.0,
+    "engagementRate": 1.0,
+    "keyEvents": 0.0,
+    "leadSessions": 0.0,
+    "leadEvents": 0.0,
+    "page": "/service-operation.html"
+   }
+  ],
+  "article_to_service": [
+   {
+    "page": "/media/company.html",
+    "sessions": 1.0,
+    "serviceSessions": 1.0
+   },
+   {
+    "page": "/media/small-inn-subsidies.html",
+    "sessions": 8.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-check.html",
+    "sessions": 6.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-google-map.html",
+    "sessions": 4.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-start-steps.html",
+    "sessions": 4.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-kotei-shisanzei.html",
+    "sessions": 3.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-mujin-checkin.html",
+    "sessions": 3.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-ryokin-kimekata.html",
+    "sessions": 3.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/accommodation-tax.html",
+    "sessions": 2.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/case-owner-diy-cottage.html",
+    "sessions": 2.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/guest-review-tips.html",
+    "sessions": 2.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/inn-kpi-basics.html",
+    "sessions": 2.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-haigyo-todoke.html",
+    "sessions": 2.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-staff-atsumekata.html",
+    "sessions": 2.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/case-owner-castle-town-nagaya.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/case-owner-setouchi-cycling.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/learn.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-180days-rule.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-break-even.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-fire-safety.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-guest-question-report.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-hard-truth.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-house-guide.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/minpaku-investment-yield.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/ota-vs-direct-booking.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/plans.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/service-kaigyo.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/shizuoka-yaizu-akiya-inn.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/tsunami-advisory-guest-response.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   },
+   {
+    "page": "/media/why-akiya-utilization-now.html",
+    "sessions": 1.0,
+    "serviceSessions": 0.0
+   }
+  ],
+  "ai": {
+   "sessions": [
+    {
+     "sessionSource": "chatgpt.com",
+     "landingPage": "/about.html",
+     "sessions": 2.0,
+     "engagedSessions": 1.0,
+     "keyEvents": 0.0
+    },
+    {
+     "sessionSource": "chatgpt.com",
+     "landingPage": "/media/service-kaigyo.html",
+     "sessions": 1.0,
+     "engagedSessions": 1.0,
+     "keyEvents": 0.0
+    },
+    {
+     "sessionSource": "chatgpt.com",
+     "landingPage": "/service-management.html",
+     "sessions": 1.0,
+     "engagedSessions": 1.0,
+     "keyEvents": 2.0
+    }
+   ],
+   "referrers": [
+    {
+     "pageReferrer": "https://rivia-co.com/service-management.html?utm_source=chatgpt.com",
+     "pagePath": "/contact.html",
+     "screenPageViews": 2.0
+    },
+    {
+     "pageReferrer": "https://rivia-co.com/media/service-kaigyo.html?utm_source=chatgpt.com",
+     "pagePath": "/media.html",
+     "screenPageViews": 1.0
+    },
+    {
+     "pageReferrer": "https://rivia-co.com/media/service-kaigyo.html?utm_source=chatgpt.com",
+     "pagePath": "/media/case-owner-pricing-mistake.html",
+     "screenPageViews": 1.0
+    }
+   ]
+  },
+  "form_type": [
+   {
+    "value": "(not set)",
+    "eventCount": 12.0
+   },
+   {
+    "value": "contact",
+    "eventCount": 12.0
+   }
+  ],
+  "cta_position": [
+   {
+    "value": "pd__cta",
+    "eventCount": 2.0
+   },
+   {
+    "value": "btn btn--lg",
+    "eventCount": 1.0
+   },
+   {
+    "value": "gnav__link",
+    "eventCount": 1.0
+   },
+   {
+    "value": "media-fv",
+    "eventCount": 1.0
+   },
+   {
+    "value": "media-fv-doc",
+    "eventCount": 1.0
+   }
+  ]
+ }
+}
