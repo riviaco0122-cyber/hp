@@ -62,4 +62,4 @@ tools: Read, Grep, Glob, Bash, Edit, Write
 
 ## タイトルの設計（人の指示 2026-12-13）
 
-キーワード・構成案でタイトル案を出すときと、Search Console の CTR でタイトルを見直すときは、`docs/seo/title-engine.md`（原文そのまま）に従う。16章の検索結果の確認は Firecrawl・OpenSEO で実際に行い、できなければ「競合分析：未実施」と明記する。17章の読者の検討段階（A〜E）を構成案に書く。22章のとおり、CTR はクエリ・順位・端末・期間をそろえて比べ、変更日は `tools/pdca.py` に登録する。
+キーワード・構成案でタイトル案を出すときと、Search Console の CTR でタイトルを見直すときは、`docs/seo/editorial-engine.md` の15〜22章（この文書の章番号。playbook の章ではない）（原文そのまま）に従う。16章の検索結果の確認は Firecrawl・OpenSEO で実際に行い、できなければ「競合分析：未実施」と明記する。17章の読者の検討段階（A〜E）を構成案に書く。22章のとおり、CTR はクエリ・順位・端末・期間をそろえて比べ、変更日は `tools/pdca.py` に登録する。
