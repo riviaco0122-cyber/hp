@@ -348,7 +348,7 @@ ARTICLES_BASE = [
             ("pitfall", "家を買う前に、保健所・消防署・建築の窓口へ相談する", """
 <p>どちらで始めるにしても、いちばん避けたいのは、買ったあとで宿にできない家だと分かることです。家を買う前に、保健所・消防署・建築の窓口の3か所へ相談しておけば、この失敗を防ぎやすくなります。窓口ごとに聞くことは、次のとおりです。</p>
 <div class="carousel" role="group" aria-label="家を買う前に、窓口ごとに聞くこと（横にスワイプ）">
-<div class="carousel__card"><span class="carousel__no">保健所</span><p class="carousel__title">その家が、どちらの基準に合うか</p><p class="carousel__text">民泊新法の「住宅」に当たるか、簡易宿所の構造設備の基準を満たせるかを聞きます。間取り図を持っていくと、相談が具体的になります。</p></div>
+<div class="carousel__card"><span class="carousel__no">保健所</span><p class="carousel__title">簡易宿所の基準に合うか</p><p class="carousel__text">その家で、簡易宿所の構造設備の基準を満たせるかを聞きます。民泊新法の届出をどこに出すかも、あわせて確かめておくと迷いません。</p></div>
 <div class="carousel__card"><span class="carousel__no">消防署</span><p class="carousel__title">どの消防設備が必要か</p><p class="carousel__text">小さな宿でも、自動火災報知設備などが必要になることがあります。図面を持って相談し、基準に合えば消防法令適合通知書をもらいます。</p></div>
 <div class="carousel__card"><span class="carousel__no">建築の窓口</span><p class="carousel__title">宿に使う広さが200㎡を超えるか</p><p class="carousel__text">簡易宿所にするとき、宿に使う部分が200㎡を超えると、工事の前に用途変更の確認申請が必要です。</p></div>
 </div>
