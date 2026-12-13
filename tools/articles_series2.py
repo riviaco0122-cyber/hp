@@ -343,7 +343,7 @@ ARTICLES_SERIES2 = [
     dict(
         slug="minpaku-off-season", related=['cleaning-linen-operations'],
         date=D, updated="2026-12-07", topics=["operate", "money"], photo=("own-fishing-bay", "釣り糸を垂らす静かな海"),
-        title="民泊の閑散期をどう乗り越える？下田の宿の月別の稼働率と料金・長期滞在の工夫",
+        title="民泊の閑散期をどう乗り越える？下田の宿の月別稼働率と料金・長期滞在の工夫",
         keyword="民泊 閑散期",
         short="閑散期を\nどう乗り越える？",
         description="夏は埋まっていたカレンダーが、秋になると空いてくる。下田の宿では、1年目に稼働率（部屋が埋まった日の割合）が33%まで落ちた月がありました。赤字の月にどう備え、空く時期に何をして、2年目にどう変わったかを話します。",
