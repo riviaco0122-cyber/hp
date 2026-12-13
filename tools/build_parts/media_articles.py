@@ -493,13 +493,15 @@ def media_footer():
 
 MEDIA_CTA_TEXT = {
     "": ('空き家のこと、<br class="sp-only">まずは気軽にご相談ください。',
-         '売るか、活かすか、民泊にするか。まだ決めていない段階でも大丈夫です。<br class="pc-only">宿を運営する私たちが、物件の状況に合わせてお答えします。'),
+         '売るか、活かすか、民泊にするか。<br>決める前の段階から、お答えします。'),
     "marketing": ('宿の集客や人手のこと、<br class="sp-only">まずは気軽にご相談ください。',
-                  '予約が伸びない、手数料が重い、人が足りない。原因がはっきりしない段階でも大丈夫です。<br class="pc-only">宿を運営する私たちが、いまの状況に合わせてお答えします。'),
+                  '予約・手数料・人手のこと。<br>原因がわからない段階から、お答えします。'),
 }
 
 
 CHECK_URL = "media/minpaku-check.html"
+# 相談の安心材料（相談の節と記事の最後の案内で共通）。1行に収まる短い言葉にして、点で並べる（線で区切らない。人の指摘 2026-12-13）
+MCTA_POINTS = '<ul class="mcta__points"><li>相談無料</li><li>全国対応</li><li>営業はしません</li></ul>'
 
 
 # 診断への案内 check_promo() は media_tools.py（3つの診断で共通）
@@ -524,13 +526,11 @@ def media_cta(category="operation"):
           <p class="mcta__en">Consultation</p>
           <h2 class="mcta__title">{title}</h2>
           <p class="mcta__lead">{lead}</p>
-          <ul class="mcta__points"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
+          {MCTA_POINTS}
           <div class="mcta__btns">
             <a href="contact.html?category={category}&amp;from=akiyado" class="mbtn" data-cta="media-bottom">無料で相談する {ARROW}</a>
             {plan_doc_link("bottom")}
           </div>
-          <p class="mcta__plans"><a href="media/plans.html">アキヤドのプランを見る {ARROW}</a></p>
-          <p class="mcta__note">運営：合同会社RIVIA&amp;CO.（宿泊施設の運営・空き家再生）</p>
         </div>
       </div>
     </section>"""
