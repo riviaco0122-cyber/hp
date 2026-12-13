@@ -387,13 +387,13 @@ def repeat_style(d):
     return hits[:8]
 
 
-# AI が作りがちなタイトルの型（docs/seo/title-engine.md 19章）。使ってはいけないのではなく「型に頼っていないか」を見直すきっかけ（点数外の参考）
+# AI が作りがちなタイトルの型（docs/seo/editorial-engine.md 19章）。使ってはいけないのではなく「型に頼っていないか」を見直すきっかけ（点数外の参考）
 TITLE_CLICHES = [r"徹底解説", r"完全ガイド", r"のすべて", r"で失敗しないために", r"知っておきたい[0-9０-９一二三四五六七八九十]+つのポイント",
                  r"を成功させる方法", r"基礎知識と注意点", r"メリット・デメリット", r"とは[？?].*仕組みから解説"]
 
 
 def title_cliches(title):
-    return [f"タイトルの定型（title-engine 19章）：{m.group(0)}" for p in TITLE_CLICHES for m in re.finditer(p, title)]
+    return [f"タイトルの定型（editorial-engine 19章）：{m.group(0)}" for p in TITLE_CLICHES for m in re.finditer(p, title)]
 
 
 def score(d):
