@@ -427,7 +427,8 @@ def inline_cta_parts(a, g):
         return CV_SERVICE[a["services"][0]]
     k = g["key"] if g else ""
     href = GUIDE_PLAN_PAGE.get(k) or f'media/{MEDIA_SERVICE_BY_KEY[k or "use"]["slug"]}.html'
-    return CV_MESSAGES.get(k, CV_MESSAGES[""]), href
+    # 記事の話題がガイドの言葉と合わないときは、記事データの cv_text で言い換える
+    return a.get("cv_text") or CV_MESSAGES.get(k, CV_MESSAGES[""]), href
 
 
 def guide_of(slug):
