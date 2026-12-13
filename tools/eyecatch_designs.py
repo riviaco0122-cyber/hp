@@ -90,9 +90,9 @@ DESIGNS = {
     "minpaku-bihin-priority": dict(layout="number", big="3", unit="段階", lines=["民泊の備品は、買う順番で", "[買いすぎを防ぐ]"], color="terra"),
 
     # ---- 観光と地域
-    "japan-tourism-market-data": dict(layout="number", big="5", unit="つの課題", lines=["データで見る日本の観光市場と", "[地方が抱える課題]"], color="navy"),
+    "japan-tourism-market-data": dict(layout="number", big="34", unit="%", lines=["訪日客の宿泊のうち、", "[地方]はこれだけ"], color="navy"),
     "akiya-regional-revitalization": dict(layout="mincho", lines=["空き家活用が、", "地方創生に"], sub="つながる理由", photo="own-breakwater-island", pos="50% 55%"),
-    "long-stay-travel-demand": dict(layout="mincho", lines=["暮らすように、", "旅をする"], sub="長期滞在が広がる理由", photo="own-open-sea", pos="50% 45%"),
+    "long-stay-travel-demand": dict(layout="mincho", lines=["暮らすように、", "旅をする"], sub="長期滞在のゲストが求めるもの", photo="own-open-sea", pos="50% 45%"),
     "inn-local-economy": dict(layout="boxes", lines=["宿が地域に", "[お金を落とす]", "仕組み"]),
     "inbound-regional-dispersion": dict(layout="giant", big="訪日客を地方へ", lines=["[インバウンドの地方分散]"]),
     "tourism-labor-shortage": dict(layout="quote", lines=["観光業の人手不足を", "[どう乗り越える？]"], color="sand"),
