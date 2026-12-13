@@ -358,7 +358,7 @@ def memo_script(field_id, extra=""):
 
 
 # アキヤドのトップに置くときの短い案内（文字を減らしたい場所。ただし、何がわかるかは残す。人の指摘 2026-12-06）
-CHECK_LEAD_SHORT = "宿として営業できそうかと、売上の目安がわかります。6問・約1分、名前・連絡先の入力はいりません。"
+CHECK_LEAD_SHORT = "6問・約1分で、営業できるかと売上の目安がわかります。"
 
 
 def check_promo(cta, kind="minpaku", lead=None):
