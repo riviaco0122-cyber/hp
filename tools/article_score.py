@@ -387,6 +387,15 @@ def repeat_style(d):
     return hits[:8]
 
 
+# AI が作りがちなタイトルの型（docs/seo/title-engine.md 19章）。使ってはいけないのではなく「型に頼っていないか」を見直すきっかけ（点数外の参考）
+TITLE_CLICHES = [r"徹底解説", r"完全ガイド", r"のすべて", r"で失敗しないために", r"知っておきたい[0-9０-９一二三四五六七八九十]+つのポイント",
+                 r"を成功させる方法", r"基礎知識と注意点", r"メリット・デメリット", r"とは[？?].*仕組みから解説"]
+
+
+def title_cliches(title):
+    return [f"タイトルの定型（title-engine 19章）：{m.group(0)}" for p in TITLE_CLICHES for m in re.finditer(p, title)]
+
+
 def score(d):
     items, gates = [], []
 
@@ -467,7 +476,7 @@ def score(d):
     total = sum(i["得点"] for i in items)
     return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
-            "日本語の自然さ（参考）": [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d)]}
+            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d)]}
 
 
 def main():
