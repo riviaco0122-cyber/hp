@@ -60,5 +60,5 @@
 ## 6. 計測（GA4）
 
 - `tool_start`・`tool_step`・`tool_complete`、すべて `tool_name=property-check`。`tool_complete` に `score_band`・`seido`・`sales`・`score`。
-- ボタンは `cta_click`：`property-check-send`（物件の情報を送る）、`property-check-consult`（協業の相談）、入口は `check-top-partner`（トップ）・`check-partnership`（協業のページ）。
+- ボタンは `cta_click`：`property-check-send`（物件の情報を送る）、`property-check-consult`（協業の相談）、入口は `check-partnership`（協業のページ）。会社のトップの入口（`check-top-partner`）は 2026-12-13 に外した。
 - フォームを送ると、ほかのフォームと同じく送信完了のページで `generate_lead`（`lead_type=consult`）。
