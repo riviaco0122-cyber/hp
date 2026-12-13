@@ -55,14 +55,17 @@
   // → ②3つの道の比べる表（今回の主役。合う道に「おすすめ」）→ ③くわしい数字（タブ：お金・回収・県の埋まり方）
   var out = function (k) { return result.querySelector('[data-out="' + k + '"]'); };
   var L = function (name, v) { return D.labels[name][v]; };
-  var last = null;
+  var last = null, memoNow = '';
   function finish(a, fromLink) {
     var r = judge(a);
     render(a, r);
     panel.hidden = true; result.hidden = false; root.classList.add('is-done');
     selectTab('money', true);
     T.toResult(result, !fromLink);
-    if (!fromLink) send('tool_complete', { score_band: r.band, route: r.primary.join('+'), score: r.score });
+    if (!fromLink) {
+      send('tool_complete', { score_band: r.band, route: r.primary.join('+'), score: r.score });
+      T.record('minpaku-check', memoNow, r.score + '点・' + BAND[r.band]);
+    }
   }
   var BAND = { high: '宿として有望', mid: '条件しだいで有望', low: '宿以外の道も比べたい' };
   var span = function (y) {
@@ -206,6 +209,7 @@
     // 相談（診断の答えをメッセージ欄に入れて渡す）
     var memo = ['【1分診断の結果】'].concat(D.order.map(function (k) { return '・' + D.short[k] + '：' + L(k, a[k]); }))
       .concat(['・点数：' + r.score + '点（' + BAND[r.band] + '）']).join('\n');
+    memoNow = memo;
     var topCta = out('topCta');
     topCta.href = planHref(r.primary[0], memo);
     topCta.setAttribute('data-cta', 'minpaku-check-top-' + r.primary[0]);

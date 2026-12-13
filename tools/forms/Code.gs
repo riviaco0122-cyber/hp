@@ -10,6 +10,10 @@
  *   6. 「サービス資料の請求」には、ドライブ上の資料（PDF）を自動返信に添付して送る（DOC_FILE_ID）
  *   7. メールマガジンの受け取りの同意（newsletter）をスプレッドシートの「メルマガ」列に記録する
  *      （配信そのものはしない。今後、配信サービスにつなぐ）
+ *   8. サイトの診断（1分診断・物件の宿向き診断・宿の伸びしろ診断）の答えと結果を、同じスプレッドシートの
+ *      シート「診断の記録」に1件1行で残す（名前・連絡先は受け取らない。メールは送らない）。
+ *      相談フォームに診断IDが付いて届いたら、その診断の行の「相談」列に、いつ・どのフォームで相談したかを書く
+ *      （仕様 docs/tools/diagnosis-log.md）
  *
  * 設置方法は docs/forms-setup-guide.md を参照。
  * このファイルを変えたら、Apps Script の画面で「デプロイ」→「デプロイを管理」→ 編集 →
@@ -147,7 +151,7 @@ function promoUrl(path, formType) {
 // 画面に出したくない内部用の項目
 var HIDDEN_KEYS = ['_subject', '_form', '_gotcha', 'website', '_hp', '_page'];
 // お客様向けの自動返信には載せない項目（社内でだけ使う情報・お客様が入力していない項目）
-var CUSTOMER_HIDDEN_KEYS = ['流入元', 'ご相談カテゴリ', 'プライバシーポリシーへの同意', 'privacy_agree'];
+var CUSTOMER_HIDDEN_KEYS = ['流入元', 'ご相談カテゴリ', 'プライバシーポリシーへの同意', 'privacy_agree', '診断ID', '来訪者ID'];
 // 項目名の日本語表記
 var LABELS = { name: 'お名前', email: 'メールアドレス', tel: '電話番号', company: '会社名', category: 'ご相談の種類', message: 'お問い合わせ内容', detail: '詳細', privacy_agree: 'プライバシーポリシーへの同意', newsletter: 'メールマガジン' };
 
@@ -161,6 +165,9 @@ function doPost(e) {
     var data = viaJs ? JSON.parse(raw) : { fields: (e && e.parameter) || {} };
     var fields = data.fields || {};
     var files = data.files || [];
+
+    // 診断の記録（名前・メールを持たないので、ほかのフォームの検査より前に分ける）
+    if (fields._form === 'diagnosis') return json(recordDiagnosis(fields));
 
     // 迷惑送信の対策：人には見えない項目（_hp）に入力があれば「迷惑の疑い」として扱う。
     // ブラウザの自動入力で人が誤判定されることもあるので、捨てずに記録・社内通知し、自動返信だけ送らない。
@@ -179,6 +186,7 @@ function doPost(e) {
     var formType = ['contact', 'akiyado', 'careers'].indexOf(fields._form) >= 0 ? fields._form : 'contact';
     var saved = saveFiles(files, name);
     var row = record(formType, fields, saved, suspected);
+    if (!suspected && fields['診断ID']) markDiagnosis(fields['診断ID'], formType, row);
     // 資料請求なら、自動返信に添付する資料を読み込む（迷惑の疑いのものには送らない）
     var doc = (!suspected && formType !== 'careers' && isDocRequest(fields)) ? loadDoc() : null;
     notify(formType, fields, saved, row, suspected, doc);
@@ -197,17 +205,71 @@ function doGet() {
 }
 
 // ===== 部品 =====
+// ----- 診断の記録（仕様 docs/tools/diagnosis-log.md）
+var DIAG = {
+  SHEET: '診断の記録',
+  HEADER: ['日時', '診断ID', '診断', '来訪者ID', '結果の要点', '答えと結果', '入口', '端末', 'サイト', '相談'],
+  TOOLS: { 'minpaku-check': '民泊できる？1分診断', 'property-check': '物件の宿向き診断（不動産会社様）', 'yado-check': '宿の伸びしろ診断' },
+  PER_VISITOR_10MIN: 20,   // 同じ来訪者IDから10分間に受け付ける件数
+  PER_ALL_10MIN: 300       // 全体で10分間に受け付ける件数（いたずらの大量送信で表が埋まらないように）
+};
+
+function getDiagSheet() {
+  var ss = getSheet().getParent();
+  var sh = ss.getSheetByName(DIAG.SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(DIAG.SHEET);
+    sh.appendRow(DIAG.HEADER);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// 表の計算式として読まれないように（= + - @ で始まる値の前に ' を付ける）。長すぎる値は切る
+function cell(v, max) {
+  var t = String(v == null ? '' : v).slice(0, max || 3000);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+
+function countOk(key, limit) {
+  var cache = CacheService.getScriptCache();
+  var n = Number(cache.get(key) || 0);
+  if (n >= limit) return false;
+  cache.put(key, String(n + 1), 600);
+  return true;
+}
+
+function recordDiagnosis(f) {
+  var id = String(f.diag_id || ''), vid = String(f.visitor_id || '');
+  if (!/^D\d{6}-[a-z0-9]{8}$/.test(id) || !/^V[a-z0-9]{8}$/.test(vid) || !DIAG.TOOLS[f.tool]) return { ok: false, error: 'invalid' };
+  if (!countOk('dg_all', DIAG.PER_ALL_10MIN) || !countOk('dg_' + vid, DIAG.PER_VISITOR_10MIN)) return { ok: false, error: 'rate_limit' };
+  var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm');
+  getDiagSheet().appendRow([now, id, DIAG.TOOLS[f.tool], vid, cell(f.summary, 300), cell(f.memo), cell(f.from, 300),
+    cell(f.device, 20), cell(f.host, 100), '']);
+  return { ok: true };
+}
+
+// 相談フォームに診断IDが付いて届いたら、その診断の行の「相談」列に書く（見つからなければ何もしない）
+function markDiagnosis(id, formType, row) {
+  try {
+    id = String(id);
+    if (!/^D\d{6}-[a-z0-9]{8}$/.test(id)) return;
+    var sh = getDiagSheet();
+    var hit = sh.getRange(2, 2, Math.max(1, sh.getLastRow() - 1), 1).createTextFinder(id).matchEntireCell(true).findNext();
+    if (!hit) return;
+    var col = DIAG.HEADER.indexOf('相談') + 1;
+    var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm');
+    var c = sh.getRange(hit.getRow(), col), prev = String(c.getValue() || '');
+    c.setValue((prev ? prev + '\n' : '') + now + ' ' + formType + '（「' + CONFIG.SHEET_NAME + '」の ' + row + ' 行目）');
+  } catch (e) { console.error(e); }
+}
+
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function rateLimitOk(email) {
-  var cache = CacheService.getScriptCache();
-  var key = 'rl_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 200);
-  var n = Number(cache.get(key) || 0);
-  if (n >= CONFIG.RATE_LIMIT_PER_10MIN) return false;
-  cache.put(key, String(n + 1), 600);
-  return true;
+  return countOk('rl_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 200), CONFIG.RATE_LIMIT_PER_10MIN);
 }
 
 function getFolder() {

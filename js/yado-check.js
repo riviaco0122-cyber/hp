@@ -14,6 +14,7 @@
   var panel = document.getElementById('mchk-panel');
   var result = document.getElementById('mchk-result');
   var send = T.sender('yado-check');
+  var memoNow = '';  // 結果の答え（診断の記録 T.record に渡す。render で作る）
   var C = T.charts(D, result), seasonO = null, lastW = 0;
   var drawSeason = function () { if (seasonO && !result.hidden) { C.drawOcc(out('season'), seasonO); lastW = result.clientWidth; } };
   var rt = null;
@@ -71,6 +72,7 @@
     drawSeason();
     T.toResult(result, true);
     send('tool_complete', { top: L.order[0], level: L.res[L.order[0]].lv, route: D.goals[a.goal].svc });
+    T.record('yado-check', memoNow, '伸ばしたいこと：' + label('goal', a.goal));
   }
 
   var label = function (k, v) { return D.labels[k] && D.labels[k][v] ? D.labels[k][v] : v; };
@@ -146,6 +148,7 @@
       else v = label(k, v);
       return '・' + D.short[k] + '：' + v;
     })).concat(['・伸びしろの大きい順：' + L.order.filter(function (k) { return res[k].lv !== 'unknown'; }).map(function (k) { return name(k) + '（' + LV[res[k].lv] + '）'; }).join('、')]).join('\n');
+    memoNow = memo;
     var href = D.contact + '?category=' + svc + '&from=yado-check&memo=' + encodeURIComponent(memo);
     var cta = out('topCta');
     cta.href = href; cta.setAttribute('data-cta', 'yado-check-top-' + svc);

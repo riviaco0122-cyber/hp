@@ -291,5 +291,39 @@
     return { DAYS: DAYS, r10: r10, occOf: occOf, money: money, man: man, tag: tag, px: px, niceStep: niceStep, colPath: colPath,
              put: put, isSp: isSp, yGrid: yGrid, drawMonth: drawMonth, drawOcc: drawOcc };
   }
-  window.AkiTool = { esc: esc, segs: segs, clauses: clauses, svg: svg, MARK: MARK, sender: sender, site: site, wizard: wizard, toResult: toResult, charts: charts };
+  // ------------------------------------------------------------ 診断の記録（仕様 docs/tools/diagnosis-log.md）
+  // 結果を出したとき、答えと結果を、名前・連絡先なしで Apps Script（tools/forms/Code.gs）に送り、スプレッドシートの「診断の記録」に1行残す。
+  // 同じ端末の最近の診断ID（localStorage の aki_diag）は、相談フォームを送るときに一緒に届き（js/main.js）、その行に「相談」が付く。
+  // 送り先はフォームと同じ URL（tools/build_parts のフォームの action と一致させる）
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx-SeTX9iRu6f45DUkCBj28vYeyQZnXH-958CJ6XYU0y7Ie1Pn1hDV1ahcyxWaBX3Uc/exec';
+  var store = function (k, v) {
+    try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  };
+  var rid = function () {
+    var c = 'abcdefghjkmnpqrstuvwxyz23456789', s = '';
+    for (var i = 0; i < 8; i++) s += c.charAt(Math.floor(Math.random() * c.length));
+    return s;
+  };
+  var visitor = function () {
+    var v = store('aki_vid');
+    if (!/^V[a-z0-9]{8}$/.test(v || '')) { v = 'V' + rid(); store('aki_vid', v); }
+    return v;
+  };
+  var record = function (toolName, memo, summary) {
+    var d = new Date(), id = 'D' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + rid();
+    store('aki_diag', JSON.stringify({ id: id, t: d.getTime() }));
+    var from = window.URLSearchParams ? new URLSearchParams(location.search).get('from') || '' : '';
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer) : ''; ref = !ref ? '' : ref.host === location.host ? ref.pathname : ref.host; } catch (e) { ref = ''; }
+    var body = JSON.stringify({ fields: {
+      _form: 'diagnosis', tool: toolName, diag_id: id, visitor_id: visitor(), memo: memo, summary: summary || '',
+      from: [from, ref].filter(Boolean).join(' / '), device: window.innerWidth < 768 ? 'スマホ' : 'PC', host: location.host
+    } });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return id; } catch (e) {}
+    try { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (e) {}
+    return id;
+  };
+
+  window.AkiTool = { esc: esc, segs: segs, clauses: clauses, svg: svg, MARK: MARK, sender: sender, site: site, wizard: wizard, toResult: toResult, charts: charts, record: record };
 })();
