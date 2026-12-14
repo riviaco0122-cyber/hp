@@ -6,19 +6,19 @@
 
 # 当事者の記録：数字は全部、私たちが運営する下田の宿のもの。どの宿の・いつの数字かを、数字の下に必ず書く
 # （イメージ写真の宿の数字に見せない。写真はこの宿の実物だけを使う）
+# 数字ごとの細かい条件は事例の記事に任せ、ここは数字と一言だけにする（スマホで文字を詰めない。人の指摘 2026-12-13）。
+# 条件のうち、数字の読み違いを防ぐのに要るもの（時点・改修工事を除く）だけを、下の1行にまとめて残す
 MRECORD_FACTS = [
-    ("約", "53", "%", "1年目の稼働率", "開業1年目（8月〜翌3月）の月ごとの稼働率の平均。開業月を除く"),
-    ("約", "14", "か月", "初期投資をほぼ回収", "家具・家電・設備工事などの初期投資の約98%を、開業から約14か月の営業利益で回収（2026年9月時点。改修工事 約410万円は含まない）"),
-    ("数か月に", "1", "回ほど", "現地に行くのは、いま", "清掃は近隣の方、入室はスマートロック。遠方から運営しています"),
+    ("約", "53", "%", "1年目の稼働率"),
+    ("約", "14", "か月", "初期投資をほぼ回収"),
+    ("数か月に", "1", "回ほど", "現地に行く頻度"),
 ]
+MRECORD_SRC = "数字はこの宿の運営記録（2026年9月時点。回収期間は改修工事を除く）。収益を保証するものではありません。"
 # 3つの道（サービス）：道の名前と、何の見込みを出すか。MEDIA_SERVICES と同じ順番（買取・借り上げ・開業運営）
 MWAYS = {"sell": ("売る", "売却額の目安"), "use": ("借り上げ", "家を残して収入"), "side": ("自分で運営", "宿の収支見込み")}
 # 道ごとの一言（各プランのいちばんの違い。文字を減らしても、どれが自分に合うかがわかるように残す。人の指摘 2026-12-06）
 MWAY_TEXT = {"sell": "一般の仲介では値段がつきにくい家も、ご相談いただけます。", "use": "改修から運営まで任せて、家賃を受け取れます。",
              "side": "物件選びから開業後の集客まで、任せたい範囲を支援します。"}
-# ガイドの入口の一言（だれのためのガイドかがわかる短さに。MEDIA_GUIDES の who は長いので、トップではこちら）
-MINDEX_WHO = {"sell": "売ることも含めて、手放したい方", "use": "家は残して、貸す・任せたい方", "side": "自分で民泊・小さな宿を始めたい方",
-              "run": "運営中で、予約や人手に悩む方"}
 
 
 def msec_head(en, title, more=""):
@@ -169,11 +169,10 @@ def media_index_page():
     #    すぐ下に「ご自身の状況から読む」の4つの入口（1件＝写真1枚＋名前＋だれ向けか。写真は行き先のガイドの表紙と同じ）
     index = "\n".join(f"""          <li class="reveal" data-delay="{i - 1}"><a href="media/guide-{g["key"]}.html" class="mindex__item" data-cta="media-fv-guide">
             <span class="mindex__ph">{photo(g["photo"], alt="", width=800, height=533, sizes="(max-width: 899px) 112px, 300px")}</span>
-            <span class="mindex__no" aria-hidden="true">{i:02d}</span><span class="mindex__label">{e(g["label"])}</span>
-            <span class="mindex__who">{e(MINDEX_WHO[g["key"]])}</span><span class="mindex__go">{ARROW}</span></a></li>""" for i, g in enumerate(MEDIA_GUIDES, 1))
+            <span class="mindex__no" aria-hidden="true">{i:02d}</span><span class="mindex__label">{e(g["label"])}</span><span class="mindex__go">{ARROW}</span></a></li>""" for i, g in enumerate(MEDIA_GUIDES, 1))
     # 2. 当事者の記録：実物の写真と、大きな数字。数字ごとに、どの宿の・いつの数字かを添える
-    facts = "\n".join(f"""            <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small class="mrecord__pre">{e(pre)}</small><span class="mrecord__n">{num}</span><small class="mrecord__unit">{e(unit)}</small></dd><dd class="mrecord__note">{e(note)}</dd></div>"""
-                      for pre, num, unit, label, note in MRECORD_FACTS)
+    facts = "\n".join(f"""            <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small class="mrecord__pre">{e(pre)}</small><span class="mrecord__n">{num}</span><small class="mrecord__unit">{e(unit)}</small></dd></div>"""
+                      for pre, num, unit, label in MRECORD_FACTS)
     # 3. 事例：いちばん新しい1本を大きく、残りは小さな写真の一覧（スマホは先頭の4件、残りはボタンで開く）
     cases = [ARTICLE_BY_SLUG[sl] for sl in CASE_SLUGS]
     case_rest = "\n".join(mcase_item(a) for a in cases[1:])
@@ -187,11 +186,11 @@ def media_index_page():
     # 5. 3つの道：売る・借り上げ・自分で運営を、同じ物差しで横に並べる（カードの写真は使わない。比べる表の形）
     ways = "".join(f"""<li class="reveal" data-delay="{i}"><a href="media/{sv["slug"]}.html" class="mway">
           <span class="mway__no" aria-hidden="true">{i + 1:02d}</span><span class="mway__word">{e(MWAYS[sv["key"]][0])}</span><span class="mway__what">{e(MWAYS[sv["key"]][1])}</span>
-          <span class="mway__who">{e(sv["eyebrow"])}</span><span class="mway__name">{e(sv["name"])}</span>
+          <span class="mway__name">{e(sv["name"])}</span>
           <span class="mway__text">{e(MWAY_TEXT[sv["key"]])}</span><span class="mway__more">詳しく見る {ARROW}</span></a></li>""" for i, sv in enumerate(MEDIA_SERVICES))
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
     body = f"""    <section class="hero hero--photo hero--x hero--media">
-      <div class="hero__slides">{cover_picture("u-thatched-terraces", "b-autumn-stream-houses", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", pos="50% 62%", pc_zoom="1.42 0% 62%")}</div>
+      <div class="hero__slides">{cover_picture("u-thatched-terraces", "u-thatched-terraces", alt="棚田の奥に建つ茅葺きの家と、山の森（イメージ）", pos="50% 62%", pc_zoom="1.42 0% 62%", sp_box=(0.345, 0, 0.635, 1))}</div>
       <div class="container hero__inner">
         <p class="hero__eyebrow reveal">空き家と民泊のメディア「アキヤド」</p>
         <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>空き家を</span></span><span class="ln"><span>売る。<em>活かす。</em></span></span><span class="ln"><span>民泊をはじめる。</span></span></h1>
@@ -217,14 +216,14 @@ def media_index_page():
       <div class="container mrecord__grid">
         <figure class="mrecord__photo reveal">
           <img src="images/photos/node-shimoda.avif" alt="NODE Shimoda のリビング。白い壁と木の床に、ソファとローテーブル" width="1440" height="960" loading="lazy" decoding="async">
-          <figcaption>私たちが運営する宿「NODE Shimoda」（静岡県下田市・アパートの一室を貸切）</figcaption>
+          <figcaption>私たちの宿「NODE Shimoda」（静岡県下田市）</figcaption>
         </figure>
         <div class="mrecord__body">
           <div class="msec__head reveal"><div><p class="msec__en">Our record</p><h2 class="msec__title">{lines_html("宿を運営する当事者が、|書いています。")}</h2></div></div>
           <dl class="mrecord__facts reveal">
 {facts}
           </dl>
-          <p class="mrecord__src">数字はすべて、写真の宿（静岡県下田市）の運営記録です。収益を保証するものではありません。</p>
+          <p class="mrecord__src">{MRECORD_SRC}</p>
           <a href="media/{shimoda["slug"]}.html" class="mrecord__link">この宿の運営事例を読む {ARROW}</a>
         </div>
       </div>
@@ -232,8 +231,7 @@ def media_index_page():
 
     <section class="section msec mcases" id="cases">
       <div class="container">
-        {msec_head("Cases", "民泊オーナーの事例")}
-        <p class="msec__lead">実際に民泊を運営しているオーナーへの取材です。</p>
+        {msec_head("Cases", "民泊オーナーに聞いた事例")}
         <div class="mcases__grid">
         {mcase_item(cases[0], lead=True, text=False)}
         <ul class="mcases__list reveal" data-fold-sp="4">

@@ -414,7 +414,7 @@ def article_page(a):
           <div class="article-cta__body">
           <p class="mcta__en">Consultation</p>
           <p class="mcta__title">{media_cta_title("marketing" if svc in ("marketing", "recruit") else "")}</p>
-          <ul class="mcta__points"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
+          {MCTA_POINTS}
           <div class="article-cta__actions">
             <a href="contact.html?category={svc}&amp;from=akiyado" class="mbtn" data-cta="media-article-bottom">無料で相談する {ARROW}</a>
             {_second_cta(a, "media-article-bottom")}
