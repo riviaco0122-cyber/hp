@@ -241,12 +241,9 @@ def has_eyecatch(a):
     return os.path.exists(os.path.join(OUT, "images", "eyecatch", a["slug"] + ".jpg"))
 
 
-def thumb(a, size=""):
-    """記事のサムネイル（写真）。カードは軽量版、記事トップは原寸を使う"""
-    name, alt = ARTICLE_PHOTOS[a["slug"]]
-    if size == "hero":
-        # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
-        return f"""<figure class="article__photo">{photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)}</figure>"""
+def thumb(a):
+    """記事カードのサムネイル（写真の軽量版）。記事ページの表紙には写真を置かない（答えと証拠を先に見せる。2026-12-13 社長の判断）"""
+    name, _alt = ARTICLE_PHOTOS[a["slug"]]
     return f"""<div class="thumb thumb--photo">
               {photo(name, width=720, height=450, sizes="(max-width: 899px) 90vw, 400px")}
             </div>"""
@@ -456,7 +453,9 @@ def media_logo(cls="mlogo"):
             f'<span class="{cls}__by" lang="en">by RIVIA&amp;CO.</span></span><span class="{cls}__sub">空き家と民泊のメディア</span></span>')
 
 
-def media_header(current=""):
+def media_header(current="", cv_category="operation"):
+    """アキヤドのヘッダー。相談の入口（無料相談）は、スマホでも常にヘッダーの中に出す（画面下の固定の帯は置かない。2026-12-14 第2版 A）。
+    記事・サービスのページでは、そのページの相談の種類（cv_category）を選んだ状態のフォームへ"""
     return f"""  <header class="header header--media">
     <div class="container mheader__inner">
       <a href="media.html" class="mheader__logo">{media_logo()}</a>
@@ -464,7 +463,7 @@ def media_header(current=""):
       <div class="mheader__right">
       <a href="media/search.html" class="mheader__search" aria-label="記事をさがす"{' aria-current="page"' if current == "search" else ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc">資料請求</a>
-      <a href="contact.html?from=akiyado" class="mheader__cta" data-cta="media-header">無料相談</a>
+      <a href="contact.html?category={cv_category}&amp;from=akiyado-header" class="mheader__cta" data-cta="media-header">無料相談</a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
@@ -516,21 +515,21 @@ def media_cta_title(category=""):
     return re.sub(r'(.)。$', lambda m: pe(m.group(1) + "。", "pe pe--c"), title)
 
 
-def media_cta(category="operation"):
-    """アキヤドの相談ブロック。気軽さ（無料・全国・営業なし）を先に伝える。
-    2026-12-05 第3段：会社のホームページの「写真の1枚」と同じ文法で、宿の夜の焚き火の写真に白い明朝の言葉を重ねる（社長提供の写真・第3弾。人は写らない）"""
+def media_cta(category="operation", soft=True):
+    """アキヤドの相談ブロック：呼びかけ・安心材料・ボタン1つ・資料の文字のリンク（方針の1枚の物差し）。
+    2026-12-14 第2版 A：写真を重ねず、地の色の切り替えだけで前の節と分ける（soft=False は白い地。前の節が生成りのとき）"""
     title, lead = media_cta_title(category), MEDIA_CTA_TEXT.get(category, MEDIA_CTA_TEXT[""])[1]
-    return f"""    <section class="section mcta">
-      {photo("b-ember-night", cls="mcta__bg", alt="", width=1667, height=2500, sizes="100vw")}
+    return f"""    <section class="section mcta{" section--soft" if soft else ""}">
       <div class="container">
         <div class="mcta__box reveal">
-          <p class="mcta__en">Consultation</p>
-          <h2 class="mcta__title">{title}</h2>
-          <p class="mcta__lead">{lead}</p>
-          {MCTA_POINTS}
+          <div class="mcta__text">
+            <h2 class="mcta__title">{title}</h2>
+            <p class="mcta__lead">{lead}</p>
+            {MCTA_POINTS}
+          </div>
           <div class="mcta__btns">
             <a href="contact.html?category={category}&amp;from=akiyado" class="mbtn" data-cta="media-bottom">無料で相談する {ARROW}</a>
-            {plan_doc_link("bottom")}
+            <a href="contact.html?category=document&amp;from=akiyado-bottom" class="mlink" data-cta="media-doc">資料をもらう（無料） {ARROW}</a>
           </div>
         </div>
       </div>

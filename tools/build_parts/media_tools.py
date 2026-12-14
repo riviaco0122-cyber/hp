@@ -361,13 +361,14 @@ def memo_script(field_id, extra=""):
 CHECK_LEAD_SHORT = "6問・約1分で、営業できるかと売上の目安がわかります。"
 
 
-def check_promo(cta, kind="minpaku", lead=None):
+def check_promo(cta, kind="minpaku", lead=None, plain=False):
     """診断への案内。相談・資料請求より軽い一歩として置く（docs/brand/design-system.md 0章）。
-    主なボタンの朱は相談・資料請求だけに使うので、ここは線のボタン。計測は data-cta="check-<置き場所>"（cta_click）"""
+    主なボタンの朱は相談・資料請求だけに使うので、ここは線のボタン。計測は data-cta="check-<置き場所>"（cta_click）。
+    plain=True は、節の地の色（生成り）の上に置くとき（アキヤドのトップの独立した節。面を重ねない）"""
     title, base = TOOL_PROMO[kind]
     lead = lead or base
-    return f"""        <aside class="mcheck reveal" aria-label="{e(title.replace("|", ""))}">
-          <div class="mcheck__head"><p class="mcheck__en">Check</p><p class="mcheck__title">{lines_html(title)}</p></div>
+    return f"""        <aside class="mcheck{" mcheck--plain" if plain else ""} reveal" aria-label="{e(title.replace("|", ""))}">
+          <div class="mcheck__head"><p class="mcheck__title">{lines_html(title)}</p></div>
           <p class="mcheck__lead">{lead}</p>
           <a href="{TOOL_URL[kind]}" class="mbtn mbtn--sub mcheck__btn" data-cta="check-{cta}">診断する {ARROW}</a>
         </aside>"""

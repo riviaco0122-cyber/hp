@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=1e40112a">
+  <link rel="stylesheet" href="../../css/style.css?v=30788dec">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -63,7 +63,7 @@
       <div class="mheader__right">
       <a href="../media/search.html" class="mheader__search" aria-label="記事をさがす"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="../media/contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc"><n-w class="h">資料請求</n-w></a>
-      <a href="../media/contact.html?from=akiyado" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
+      <a href="../media/contact.html?category=operation&amp;from=akiyado-header" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
@@ -83,10 +83,10 @@
       <header class="article__header">
         <div class="container container--article">
           <nav class="crumbs" aria-label="パンくずリスト"><a href="../media.html"><n-w class="h">アキヤド</n-w></a><span class="crumbs__sep">/</span><a href="../media/category-operate.html"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></a></nav>
-          <div class="article__cover">
-            <div class="article__head">
+          <div class="article__head">
               <div class="article__cats"><a href="../media/category-operate.html" class="article__cat"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></a></div>
-              <h1 class="article__title"><n-w class="h">民泊ゲストの<wbr>質問を<wbr>減らす方法｜<wbr>408件の<wbr>6割は<wbr><n-b>住所・設備</n-b>な<n-b>ど6種類</n-b></n-w></h1>
+              <h1 class="article__title"><n-w class="h">民泊ゲストの<wbr>質問を<wbr>減<n-b>らす方法</n-b></n-w><span class="article__subtitle"><span class="visually-hidden">｜</span><n-w class="h">408件の<wbr>6割は<wbr><n-b>住所・設備</n-b>な<n-b>ど6種類</n-b></n-w></span></h1>
+              <p class="article__answer"><span class="ml-s"><span><n-w class="h">住所を<wbr>もう<wbr>一度<wbr>聞<n-b>か<n-b>れる。</n-b></n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">荷物を<wbr>先に<wbr>預けられるかを<wbr>尋ね<n-b>ら<n-b>れる。</n-b></n-b></n-w></span></span></p>
               <div class="article__byline">
                 <a href="#credit" class="article__face" aria-hidden="true" tabindex="-1"><img src="../../images/founder-ishihara.jpg" alt="" width="600" height="600" decoding="async"></a>
                 <p class="article__by"><span><n-w class="h">監修：</n-w><a href="#credit"><n-w class="h">石原 佑真</n-w></a></span><span><n-w class="h">執筆：<n-b>アキヤド編集部</n-b></n-w></span></p>
@@ -97,25 +97,22 @@
                 <span><n-w class="h"><n-b>読了目安 約7分</n-b></n-w></span>
               </p>
               <div class="article__for"><span><n-w class="h">こんな方に</n-w></span><ul><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>はじめ<n-b>たい方へ</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸ばし<n-b>たい方へ</n-b></n-w></a></li></ul></div>
-            </div>
-            <figure class="article__photo"><img src="../../images/photos/u-tatami-lowtable.jpg" srcset="../../images/photos/w/u-tatami-lowtable-800.webp 800w, ../../images/photos/u-tatami-lowtable.jpg 1920w" sizes="(max-width: 899px) 100vw, 800px" alt="畳の部屋に置いた低い座卓と座布団" width="1600" height="700" fetchpriority="high" decoding="async"></figure>
           </div>
         </div>
       </header>
 
       <div class="container container--article article__body" style="--toc-rows: 10">
-        <p class="article__lead"><span class="ml-s"><span><n-w class="h">住所を<wbr>もう<wbr>一度<wbr>聞<n-b>か<n-b>れる。</n-b></n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">荷物を<wbr>先に<wbr>預けられるかを<wbr>尋ね<n-b>ら<n-b>れる。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">昨日<wbr>答えたばかりの<wbr><n-b>質問が、</n-b></n-w></span><span><n-w class="h">別の<wbr>ゲストから<wbr>ま<n-b>た届く。</n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">私たちが<wbr>運営に<wbr>関わる<wbr>3つの<wbr>宿で<wbr>メッセージを<wbr>集計<n-b>すると、</n-b></n-w></span><span class="ml-l"><n-w class="h">こうした<wbr>質問の<wbr>約6割は<wbr>6種類に<wbr>集まってい<n-b>ま<n-b>した。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">どれも、</n-w></span><span><n-w class="h">予約が<wbr>決まった<wbr>あとの<wbr><n-b>案内で、</n-b></n-w></span><span class="ml-l"><n-w class="h">聞かれる<wbr>前に<wbr>答えて<wbr>おける<wbr>も<n-b>の<n-b>です。</n-b></n-b></n-w></span></span></p>
+        <p class="article__lead"><span class="ml-s"><span><n-w class="h">昨日<wbr>答えたばかりの<wbr><n-b>質問が、</n-b></n-w></span><span><n-w class="h">別の<wbr>ゲストから<wbr>ま<n-b>た届く。</n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">私たちが<wbr>運営に<wbr>関わる<wbr>3つの<wbr>宿で<wbr>メッセージを<wbr>集計<n-b>すると、</n-b></n-w></span><span class="ml-l"><n-w class="h">こうした<wbr>質問の<wbr>約6割は<wbr>6種類に<wbr>集まってい<n-b>ま<n-b>した。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">どれも、</n-w></span><span><n-w class="h">予約が<wbr>決まった<wbr>あとの<wbr><n-b>案内で、</n-b></n-w></span><span class="ml-l"><n-w class="h">聞かれる<wbr>前に<wbr>答えて<wbr>おける<wbr>も<n-b>の<n-b>です。</n-b></n-b></n-w></span></span></p>
 
         <section class="keypoints" aria-labelledby="keypoints-title">
-          <p class="keypoints__en" aria-hidden="true">Summary</p>
-          <h2 id="keypoints-title" class="keypoints__title"><n-w class="h">この<wbr>記事の<wbr><n-b>ポイント</n-b></n-w></h2>
-          <ol><li><a class="kp__link" href="#outline"><span class="kp__main"><n-w class="h">私たちが<wbr>関わる<wbr>3物件では、<wbr>質問408件の<wbr>約6割が、<wbr>先に<wbr>答えて<wbr>おける<wbr>6種類<n-b>で<n-b>した。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h"><n-b><n-b>住所・設備</n-b>の</n-b><wbr><n-b><n-b class="num">有無・</n-b><n-b class="num">チェックイン</n-b></n-b><n-b>時間・設備</n-b>の<wbr><n-b>使い<n-b><n-b class="num">方・</n-b><n-b class="num">名簿・</n-b><n-b class="num">荷物</n-b></n-b>の</n-b><wbr>6つで、<wbr>合わせて<wbr><n-b>252件<n-b>です。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#timing"><span class="kp__main"><n-w class="h">予約が<wbr>決まったら、<wbr>多い<wbr>6種類の<wbr>答えを、<wbr>質問が<wbr>来る前に<wbr>送<n-b>り<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">住所と<wbr>名簿の<wbr>依頼は<wbr>すぐ、<wbr>チェックイン時間と<wbr>荷物は<wbr>到着の<wbr><n-b>数日前<n-b>です。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#checklist"><span class="kp__main"><n-w class="h">最初に<wbr>作るのは、<wbr>住所と<wbr>行き方の<wbr>定型文、<wbr>到着と<wbr>荷物の<wbr>ルール、<wbr>写真つきの<wbr>使い<n-b>方案内<n-b>です。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">建物の<wbr>弱みを<wbr>予約前に<wbr>伝えておくと、<wbr>かえって<wbr>好意的な<wbr>レビューに<wbr>つながった<wbr>例も<wbr>あ<n-b>り<n-b>ます。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#diff"><span class="kp__main"><n-w class="h"><n-b class="num">ハウスルール・</n-b><n-b class="num">ハウスガイド・</n-b><n-b class="num">宿泊者名簿</n-b>は<wbr>役目が<wbr>違うので、<wbr>分けると<wbr>読んで<wbr>もら<n-b>え<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#roster"><span class="kp__main"><n-w class="h">名簿を<wbr>頼む<wbr>ときは、<wbr>よく<wbr>聞かれる<wbr>4つの<wbr>答えを<wbr>添えると<wbr>往復が<wbr>減<n-b>り<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">1<wbr>人ず<wbr>つ<wbr><n-b>必要<n-b>か・代表者</n-b>で</n-b><wbr><n-b>よい<n-b>か・子</n-b>どもも</n-b><wbr><n-b>必要<n-b>か・何語</n-b>で</n-b><wbr>書くか、の<wbr><n-b>4つ<n-b>です。</n-b></n-b></n-w></span></li></ol>
+          <h2 id="keypoints-title" class="keypoints__title"><n-w class="h">この<wbr>記事で<wbr>分<n-b>かること</n-b></n-w></h2>
+          <ul><li><a class="kp__link" href="#outline"><span class="kp__main"><n-w class="h">私たちが<wbr>関わる<wbr>3物件では、<wbr>質問408件の<wbr>約6割が、<wbr>先に<wbr>答えて<wbr>おける<wbr>6種類<n-b>で<n-b>した。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h"><n-b><n-b>住所・設備</n-b>の</n-b><wbr><n-b><n-b class="num">有無・</n-b><n-b class="num">チェックイン</n-b></n-b><n-b>時間・設備</n-b>の<wbr><n-b>使い<n-b><n-b class="num">方・</n-b><n-b class="num">名簿・</n-b><n-b class="num">荷物</n-b></n-b>の</n-b><wbr>6つで、<wbr>合わせて<wbr><n-b>252件<n-b>です。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#timing"><span class="kp__main"><n-w class="h">予約が<wbr>決まったら、<wbr>多い<wbr>6種類の<wbr>答えを、<wbr>質問が<wbr>来る前に<wbr>送<n-b>り<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">住所と<wbr>名簿の<wbr>依頼は<wbr>すぐ、<wbr>チェックイン時間と<wbr>荷物は<wbr>到着の<wbr><n-b>数日前<n-b>です。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#checklist"><span class="kp__main"><n-w class="h">最初に<wbr>作るのは、<wbr>住所と<wbr>行き方の<wbr>定型文、<wbr>到着と<wbr>荷物の<wbr>ルール、<wbr>写真つきの<wbr>使い<n-b>方案内<n-b>です。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">建物の<wbr>弱みを<wbr>予約前に<wbr>伝えておくと、<wbr>かえって<wbr>好意的な<wbr>レビューに<wbr>つながった<wbr>例も<wbr>あ<n-b>り<n-b>ます。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#diff"><span class="kp__main"><n-w class="h"><n-b class="num">ハウスルール・</n-b><n-b class="num">ハウスガイド・</n-b><n-b class="num">宿泊者名簿</n-b>は<wbr>役目が<wbr>違うので、<wbr>分けると<wbr>読んで<wbr>もら<n-b>え<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#roster"><span class="kp__main"><n-w class="h">名簿を<wbr>頼む<wbr>ときは、<wbr>よく<wbr>聞かれる<wbr>4つの<wbr>答えを<wbr>添えると<wbr>往復が<wbr>減<n-b>り<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">1<wbr>人ず<wbr>つ<wbr><n-b>必要<n-b>か・代表者</n-b>で</n-b><wbr><n-b>よい<n-b>か・子</n-b>どもも</n-b><wbr><n-b>必要<n-b>か・何語</n-b>で</n-b><wbr>書くか、の<wbr><n-b>4つ<n-b>です。</n-b></n-b></n-w></span></li></ul>
         </section>
 
         <a class="to-toc" href="#toc" hidden><n-w class="h">目次に戻る</n-w><span aria-hidden="true"> ↑</span></a>
         <nav class="toc" id="toc" aria-label="目次">
           <details class="toc__details">
-            <summary class="toc__title"><span class="toc__en" aria-hidden="true">Contents</span><n-w class="h">目次</n-w><span class="toc__count"><n-w class="h">全7章</n-w></span></summary>
+            <summary class="toc__title"><n-w class="h">目次</n-w><span class="toc__count"><n-w class="h">全7章</n-w></span></summary>
             <ol><li><a href="#outline"><n-w class="h">ゲストの<wbr>質問は、<wbr>どんな<wbr>種類<n-b>が多い？</n-b></n-w></a></li><li><a href="#timing"><n-w class="h">どの<wbr>答えを、いつ送れ<n-b>ば<n-b>いい？</n-b></n-b></n-w></a></li><li><a href="#checklist"><n-w class="h">最初に<wbr>用意する<wbr>案内は、<wbr>ど<n-b>れ<n-b>から？</n-b></n-b></n-w></a></li><li><a href="#diff"><n-w class="h"><n-b class="num">ハウスルール・</n-b><n-b class="num">ハウスガイド・</n-b><n-b class="num">宿泊者名簿</n-b>は<wbr>何<n-b>が違う？</n-b></n-w></a></li><li><a href="#roster"><n-w class="h">名簿の<wbr>依頼は、<wbr>何を<wbr>添えれば<wbr>往復<n-b>が減る？</n-b></n-w></a></li><li><a href="#summary"><n-w class="h">まとめ：<wbr>聞かれる<wbr>前に、<wbr>質問の<wbr>多い<wbr>順に<wbr>答<n-b>えを置く</n-b></n-w></a></li><li><a href="#faq"><n-w class="h">よくある質問</n-w></a></li></ol>
           </details>
         </nav>
@@ -193,11 +190,10 @@
         </section>
 
         <aside class="inline-cta">
-          <p class="inline-cta__en" aria-hidden="true">Consultation</p>
           <p class="inline-cta__text"><n-w class="h">物件選び、<wbr>許可、<wbr>収支の<wbr><n-b>見通し。</n-b><br class="sb">民泊を<wbr>始める<wbr>前の<wbr>疑問に、<wbr>アキヤドが<wbr>無料で<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
           <div class="inline-cta__actions">
             <a href="../media/contact.html?category=operation&amp;from=akiyado" class="mbtn" data-cta="media-inline"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/contact.html?category=document&amp;from=akiyado-article" class="inline-cta__plan" data-cta="media-inline-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+            <a href="../media/contact.html?category=document&amp;from=akiyado-article" class="mlink" data-cta="media-inline-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </aside>
 
@@ -309,19 +305,15 @@
         </div>
 
         <aside class="article-cta">
-          <span class="article-cta__ph"><img src="../../images/photos/b-morning-tea-engawa.jpg" srcset="../../images/photos/w/b-morning-tea-engawa-800.webp 800w, ../../images/photos/b-morning-tea-engawa.jpg 1672w" sizes="(max-width: 899px) 100vw, 300px" alt="古い家の居間で、庭を眺めてお茶を飲む人" width="1672" height="941" loading="lazy" decoding="async"></span>
-          <div class="article-cta__body">
-          <p class="mcta__en">Consultation</p>
           <p class="mcta__title"><n-w class="h">空き家のこ</n-w><span class="pe pe--c pe--sp"><n-w class="h">と</n-w><span>、</span></span><br class="sp-only"><n-w class="h">まずは<wbr>気軽に<wbr>ご<n-b>相談くださ</n-b></n-w><span class="pe pe--c"><n-w class="h">い</n-w><span>。</span></span></p>
           <ul class="mcta__points"><li><n-w class="h">相談無料</n-w></li><li><n-w class="h">全国対応</n-w></li><li><n-w class="h">営業は<wbr><n-b>しません</n-b></n-w></li></ul>
           <div class="article-cta__actions">
             <a href="../media/contact.html?category=operation&amp;from=akiyado" class="mbtn" data-cta="media-article-bottom"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="media-article-bottom-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+            <a href="../media/contact.html?category=document&amp;from=akiyado-article" class="mlink" data-cta="media-article-bottom-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
           <div class="article-cta__svc">
             <p class="article-cta__title"><n-w class="h">この<wbr>記事に<wbr>関連する<wbr><n-b>サービス</n-b></n-w></p>
             <ul class="article-cta__links"><li><a href="../service-operation.html"><n-w class="h">空き<n-b>家再生事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></li><li><a href="../service-management.html"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></li></ul>
-          </div>
           </div>
         </aside>
 
@@ -337,7 +329,7 @@
 
     <section class="section arel">
       <div class="container container--article">
-        <div class="msec__head reveal"><div><p class="msec__en">Related</p><h2 class="msec__title"><n-w class="h">あわせて<wbr>読み<n-b>たい記事</n-b></n-w></h2></div></div>
+        <div class="msec__head reveal"><div><h2 class="msec__title"><n-w class="h">あわせて<wbr>読み<n-b>たい記事</n-b></n-w></h2></div></div>
         <div class="media-grid media-grid--scroll" data-limit="3">
           <a href="../media/minpaku-mujin-checkin.html" class="media-card reveal" data-category="operate" data-date="2026-11-21">
             <div class="thumb thumb--photo">
@@ -1012,7 +1004,7 @@
     </div>
     <p class="footer__mark" aria-hidden="true">Akiyado</p>
   </footer>
-  <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=operation&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=822102ea"></script>
+
+  <script src="../../js/main.js?v=7cbd18b5"></script>
 </body>
 </html>

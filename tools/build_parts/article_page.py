@@ -9,8 +9,8 @@
 _CHECK_TOPICS = {"sell", "lend", "house", "start", "money"}
 
 
-def _second_cta(a, cta, cls="mbtn mbtn--sub"):
-    """相談の次の、軽い一歩（診断か資料）。本文の中ほどでは文字のリンク（cls="inline-cta__plan"）にして、相談のボタンより軽く見せる"""
+def _second_cta(a, cta, cls="mlink"):
+    """相談の次の、軽い一歩（診断か資料）。相談のボタンより軽く見せるため、文字のリンクにする（相談の案内はボタン1つ。方針の1枚の物差し）"""
     if a["services"][0] not in ("marketing", "recruit") and _CHECK_TOPICS & set(a["topics"]):
         return f'<a href="media/minpaku-check.html" class="{cls}" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
     return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="{cls}" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
@@ -60,6 +60,50 @@ def keypoint_sections(a):
         # ずれるときは、記事データの kp_sections で指定する
         out.append(sc[0][1] if sc and sc[0][0] > 0 else None)
     return out
+
+
+# 宿の実数の枠を出すテーマ（お金・開業・運営）。本文が下田の宿の話をしている記事にだけ出す（記事データに項目を足さず、本文から決める）
+_RECORD_TOPICS = {"money", "start", "operate"}
+_RECORD_SOURCE = "case-rental-house-inn-first-year"
+
+
+def has_record_box(a):
+    """記事の最初の画面に「下田の宿の実数」の枠を出すか（docs/design-guide.md 9章「記事ページ」）。記事データに項目は足さず、テーマと本文から決める"""
+    if a["slug"] == _RECORD_SOURCE or a["category"] not in _RECORD_TOPICS:
+        return False
+    # 下田の宿の話をしている節が、枠の数字（稼働率・初期投資の回収）にも触れている記事だけ（数字が本文の話と結びつくものに限る）
+    return any(("下田の宿" in b or "NODE Shimoda" in b) and ("稼働率" in b or "回収" in b) for _sid, _h, b in a["sections"])
+
+
+def record_box(a):
+    """下田の宿の実数（アキヤドのトップの運営記録の帯と同じ数字・同じ注記）。答えのすぐ下に置く証拠の枠"""
+    if not has_record_box(a):
+        return ""
+    facts = "".join(f'<div class="arecord__fact"><dt>{e(label)}</dt><dd class="arecord__num"><small>{e(pre)}</small>{num}<small>{e(unit)}</small></dd></div>'
+                    for pre, num, unit, label in MRECORD_FACTS[:2])
+    return f"""
+              <aside class="arecord" aria-label="下田で運営する私たちの宿の実数">
+                <p class="arecord__label">下田で運営する私たちの宿の実数</p>
+                <dl class="arecord__facts">{facts}</dl>
+                <p class="arecord__src">{MRECORD_SRC}</p>
+                <a href="media/{_RECORD_SOURCE}.html" class="arecord__link">この宿の運営事例を読む {ARROW}</a>
+              </aside>"""
+
+
+def split_answer(text):
+    """リードを「答え（最初の2文）」と残りに分ける。答えは見出しのすぐ下、残りは本文の冒頭に置く（記事の最初の画面の物差し。design-system.md 方針の1枚）"""
+    n1 = first_sentence_end(text)
+    n2 = n1 and first_sentence_end(text[n1:])
+    end = n1 + n2 if n2 else len(text)
+    return text[:end].strip(), text[end:].strip()
+
+
+def title_html(title):
+    """記事の題。「｜」の後ろは副題として小さく添える（題の文字は変えない。「｜」は読み上げと検索のために見えない形で残す）"""
+    if "｜" not in title:
+        return e(title)
+    main, sub = title.split("｜", 1)
+    return f'{e(main)}<span class="article__subtitle"><span class="visually-hidden">｜</span>{e(sub)}</span>'
 
 
 def article_page(a):
@@ -304,16 +348,17 @@ def article_page(a):
           <a href="media/guide-{g["key"]}.html" class="guide-box__all">ガイドを全部見る {ARROW}</a>
         </nav>
 """
-    toc_rows = 3 + len(secs) + 1  # PC の右の目次が並ぶ範囲（リード・ポイント・目次・本文の節・相談の案内・よくある質問）。CSS の --toc-rows
+    answer, lead_rest = split_answer(a.get("lead") or a["description"])
+    toc_rows = (1 if lead_rest else 0) + 2 + len(secs) + 1  # PC の右の目次が並ぶ範囲（リードの残り・ポイント・目次・本文の節・相談の案内・よくある質問）。CSS の --toc-rows
     sup = SUPERVISOR
     body = f"""    <article class="article" data-publish="{a["date"]}">
       <header class="article__header">
         <div class="container container--article">
           {media_crumbs([("アキヤド", "media.html"), (MEDIA_CAT_NAMES[a["category"]], f"media/category-{a['category']}.html")]).strip()}
-          <div class="article__cover">
-            <div class="article__head">
+          <div class="article__head{" article__head--record" if has_record_box(a) else ""}">
               <div class="article__cats">{"・".join(f'<a href="media/category-{t}.html" class="article__cat">{e(MEDIA_CAT_NAMES[t])}</a>' for t in a["topics"])}</div>
-              <h1 class="article__title">{e(a["title"])}</h1>
+              <h1 class="article__title">{title_html(a["title"])}</h1>
+              <p class="article__answer">{lines_html(answer)}</p>{record_box(a)}
               <div class="article__byline">
                 <a href="#credit" class="article__face" aria-hidden="true" tabindex="-1"><img src="images/{sup["photo"]}" alt="" width="600" height="600" decoding="async"></a>
                 <p class="article__by"><span>監修：<a href="#credit">{e(sup["name"])}</a></span><span>執筆：アキヤド編集部</span></p>
@@ -324,25 +369,21 @@ def article_page(a):
                 <span>読了目安 約{read_minutes(a)}分</span>
               </p>
               {for_html}
-            </div>
-            {thumb(a, "hero")}
           </div>
         </div>
       </header>
 
       <div class="container container--article article__body" style="--toc-rows: {toc_rows}">
-        <p class="article__lead">{lines_html(a.get("lead") or a["description"])}</p>
-
+{f'        <p class="article__lead">{lines_html(lead_rest)}</p>' + chr(10) if lead_rest else ""}
         <section class="keypoints" aria-labelledby="keypoints-title">
-          <p class="keypoints__en" aria-hidden="true">Summary</p>
-          <h2 id="keypoints-title" class="keypoints__title">この記事のポイント</h2>
-          <ol>{keypoints}</ol>
+          <h2 id="keypoints-title" class="keypoints__title">この記事で分かること</h2>
+          <ul>{keypoints}</ul>
         </section>
 
         <a class="to-toc" href="#toc" hidden>目次に戻る<span aria-hidden="true"> ↑</span></a>
         <nav class="toc" id="toc" aria-label="目次">
           <details class="toc__details">
-            <summary class="toc__title"><span class="toc__en" aria-hidden="true">Contents</span>目次<span class="toc__count">全{len(a["sections"]) + 1}章</span></summary>
+            <summary class="toc__title">目次<span class="toc__count">全{len(a["sections"]) + 1}章</span></summary>
             <ol>{toc}<li><a href="#faq">よくある質問</a></li></ol>
           </details>
         </nav>
@@ -350,11 +391,10 @@ def article_page(a):
 {sections}
 
         <aside class="inline-cta">
-          <p class="inline-cta__en" aria-hidden="true">Consultation</p>
           <p class="inline-cta__text">{e(cv_text)}</p>
           <div class="inline-cta__actions">
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
-            {_second_cta(a, "media-inline", "inline-cta__plan")}
+            {_second_cta(a, "media-inline")}
           </div>
         </aside>
 
@@ -410,9 +450,6 @@ def article_page(a):
         </div>
 
         <aside class="article-cta">
-          <span class="article-cta__ph">{photo(CTA_PHOTO[0], alt=CTA_PHOTO[1], width=CTA_PHOTO[2], height=CTA_PHOTO[3], sizes="(max-width: 899px) 100vw, 300px")}</span>
-          <div class="article-cta__body">
-          <p class="mcta__en">Consultation</p>
           <p class="mcta__title">{media_cta_title("marketing" if svc in ("marketing", "recruit") else "")}</p>
           {MCTA_POINTS}
           <div class="article-cta__actions">
@@ -423,7 +460,6 @@ def article_page(a):
             <p class="article-cta__title">この記事に関連するサービス</p>
             <ul class="article-cta__links">{svc_links}</ul>
           </div>
-          </div>
         </aside>
 {guide_box}
       </div>
@@ -431,7 +467,7 @@ def article_page(a):
 
     <section class="section arel">
       <div class="container container--article">
-        {msec_head("Related", "あわせて読みたい記事")}
+        {msec_head("あわせて読みたい記事")}
         <div class="media-grid media-grid--scroll" data-limit="3">
 {chr(10).join(article_card(x) for x in related)}
         </div>

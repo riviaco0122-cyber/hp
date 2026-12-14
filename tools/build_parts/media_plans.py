@@ -84,7 +84,7 @@ def media_plans_page():
         voices = f"""
     <section class="section msec" id="voices">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Voices</p><h2 class="msec__title">ご利用いただいた方の声</h2></div></div>
+        <div class="msec__head reveal"><div><h2 class="msec__title">ご利用いただいた方の声</h2></div></div>
         <div class="mvoices">
 {vs}
         </div>
@@ -112,7 +112,7 @@ def media_plans_page():
 
     <section class="section msec" id="flow">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Flow</p><h2 class="msec__title">ご相談から開業まで</h2></div></div>
+        <div class="msec__head reveal"><div><h2 class="msec__title">ご相談から開業まで</h2></div></div>
         <ol class="mflow">
 {flow}
         </ol>
@@ -125,7 +125,7 @@ def media_plans_page():
 
     <section class="section section--soft msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">FAQ</p><h2 class="msec__title">よくある質問</h2></div></div>
+        <div class="msec__head reveal"><div><h2 class="msec__title">よくある質問</h2></div></div>
         <div class="faq reveal">
 {faq_html(PLAN_FAQ)}
         </div>
@@ -154,7 +154,7 @@ GUIDE_VIDEO = dict(src="videos/akiyado-guide.mp4", poster="images/video/akiyado-
 def guide_video(compact=False):
     """解説動画のブロック。押したときだけ読み込む（preload="none"）。字幕は映像に入っている"""
     v = GUIDE_VIDEO
-    head = "" if compact else f"""<div class="mvideo__text"><p class="msec__en">Movie</p><h2 class="msec__title">{e(v["title"])}</h2><p class="mvideo__lead">{e(v["lead"])}</p></div>"""
+    head = "" if compact else f"""<div class="mvideo__text"><h2 class="msec__title">{e(v["title"])}</h2><p class="mvideo__lead">{e(v["lead"])}</p></div>"""
     return f"""<div class="mvideo{' mvideo--compact' if compact else ''} reveal">{head}<div class="mvideo__frame"><video class="mvideo__player" controls playsinline preload="none" poster="{v["poster"]}" width="1920" height="1080" data-video="akiyado-guide"><source src="{v["src"]}" type="video/mp4"></video></div></div>"""
 
 

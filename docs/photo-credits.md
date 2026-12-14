@@ -39,7 +39,7 @@
 | `u-laptop-notepad.jpg` | akiyado-consultation-flow | Nick Morrison（@nickmorrison） | https://unsplash.com/photos/FHnnjk1Yj7Y |
 | `u-waterside-house.jpg` | akiyado-what-we-do | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
 | `u-snow-cedar-path.jpg` | 会社のホームページの表紙（冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
-| `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
+| `u-thatched-terraces.jpg` | 未使用（2026-12-14 アキヤドのトップの表紙を `u-thatched-valley` に差し替え） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
 | `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
 | `u-irori-hearth.jpg` | minpaku-homepage-ai（2026-12-08） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
@@ -48,7 +48,7 @@
 | `u-gassho-paddy.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
-| `u-thatched-field.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
+| `u-thatched-valley.jpg` | アキヤドのトップ（表紙。2026-12-14 から。社長が 2026-12-13 に承認。縦の写真なのでスマホも切り出さない。幅2000。同じ写真の幅1080の版 `u-thatched-field.jpg` は使っていなかったので消した） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
 | `u-miyama-walk.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
@@ -118,5 +118,5 @@
 | `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-firepit-marshmallow-night.jpg` | 夜のファイアピットとマシュマロ | 未使用（瓶のラベルが写る。使うときは読めないように切り取る） |
 | `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | アキヤドの相談の節（`media_cta`。トップ・ガイド・テーマ別などの最後。部品の一部なので、どのページでも同じ写真） |
+| `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | 未使用（2026-12-14 アキヤドの相談の節から写真を外した） |
 | `b-ginkgo-leaves.jpg` | `b-ginkgo-shrine` の上の66%を切り取ったもの（黄色いイチョウの葉だけ。名札は入らない。品質92で書き出し） | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
