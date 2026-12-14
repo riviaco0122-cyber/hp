@@ -250,9 +250,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     is_media = current == "media"
     # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
     fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700") if is_media else FONTS_CSS
-    if is_media and filename not in ("media/contact.html", "media/thanks.html"):
-        fixed_cta = (f'  <div class="fixed-cta fixed-cta--media"><a href="contact.html?category={cv_category}&amp;from=akiyado" class="btn" data-cta="media-fixed">'
-                     f'無料で相談する {ARROW}</a></div>')
+    # アキヤドは画面下に固定の帯を置かず、相談の入口はヘッダーの中に常に出す（スマホも。2026-12-14 第2版 A）
     # コーポレートページは英語版（/en/）があるため、言語の対応を検索エンジンに伝え、ヘッダーに切り替えを置く
     has_en = not is_media and filename in EN_PAGES
     en_url = f"{SITE}/en/" + ("" if filename == "index.html" else filename)
@@ -325,9 +323,9 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     setTimeout(function () {{ if (!window.RIVIA_READY) document.documentElement.classList.remove('js'); }}, 2000);
   </script>
 {ld}</head>
-<body class="{"is-media" if is_media else "is-corp"}{" is-top" if filename in ("index.html", "media.html") else ""}">
+<body class="{"is-media" if is_media else "is-corp"}{" is-top" if filename == "index.html" else ""}">
 {"" if is_media else '  <div class="progress" aria-hidden="true"><span></span></div>' + chr(10)}
-{media_header(mnav) if is_media else header(current).replace('<button type="button" class="menu-btn"', lang_switch + '<button type="button" class="menu-btn"', 1)}
+{media_header(mnav, cv_category) if is_media else header(current).replace('<button type="button" class="menu-btn"', lang_switch + '<button type="button" class="menu-btn"', 1)}
 
   <main>
 {body}

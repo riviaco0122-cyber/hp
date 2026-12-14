@@ -523,7 +523,7 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 .article__section ol.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 18px; font-family: var(--font-en); font-size: 20px; line-height: 1.6; color: var(--c-muted); }
 .article__section a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
 /* 大事な一文は、黄色の蛍光ペンを引いたように見せる（下の4割だけを塗り、文字の上には色をかけない。人の依頼 2026-11-26） */
-.article__section strong { font-weight: 700; background: linear-gradient(transparent 58%, #fbe58a 58%, #fbe58a 92%, transparent 92%); padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.article__section strong { font-weight: 700; }
 .article__section .faq { margin-top: 8px; }
 .table { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 14px; line-height: 1.8; }
 .table th, .table td { padding: 14px 16px; border: 1px solid var(--c-line); text-align: left; vertical-align: top; }
@@ -609,7 +609,7 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 
 /* 記事サムネイル・記事トップの写真 */
 .thumb--photo { background: var(--c-bg-soft); }
-.thumb--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.thumb--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); filter: saturate(0.9); }
 .media-card:hover .thumb--photo img { transform: scale(1.04); }
 
 /* ==========================================================================
@@ -1288,7 +1288,6 @@ a.guide-box__item:hover .guide-box__name { text-decoration: underline; text-unde
 .mnav__list a, .mnav__list a * { white-space: nowrap; }
 .mnav__list li { flex-shrink: 0; }
 /* 記事カード：写真はすっきり見せる（写真の上に文字を重ねない）。写真の色味をそろえる */
-.thumb--photo img, .article__photo img { filter: saturate(0.9); }
 picture { display: contents; }
 /* タップしやすい大きさ（24px以上）を確保する */
 .crumbs a { display: inline-block; padding: 4px 0; }
@@ -1343,13 +1342,12 @@ html[lang="en"] .sflow__back::before { content: "↑ Returned: "; }
 .mheader__cta:hover { background: var(--m-cta-h); }
 .mheader__cta--sub { position: relative; height: auto; padding: 8px 0; border-radius: 0; background: none; color: var(--m-ink); }
 .mheader__cta--sub:hover { background: none; }
-.fixed-cta--media { display: none; }
 @media (max-width: 899px) {
+  /* スマホ：無料相談は小さなピルでヘッダーに残す（画面下の固定の帯は置かない）。資料請求はメニューと各節の文字のリンクに任せる */
   .mheader__right { gap: 0; }
-  .mheader__cta { display: none; }
-  .fixed-cta--media { display: flex; }
+  .mheader__cta { height: 34px; margin-left: 4px; padding: 0 14px; font-size: 12px; letter-spacing: 0.08em; }
+  .mheader__cta--sub { display: none; }
 }
-@media (min-width: 900px) { body:has(.fixed-cta--media) { padding-bottom: 0; } }
 .fixed-cta { transition: transform .35s var(--ease); }
 .fixed-cta.is-hidden { transform: translateY(110%); }
 /* =====================================================================
@@ -1391,35 +1389,29 @@ body.is-media .section--soft { background: var(--m-sand); }
 /* 主なボタン：会社の主なボタンと同じ朱のピル（文字は細め・字間を広く・長い矢印） */
 .mbtn, body.is-media .btn.mbtn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 40px; border: 0; border-radius: 999px; background: var(--m-cta); color: #fff; font-family: var(--font-sans); font-weight: 400; font-size: 15px; letter-spacing: 0.12em; box-shadow: 0 6px 18px rgba(17, 17, 17, 0.12); transition: background .3s, transform .3s; }
 .mbtn:hover, body.is-media .btn.mbtn:hover { background: var(--m-cta-h); color: #fff; transform: translateY(-1px); }
-body.is-media .fixed-cta--media { background: rgba(250, 248, 243, 0.94); }
-body.is-media .fixed-cta--media .btn { border: 0; border-radius: 999px; background: var(--m-cta); color: #fff; font-weight: 400; letter-spacing: 0.12em; box-shadow: 0 6px 18px rgba(17, 17, 17, 0.12); }
 body.is-media .msearch { border-radius: 999px; overflow: hidden; }
 body.is-media .msearch__btn { background: var(--m-ink); border-radius: 0 999px 999px 0; }
 /* カード類は角を丸く、白で浮かせる */
 body.is-media .tag { border-radius: 999px; border-color: var(--m-line); background: #fff; }
-/* 相談の節（.mcta の部分は相談の節だけ。記事の中の .article-cta は同じ言葉の明るい形）：
-   2026-12-05 第3段：画面の幅いっぱいの夜の焚き火の写真に、白い明朝の言葉・朱のボタン（会社の表紙と同じ文法） */
-.mcta__box { text-align: center; }
-.mcta__en { font-family: var(--font-en); font-size: var(--m-fs-en, 12px); letter-spacing: 0.24em; text-transform: uppercase; color: var(--m-label); }
-.mcta__title { margin-top: 8px; font-size: var(--m-fs-h2, 28px); line-height: 1.55; }
-.mcta__lead { margin-top: 16px; font-size: var(--m-fs-body, 15px); line-height: 2; color: var(--m-sub); }
+/* 相談の節（.mcta の部分は相談の節だけ。記事の中の .article-cta は同じ言葉の、記事の幅の形）：
+   2026-12-14 第2版 A：写真を重ねず、地の色（前の節と白・生成りを入れ替える）と余白で分ける。呼びかけ・安心材料・ボタン1つ・資料の文字のリンク。
+   PC は左に言葉、右にボタン。スマホは左揃えの1列 */
+.mcta__box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px 96px; }
+.mcta__title { font-size: var(--m-fs-h2, 28px); line-height: 1.55; }
+.mcta__lead { margin-top: 14px; font-size: var(--m-fs-body, 15px); line-height: 2; color: var(--m-sub); }
 /* 安心材料：短い言葉を中黒で1行に並べる（記号のアイコン・区切りの線は使わない。design-guide 9章・線の使い方） */
-.mcta__points { display: flex; flex-wrap: wrap; justify-content: center; margin: 24px 0 36px; }
-.mcta__points li { font-size: 13.5px; letter-spacing: 0.06em; color: var(--m-ink); }
+.mcta__points { display: flex; flex-wrap: wrap; margin: 16px 0 0; }
+.mcta__points li { font-size: 13.5px; letter-spacing: 0.06em; color: var(--m-green, var(--m-ink)); }
 .mcta__points li + li::before { content: "・"; }
-.mcta { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0; background: #0b0c0a; color: #fff; }
-.mcta__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.mcta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 50%, rgba(8, 9, 7, 0.55), rgba(8, 9, 7, 0.3) 70%); }
-.mcta .mcta__en { color: var(--c-shu-light); }
-body.is-media .mcta .mcta__title { color: #fff; font-size: var(--brand-fs-h2); }
-.mcta :is(.mcta__lead, .mcta__points li, .mcta__plans a) { color: rgba(255, 255, 255, 0.9); }
-.mcta .mbtn--sub { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85); }
-.mcta .mbtn--sub:hover { background: #fff; color: var(--m-ink); }
-/* フッター */
+.mcta__btns { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* 文字のリンク（相談の次の軽い一歩：資料・診断。ボタンにしない） */
+.mlink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--m-ink); }
+.mlink:hover { color: var(--m-cta-h); }
+.mlink .arrow { width: 18px; }
 @media (max-width: 899px) {
-  .mcta { padding: 88px 0; }
-  .mcta__points { margin: 20px 0 28px; }
+  .mcta__box { grid-template-columns: 1fr; gap: 24px; }
   .mcta__points li { font-size: 13px; }
+  .mcta__btns { align-items: stretch; }
   .mbtn { width: 100%; }
 }
 /* TOP：コンセプトと、空き家再生から始まる地域の経済循環（円の図） */
@@ -1498,7 +1490,7 @@ body.is-media .msec--first { padding-top: 32px; }
 /* 第2のボタン：会社の線のボタン（透明の地・細い墨の線） */
 .mbtn--sub, body.is-media .btn.mbtn--sub { background: transparent; color: var(--m-ink); box-shadow: inset 0 0 0 1px var(--m-ink); }
 .mbtn--sub:hover, body.is-media .btn.mbtn--sub:hover { background: var(--m-ink); color: #fff; }
-.mcta__btns, .mplans__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
+.mplans__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
 .mplans__cta { margin-top: 48px; }
 .mcta__plans { margin-top: 20px; font-size: 14px; }
 .mcta__plans a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--m-ink); letter-spacing: 0.08em; }
@@ -1560,7 +1552,7 @@ body.is-media .msec--first { padding-top: 32px; }
   .mplans__cards--2, .mplans__cards--3 { grid-template-columns: 1fr; }
   .mplans__cards--1 { grid-template-columns: 1fr; }
   .mplan { padding: 28px 22px 24px; }
-  .mcta__btns .mbtn, .mplans__cta .mbtn { width: 100%; }
+  .mplans__cta .mbtn { width: 100%; }
 }
 /* アキヤド：PC のヘッダーの文字のナビ（ガイドと記事検索・プラン。会社の .gnav と同じ文法） */
 .mtabs { justify-self: center; min-width: 0; }
@@ -2031,8 +2023,9 @@ body.is-media .plan-brand { color: var(--m-green); font-family: var(--font-round
    ===================================================================== */
 /* ---------------------------------------------------------------------
    記事ページの骨組み（2026-11-28 刷新。design-guide 9章「記事ページ」）
-   ・スマホ：1列。表紙（見出し→監修・日付→端までのアイキャッチ）→リード→ポイント→目次（折りたたみ）→本文
-   ・PC（1100px〜）：表紙は見出しと画像の左右2列。本文 720px＋右に追いかける目次（今読んでいる節に印）
+   ・スマホ：1列。表紙（題→答え→下田の宿の実数（対象の記事だけ）→監修・日付）→リードの残り→分かること→目次（折りたたみ）→本文
+   ・PC（1100px〜）：表紙も本文も 720px＋右の列。表紙の右の列に宿の実数、本文の右の列に追いかける目次（今読んでいる節に印）
+   ・表紙に写真は置かない（答えと証拠を最初の画面に入れる。2026-12-13 第2版 A・社長の判断）
    値は body.is-media の変数（--m-*）と、記事だけの読む寸法（--a-*）にだけ書く
    --------------------------------------------------------------------- */
 body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px; --a-h2: 26px; --a-read: 16px; --a-lead: 17px; }
@@ -2049,7 +2042,23 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .article__cat:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* 丸ゴシックのかなは字面が小さく、そのままでは字の間が空いて見えるので、見出しはかなを詰める（palt） */
 :is(.article__title, .article__section h2, .article__section h3, .keypoints__title, .inline-cta__text, .credit__name) { font-feature-settings: "palt", "lnum"; }
-.article__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.5; letter-spacing: 0.04em; color: var(--m-ink); }
+.article__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(25px, 2.8vw, 40px); line-height: 1.5; letter-spacing: 0.04em; color: var(--m-ink); }
+.article__subtitle { display: block; margin-top: 8px; font-size: clamp(15px, 1.4vw, 20px); line-height: 1.7; letter-spacing: 0.02em; color: var(--m-sub); }
+/* 答え：題のすぐ下に、リードの最初の2文（残りは本文の冒頭の .article__lead） */
+.article__answer { margin-top: 24px; font-size: var(--a-lead); line-height: 2; letter-spacing: 0.02em; color: var(--m-ink); }
+/* 下田の宿の実数（お金・開業・運営の記事で、本文が下田の宿の話をしているときだけ。build の has_record_box）。
+   トップの運営記録の帯と同じ数字・同じ注記。スマホは答えの下に端までの生成りの面、PC は右の列 */
+.arecord { margin: 28px calc(var(--gutter) * -1) 0; padding: 24px var(--gutter) 20px; background: var(--m-sand); }
+.arecord__label { font-size: 13px; letter-spacing: 0.04em; color: var(--m-sub); }
+.arecord__facts { display: grid; grid-template-columns: repeat(2, max-content); gap: 16px 36px; margin-top: 14px; }
+.arecord__fact { display: flex; flex-direction: column-reverse; gap: 8px; }
+.arecord__fact dt { font-size: 13px; line-height: 1.6; color: var(--m-ink); }
+.arecord__num { font-family: var(--font-serif); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--m-ink); font-feature-settings: "lnum"; }
+.arecord__num small { margin: 0 2px; font-size: 18px; }
+.arecord__src { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--m-mute); }
+.arecord__link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13.5px; letter-spacing: 0.04em; color: var(--m-ink); white-space: nowrap; }
+.arecord__link .arrow { width: 18px; }
+.arecord__link:hover { color: var(--m-cta-h); }
 .article__byline { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
 .article__face { flex: 0 0 40px; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--m-sand); }
 .article__face img { width: 100%; height: 100%; object-fit: cover; }
@@ -2060,16 +2069,17 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .article__for ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .article__for a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border: 1px solid var(--m-line); border-radius: 999px; color: var(--m-ink); font-size: 13px; letter-spacing: 0.06em; transition: border-color .3s; } /* 会社のホームページと同じ、細い線のタグ */
 .article__for a:hover { border-color: var(--m-ink); }
-/* アイキャッチ（文字入りの画像なので切り取らず、全体を見せる） */
-.article__photo { overflow: hidden; aspect-ratio: 1200 / 630; border-radius: var(--m-r); background: var(--m-sand); }
-.article__photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 900px) {
   .article__header { padding-top: 48px; }
-  .article__cover { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 56px; }
+  .article__head { max-width: var(--a-main); }
 }
-@media (max-width: 899px) {
-  /* スマホは写真を画面の端まで出す（その下の文字は本文と同じ余白に戻る。design-guide 5章） */
-  .article__photo { margin: 28px calc(var(--gutter) * -1) 0; border-radius: 0; }
+@media (min-width: 1100px) {
+  /* PC：左の列に題・答え・監修、右の列（本文の目次と同じ幅）に宿の実数。余った高さは最後の空の行に寄せる（左の行の間を空けない） */
+  .article__head--record { display: grid; grid-template-columns: minmax(0, var(--a-main)) var(--a-rail); grid-template-rows: repeat(6, auto) 1fr; column-gap: var(--a-gap); max-width: none; }
+  .article__head--record > * { grid-column: 1; }
+  .article__head--record > .arecord { grid-column: 2; grid-row: 1 / span 7; align-self: start; margin: 0; padding: 28px 24px 20px; }
+  .arecord__facts { grid-template-columns: 1fr; gap: 24px; }
+  .arecord__num { font-size: 52px; }
 }
 
 /* 本文の枠：PC は本文＋右の目次の2列。目次は「リード〜よくある質問」の行の高さだけ追いかける（--toc-rows は build が数える） */
@@ -2084,19 +2094,16 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .article__lead { font-size: var(--a-lead); line-height: 2; letter-spacing: 0.02em; color: var(--m-ink); }
 
 /* この記事のポイント：箱にせず、上の墨の線と下の細い線で区切る（会社の一覧と同じ線の組み方。生成りの箱・角丸・太字の下線をやめた 2026-12-05） */
-.keypoints { margin-top: 40px; padding: 28px 32px 24px; border-radius: var(--m-r); background: var(--m-sand); } /* 枠の線を付けず、淡い面で本文と分ける（線の使い方。人の指摘 2026-12-13） */
-.keypoints__en, .toc__en, .inline-cta__en { font-family: var(--font-en); font-size: var(--m-fs-en); letter-spacing: 0.24em; text-transform: uppercase; color: var(--m-label); }
-.keypoints__title { margin-top: 4px; font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.5; color: var(--m-ink); }
-.keypoints ol { counter-reset: kp; margin-top: 12px; }
-.keypoints li { counter-increment: kp; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; padding: 14px 0; font-size: var(--a-read); line-height: 1.75; }
-.keypoints li + li { border-top: 1px solid var(--m-line); }
-.keypoints li:last-child { padding-bottom: 0; }
-.keypoints li::before { content: counter(kp, decimal-leading-zero); font-family: var(--font-en); font-size: 17px; font-weight: 400; line-height: 1; color: var(--m-num); }
-.keypoints .kp__main { display: block; font-weight: 500; color: var(--m-ink); }
-.keypoints .kp__link { display: block; color: inherit; text-decoration: underline; text-decoration-color: var(--m-line); text-decoration-thickness: 1px; text-underline-offset: 6px; } /* 要点の文そのものを、答えが載っている節へのリンクにする（build の keypoint_sections。人の方針 2026-11-13） */
-.keypoints .kp__link:hover { text-decoration-color: var(--m-ink); }
+/* この記事で分かること：文字だけの一覧なので、行の間にだけ細い線（番号・箱・英字のラベルは付けない。方針の1枚の原則3） */
+.keypoints { margin-top: 48px; }
+.keypoints__title { font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.5; color: var(--m-ink); }
+.keypoints ul { margin-top: 14px; border-bottom: 1px solid var(--m-line); }
+.keypoints li { padding: 16px 0; border-top: 1px solid var(--m-line); font-size: var(--a-read); line-height: 1.85; }
+.keypoints .kp__main { display: block; color: var(--m-ink); }
+.keypoints .kp__link { display: block; color: inherit; text-decoration: none; } /* 要点の文そのものを、答えが載っている節へのリンクにする（build の keypoint_sections。人の方針 2026-11-13）。行の間の線と下線が重なって見えるので、下線は指を乗せたときだけ（目次の行と同じ） */
+.keypoints .kp__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .keypoints .kp__sub { display: none; } /* ポイント欄は要点の一文だけを並べる（補足は本文にある。人の指摘 2026-11-07） */
-@media (max-width: 899px) { .keypoints { margin-top: 32px; padding: 22px 20px 18px; } .keypoints__title { font-size: 18px; } }
+@media (max-width: 899px) { .keypoints { margin-top: 40px; } .keypoints__title { font-size: 18px; } }
 
 /* 目次：スマホは白い枠の折りたたみ、PC の右の列は線だけの一覧（今読んでいる節に緑の印。js/main.js） */
 .toc { margin-top: 16px; border-top: 1px solid var(--m-line); border-bottom: 1px solid var(--m-line); } /* 箱にせず、上下の細い線の折りたたみ */
@@ -2104,7 +2111,6 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .toc__details > summary::-webkit-details-marker { display: none; }
 .toc__details > summary::after { content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin: -4px 4px 0 auto; border-right: 1px solid var(--m-ink); border-bottom: 1px solid var(--m-ink); transform: rotate(45deg); transition: transform .2s; }
 .toc__details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
-.toc__en { display: none; }
 .toc__count { font-family: var(--font-body, inherit); font-weight: 400; font-size: 12.5px; color: var(--m-mute); }
 .toc ol { counter-reset: toc; padding: 0 0 12px; }
 .toc li { counter-increment: toc; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--m-line); font-size: 15px; line-height: 1.65; }
@@ -2116,7 +2122,6 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
   .toc__details { position: sticky; top: calc(var(--header-h) + 32px); max-height: calc(100vh - var(--header-h) - 64px); overflow-y: auto; scrollbar-width: thin; }
   .toc__details > summary { display: block; min-height: 0; padding: 0 0 14px; cursor: default; pointer-events: none; font-size: 15px; }
   .toc__details > summary::after, .toc__count { display: none; }
-  .toc__en { display: block; margin-bottom: 4px; }
   .toc ol { padding: 0; border-left: 1px solid var(--m-line); }
   .toc li { display: block; border: 0; font-size: 13.5px; line-height: 1.6; }
   .toc li::before { content: none; }
@@ -2125,7 +2130,6 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 }
 .to-toc { position: fixed; right: 16px; bottom: 24px; z-index: 89; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 16px rgba(38, 42, 39, 0.16); font-size: 13px; font-weight: 700; color: var(--m-green); white-space: nowrap; }
 .to-toc[hidden] { display: none; }
-@media (max-width: 899px) { .to-toc { bottom: calc(66px + env(safe-area-inset-bottom)); } } /* 下に固定した相談ボタンの上に出す */
 @media (min-width: 1100px) { .to-toc { display: none; } } /* PC は目次が右についてくる */
 
 /* 本文：節は線で区切らず余白で区切る。番号（英字の数字）＋短い見出し */
@@ -2149,8 +2153,6 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .inline-cta { margin-top: var(--a-sec); padding: 28px 0; border-top: 1px solid var(--m-line); border-bottom: 1px solid var(--m-line); }
 .inline-cta__text { margin: 6px 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: 19px; line-height: 1.7; letter-spacing: 0.04em; color: var(--m-ink); }
 .inline-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-.inline-cta__plan { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--m-ink); }
-.inline-cta__plan { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--m-line); }
 /* 本文の中ほどの相談：主な行動（朱のボタン）は1つだけ。軽い一歩は文字のリンク。スマホでも左揃えで、ボタンは幅いっぱいにしない（デザイン部の講評 2026-12-06） */
 @media (max-width: 899px) { .inline-cta__text { font-size: 17px; } .inline-cta .mbtn { width: 100%; } } /* 左右の余白をそろえる（点検 gutters.js） */
 
@@ -2196,25 +2198,18 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .share__list a, .share__copy { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--m-ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--m-line); cursor: pointer; transition: text-decoration-color .2s; }
 .share__list a:hover, .share__copy:hover { text-decoration-color: var(--m-ink); }
 
-/* 記事の最後の相談の案内：アキヤドのトップの相談ブロック（.mcta__box）と同じ形・同じ言葉 */
-/* 記事の最後の相談：会社のページの相談（cta()）と同じ組み方。生成りの地に、PC は左に写真・右に言葉とボタン、スマホは写真の下に言葉（左揃え）。
-   安心材料は細い線で区切った行（デザイン部の講評 2026-12-06） */
-.article-cta { display: grid; grid-template-columns: 5fr 7fr; align-items: stretch; overflow: hidden; margin-top: 72px; background: var(--m-sand); text-align: left; }
-.article-cta__ph { position: relative; min-height: 100%; overflow: hidden; }
-.article-cta__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.article-cta__body { padding: 44px 36px 32px; }
+/* 記事の最後の相談：生成りの面に、呼びかけ・安心材料・ボタン1つ・文字のリンク（左揃え。写真は置かない。2026-12-13 第2版 A） */
+.article-cta { margin-top: 72px; padding: 44px 40px 32px; background: var(--m-sand); text-align: left; }
 .article-cta .mcta__title { font-size: 24px; }
 .article-cta .mcta__points { justify-content: flex-start; margin: 16px 0 24px; }
-.article-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.article-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .article-cta__svc { margin-top: 24px; }
 .article-cta__title { font-size: 12.5px; color: var(--m-mute); }
 .article-cta__links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 4px; }
 .article-cta__links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--m-ink); }
 .article-cta__links .arrow { width: 18px; }
 @media (max-width: 899px) {
-  .article-cta { grid-template-columns: 1fr; }
-  .article-cta__ph { min-height: 0; aspect-ratio: 16 / 9; }
-  .article-cta__body { padding: 28px 24px 20px; }
+  .article-cta { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 40px var(--gutter) 24px; }
   .article-cta .mcta__title { font-size: 20px; }
   .article-cta .mbtn { width: 100%; }
 }
@@ -2250,10 +2245,6 @@ body.is-media .article__section .table th { white-space: normal; min-width: 4.5e
 body.is-media .article__section .table td:first-child { white-space: normal; max-width: 18em; font-weight: 500; } /* 記事の表の1列目は文になることがあるので折り返す（.table の nowrap はコーポレートの短いラベル用） */
 body.is-media .article__section .table:not(.table--wide) tr > :first-child { padding-left: 0; } /* 線の始まりと文字の頭をそろえる（会社の表と同じ。横に流す広い表は、スマホで1列目が端に貼り付くので除く） */
 body.is-media .article__section .table td.num { font-variant-numeric: tabular-nums; }
-/* 固定の相談ボタンが本文・末尾を隠さない余白 */
-@media (max-width: 899px) {
-  body.is-media:has(.fixed-cta--media) { padding-bottom: 96px; }
-}
 
 /* スマホ：横にスクロールする表は、右側に続きがあることを影で示す（スクロール位置に合わせて消える） */
 @media (max-width: 899px) {
@@ -2419,9 +2410,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .hero__slides { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #1b1f1a; }
 .hero--x .hero__bg { opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 9s linear; }
 .hero--x .hero__bg.is-active { opacity: 1; transform: scale(1); }
-.hero--x .hero__bg.is-first, .hero--media .hero__bg { opacity: 1; transform: none; } /* JS が動く前・動かないときは1枚目を表示。アキヤドの表紙は1枚だけ */
-@media (min-width: 900px) { .hero--x.hero--media .hero__bg { transform: scale(var(--zoom, 1)); transform-origin: var(--zoom-at, 50% 50%); } } /* PC で写真を寄せ、主役を見出しのない右へずらす（cover_picture の pc_zoom） */
-@media (min-width: 1400px) { .hero--x.hero--media .hero__bg { transform: scale(calc(var(--zoom, 1) * 1.14)); } } /* 広い画面は見出しが中央へ寄るので、もう一段寄せる */
+.hero--x .hero__bg.is-first { opacity: 1; transform: none; } /* JS が動く前・動かないときは1枚目を表示。アキヤドの表紙は1枚だけ */
 .js .hero--x .hero__bg.is-first:not(.is-active) { opacity: 0; }
 /* 表紙：写真が主役（ブランドの写真。design-system.md 2章）。言葉は2行だけ置き、暗くするのは文字の下だけ */
 .hero--x::before {
@@ -2533,8 +2522,6 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .is-top .header:not(.is-scrolled):not(.is-menu-open) .logo img:not(.logo__on-photo) { display: none; }
 .is-top .header:not(.is-scrolled):not(.is-menu-open) .logo img.logo__on-photo { display: block; }
 .is-top .header:not(.is-scrolled):not(.is-menu-open) .menu-btn { color: #fff; }
-.is-top .header--media:not(.is-scrolled):not(.is-mnav-open) :is(.mlogo, .mtabs__list a, .mheader__search, .mheader__cta--sub) { color: #fff; }
-.is-top .header--media:not(.is-scrolled):not(.is-mnav-open) .mmenu-btn span { background: #fff; }
 @media (min-width: 900px) {
   .is-top .header:not(.is-scrolled) .gnav__link:not(.gnav__link--cta) { color: #fff; }
 }
@@ -2568,16 +2555,6 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .mlogo__by { font-size: 10px; }
   .tlogo .amark { width: 38px; height: 38px; }
   .tlogo__ja { font-size: 24px; }
-}
-
-/* --- 表紙のバリエーション：アキヤドのトップ（会社と同じ .hero--x。写真は1枚） --- */
-.hero__eyebrow { margin-bottom: 24px; font-size: 13px; letter-spacing: 0.16em; color: #fff; }
-.hero--media { min-height: max(600px, 88svh); padding-bottom: 96px; }
-.hero--media .hero__title--x { font-size: clamp(40px, 5.4vw, 84px); }
-@media (max-width: 899px) {
-  .hero--media { min-height: 92svh; padding-bottom: 56px; }
-  .hero--media .hero__title--x { font-size: var(--brand-fs-display); }
-  .hero__eyebrow { margin-bottom: 16px; font-size: 12px; }
 }
 
 /* --- フッター（会社とアキヤドで1つの形。layout.py の brand_footer） --- */
@@ -3329,18 +3306,70 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 }
 @media (max-width: 899px) { .pd__value { font-size: clamp(17px, 5vw, 22px); } }
 
-/* ---------- アキヤドのトップ（2026-11-28 作り直し・3回目）。値は body.is-media の変数（色・文字・余白・角丸・影）だけを使う ----------
-   節ごとに形を変えてリズムを作る：表紙（写真＋目次）／当事者の記録（濃い帯）／事例（大きな1本＋一覧）／はじめての方へ（2つの目次）／
-   3つの道（比べる表）／新着（カードの格子はここだけ）。決まりは docs/design-guide.md 9章 */
+/* ---------- アキヤドのトップ（2026-12-14 第2版 A・伸びている同業のトップの構造。docs/design-refs/growing-tops-2026-12-14.md）----------
+   並び：表紙（写真1枚・一言・4つの入口）／宿の実数（濃い帯）／1分診断（生成り）／事例（白・文字の一覧）／新しい記事（生成り・文字の一覧）／相談（白）。
+   写真は表紙と宿の実数の2枚だけ。値は body.is-media の変数（色・文字・余白・角丸）だけを使う。決まりは docs/design-guide.md 9章 */
 
-/* 表紙は会社のホームページと同じ .hero--x（ブランド共通の節）。
-   すぐ下の「ご自身の状況から読む」：1件＝写真1枚＋番号＋名前＋だれ向けか（会社の一覧と同じ「写真が主役」）。PC は4列、スマホは写真を左に置いた4行 */
-.mindex-sec { padding-bottom: calc(var(--section-y) * 0.6); }
+/* 表紙：スマホは写真の帯 → 一言 → 4つの入口（最初の画面 390×844 に入口の4つまで入る量）。PC は左に一言と入口、右に写真 */
+.mcover { position: relative; background: #fff; }
+.mcover__photo { margin: 0; overflow: hidden; background: var(--m-sand); }
+.mcover__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.mcover__eyebrow { font-size: 13px; letter-spacing: 0.08em; color: var(--m-sub); }
+.mcover__title { margin-top: 12px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(27px, 3.4vw, 48px); line-height: 1.5; letter-spacing: 0.04em; color: var(--m-ink); font-feature-settings: "palt"; }
+.mcover__sub { margin-top: 14px; font-size: 15px; line-height: 1.9; color: var(--m-sub); }
+.mcover__sub .ml-s > span { display: inline-block; } /* 一言は「|」の区切りで折り、「実際の数字」のような語の途中で折らない（lines_html） */
+/* 4つの入口：名前（明朝）＋だれ向けかの1行。ボタン・枠にせず、行の間の細い線だけ */
+.mentry__list { border-bottom: 1px solid var(--m-line); }
+.mentry__list > li { border-top: 1px solid var(--m-line); }
+.mentry__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; padding: 14px 0; color: var(--m-ink); }
+.mentry__label { font-family: var(--font-serif); font-weight: 400; font-size: 18px; line-height: 1.5; letter-spacing: 0.04em; }
+.mentry__who { grid-column: 1; font-size: 13px; line-height: 1.65; color: var(--m-sub); }
+.mentry__go { grid-column: 2; grid-row: 1 / span 2; }
+.mentry__go .arrow { width: 20px; }
+.mentry__item:hover .mentry__label { color: var(--m-cta-h); }
+@media (min-width: 900px) {
+  .mcover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - var(--header-h)), 860px); }
+  .mcover__photo { grid-column: 2; grid-row: 1; }
+  .mcover__inner { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: center; gap: 48px; width: 100%; max-width: none; padding-top: 64px; padding-bottom: 64px; padding-left: max(var(--gutter), calc((100vw - var(--container, 1200px)) / 2)); padding-right: 64px; }
+  .mentry__item { padding: 16px 0; }
+}
+@media (max-width: 899px) {
+  .mcover__photo { height: 188px; }
+  .mcover__inner { padding-top: 22px; padding-bottom: 32px; }
+  .mcover__eyebrow { font-size: 12px; }
+  .mcover__title { margin-top: 6px; font-size: 26px; }
+  .mcover__sub { margin-top: 8px; font-size: 13.5px; line-height: 1.8; }
+  .mentry { margin-top: 18px; }
+  .mentry__item { padding: 10px 0; }
+  .mentry__label { font-size: 16px; }
+  .mentry__who { font-size: 12px; line-height: 1.6; }
+}
+
+/* 事例・新しい記事・よくある悩み：文字だけの一覧。PC は左に見出し、右に行（行の間にだけ細い線） */
+.mlist__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 72px; align-items: start; }
+.mlist__grid .msec__head { margin-bottom: 8px; }
+.mrows { border-bottom: 1px solid var(--m-line); }
+.mrows > li { border-top: 1px solid var(--m-line); }
+.mrows__more { margin-top: 12px; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 18px 0; color: var(--m-ink); }
+.mrow__cat { grid-column: 1; font-size: 12px; letter-spacing: 0.06em; color: var(--m-label); }
+.mrow__title { grid-column: 1; font-size: 15.5px; line-height: 1.75; }
+.mrow__date { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 12.5px; letter-spacing: 0.04em; color: var(--m-mute); white-space: nowrap; }
+.mrow:hover .mrow__title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.mlist__grid .ttags-wrap { margin: 32px 0 0; }
+@media (max-width: 899px) {
+  .mlist__grid { grid-template-columns: 1fr; }
+  .mlist__grid .msec__head { margin-bottom: 16px; }
+  .mlist__more { margin-bottom: 8px; }
+  .mrow { grid-template-columns: 1fr; padding: 14px 0; }
+  .mrow__date { grid-column: 1; grid-row: auto; }
+  .mrow__title { font-size: 14.5px; }
+}
+
 /* 1分診断への案内（check_promo。アキヤドのトップ・ガイド・プランのページ）：細い線で区切った1段。左に名前、中に説明、右に線のボタン
    （朱は相談・資料請求だけ。docs/brand/design-system.md 0章） */
 .mcheck { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto; align-items: center; gap: 20px 48px; margin-top: calc(var(--m-head) * 1.25); padding: 32px 40px; border-radius: var(--m-r); background: var(--m-sand); }
-.mcheck__en { font-family: var(--font-en); font-size: var(--m-fs-en); letter-spacing: 0.24em; text-transform: uppercase; color: var(--brand-shu); }
-.mcheck__title { margin-top: 6px; font-family: var(--font-serif); font-size: 22px; line-height: 1.5; letter-spacing: 0.04em; font-feature-settings: "palt"; color: var(--m-ink); }
+.mcheck__title { font-family: var(--font-serif); font-size: 22px; line-height: 1.5; letter-spacing: 0.04em; font-feature-settings: "palt"; color: var(--m-ink); }
 .mcheck__lead { max-width: 36em; font-size: 14px; line-height: 1.9; color: var(--m-sub); }
 .mcheck__btn { white-space: nowrap; }
 @media (max-width: 899px) {
@@ -3348,24 +3377,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .mcheck__title { font-size: 20px; }
   .mcheck__btn { justify-self: stretch; margin-top: 4px; }
 }
-.mindex__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: var(--m-head); }
-.mindex__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px; height: 100%; }
-.mindex__ph { grid-column: 1 / -1; display: block; margin-bottom: 14px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--m-r); background: var(--m-sand); }
-.mindex__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.mindex__item:hover .mindex__ph img { transform: scale(1.04); }
-.mindex__no { font-family: var(--font-en); font-size: 22px; line-height: 1; color: var(--m-num); }
-body.is-media .mindex__label { grid-column: 2; font-family: var(--font-serif); font-weight: 400; font-size: 18px; line-height: 1.5; letter-spacing: 0.06em; color: var(--m-ink); white-space: nowrap; }
-.mindex__go { grid-column: 3; color: var(--m-ink); align-self: center; }
-@media (max-width: 1099px) and (min-width: 900px) { .mindex__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 899px) {
-  .mindex__list { grid-template-columns: 1fr; gap: 16px; }
-  .mindex__item { grid-template-columns: 72px auto minmax(0, 1fr) auto; align-items: center; gap: 0 14px; }
-  .mindex__ph { grid-column: 1; grid-row: 1; margin: 0; aspect-ratio: 1; }
-  .mindex__no { grid-column: 2; grid-row: 1; font-size: 18px; }
-  body.is-media .mindex__label { grid-column: 3; grid-row: 1; font-size: 16px; white-space: normal; }
-  .mindex__go { grid-column: 4; grid-row: 1; }
-  .mindex__go .arrow { width: 18px; }
-}
+.mcheck--plain { margin-top: 0; padding: 0; background: none; } /* 生成りの節の地の上に置くとき（面を重ねない） 。スマホの余白の指定より後に置く */
 
 
 /* 当事者の記録：濃い緑の帯。実物の宿の写真と、大きな数字（どの宿の・いつの数字かを数字のすぐ下に書く） */
@@ -3435,53 +3447,18 @@ body.is-media .mrecord :is(.msec__en, .msec__title) { color: #fff; }
   .mcases__list > li:first-child .mcase { padding-top: 12px; }
 }
 
-/* はじめての方へ：体系的に学ぶコースと、よくある悩み。どちらもカードではなく目次の形。文字だけの行が続くので、行の間にだけ細い線を1本（外枠の線は付けない） */
-.mstart__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
-.mstart__col .msec__head { flex-direction: column; align-items: flex-start; } /* 狭い列では「一覧へ」を見出しの下に回し、見出しを1行に保つ */
-.mcourses > li + li, .mq > li + li { border-top: 1px solid var(--m-line); }
-.mcourse { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 20px 0; color: var(--m-ink); }
-.mcourse__no { font-family: var(--font-en); font-size: 34px; font-weight: 400; line-height: 1; color: var(--m-num); }
-.mcourse__title { font-family: var(--font-serif); font-weight: 400; font-size: 17px; line-height: 1.5; letter-spacing: 0.05em; }
-.mcourse__count { grid-column: 3; grid-row: 1; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--m-label); white-space: nowrap; }
-.mcourse:hover .mcourse__title, .mq__item:hover .mq__q { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.mq__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; padding: 14px 4px; color: var(--m-ink); }
-.mq__who { grid-column: 1; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--m-label); }
-.mq__q { grid-column: 1; font-family: var(--font-serif); font-weight: 400; font-size: 16px; line-height: 1.6; letter-spacing: 0.04em; }
-.mq__arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--m-ink); }
+/* よくある悩み（ガイドのページ）：読者の言葉の問いを、文字だけの一覧で（行の間にだけ細い線） */
+.mq { border-bottom: 1px solid var(--m-line); }
+.mq > li { border-top: 1px solid var(--m-line); }
+.mq__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; color: var(--m-ink); }
+.mq__q { font-family: var(--font-serif); font-weight: 400; font-size: 17px; line-height: 1.6; letter-spacing: 0.04em; }
+.mq__item:hover .mq__q { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.mq__arrow .arrow { width: 20px; }
 @media (max-width: 899px) {
-  .mstart__grid { grid-template-columns: 1fr; gap: var(--section-y); }
-  .mcourse { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 16px 0; }
-  .mcourse__no { grid-row: 1; font-size: 26px; }
-  .mcourse__title { font-size: 15px; }
-  .mq__item { grid-template-columns: minmax(0, 1fr); padding: 13px 0; }
-  .mq__arrow { display: none; } /* 行全体が押せるので、スマホは矢印を省いて文を1行に収める */
-  .mq__q { font-size: 15px; }
+  .mq__item { padding: 14px 0; }
+  .mq__q { font-size: 15.5px; }
 }
 
-/* 3つの道：売る・借り上げ・自分で運営を、同じ物差しで横に並べる。道の名前を大きく、列の間は余白で分ける（線は付けない。スマホは縦に3行） */
-.mways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; }
-.mway { display: flex; flex-direction: column; height: 100%; color: var(--m-ink); transition: background .2s; }
-.mway:hover .mway__word { color: var(--m-cta-h); }
-.mway__no { font-family: var(--font-en); font-size: 15px; letter-spacing: 0.12em; color: var(--m-num); }
-.mway__word { margin-top: 10px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.2; letter-spacing: 0.08em; transition: color .3s; }
-.mway__what { margin-top: 6px; font-size: var(--m-fs-small); letter-spacing: 0.06em; color: var(--m-sub); }
-.mway__name { margin-top: 24px; font-family: var(--font-serif); font-weight: 400; font-size: var(--m-fs-h3); line-height: 1.5; letter-spacing: 0.04em; }
-.mway__text { margin-top: 10px; font-size: 14px; line-height: 1.9; color: var(--m-sub); }
-.mway__more { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: auto; padding-top: 12px; color: var(--m-ink); font-size: 14px; letter-spacing: 0.08em; }
-.mways__note { margin-top: 20px; font-size: 12.5px; line-height: 1.8; color: var(--m-mute); }
-.mways__note a { color: var(--m-ink); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 899px) {
-  .mways { grid-template-columns: 1fr; gap: 4px; }
-  /* スマホは1行に「道の名前・プラン名・矢印」だけ（何の見込みを出すか・違いの一言は、行き先のプランのページに任せる。人の指摘 2026-12-13） */
-  .mway { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 56px; }
-  .mway__no, .mway__what, .mway__text { display: none; }
-  .mway__word { margin-top: 0; font-size: 18px; letter-spacing: 0.02em; white-space: nowrap; }
-  .mway__name { margin-top: 0; font-size: 14px; letter-spacing: 0; }
-  .mway__more { min-height: 44px; margin-top: 0; padding-top: 0; font-size: 0; }
-}
-
-/* 新着：検索の欄とテーマのタグを、記事の格子の上にまとめる */
-#all .msearch { max-width: 560px; margin: 0 0 24px; }
 
 /* ---------- アキヤドのほかのページ（2026-12-04 フェーズ4）。ガイド・テーマ別・基礎から学ぶ・検索・プラン・運営者情報・お問い合わせ ----------
    トップ・記事ページと同じ型：表紙（小さな英字 → 大きな見出し → リード）／目次の行／線と余白で区切る／1節1役割／相談は朱の丸いボタン。

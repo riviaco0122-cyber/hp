@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=1e40112a">
+  <link rel="stylesheet" href="../../css/style.css?v=260a1ad9">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -62,7 +62,7 @@
       <div class="mheader__right">
       <a href="../media/search.html" class="mheader__search" aria-label="記事をさがす"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="../media/contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc"><n-w class="h">資料請求</n-w></a>
-      <a href="../media/contact.html?from=akiyado" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
+      <a href="../media/contact.html?category=operation&amp;from=akiyado-header" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
@@ -195,7 +195,7 @@
           </ol></div>
         </section>
         <aside class="mcheck reveal" aria-label="空き家で民泊できる？1分診断">
-          <div class="mcheck__head"><p class="mcheck__en">Check</p><p class="mcheck__title"><span class="ml-s"><span><n-w class="h">空き家で<wbr>民泊<n-b>で<n-b>きる？</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">1分診断</n-w></span></span></p></div>
+          <div class="mcheck__head"><p class="mcheck__title"><span class="ml-s"><span><n-w class="h">空き家で<wbr>民泊<n-b>で<n-b>きる？</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">1分診断</n-w></span></span></p></div>
           <p class="mcheck__lead"><n-w><n-b>6つ</n-b><wbr>の<wbr>質問で、<wbr>宿と<wbr>して<wbr>営業できそうかと<wbr>売上の<wbr>目安、<wbr>自分で<wbr>宿に<wbr>す<n-b>る・任</n-b>せ<n-b>る・売</n-b>るの<wbr>どれが<wbr>合いそうかが<wbr>わかり<n-b>ます。</n-b><wbr><n-b>名前・連絡先</n-b>の<wbr>入力は<wbr>いり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
           <a href="../media/minpaku-check.html" class="mbtn mbtn--sub mcheck__btn" data-cta="check-guide-sell"><n-w class="h">診断する</n-w> <span class="arrow" aria-hidden="true"></span></a>
         </aside>
@@ -204,7 +204,7 @@
 
     <section class="section section--soft msec mcases" id="cases">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Cases</p><h2 class="msec__title"><n-w class="h">近い<wbr><n-b>事例を読む</n-b></n-w></h2></div></div>
+        <div class="msec__head reveal"><div><h2 class="msec__title"><n-w class="h">近い<wbr><n-b>事例を読む</n-b></n-w></h2></div></div>
         <p class="msec__lead"><n-w class="h">実際に<wbr>民泊を<wbr>運営している<wbr>オーナーへの<wbr><n-b>取材<n-b>です。</n-b></n-b></n-w></p>
         <div class="mcases__grid mcases__grid--solo">
         <a href="../media/case-owner-diy-cottage.html" class="mcase mcase--lead reveal">
@@ -215,17 +215,27 @@
       </div>
     </section>
 
-    <section class="section mcta">
-      <img class="mcta__bg" src="../../images/photos/b-ember-night.jpg" srcset="../../images/photos/w/b-ember-night-800.webp 800w, ../../images/photos/b-ember-night.jpg 1667w" sizes="100vw" alt="" width="1667" height="2500" loading="lazy" decoding="async">
+    <section class="section msec" id="questions">
+      <div class="container mlist__grid">
+        <div class="msec__head reveal"><div><h2 class="msec__title"><n-w class="h">よく<wbr>ある<wbr>悩み<n-b>から探す</n-b></n-w></h2></div></div>
+        <ul class="mq reveal" data-fold-sp="5">
+          <li data-date="2026-09-29"><a href="../media/akiya-inherited-house-to-inn.html" class="mq__item"><span class="mq__q"><n-w class="h">相続した<wbr>実家、<wbr>放置すると<wbr>ど<n-b>う<n-b>なる？</n-b></n-b></n-w></span><span class="mq__arrow"><span class="arrow" aria-hidden="true"></span></span></a></li>
+          <li data-date="2026-10-11"><a href="../media/akiya-3000man-deduction.html" class="mq__item"><span class="mq__q"><n-w class="h">空き家を<wbr>売ったら、<wbr>税金は<wbr>どれくらい<wbr><n-b>か<n-b>かる？</n-b></n-b></n-w></span><span class="mq__arrow"><span class="arrow" aria-hidden="true"></span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section mcta section--soft">
       <div class="container">
         <div class="mcta__box reveal">
-          <p class="mcta__en">Consultation</p>
-          <h2 class="mcta__title"><n-w class="h">空き家のこ</n-w><span class="pe pe--c pe--sp"><n-w class="h">と</n-w><span>、</span></span><br class="sp-only"><n-w class="h">まずは<wbr>気軽に<wbr>ご<n-b>相談くださ</n-b></n-w><span class="pe pe--c"><n-w class="h">い</n-w><span>。</span></span></h2>
-          <p class="mcta__lead"><n-w class="h">売るか、<wbr>活かすか、<wbr>民泊に<wbr><n-b>す<n-b>るか。</n-b></n-b></n-w><br><n-w class="h">決める<wbr>前の<wbr>段階から、<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-          <ul class="mcta__points"><li><n-w class="h">相談無料</n-w></li><li><n-w class="h">全国対応</n-w></li><li><n-w class="h">営業は<wbr><n-b>しません</n-b></n-w></li></ul>
+          <div class="mcta__text">
+            <h2 class="mcta__title"><n-w class="h">空き家のこ</n-w><span class="pe pe--c pe--sp"><n-w class="h">と</n-w><span>、</span></span><br class="sp-only"><n-w class="h">まずは<wbr>気軽に<wbr>ご<n-b>相談くださ</n-b></n-w><span class="pe pe--c"><n-w class="h">い</n-w><span>。</span></span></h2>
+            <p class="mcta__lead"><n-w class="h">売るか、<wbr>活かすか、<wbr>民泊に<wbr><n-b>す<n-b>るか。</n-b></n-b></n-w><br><n-w class="h">決める<wbr>前の<wbr>段階から、<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+            <ul class="mcta__points"><li><n-w class="h">相談無料</n-w></li><li><n-w class="h">全国対応</n-w></li><li><n-w class="h">営業は<wbr><n-b>しません</n-b></n-w></li></ul>
+          </div>
           <div class="mcta__btns">
             <a href="../media/contact.html?category=operation&amp;from=akiyado" class="mbtn" data-cta="media-bottom"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/contact.html?category=document&amp;from=akiyado-bottom" class="mbtn mbtn--sub" data-cta="media-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+            <a href="../media/contact.html?category=document&amp;from=akiyado-bottom" class="mlink" data-cta="media-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -250,7 +260,7 @@
     </div>
     <p class="footer__mark" aria-hidden="true">Akiyado</p>
   </footer>
-  <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=operation&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=822102ea"></script>
+
+  <script src="../../js/main.js?v=7cbd18b5"></script>
 </body>
 </html>

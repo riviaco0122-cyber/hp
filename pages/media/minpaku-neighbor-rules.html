@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=1e40112a">
+  <link rel="stylesheet" href="../../css/style.css?v=260a1ad9">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -63,7 +63,7 @@
       <div class="mheader__right">
       <a href="../media/search.html" class="mheader__search" aria-label="記事をさがす"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="../media/contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc"><n-w class="h">資料請求</n-w></a>
-      <a href="../media/contact.html?from=akiyado" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
+      <a href="../media/contact.html?category=management&amp;from=akiyado-header" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
@@ -83,10 +83,10 @@
       <header class="article__header">
         <div class="container container--article">
           <nav class="crumbs" aria-label="パンくずリスト"><a href="../media.html"><n-w class="h">アキヤド</n-w></a><span class="crumbs__sep">/</span><a href="../media/category-operate.html"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></a></nav>
-          <div class="article__cover">
-            <div class="article__head">
+          <div class="article__head">
               <div class="article__cats"><a href="../media/category-operate.html" class="article__cat"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></a><n-w class="h">・</n-w><a href="../media/category-start.html" class="article__cat"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></a></div>
               <h1 class="article__title"><n-w class="h">民泊の<wbr>近隣トラブルを<wbr>防<n-b>ぐ<n-b>には？</n-b></n-b><br class="sb"><n-b><n-b>騒音・ご</n-b><n-b>み・駐車</n-b>の</n-b><wbr>ルールづくり<n-b>と伝え方</n-b></n-w></h1>
+              <p class="article__answer"><span class="ml-s"><span><n-w class="h">宿の<wbr>準備を<wbr>して<n-b>いると、</n-b></n-w></span><span><n-w class="h">気に<wbr>なるのは<wbr>内装や<wbr>予約の<wbr><n-b>ことで、</n-b></n-w></span><span><n-w class="h">近所の<wbr>目までは<wbr>気が<wbr>回り<n-b>ま<n-b>せん。</n-b></n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">ところが<wbr>私たちが<wbr>近所の<wbr>方から<wbr>指摘を<wbr>受け<n-b>たのは、</n-b></n-w></span><span><n-w class="h">ゲストが<wbr><n-b>来る前、</n-b></n-w></span><span class="ml-l"><n-w class="h">工事の<wbr>車を<wbr>とめた<wbr>場所に<wbr>ついて<n-b>で<n-b>した。</n-b></n-b></n-w></span></span></p>
               <div class="article__byline">
                 <a href="#credit" class="article__face" aria-hidden="true" tabindex="-1"><img src="../../images/founder-ishihara.jpg" alt="" width="600" height="600" decoding="async"></a>
                 <p class="article__by"><span><n-w class="h">監修：</n-w><a href="#credit"><n-w class="h">石原 佑真</n-w></a></span><span><n-w class="h">執筆：<n-b>アキヤド編集部</n-b></n-w></span></p>
@@ -97,25 +97,22 @@
                 <span><n-w class="h"><n-b>読了目安 約5分</n-b></n-w></span>
               </p>
               <div class="article__for"><span><n-w class="h">こんな方に</n-w></span><ul><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸ばし<n-b>たい方へ</n-b></n-w></a></li></ul></div>
-            </div>
-            <figure class="article__photo"><img src="../../images/photos/u-residential-alley.jpg" srcset="../../images/photos/w/u-residential-alley-800.webp 800w, ../../images/photos/u-residential-alley.jpg 1920w" sizes="(max-width: 899px) 100vw, 800px" alt="住宅が並ぶ静かな路地" width="1600" height="700" fetchpriority="high" decoding="async"></figure>
           </div>
         </div>
       </header>
 
       <div class="container container--article article__body" style="--toc-rows: 9">
-        <p class="article__lead"><span class="ml-s"><span><n-w class="h">宿の<wbr>準備を<wbr>して<n-b>いると、</n-b></n-w></span><span><n-w class="h">気に<wbr>なるのは<wbr>内装や<wbr>予約の<wbr><n-b>ことで、</n-b></n-w></span><span><n-w class="h">近所の<wbr>目までは<wbr>気が<wbr>回り<n-b>ま<n-b>せん。</n-b></n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">ところが<wbr>私たちが<wbr>近所の<wbr>方から<wbr>指摘を<wbr>受け<n-b>たのは、</n-b></n-w></span><span><n-w class="h">ゲストが<wbr><n-b>来る前、</n-b></n-w></span><span class="ml-l"><n-w class="h">工事の<wbr>車を<wbr>とめた<wbr>場所に<wbr>ついて<n-b>で<n-b>した。</n-b></n-b></n-w></span></span><span class="ml-s"><span class="ml-l"><n-w class="h">も<wbr>める<wbr>きっかけは<wbr><n-b><n-b>騒音・ご</n-b><n-b><n-b class="num">み・</n-b><n-b class="num">駐車・</n-b><n-b class="num">人</n-b></n-b>の</n-b><wbr>出入りの<wbr>4つに<wbr><n-b>集まり、</n-b></n-w></span><span><n-w class="h">どれも<wbr>開業前に<wbr>手を<wbr>打<n-b>て<n-b>ます。</n-b></n-b></n-w></span></span></p>
+        <p class="article__lead"><span class="ml-s"><span class="ml-l"><n-w class="h">も<wbr>める<wbr>きっかけは<wbr><n-b><n-b>騒音・ご</n-b><n-b><n-b class="num">み・</n-b><n-b class="num">駐車・</n-b><n-b class="num">人</n-b></n-b>の</n-b><wbr>出入りの<wbr>4つに<wbr><n-b>集まり、</n-b></n-w></span><span><n-w class="h">どれも<wbr>開業前に<wbr>手を<wbr>打<n-b>て<n-b>ます。</n-b></n-b></n-w></span></span></p>
 
         <section class="keypoints" aria-labelledby="keypoints-title">
-          <p class="keypoints__en" aria-hidden="true">Summary</p>
-          <h2 id="keypoints-title" class="keypoints__title"><n-w class="h">この<wbr>記事の<wbr><n-b>ポイント</n-b></n-w></h2>
-          <ol><li><a class="kp__link" href="#types"><span class="kp__main"><n-w class="h">近所ともめる<wbr>きっかけは<wbr><n-b><n-b>騒音・ご</n-b><n-b><n-b class="num">み・</n-b><n-b class="num">駐車・</n-b><n-b class="num">人</n-b></n-b>の</n-b><wbr>出入りの<wbr>4つで、<wbr>開業前に<wbr>手を<wbr>打<n-b>て<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#before"><span class="kp__main"><n-w class="h">開業前に<wbr>苦情を<wbr>受ける<wbr>人を<wbr>決め、<wbr>その<wbr>連絡先を<wbr>持って<wbr>近所に<wbr>あいさつ<n-b>し<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">家主が<wbr>住んでいない<wbr>民泊新法の<wbr>宿は、<wbr>管理を<wbr>任せた<wbr>業者が<wbr>苦情に<wbr>対応<n-b>し<n-b>ます。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#rules"><span class="kp__main"><n-w class="h">宿泊者への<wbr>ルールは、<wbr>予約の<wbr><n-b>と<n-b><n-b class="num">き・</n-b><n-b class="num">到着前・</n-b><n-b class="num">館内</n-b></n-b>の</n-b><wbr>3回に<wbr>分けて<wbr>伝<n-b>え<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">民泊新法の<wbr>宿では<wbr>説明が<wbr>義務で、<wbr>外国人の<wbr>宿泊者には<wbr>外国語で<wbr>伝<n-b>え<n-b>ます。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#trouble"><span class="kp__main"><n-w class="h">苦情が<wbr>来たら、<wbr>ゲストに<wbr>注意し、<wbr>近所の<wbr>方に<wbr>結果を<wbr>返し、<wbr>案内を<wbr>書き直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">宿の<wbr>近くに<wbr>住んでいないなら、<wbr>現地へ<wbr>行ける<wbr>人も<wbr>決めて<wbr>お<n-b>き<n-b>ます。</n-b></n-b></n-w></span></li></ol>
+          <h2 id="keypoints-title" class="keypoints__title"><n-w class="h">この<wbr>記事で<wbr>分<n-b>かること</n-b></n-w></h2>
+          <ul><li><a class="kp__link" href="#types"><span class="kp__main"><n-w class="h">近所ともめる<wbr>きっかけは<wbr><n-b><n-b>騒音・ご</n-b><n-b><n-b class="num">み・</n-b><n-b class="num">駐車・</n-b><n-b class="num">人</n-b></n-b>の</n-b><wbr>出入りの<wbr>4つで、<wbr>開業前に<wbr>手を<wbr>打<n-b>て<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#before"><span class="kp__main"><n-w class="h">開業前に<wbr>苦情を<wbr>受ける<wbr>人を<wbr>決め、<wbr>その<wbr>連絡先を<wbr>持って<wbr>近所に<wbr>あいさつ<n-b>し<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">家主が<wbr>住んでいない<wbr>民泊新法の<wbr>宿は、<wbr>管理を<wbr>任せた<wbr>業者が<wbr>苦情に<wbr>対応<n-b>し<n-b>ます。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#rules"><span class="kp__main"><n-w class="h">宿泊者への<wbr>ルールは、<wbr>予約の<wbr><n-b>と<n-b><n-b class="num">き・</n-b><n-b class="num">到着前・</n-b><n-b class="num">館内</n-b></n-b>の</n-b><wbr>3回に<wbr>分けて<wbr>伝<n-b>え<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">民泊新法の<wbr>宿では<wbr>説明が<wbr>義務で、<wbr>外国人の<wbr>宿泊者には<wbr>外国語で<wbr>伝<n-b>え<n-b>ます。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#trouble"><span class="kp__main"><n-w class="h">苦情が<wbr>来たら、<wbr>ゲストに<wbr>注意し、<wbr>近所の<wbr>方に<wbr>結果を<wbr>返し、<wbr>案内を<wbr>書き直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">宿の<wbr>近くに<wbr>住んでいないなら、<wbr>現地へ<wbr>行ける<wbr>人も<wbr>決めて<wbr>お<n-b>き<n-b>ます。</n-b></n-b></n-w></span></li></ul>
         </section>
 
         <a class="to-toc" href="#toc" hidden><n-w class="h">目次に戻る</n-w><span aria-hidden="true"> ↑</span></a>
         <nav class="toc" id="toc" aria-label="目次">
           <details class="toc__details">
-            <summary class="toc__title"><span class="toc__en" aria-hidden="true">Contents</span><n-w class="h">目次</n-w><span class="toc__count"><n-w class="h">全6章</n-w></span></summary>
+            <summary class="toc__title"><n-w class="h">目次</n-w><span class="toc__count"><n-w class="h">全6章</n-w></span></summary>
             <ol><li><a href="#types"><n-w class="h">近所ともめる<wbr>きっかけは、<wbr>どこ<n-b>に<n-b>ある？</n-b></n-b></n-w></a></li><li><a href="#before"><n-w class="h">開業前に、<wbr>近所へは<wbr>誰の<wbr>連絡先<n-b>を渡す？</n-b></n-w></a></li><li><a href="#rules"><n-w class="h">宿泊者への<wbr>ルールは、<wbr>いつ、<wbr>何を<wbr>書いて<wbr><n-b>伝<n-b>える？</n-b></n-b></n-w></a></li><li><a href="#trouble"><n-w class="h">近所から<wbr>苦情が<wbr>来た<wbr>とき、<wbr>ど<n-b>う動く？</n-b></n-w></a></li><li><a href="#summary"><n-w class="h">まとめ：開業までに、<wbr><n-b><n-b>連絡先・あ</n-b>いさ<n-b>つ・案内</n-b>を</n-b><wbr><n-b>そろえる</n-b></n-w></a></li><li><a href="#faq"><n-w class="h">よくある質問</n-w></a></li></ol>
           </details>
         </nav>
@@ -153,11 +150,10 @@
         </section>
 
         <aside class="inline-cta">
-          <p class="inline-cta__en" aria-hidden="true">Consultation</p>
           <p class="inline-cta__text"><n-w class="h">予約の<wbr>伸ばし方、<wbr>人手<n-b>の確保。</n-b><br class="sb">アキヤドの<wbr>運営会社RIVIA&amp;CO.が、<wbr>運営中の<wbr>宿の<wbr>悩みに<wbr>無料で<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
           <div class="inline-cta__actions">
             <a href="../media/contact.html?category=management&amp;from=akiyado" class="mbtn" data-cta="media-inline"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/minpaku-check.html" class="inline-cta__plan" data-cta="media-inline-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+            <a href="../media/minpaku-check.html" class="mlink" data-cta="media-inline-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </aside>
 
@@ -264,19 +260,15 @@
         </div>
 
         <aside class="article-cta">
-          <span class="article-cta__ph"><img src="../../images/photos/b-morning-tea-engawa.jpg" srcset="../../images/photos/w/b-morning-tea-engawa-800.webp 800w, ../../images/photos/b-morning-tea-engawa.jpg 1672w" sizes="(max-width: 899px) 100vw, 300px" alt="古い家の居間で、庭を眺めてお茶を飲む人" width="1672" height="941" loading="lazy" decoding="async"></span>
-          <div class="article-cta__body">
-          <p class="mcta__en">Consultation</p>
           <p class="mcta__title"><n-w class="h">空き家のこ</n-w><span class="pe pe--c pe--sp"><n-w class="h">と</n-w><span>、</span></span><br class="sp-only"><n-w class="h">まずは<wbr>気軽に<wbr>ご<n-b>相談くださ</n-b></n-w><span class="pe pe--c"><n-w class="h">い</n-w><span>。</span></span></p>
           <ul class="mcta__points"><li><n-w class="h">相談無料</n-w></li><li><n-w class="h">全国対応</n-w></li><li><n-w class="h">営業は<wbr><n-b>しません</n-b></n-w></li></ul>
           <div class="article-cta__actions">
             <a href="../media/contact.html?category=management&amp;from=akiyado" class="mbtn" data-cta="media-article-bottom"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="media-article-bottom-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+            <a href="../media/minpaku-check.html" class="mlink" data-cta="media-article-bottom-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
           <div class="article-cta__svc">
             <p class="article-cta__title"><n-w class="h">この<wbr>記事に<wbr>関連する<wbr><n-b>サービス</n-b></n-w></p>
             <ul class="article-cta__links"><li><a href="../service-management.html"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></li></ul>
-          </div>
           </div>
         </aside>
 
@@ -292,7 +284,7 @@
 
     <section class="section arel">
       <div class="container container--article">
-        <div class="msec__head reveal"><div><p class="msec__en">Related</p><h2 class="msec__title"><n-w class="h">あわせて<wbr>読み<n-b>たい記事</n-b></n-w></h2></div></div>
+        <div class="msec__head reveal"><div><h2 class="msec__title"><n-w class="h">あわせて<wbr>読み<n-b>たい記事</n-b></n-w></h2></div></div>
         <div class="media-grid media-grid--scroll" data-limit="3">
           <a href="../media/minpaku-remote-operation.html" class="media-card reveal" data-category="operate" data-date="2026-10-11">
             <div class="thumb thumb--photo">
@@ -967,7 +959,7 @@
     </div>
     <p class="footer__mark" aria-hidden="true">Akiyado</p>
   </footer>
-  <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=management&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=822102ea"></script>
+
+  <script src="../../js/main.js?v=7cbd18b5"></script>
 </body>
 </html>
