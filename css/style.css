@@ -523,7 +523,7 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 .article__section ol.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 18px; font-family: var(--font-en); font-size: 20px; line-height: 1.6; color: var(--c-muted); }
 .article__section a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
 /* 大事な一文は、黄色の蛍光ペンを引いたように見せる（下の4割だけを塗り、文字の上には色をかけない。人の依頼 2026-11-26） */
-.article__section strong { font-weight: 700; background: linear-gradient(transparent 58%, #fbe58a 58%, #fbe58a 92%, transparent 92%); padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.article__section strong { font-weight: 700; }
 .article__section .faq { margin-top: 8px; }
 .table { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 14px; line-height: 1.8; }
 .table th, .table td { padding: 14px 16px; border: 1px solid var(--c-line); text-align: left; vertical-align: top; }
@@ -3317,6 +3317,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .mcover__eyebrow { font-size: 13px; letter-spacing: 0.08em; color: var(--m-sub); }
 .mcover__title { margin-top: 12px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(27px, 3.4vw, 48px); line-height: 1.5; letter-spacing: 0.04em; color: var(--m-ink); font-feature-settings: "palt"; }
 .mcover__sub { margin-top: 14px; font-size: 15px; line-height: 1.9; color: var(--m-sub); }
+.mcover__sub .ml-s > span { display: inline-block; } /* 一言は「|」の区切りで折り、「実際の数字」のような語の途中で折らない（lines_html） */
 /* 4つの入口：名前（明朝）＋だれ向けかの1行。ボタン・枠にせず、行の間の細い線だけ */
 .mentry__list { border-bottom: 1px solid var(--m-line); }
 .mentry__list > li { border-top: 1px solid var(--m-line); }
@@ -3349,6 +3350,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .mlist__grid .msec__head { margin-bottom: 8px; }
 .mrows { border-bottom: 1px solid var(--m-line); }
 .mrows > li { border-top: 1px solid var(--m-line); }
+.mrows__more { margin-top: 12px; }
 .mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 18px 0; color: var(--m-ink); }
 .mrow__cat { grid-column: 1; font-size: 12px; letter-spacing: 0.06em; color: var(--m-label); }
 .mrow__title { grid-column: 1; font-size: 15.5px; line-height: 1.75; }

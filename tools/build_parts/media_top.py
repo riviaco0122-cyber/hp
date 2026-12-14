@@ -165,7 +165,7 @@ def media_index_page():
                       for pre, num, unit, label in MRECORD_FACTS)
     # 4. 事例：私たちの宿の運営事例を先頭に、民泊オーナーへの取材を新しい順に（写真は付けない文字の一覧。写真は表紙と宿の実数の2枚だけ）
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
-    cases = [shimoda] + [ARTICLE_BY_SLUG[sl] for sl in CASE_SLUGS]
+    cases = sorted([shimoda] + [ARTICLE_BY_SLUG[sl] for sl in CASE_SLUGS], key=lambda a: a["date"], reverse=True)[:5]  # 新しい順に5件。残りは「事例をすべて見る」（基礎から学ぶの「オーナーの事例」の章）
     # 5. 新しい記事：公開日を迎えた記事の先頭から（公開前の記事は js/main.js が隠す）。スマホは5本、残りはボタンで開く
     def text_row(a, cls):
         return f"""          <li data-date="{a["date"]}"><a href="media/{a["slug"]}.html" class="{cls}">
@@ -178,7 +178,7 @@ def media_index_page():
         <div class="mcover__text">
           <p class="mcover__eyebrow">空き家と民泊のメディア「アキヤド」</p>
           <h1 class="mcover__title" id="mcover-title">{lines_html(["空き家を売る。活かす。", "民泊をはじめる。"])}</h1>
-          <p class="mcover__sub">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
+          <p class="mcover__sub">{lines_html("宿を運営する私たちが、|空き家と民泊の悩みに、|実際の数字で|お答えします。")}</p>
         </div>
         <nav class="mentry" aria-label="ご自身の状況から読む"><ul class="mentry__list">
 {entries}
@@ -212,9 +212,12 @@ def media_index_page():
     <section class="section msec" id="cases">
       <div class="container mlist__grid">
         {msec_head("民泊オーナーに聞いた事例")}
-        <ul class="mrows reveal" data-fold-sp="4" data-fold-text="ほかの事例も見る（{{n}}件）">
+        <div>
+          <ul class="mrows reveal">
 {case_rows}
-        </ul>
+          </ul>
+          <a href="media/learn.html#challenges" class="mlink mrows__more">事例をすべて見る {ARROW}</a>
+        </div>
       </div>
     </section>
 
