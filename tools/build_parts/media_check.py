@@ -131,6 +131,28 @@ def tool_step(i, n, groups, helps, title=""):
           </section>"""
 
 
+def tool_gate(behind):
+    """結果のまとめの下に置く「くわしい結果」の入口（仕様 docs/tools/diagnosis-log.md 4章）。
+    名前とメールアドレスを入れると、下の節（js/tool-core.js の gate() が包む）が開き、同じ結果がメールでも届く。
+    behind は、入力のあとに見られるものの一文"""
+    return f"""            <section class="mchk-gate" data-gate aria-labelledby="mchk-gate-title">
+              <div class="mchk-gate__text">
+                <h2 class="mchk-gate__title" id="mchk-gate-title">くわしい結果を見る</h2>
+                <p class="mchk-gate__lead">お名前とメールアドレスを入れると、{behind}が開きます。同じ内容を、メールでもお送りします。</p>
+              </div>
+              <form class="mchk-gate__form" novalidate>
+                <label class="mchk-gate__field"><span>お名前</span><input type="text" name="name" autocomplete="name" placeholder="山田 太郎" required></label>
+                <label class="mchk-gate__field"><span>メールアドレス</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required></label>
+                <label class="mchk-gate__agree"><input type="checkbox" name="privacy_agree" value="同意する" required><span><a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span></label>
+                <button type="submit" class="mbtn mchk-gate__btn">くわしい結果を見る</button>
+                <p class="mchk-gate__note">営業はしません。</p>
+                <p class="mchk-gate__err" role="alert" hidden></p>
+              </form>
+              <p class="mchk-gate__done" role="status" hidden></p>
+            </section>
+"""
+
+
 def tool_panel(questions, helps, titles=None):
     """質問の枠（戻る・何問目・進み具合・質問・次へ）"""
     n = len(questions)
@@ -195,7 +217,7 @@ def media_check_page():
           <p class="mhead__en">Check</p>
           <h1 class="mhead__title mchk-hero__title">{lines_html("空き家で|民泊できる？|1分診断")}</h1>
           <p class="mhead__lead mchk-hero__lead">6つの質問に答えると、宿として営業できそうかと売上の目安、そして自分で宿にする・任せる・売るのどれが合いそうかがわかります。</p>
-          <ul class="mchk-hero__chips"><li>全{n}問</li><li>約1分</li><li>名前・連絡先の入力なし</li></ul>
+          <ul class="mchk-hero__chips"><li>全{n}問</li><li>約1分</li><li>要点は入力なしで見られる</li></ul>
         </div>
       </div>
     </section>
@@ -228,6 +250,7 @@ def media_check_page():
               <p class="mchk-share__msg" role="status" data-out="shareMsg"></p>
             </section>
 
+{tool_gate("3つの道の比べと、売上・回収のくわしい数字")}
             <section class="mchk-ways" aria-labelledby="mchk-ways-title">
               <p class="mchk-ways__en">Your options</p>
               <h3 class="mchk-ways__title" id="mchk-ways-title" data-out="waysTitle"></h3>
@@ -308,5 +331,5 @@ def media_check_page():
               {"@type": "ListItem", "position": 1, "name": "アキヤド", "item": f"{SITE}/media.html"},
               {"@type": "ListItem", "position": 2, "name": "民泊できる？1分診断"}]}]
     page(f"media/{CHECK_SLUG}.html", "空き家で民泊できる？1分診断｜用途地域・災害・売上の目安｜アキヤド",
-         "6つの質問で、空き家が旅館業・民泊新法で営業できそうかと、47都道府県の宿の稼働率（観光庁の統計）から計算した売上の目安がわかります。名前・連絡先の入力はいりません。",
+         "6つの質問で、空き家が旅館業・民泊新法で営業できそうかと、47都道府県の宿の稼働率（観光庁の統計）から計算した売上の目安がわかります。結果の要点は、名前・連絡先を入れずに見られます。",
          body, current="media", jsonld=ld)

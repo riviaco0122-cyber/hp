@@ -10,6 +10,10 @@
  *   6. 「サービス資料の請求」には、ドライブ上の資料（PDF）を自動返信に添付して送る（DOC_FILE_ID）
  *   7. メールマガジンの受け取りの同意（newsletter）をスプレッドシートの「メルマガ」列に記録する
  *      （配信そのものはしない。今後、配信サービスにつなぐ）
+ *   8. サイトの診断（1分診断・物件の宿向き診断・宿の伸びしろ診断）の答えと結果を、同じスプレッドシートの
+ *      シート「診断の記録」に1件1行で残す（名前・連絡先は受け取らない。メールは送らない）。
+ *      相談フォームに診断IDが付いて届いたら、その診断の行の「相談」列に、いつ・どのフォームで相談したかを書く
+ *      （仕様 docs/tools/diagnosis-log.md）
  *
  * 設置方法は docs/forms-setup-guide.md を参照。
  * このファイルを変えたら、Apps Script の画面で「デプロイ」→「デプロイを管理」→ 編集 →
@@ -65,6 +69,23 @@ var REPLY = {
       '',
       '※ このメールは、お問い合わせを受け付けた時点で自動でお送りしています。',
       '※ 2営業日を過ぎても連絡がない場合は、お手数ですがこのメールにご返信ください。'
+    ]
+  },
+  diagnosis: {
+    subject: '【アキヤド】診断の結果をお送りします',
+    pairsTitle: '診断の答えと結果',
+    promoTitle: 'あわせて、アキヤドの記事もご覧ください',
+    body: [
+      '{name} 様',
+      '',
+      'アキヤド（運営：合同会社RIVIA&CO.）の診断をご利用いただき、ありがとうございます。',
+      '診断の答えと結果を、下にまとめました。',
+      '',
+      '結果は、答えていただいた内容から出した目安です。実際に営業できるか、どれくらいの売上になるかは、用途地域や自治体の決まり、建物の状態によって変わるため、物件ごとに確かめる必要があります。',
+      '',
+      '結果を見て気になったことがあれば、無料相談をご利用ください。このメールにそのまま返信していただいても大丈夫です。営業はしません。',
+      '',
+      '※ このメールは、診断の画面で「くわしい結果を見る」を押された時点で、自動でお送りしています。'
     ]
   },
   careers: {
@@ -147,7 +168,7 @@ function promoUrl(path, formType) {
 // 画面に出したくない内部用の項目
 var HIDDEN_KEYS = ['_subject', '_form', '_gotcha', 'website', '_hp', '_page'];
 // お客様向けの自動返信には載せない項目（社内でだけ使う情報・お客様が入力していない項目）
-var CUSTOMER_HIDDEN_KEYS = ['流入元', 'ご相談カテゴリ', 'プライバシーポリシーへの同意', 'privacy_agree'];
+var CUSTOMER_HIDDEN_KEYS = ['流入元', 'ご相談カテゴリ', 'プライバシーポリシーへの同意', 'privacy_agree', '診断ID', '来訪者ID'];
 // 項目名の日本語表記
 var LABELS = { name: 'お名前', email: 'メールアドレス', tel: '電話番号', company: '会社名', category: 'ご相談の種類', message: 'お問い合わせ内容', detail: '詳細', privacy_agree: 'プライバシーポリシーへの同意', newsletter: 'メールマガジン' };
 
@@ -161,6 +182,10 @@ function doPost(e) {
     var data = viaJs ? JSON.parse(raw) : { fields: (e && e.parameter) || {} };
     var fields = data.fields || {};
     var files = data.files || [];
+
+    // 診断の記録（名前・メールを持たないので、ほかのフォームの検査より前に分ける）
+    if (fields._form === 'diagnosis') return json(recordDiagnosis(fields));
+    if (fields._form === 'diagnosis_lead') return json(recordDiagnosisLead(fields));
 
     // 迷惑送信の対策：人には見えない項目（_hp）に入力があれば「迷惑の疑い」として扱う。
     // ブラウザの自動入力で人が誤判定されることもあるので、捨てずに記録・社内通知し、自動返信だけ送らない。
@@ -179,6 +204,7 @@ function doPost(e) {
     var formType = ['contact', 'akiyado', 'careers'].indexOf(fields._form) >= 0 ? fields._form : 'contact';
     var saved = saveFiles(files, name);
     var row = record(formType, fields, saved, suspected);
+    if (!suspected && fields['診断ID']) markDiagnosis(fields['診断ID'], formType, row);
     // 資料請求なら、自動返信に添付する資料を読み込む（迷惑の疑いのものには送らない）
     var doc = (!suspected && formType !== 'careers' && isDocRequest(fields)) ? loadDoc() : null;
     notify(formType, fields, saved, row, suspected, doc);
@@ -197,17 +223,119 @@ function doGet() {
 }
 
 // ===== 部品 =====
+// ----- 診断の記録（仕様 docs/tools/diagnosis-log.md）
+var DIAG = {
+  SHEET: '診断の記録',
+  HEADER: ['日時', '診断ID', '診断', '来訪者ID', 'お名前', 'メール', '結果の要点', '答えと結果', '入口', '端末', 'サイト', '相談'],
+  TOOLS: { 'minpaku-check': '民泊できる？1分診断', 'property-check': '物件の宿向き診断（不動産会社様）', 'yado-check': '宿の伸びしろ診断' },
+  // 結果のメールの相談の案内（診断ごと）
+  CTA: {
+    'minpaku-check': ['アキヤドに無料で相談する', '/media/contact.html?from=diagnosis-mail'],
+    'property-check': ['この物件の情報を送る', '/service-partnership.html?from=diagnosis-mail#send'],
+    'yado-check': ['アキヤドに無料で相談する', '/media/contact.html?from=diagnosis-mail']
+  },
+  PER_EMAIL_10MIN: 10,     // 同じメールアドレスに10分間に送る結果のメールの件数
+  PER_VISITOR_10MIN: 20,   // 同じ来訪者IDから10分間に受け付ける件数
+  PER_ALL_10MIN: 300       // 全体で10分間に受け付ける件数（いたずらの大量送信で表が埋まらないように）
+};
+
+function getDiagSheet() {
+  var ss = getSheet().getParent();
+  var sh = ss.getSheetByName(DIAG.SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(DIAG.SHEET);
+    sh.appendRow(DIAG.HEADER);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// 表の計算式として読まれないように（= + - @ で始まる値の前に ' を付ける）。長すぎる値は切る
+function cell(v, max) {
+  var t = String(v == null ? '' : v).slice(0, max || 3000);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+
+function countOk(key, limit) {
+  var cache = CacheService.getScriptCache();
+  var n = Number(cache.get(key) || 0);
+  if (n >= limit) return false;
+  cache.put(key, String(n + 1), 600);
+  return true;
+}
+
+function recordDiagnosis(f) {
+  if (!validDiag(f)) return { ok: false, error: 'invalid' };
+  if (!countOk('dg_all', DIAG.PER_ALL_10MIN) || !countOk('dg_' + f.visitor_id, DIAG.PER_VISITOR_10MIN)) return { ok: false, error: 'rate_limit' };
+  getDiagSheet().appendRow(diagRow(f, '', ''));
+  return { ok: true };
+}
+
+function validDiag(f) {
+  return /^D\d{6}-[a-z0-9]{8}$/.test(String(f.diag_id || '')) && /^V[a-z0-9]{8}$/.test(String(f.visitor_id || '')) && !!DIAG.TOOLS[f.tool];
+}
+
+function diagRow(f, name, email) {
+  var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm');
+  return [now, f.diag_id, DIAG.TOOLS[f.tool], f.visitor_id, cell(name, 100), cell(email, 200), cell(f.summary, 300), cell(f.memo),
+    cell(f.from, 300), cell(f.device, 20), cell(f.host, 100), ''];
+}
+
+function findDiagRow(sh, id) {
+  if (sh.getLastRow() < 2) return null;
+  return sh.getRange(2, 2, sh.getLastRow() - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
+}
+
+// くわしい結果を開いた人：診断の行に名前とメールを書き（行がなければ足し）、結果のメールを送り、社内に知らせる
+function recordDiagnosisLead(f) {
+  if (!validDiag(f)) return { ok: false, error: 'invalid' };
+  var name = String(f.name || '').trim(), email = String(f.email || '').trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !String(f.privacy_agree || '').trim()) return { ok: false, error: 'invalid' };
+  if (!countOk('dg_all', DIAG.PER_ALL_10MIN) || !countOk('dgm_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 200), DIAG.PER_EMAIL_10MIN)) {
+    return { ok: false, error: 'rate_limit' };
+  }
+  var sh = getDiagSheet(), hit = findDiagRow(sh, String(f.diag_id)), row;
+  if (hit) {
+    row = hit.getRow();
+    sh.getRange(row, DIAG.HEADER.indexOf('お名前') + 1, 1, 2).setValues([[cell(name, 100), cell(email, 200)]]);
+  } else {
+    sh.appendRow(diagRow(f, name, email));
+    row = sh.getLastRow();
+  }
+  var mailFields = { name: name, '診断': DIAG.TOOLS[f.tool], '答えと結果': String(f.memo || '').slice(0, 3000) };
+  var t = {};
+  Object.keys(REPLY.diagnosis).forEach(function (k) { t[k] = REPLY.diagnosis[k]; });
+  t.cta = DIAG.CTA[f.tool];
+  var mail = buildReply('diagnosis', mailFields, null, t);
+  MailApp.sendEmail({ to: email, subject: mail.subject, body: mail.text, htmlBody: mail.html, name: CONFIG.SENDER_NAME, replyTo: CONFIG.NOTIFY_TO });
+  MailApp.sendEmail({ to: CONFIG.NOTIFY_TO, subject: '【診断の結果を受け取り】' + name + ' 様（' + DIAG.TOOLS[f.tool] + '）', replyTo: email, name: 'RIVIA フォーム通知',
+    body: ['診断の結果を受け取る操作がありました（相談のお申し込みではありません）。このメールに返信すると、お客様に直接届きます。', '',
+      '・お名前：' + name, '・メール：' + email, '・診断ID：' + f.diag_id, '・入口：' + (f.from || ''), '', String(f.memo || ''), '',
+      '■ 記録', 'スプレッドシート「' + CONFIG.SHEET_NAME + '」のシート「' + DIAG.SHEET + '」の ' + row + ' 行目'].join('\n') });
+  return { ok: true };
+}
+
+// 相談フォームに診断IDが付いて届いたら、その診断の行の「相談」列に書く（見つからなければ何もしない）
+function markDiagnosis(id, formType, row) {
+  try {
+    id = String(id);
+    if (!/^D\d{6}-[a-z0-9]{8}$/.test(id)) return;
+    var sh = getDiagSheet();
+    var hit = findDiagRow(sh, id);
+    if (!hit) return;
+    var col = DIAG.HEADER.indexOf('相談') + 1;
+    var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm');
+    var c = sh.getRange(hit.getRow(), col), prev = String(c.getValue() || '');
+    c.setValue((prev ? prev + '\n' : '') + now + ' ' + formType + '（「' + CONFIG.SHEET_NAME + '」の ' + row + ' 行目）');
+  } catch (e) { console.error(e); }
+}
+
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function rateLimitOk(email) {
-  var cache = CacheService.getScriptCache();
-  var key = 'rl_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 200);
-  var n = Number(cache.get(key) || 0);
-  if (n >= CONFIG.RATE_LIMIT_PER_10MIN) return false;
-  cache.put(key, String(n + 1), 600);
-  return true;
+  return countOk('rl_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 200), CONFIG.RATE_LIMIT_PER_10MIN);
 }
 
 function getFolder() {
@@ -375,13 +503,15 @@ function autoReply(formType, fields, doc) {
 }
 
 // 自動返信の件名・本文（文字の版・HTML の版）を作る。doc があれば資料請求の文面にする
-function buildReply(formType, fields, doc) {
+// tpl を渡すと、その文面を使う（診断の結果のメールで、診断ごとに相談の案内を変えるため）
+function buildReply(formType, fields, doc, tpl) {
   var isDoc = !!doc && !!REPLY_DOC[formType];
-  var t = isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact);
+  var t = tpl || (isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact));
   var subject = isDoc && !doc.ok ? t.subjectNoDoc : t.subject;
   var promoTitle = t.promoTitle || PROMO.title;
   var name = String(fields.name).trim();
-  var pairs = fieldPairs(fields, true);
+  var pairs = fieldPairs(fields, true).filter(function (p) { return !t.pairsTitle || p[0] !== LABELS.name; });
+  var pairsTitle = t.pairsTitle || 'お問い合わせ内容';
   var docLine = isDoc ? (doc.ok ? DOC_LINE.attached : DOC_LINE.later) : '';
   var lines = t.body.map(function (l) { return l.replace(/\{name\}/g, name).replace(/\{doc\}/g, docLine); });
   var ctaUrl = t.cta ? promoUrl(t.cta[1], formType) : '';
@@ -394,7 +524,7 @@ function buildReply(formType, fields, doc) {
     if (firstNote < 0) firstNote = textLines.length;
     textLines.splice(firstNote, 0, '▶ ' + t.cta[0], '  ' + ctaUrl, '');
   }
-  var text = textLines.concat(['', '【お問い合わせ内容】'])
+  var text = textLines.concat(['', '【' + pairsTitle + '】'])
     .concat(pairs.map(function (p) { return p[1].indexOf('\n') >= 0 ? '・' + p[0] + '\n' + p[1] : '・' + p[0] + '：' + p[1]; }))
     .concat(['', '――――――――――――――', '■ ' + promoTitle, PROMO.lead])
     .concat(PROMO.links.concat([PROMO.top]).map(function (l) { return '・' + l[0] + '\n  ' + promoUrl(l[1], formType); }))
@@ -406,7 +536,7 @@ function buildReply(formType, fields, doc) {
   var html = '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif;font-size:15px;line-height:1.8;color:#111;max-width:600px;">'
     + paras.map(function (p) { return '<p style="margin:0 0 16px;">' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('')
     + (t.cta ? '<p style="margin:8px 0 24px;"><a href="' + ctaUrl + '" style="display:inline-block;padding:12px 22px;background:#1A472A;color:#fff;text-decoration:none;border-radius:4px;font-size:15px;">' + esc(t.cta[0]) + ' &rarr;</a></p>' : '')
-    + '<p style="margin:24px 0 8px;font-weight:bold;">お問い合わせ内容</p>'
+    + '<p style="margin:24px 0 8px;font-weight:bold;">' + esc(pairsTitle) + '</p>'
     + '<table style="width:100%;border-collapse:collapse;font-size:14px;">'
     + pairs.map(function (p) {
       return '<tr><th style="text-align:left;vertical-align:top;white-space:nowrap;padding:8px 12px 8px 0;border-top:1px solid #eee;color:#555;font-weight:normal;">' + esc(p[0])

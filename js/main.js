@@ -445,6 +445,16 @@
     if (kp) io.observe(kp);
     update();
   }
+  // お問い合わせフォーム：診断で「くわしい結果」を開いた人は、お名前とメールアドレスを先に入れておく（空の欄だけ。docs/tools/diagnosis-log.md）
+  try {
+    var savedLead = JSON.parse(window.localStorage.getItem('aki_lead') || 'null');
+    if (savedLead) document.querySelectorAll('form[action*="script.google.com"]').forEach(function (f) {
+      [['name', savedLead.name], ['email', savedLead.email]].forEach(function (x) {
+        var inp = f.querySelector('input[name="' + x[0] + '"]');
+        if (inp && !inp.value && x[1]) inp.value = String(x[1]).slice(0, 200);
+      });
+    });
+  } catch (e) {}
   // お問い合わせフォーム：流入元（例：アキヤドの記事）を一緒に送る
   var fromField = document.getElementById('from-field');
   if (fromField && window.URLSearchParams) {
@@ -675,6 +685,12 @@
       // 送信先（Google Apps Script）が受け取れる形にする：項目は文字、添付ファイルは base64
       var thanks = form.getAttribute('data-thanks') || '';
       var fields = { _form: /form=careers/.test(thanks) ? 'careers' : (/\/media\//.test(location.pathname) ? 'akiyado' : 'contact'), _page: location.pathname };
+      // 診断の記録（docs/tools/diagnosis-log.md）：この端末で30日以内に診断していれば、その診断IDと来訪者IDを一緒に送る（Apps Script が「診断の記録」の行に「相談」を付ける）
+      try {
+        var diag = JSON.parse(window.localStorage.getItem('aki_diag') || 'null'), vid = window.localStorage.getItem('aki_vid') || '';
+        if (diag && /^D\d{6}-[a-z0-9]{8}$/.test(diag.id) && Date.now() - diag.t < 30 * 864e5) fields['診断ID'] = diag.id;
+        if (/^V[a-z0-9]{8}$/.test(vid)) fields['来訪者ID'] = vid;
+      } catch (e2) {}
       var fileList = [];
       new FormData(form).forEach(function (v, k) {
         if (typeof v === 'string') { fields[k] = fields[k] ? fields[k] + '、' + v : v; }

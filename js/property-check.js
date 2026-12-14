@@ -16,6 +16,7 @@
   var panel = document.getElementById('mchk-panel');
   var result = document.getElementById('mchk-result');
   var send = T.sender('property-check');
+  var memoNow = '';  // 結果の答え（診断の記録 T.record に渡す。render で作る）
   var C = T.charts(D, result), man = C.man, r10 = C.r10;
   var out = function (k) { return result.querySelector('[data-out="' + k + '"]'); };
   var label = function (k, v) { return D.labels[k] && D.labels[k][v] ? D.labels[k][v] : v; };
@@ -40,6 +41,7 @@
     drawCharts();
     T.toResult(result, true);
     send('tool_complete', { score_band: r.band, seido: r.seido, sales: a.sales, score: r.score });
+    T.record('property-check', memoNow, r.score + '点・旅館業 ' + r.ryokan.t + '／民泊新法 ' + r.minpaku.t);
   }
 
   // ------------------------------------------------------------ 売上と利回り（1室あたりの試算 × 部屋の数。数字は1分診断と同じ前提）
@@ -171,6 +173,7 @@
       .concat(['・判定：旅館業 ' + r.ryokan.t + '／民泊新法 ' + r.minpaku.t, '・宿としての目安：' + r.score + '点'])
       .concat(r.seido === 'hard' ? [] : ['・年の売上の目安：約' + range(k.sales, fmt, '万円') + '（1泊 ' + fmt(p.adr * 10000) + '円）'])
       .concat(k && k.yld && r.seido !== 'hard' ? ['・表面利回りの目安：' + range(k.yld, pct1, '%')] : []).join('\n');
+    memoNow = memo;
     var q = 'memo=' + encodeURIComponent(memo) + '&from=property-check&p_place=' + encodeURIComponent(a.place) +
       '&p_type=' + encodeURIComponent(label('type', a.type)) + '&p_area=' + encodeURIComponent(label('area', a.area)) + '&p_state=' + encodeURIComponent(label('state', a.state));
     var top = out('topCta');
