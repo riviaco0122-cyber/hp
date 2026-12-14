@@ -310,20 +310,81 @@
     if (!/^V[a-z0-9]{8}$/.test(v || '')) { v = 'V' + rid(); store('aki_vid', v); }
     return v;
   };
+  var post = function (fields) {
+    var body = JSON.stringify({ fields: fields });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return; } catch (e) {}
+    try { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (e) {}
+  };
+  // くわしい結果を開いた人の名前とメール（次の診断からは聞かずに開き、結果を同じ人に結びつける）
+  var lead = function () {
+    try {
+      var l = JSON.parse(store('aki_lead') || 'null');
+      return l && String(l.name || '').trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l.email || '') ? l : null;
+    } catch (e) { return null; }
+  };
+  var lastRec = null;
+  var withLead = function (rec, l) {
+    var f = {}; Object.keys(rec).forEach(function (k) { f[k] = rec[k]; });
+    f._form = 'diagnosis_lead'; f.name = l.name; f.email = l.email; f.privacy_agree = '同意する';
+    return f;
+  };
+  // 結果を出したときに呼ぶ。名前とメールがわかっている人は1回の送信で結びつけ、くわしい結果を開く
   var record = function (toolName, memo, summary) {
     var d = new Date(), id = 'D' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + rid();
     store('aki_diag', JSON.stringify({ id: id, t: d.getTime() }));
     var from = window.URLSearchParams ? new URLSearchParams(location.search).get('from') || '' : '';
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer) : ''; ref = !ref ? '' : ref.host === location.host ? ref.pathname : ref.host; } catch (e) { ref = ''; }
-    var body = JSON.stringify({ fields: {
+    lastRec = {
       _form: 'diagnosis', tool: toolName, diag_id: id, visitor_id: visitor(), memo: memo, summary: summary || '',
-      from: [from, ref].filter(Boolean).join(' / '), device: window.innerWidth < 768 ? 'スマホ' : 'PC', host: location.host
-    } });
-    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return id; } catch (e) {}
-    try { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (e) {}
+      from: [from, ref].filter(Boolean).join(' / '), device: window.innerWidth < 768 ? 'スマホ' : 'PC', host: location.host,
+      page: location.origin + location.pathname
+    };
+    var l = lead();
+    post(l ? withLead(lastRec, l) : lastRec);
+    if (gate) gate.update(l);
     return id;
   };
+
+  // ------------------------------------------------------------ くわしい結果の入口（仕様 docs/tools/diagnosis-log.md 4章）
+  // [data-gate]（build の tool_gate()）より後ろの節を包み、名前とメールを入れるまでぼかして触れないようにする
+  var gate = (function () {
+    var g = document.querySelector('[data-gate]');
+    if (!g) return null;
+    var lock = document.createElement('div');
+    lock.className = 'mchk-lock';
+    while (g.nextElementSibling) lock.appendChild(g.nextElementSibling);
+    g.parentNode.appendChild(lock);
+    var form = g.querySelector('form'), err = g.querySelector('.mchk-gate__err'), done = g.querySelector('.mchk-gate__done'),
+      lead0 = g.querySelector('.mchk-gate__lead'), title = g.querySelector('.mchk-gate__title');
+    var setOpen = function (l) {
+      var open = !!l;
+      g.classList.toggle('is-open', open);
+      lock.classList.toggle('is-open', open);
+      lock.inert = !open;
+      if (open) lock.removeAttribute('aria-hidden'); else lock.setAttribute('aria-hidden', 'true');
+      form.hidden = open; lead0.hidden = open; title.hidden = open; done.hidden = !open;
+      if (open) done.textContent = 'くわしい結果を開きました。同じ内容を ' + l.email + ' にお送りします。';
+    };
+    setOpen(null);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var el = form.elements, name = String(el.name.value || '').trim(), email = String(el.email.value || '').trim();
+      var msg = !name ? 'お名前を入れてください。' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'メールアドレスを確かめてください。' :
+        !el.privacy_agree.checked ? 'プライバシーポリシーへの同意にチェックを入れてください。' : '';
+      err.hidden = !msg; err.textContent = msg;
+      if (msg || !lastRec) return;
+      var l = { name: name, email: email };
+      store('aki_lead', JSON.stringify(l));
+      post(withLead(lastRec, l));
+      if (typeof window.gtag === 'function') window.gtag('event', 'tool_unlock', { tool_name: lastRec.tool });
+      setOpen(l);
+      var first = lock.querySelector('h2, h3');
+      if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
+      lock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return { update: setOpen };
+  })();
 
   window.AkiTool = { esc: esc, segs: segs, clauses: clauses, svg: svg, MARK: MARK, sender: sender, site: site, wizard: wizard, toResult: toResult, charts: charts, record: record };
 })();

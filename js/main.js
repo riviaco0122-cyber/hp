@@ -445,6 +445,16 @@
     if (kp) io.observe(kp);
     update();
   }
+  // お問い合わせフォーム：診断で「くわしい結果」を開いた人は、お名前とメールアドレスを先に入れておく（空の欄だけ。docs/tools/diagnosis-log.md）
+  try {
+    var savedLead = JSON.parse(window.localStorage.getItem('aki_lead') || 'null');
+    if (savedLead) document.querySelectorAll('form[action*="script.google.com"]').forEach(function (f) {
+      [['name', savedLead.name], ['email', savedLead.email]].forEach(function (x) {
+        var inp = f.querySelector('input[name="' + x[0] + '"]');
+        if (inp && !inp.value && x[1]) inp.value = String(x[1]).slice(0, 200);
+      });
+    });
+  } catch (e) {}
   // お問い合わせフォーム：流入元（例：アキヤドの記事）を一緒に送る
   var fromField = document.getElementById('from-field');
   if (fromField && window.URLSearchParams) {

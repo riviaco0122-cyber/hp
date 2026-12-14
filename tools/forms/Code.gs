@@ -71,6 +71,23 @@ var REPLY = {
       '※ 2営業日を過ぎても連絡がない場合は、お手数ですがこのメールにご返信ください。'
     ]
   },
+  diagnosis: {
+    subject: '【アキヤド】診断の結果をお送りします',
+    pairsTitle: '診断の答えと結果',
+    promoTitle: 'あわせて、アキヤドの記事もご覧ください',
+    body: [
+      '{name} 様',
+      '',
+      'アキヤド（運営：合同会社RIVIA&CO.）の診断をご利用いただき、ありがとうございます。',
+      '診断の答えと結果を、下にまとめました。',
+      '',
+      '結果は、答えていただいた内容から出した目安です。実際に営業できるか、どれくらいの売上になるかは、用途地域や自治体の決まり、建物の状態によって変わるため、物件ごとに確かめる必要があります。',
+      '',
+      '結果を見て気になったことがあれば、無料相談をご利用ください。このメールにそのまま返信していただいても大丈夫です。営業はしません。',
+      '',
+      '※ このメールは、診断の画面で「くわしい結果を見る」を押された時点で、自動でお送りしています。'
+    ]
+  },
   careers: {
     subject: '【RIVIA&CO.】エントリーを受け付けました',
     body: [
@@ -168,6 +185,7 @@ function doPost(e) {
 
     // 診断の記録（名前・メールを持たないので、ほかのフォームの検査より前に分ける）
     if (fields._form === 'diagnosis') return json(recordDiagnosis(fields));
+    if (fields._form === 'diagnosis_lead') return json(recordDiagnosisLead(fields));
 
     // 迷惑送信の対策：人には見えない項目（_hp）に入力があれば「迷惑の疑い」として扱う。
     // ブラウザの自動入力で人が誤判定されることもあるので、捨てずに記録・社内通知し、自動返信だけ送らない。
@@ -208,8 +226,15 @@ function doGet() {
 // ----- 診断の記録（仕様 docs/tools/diagnosis-log.md）
 var DIAG = {
   SHEET: '診断の記録',
-  HEADER: ['日時', '診断ID', '診断', '来訪者ID', '結果の要点', '答えと結果', '入口', '端末', 'サイト', '相談'],
+  HEADER: ['日時', '診断ID', '診断', '来訪者ID', 'お名前', 'メール', '結果の要点', '答えと結果', '入口', '端末', 'サイト', '相談'],
   TOOLS: { 'minpaku-check': '民泊できる？1分診断', 'property-check': '物件の宿向き診断（不動産会社様）', 'yado-check': '宿の伸びしろ診断' },
+  // 結果のメールの相談の案内（診断ごと）
+  CTA: {
+    'minpaku-check': ['アキヤドに無料で相談する', '/media/contact.html?from=diagnosis-mail'],
+    'property-check': ['この物件の情報を送る', '/service-partnership.html?from=diagnosis-mail#send'],
+    'yado-check': ['アキヤドに無料で相談する', '/media/contact.html?from=diagnosis-mail']
+  },
+  PER_EMAIL_10MIN: 10,     // 同じメールアドレスに10分間に送る結果のメールの件数
   PER_VISITOR_10MIN: 20,   // 同じ来訪者IDから10分間に受け付ける件数
   PER_ALL_10MIN: 300       // 全体で10分間に受け付ける件数（いたずらの大量送信で表が埋まらないように）
 };
@@ -240,12 +265,53 @@ function countOk(key, limit) {
 }
 
 function recordDiagnosis(f) {
-  var id = String(f.diag_id || ''), vid = String(f.visitor_id || '');
-  if (!/^D\d{6}-[a-z0-9]{8}$/.test(id) || !/^V[a-z0-9]{8}$/.test(vid) || !DIAG.TOOLS[f.tool]) return { ok: false, error: 'invalid' };
-  if (!countOk('dg_all', DIAG.PER_ALL_10MIN) || !countOk('dg_' + vid, DIAG.PER_VISITOR_10MIN)) return { ok: false, error: 'rate_limit' };
+  if (!validDiag(f)) return { ok: false, error: 'invalid' };
+  if (!countOk('dg_all', DIAG.PER_ALL_10MIN) || !countOk('dg_' + f.visitor_id, DIAG.PER_VISITOR_10MIN)) return { ok: false, error: 'rate_limit' };
+  getDiagSheet().appendRow(diagRow(f, '', ''));
+  return { ok: true };
+}
+
+function validDiag(f) {
+  return /^D\d{6}-[a-z0-9]{8}$/.test(String(f.diag_id || '')) && /^V[a-z0-9]{8}$/.test(String(f.visitor_id || '')) && !!DIAG.TOOLS[f.tool];
+}
+
+function diagRow(f, name, email) {
   var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm');
-  getDiagSheet().appendRow([now, id, DIAG.TOOLS[f.tool], vid, cell(f.summary, 300), cell(f.memo), cell(f.from, 300),
-    cell(f.device, 20), cell(f.host, 100), '']);
+  return [now, f.diag_id, DIAG.TOOLS[f.tool], f.visitor_id, cell(name, 100), cell(email, 200), cell(f.summary, 300), cell(f.memo),
+    cell(f.from, 300), cell(f.device, 20), cell(f.host, 100), ''];
+}
+
+function findDiagRow(sh, id) {
+  if (sh.getLastRow() < 2) return null;
+  return sh.getRange(2, 2, sh.getLastRow() - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
+}
+
+// くわしい結果を開いた人：診断の行に名前とメールを書き（行がなければ足し）、結果のメールを送り、社内に知らせる
+function recordDiagnosisLead(f) {
+  if (!validDiag(f)) return { ok: false, error: 'invalid' };
+  var name = String(f.name || '').trim(), email = String(f.email || '').trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !String(f.privacy_agree || '').trim()) return { ok: false, error: 'invalid' };
+  if (!countOk('dg_all', DIAG.PER_ALL_10MIN) || !countOk('dgm_' + Utilities.base64EncodeWebSafe(email.toLowerCase()).slice(0, 200), DIAG.PER_EMAIL_10MIN)) {
+    return { ok: false, error: 'rate_limit' };
+  }
+  var sh = getDiagSheet(), hit = findDiagRow(sh, String(f.diag_id)), row;
+  if (hit) {
+    row = hit.getRow();
+    sh.getRange(row, DIAG.HEADER.indexOf('お名前') + 1, 1, 2).setValues([[cell(name, 100), cell(email, 200)]]);
+  } else {
+    sh.appendRow(diagRow(f, name, email));
+    row = sh.getLastRow();
+  }
+  var mailFields = { name: name, '診断': DIAG.TOOLS[f.tool], '答えと結果': String(f.memo || '').slice(0, 3000) };
+  var t = {};
+  Object.keys(REPLY.diagnosis).forEach(function (k) { t[k] = REPLY.diagnosis[k]; });
+  t.cta = DIAG.CTA[f.tool];
+  var mail = buildReply('diagnosis', mailFields, null, t);
+  MailApp.sendEmail({ to: email, subject: mail.subject, body: mail.text, htmlBody: mail.html, name: CONFIG.SENDER_NAME, replyTo: CONFIG.NOTIFY_TO });
+  MailApp.sendEmail({ to: CONFIG.NOTIFY_TO, subject: '【診断の結果を受け取り】' + name + ' 様（' + DIAG.TOOLS[f.tool] + '）', replyTo: email, name: 'RIVIA フォーム通知',
+    body: ['診断の結果を受け取る操作がありました（相談のお申し込みではありません）。このメールに返信すると、お客様に直接届きます。', '',
+      '・お名前：' + name, '・メール：' + email, '・診断ID：' + f.diag_id, '・入口：' + (f.from || ''), '', String(f.memo || ''), '',
+      '■ 記録', 'スプレッドシート「' + CONFIG.SHEET_NAME + '」のシート「' + DIAG.SHEET + '」の ' + row + ' 行目'].join('\n') });
   return { ok: true };
 }
 
@@ -255,7 +321,7 @@ function markDiagnosis(id, formType, row) {
     id = String(id);
     if (!/^D\d{6}-[a-z0-9]{8}$/.test(id)) return;
     var sh = getDiagSheet();
-    var hit = sh.getRange(2, 2, Math.max(1, sh.getLastRow() - 1), 1).createTextFinder(id).matchEntireCell(true).findNext();
+    var hit = findDiagRow(sh, id);
     if (!hit) return;
     var col = DIAG.HEADER.indexOf('相談') + 1;
     var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm');
@@ -437,13 +503,15 @@ function autoReply(formType, fields, doc) {
 }
 
 // 自動返信の件名・本文（文字の版・HTML の版）を作る。doc があれば資料請求の文面にする
-function buildReply(formType, fields, doc) {
+// tpl を渡すと、その文面を使う（診断の結果のメールで、診断ごとに相談の案内を変えるため）
+function buildReply(formType, fields, doc, tpl) {
   var isDoc = !!doc && !!REPLY_DOC[formType];
-  var t = isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact);
+  var t = tpl || (isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact));
   var subject = isDoc && !doc.ok ? t.subjectNoDoc : t.subject;
   var promoTitle = t.promoTitle || PROMO.title;
   var name = String(fields.name).trim();
-  var pairs = fieldPairs(fields, true);
+  var pairs = fieldPairs(fields, true).filter(function (p) { return !t.pairsTitle || p[0] !== LABELS.name; });
+  var pairsTitle = t.pairsTitle || 'お問い合わせ内容';
   var docLine = isDoc ? (doc.ok ? DOC_LINE.attached : DOC_LINE.later) : '';
   var lines = t.body.map(function (l) { return l.replace(/\{name\}/g, name).replace(/\{doc\}/g, docLine); });
   var ctaUrl = t.cta ? promoUrl(t.cta[1], formType) : '';
@@ -456,7 +524,7 @@ function buildReply(formType, fields, doc) {
     if (firstNote < 0) firstNote = textLines.length;
     textLines.splice(firstNote, 0, '▶ ' + t.cta[0], '  ' + ctaUrl, '');
   }
-  var text = textLines.concat(['', '【お問い合わせ内容】'])
+  var text = textLines.concat(['', '【' + pairsTitle + '】'])
     .concat(pairs.map(function (p) { return p[1].indexOf('\n') >= 0 ? '・' + p[0] + '\n' + p[1] : '・' + p[0] + '：' + p[1]; }))
     .concat(['', '――――――――――――――', '■ ' + promoTitle, PROMO.lead])
     .concat(PROMO.links.concat([PROMO.top]).map(function (l) { return '・' + l[0] + '\n  ' + promoUrl(l[1], formType); }))
@@ -468,7 +536,7 @@ function buildReply(formType, fields, doc) {
   var html = '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif;font-size:15px;line-height:1.8;color:#111;max-width:600px;">'
     + paras.map(function (p) { return '<p style="margin:0 0 16px;">' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('')
     + (t.cta ? '<p style="margin:8px 0 24px;"><a href="' + ctaUrl + '" style="display:inline-block;padding:12px 22px;background:#1A472A;color:#fff;text-decoration:none;border-radius:4px;font-size:15px;">' + esc(t.cta[0]) + ' &rarr;</a></p>' : '')
-    + '<p style="margin:24px 0 8px;font-weight:bold;">お問い合わせ内容</p>'
+    + '<p style="margin:24px 0 8px;font-weight:bold;">' + esc(pairsTitle) + '</p>'
     + '<table style="width:100%;border-collapse:collapse;font-size:14px;">'
     + pairs.map(function (p) {
       return '<tr><th style="text-align:left;vertical-align:top;white-space:nowrap;padding:8px 12px 8px 0;border-top:1px solid #eee;color:#555;font-weight:normal;">' + esc(p[0])

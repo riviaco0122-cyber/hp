@@ -371,6 +371,27 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mtool-flow__no { color: var(--m-green); font-weight: 700; }
 
 /* ---------- スマホ（PC の縮小にしない：選択肢は1列。結果は、まとめを1画面目に収め、比べる表は3列のまま） ---------- */
+/* くわしい結果の入口（js/tool-core.js の gate()。仕様 docs/tools/diagnosis-log.md 4章）。線を使わず、生成りの面で分ける */
+.mchk-gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 56px; align-items: start; margin-top: calc(var(--m-head) * 1.5); padding: 40px 48px; border-radius: var(--m-r); background: var(--m-sand); }
+.mchk-gate__title { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: var(--m-fs-h2); line-height: 1.45; color: var(--m-ink); }
+.mchk-gate__lead { margin: 14px 0 0; font-size: var(--m-fs-body); line-height: 1.9; color: var(--m-sub); }
+.mchk-gate__form { display: grid; gap: 14px; }
+.mchk-gate__field { display: grid; gap: 6px; font-size: var(--m-fs-small); color: var(--m-sub); }
+.mchk-gate__field input { width: 100%; min-height: 52px; padding: 12px 16px; border: 1.5px solid transparent; border-radius: var(--m-r-s); background: var(--m-card); color: var(--m-ink); font: inherit; font-size: 16px; }
+.mchk-gate__field input:focus { outline: none; border-color: var(--m-green); }
+.mchk-gate__agree { display: flex; align-items: center; gap: 10px; font-size: var(--m-fs-small); color: var(--m-sub); }
+.mchk-gate__agree input { width: 18px; height: 18px; accent-color: var(--m-green); }
+.mchk-gate__agree a { color: inherit; }
+.mchk-gate__btn { justify-self: start; }
+.mchk-gate__note { margin: 0; font-size: var(--m-fs-small); color: var(--m-mute); }
+.mchk-gate__err { margin: 0; font-size: var(--m-fs-small); color: var(--m-cta-h); }
+.mchk-gate.is-open { display: block; padding: 20px 28px; }
+.mchk-gate__done { margin: 0; font-size: var(--m-fs-small); color: var(--m-sub); }
+/* 開く前は、下の結果を少しだけぼかして見せる（何が見られるかがわかる）。触れない・読み上げない（inert・aria-hidden） */
+.mchk-lock { display: block; }
+.mchk-lock:not(.is-open) { max-height: 360px; overflow: hidden; filter: blur(5px); opacity: .55; user-select: none;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
+
 @media (max-width: 899px) {
   .mtool-sim { grid-template-columns: 1fr; padding: 14px; }
   .mtool-up__list > li { grid-template-columns: minmax(0, 1fr); }
@@ -393,6 +414,8 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk__next { width: 100%; }
   .mchk-next .mbtn { width: 100%; }
   /* 結果：1画面目に、結論・いちばん大事な不確かさ・相談のボタンを収める。わかったことなどは、その下に */
+  .mchk-gate { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 24px 20px; }
+  .mchk-gate__btn { justify-self: stretch; }
   .mchk-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "verdict" "unc" "cta" "note" "know" "foot" "msg"; margin-top: 4px; padding: 20px 18px 8px; }
   .mchk-top__verdict { margin-top: 4px; }
   .mchk-top__pre, .mchk-top__post { font-size: 18px; }

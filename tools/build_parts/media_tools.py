@@ -204,7 +204,7 @@ def yado_check_page():
                 arts=_arts([s for lv in YADO_LEVERS.values() for s in lv["arts"]]),
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
     body = f"""{tool_hero("運営中の宿の|伸びしろ診断", "いまの稼働率・1泊の料金・予約の入り方・レビュー・運営の手間に答えると、伸びしろの大きい順に、次の打ち手がわかります。",
-                ["全7問", "約2分", "名前・連絡先の入力なし"], "宿の伸びしろ診断")}
+                ["全7問", "約2分", "要点は入力なしで見られる"], "宿の伸びしろ診断")}
 
     <section class="mchk-sec">
       <div class="container">
@@ -227,6 +227,7 @@ def yado_check_page():
               <p class="mchk-top__src" data-out="src"></p>
             </section>
 
+{tool_gate("伸びしろの一覧と、売上・季節ごとの数字")}
             <section class="mtool-levers" aria-labelledby="mtool-levers-title">
               <p class="mchk-ways__en">Where to grow</p>
               <h3 class="mchk-ways__title" id="mtool-levers-title">伸びしろの大きい順</h3>
@@ -260,7 +261,7 @@ def yado_check_page():
     css, js = tool_assets("yado-check.js")
     body = css + body + "\n" + tool_data(data) + js
     page(f"media/{YADO_SLUG}.html", "運営中の宿の伸びしろ診断｜稼働率・料金・予約の入口を県の統計と比べる｜アキヤド",
-         "いまの稼働率・1泊の料金・予約の入り方・レビュー・運営の手間に答えると、同じ県の宿の稼働率（観光庁の統計）と比べて、伸びしろの大きい順に次の打ち手がわかります。名前・連絡先の入力はいりません。",
+         "いまの稼働率・1泊の料金・予約の入り方・レビュー・運営の手間に答えると、同じ県の宿の稼働率（観光庁の統計）と比べて、伸びしろの大きい順に次の打ち手がわかります。結果の要点は、名前・連絡先を入れずに見られます。",
          body, current="media", jsonld=tool_ld("運営中の宿の伸びしろ診断", YADO_SLUG, YADO_FAQ), mnav="run")
 
 
@@ -275,7 +276,7 @@ def property_check_page():
                 margin=CHECK_MARGIN, cost=CHECK_START_COST, yields=[6, 8, 10, 12],
                 occ={p: CHECK_LODGING["prefs"][p] for p in CHECK_PREFS + ["全国"]})
     body = f"""{tool_hero("その物件、宿に向く？|不動産会社様向け|物件診断", "用途地域・耐震・検査済証・接道など、物件資料でわかることに答えると、旅館業・民泊新法で営業できそうかと、ご紹介のあとに確かめる所がわかります。結果は、そのまま物件の情報として送れます。",
-                ["全14問", "約3分", "名前・連絡先の入力なし"], "物件の宿向き診断")}
+                ["全14問", "約3分", "要点は入力なしで見られる"], "物件の宿向き診断")}
 
     <section class="mchk-sec">
       <div class="container">
@@ -304,6 +305,7 @@ def property_check_page():
               <div class="mchk-top__foot"><p class="mchk-score" data-out="score"></p></div>
             </section>
 
+{tool_gate("売上と利回りの試算と、ご紹介のあとに確かめること")}
             <section class="mchk-card mtool-money" data-out="moneySec" aria-labelledby="mtool-money-title">
               <p class="mchk-ways__en">Simulation</p>
               <h3 class="mchk-ways__title" id="mtool-money-title">売上と利回りの目安</h3>
@@ -390,7 +392,7 @@ def corp_tool_band(kind, cta):
 
 
 TOOL_PROMO = {
-    "minpaku": ("空き家で民泊できる？|1分診断", "6つの質問で、宿として営業できそうかと売上の目安、自分で宿にする・任せる・売るのどれが合いそうかがわかります。名前・連絡先の入力はいりません。"),
-    "yado": ("運営中の宿の|伸びしろ診断", "稼働率・1泊の料金・予約の入口などに答えると、同じ県の宿と比べて、伸びしろの大きい順に次の打ち手がわかります。名前・連絡先の入力はいりません。"),
+    "minpaku": ("空き家で民泊できる？|1分診断", "6つの質問で、宿として営業できそうかと売上の目安、自分で宿にする・任せる・売るのどれが合いそうかがわかります。結果の要点は、名前・連絡先を入れずに見られます。"),
+    "yado": ("運営中の宿の|伸びしろ診断", "稼働率・1泊の料金・予約の入口などに答えると、同じ県の宿と比べて、伸びしろの大きい順に次の打ち手がわかります。結果の要点は、名前・連絡先を入れずに見られます。"),
     "property": ("その物件、宿に向く？|物件診断", "扱っている物件が、旅館業・民泊新法で営業できそうかを、用途地域・耐震・接道など14問で確かめられます。結果は、そのまま物件の情報として送れます。"),
 }
