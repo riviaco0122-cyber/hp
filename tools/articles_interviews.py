@@ -218,7 +218,7 @@ ARTICLES_INTERVIEWS += [
 <li>事前相談の記録や見積書を、事業計画書に付けられるか</li>
 <li>建物の魅力（梁・土壁・建具など）を、そのまま売りにできるか</li>
 </ul>
-<p>消防設備の基本は「<a href="media/minpaku-fire-safety.html">民泊・小さな宿の消防設備ガイド</a>」、古い家の改修は「<a href="media/kominka-renovation-points.html">古民家を宿に改修するポイント</a>」、資金の組み合わせ方は「<a href="media/inn-startup-funding.html">小さな宿の開業資金の用意のしかた</a>」にまとめています。</p>"""),
+<p>消防設備の基本は「<a href="media/minpaku-fire-safety.html">民泊の消防設備は住宅並み？旅館並み？</a>」、古い家の改修は「<a href="media/kominka-renovation-points.html">古民家を宿に改修するポイント</a>」、資金の組み合わせ方は「<a href="media/inn-startup-funding.html">小さな宿の開業資金の用意のしかた</a>」にまとめています。</p>"""),
             ("s8", "この事例の取材について", _ABOUT_2026 + """
 <p>物件や資金の進め方に迷っているときは、<a href="contact.html">無料で相談</a>できます。</p>"""),
         ],
