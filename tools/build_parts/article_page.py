@@ -381,7 +381,7 @@ def article_page(a):
             <div class="credit__body">
               <p class="credit__label">この記事の監修者</p>
               <p class="credit__name">{e(sup["name"])}<span class="credit__role">{e(sup["role"])}</span></p>
-              <p class="credit__text">{e(sup["bio"])}</p>
+              <p class="credit__text">{e(sup["bio_short"])}</p>
               <div class="credit__links">
                 <a href="about.html#founders" class="credit__more">プロフィールを見る {ARROW}</a>
                 <ul>{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in sup["links"])}</ul>
@@ -393,8 +393,8 @@ def article_page(a):
             <div class="credit__body">
               <p class="credit__label">この記事を書いた人</p>
               <p class="credit__name">アキヤド編集部</p>
-              <p class="credit__text">合同会社RIVIA&amp;CO.のメディア編集部。空き家の再生から宿泊施設の運営・開業支援、WEB集客・採用支援まで、自ら宿を運営する当事者の視点で、地域の価値を活かすための情報をお届けします。調べもの・下書き・点検には AI を使い、公開する前に人が内容を確かめています（<a href="media/company.html#how">記事の作り方</a>）。</p>
-              <p class="credit__text">実績：「NODE Shimoda」（静岡県下田市）を開業・運営。アキヤドの運営チームが関わる3物件では、ゲストの質問408件とレビュー79件を分析して記事にまとめています（2026年）。</p>
+              <p class="credit__text">RIVIA&amp;CO.の編集部です。下田市の宿「NODE Shimoda」を運営する立場で書いています。</p>
+              <p class="credit__text">AI で下書きし、公開前に人が確かめています（<a href="media/company.html#how">記事の作り方</a>）。</p>
             </div>
           </div>
         </section>
