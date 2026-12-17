@@ -533,7 +533,7 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 :not(.table-note) + .table-note { margin-top: -12px !important; } /* 表・図の直後の注記は、上に寄せる */
 .article__section p:not(.table-note) + .table-note, .article__section ul + .table-note { margin-top: 20px !important; }
 /* 本文の補足（結論・補足）：色の面・角丸・太い縦線を使わず、上の線とラベルで区切る（箱は線で組む。朱は相談だけの色。design-guide 9章） */
-.callout { margin: 32px 0; padding: 20px 0 0; border-top: 1px solid currentColor; }
+.callout { margin: var(--a-block, 32px) 0; padding: 20px 0 0; border-top: 1px solid currentColor; }
 .callout__label { margin-bottom: 8px; font-size: 12px !important; color: var(--m-label, var(--c-muted)); letter-spacing: 0.12em; }
 .callout--answer > p:not(.callout__label) { font-family: var(--font-serif); font-size: 17px; font-weight: 400; line-height: 1.9; }
 .callout--note { border-top-color: var(--c-line); }
@@ -1604,7 +1604,7 @@ body.is-media .header--media .mnav__list a[aria-current] { border-bottom-color: 
    色：濃い緑＝強調、淡い緑＝ふつう、灰＝補足。線は1pxの淡い色。 */
 .fig { --fig-g: var(--m-green, #2e6b47); --fig-g2: #dcebe0; --fig-g3: #eef5f0; --fig-line: #dfe6df; --fig-ink: var(--m-ink, #262a27); --fig-sub: var(--m-sub, #555b56);
   --fig-card: var(--m-sand, #f4efe4); /* 図の中のまとまりの面。図の外枠は面にせず（箱の中に箱を作らない）、中のまとまりだけを生成りの面にする */
-  margin: 40px 0 44px; padding: 20px 0 0; border-top: 1px solid currentColor; }
+  margin: var(--a-block, 40px) 0; padding: 20px 0 0; border-top: 1px solid currentColor; }
 .fig__title { margin: 0 0 20px !important; padding-top: 18px; position: relative; text-align: left; font-family: var(--font-serif); font-weight: 400; font-size: 16.5px; line-height: 1.6; letter-spacing: 0.04em; color: var(--fig-ink); text-wrap: balance; }
 .fig__title::before { content: "FIGURE"; position: absolute; top: 0; left: 0; font-family: var(--font-en); font-weight: 500; font-size: 10.5px; line-height: 1; letter-spacing: 0.22em; color: var(--fig-g); }
 .fig__note { margin-top: 14px; font-size: 12px; line-height: 1.8; color: var(--c-muted); text-align: left; }
@@ -1632,7 +1632,7 @@ body.is-media .header--media .mnav__list a[aria-current] { border-bottom-color: 
    compare() が fig-cols--align を付ける（記事データに直接書いた図には付けない） */
 .fig-cols--align > .fig-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 .fig-col__count, .fig-cols__hint { display: none; }
-.article__section .fig .fig-col__name { font-family: var(--font-serif); font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--fig-ink); }
+.article__section .fig .fig-col__name { font-family: var(--font-round); font-weight: 700; font-size: 16px; line-height: 1.5; color: var(--fig-ink); }
 .fig-col--accent .fig-col__name { color: var(--fig-g); }
 .article__section .fig .fig-col__sub { margin-top: 4px; font-size: 12px; line-height: 1.7; color: var(--fig-sub); }
 .article__section .fig .fig-col__list { display: grid; gap: 8px; align-content: start; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--fig-line); }
@@ -1707,13 +1707,13 @@ body.is-media .header--media .mnav__list a[aria-current] { border-bottom-color: 
 .fig-model__sub { font-size: 12px; line-height: 1.7; color: var(--fig-sub); }
 @media (max-width: 899px) { .fig-model__list { grid-template-columns: 1fr; } .fig-model__pin { width: 20px; height: 20px; margin: -10px 0 0 -10px; font-size: 11px; } }
 /* 見出しつきの箇条書き（「<strong>見出し</strong>：説明」の並び）を、カード型の図にする（article_page.py の label_cards） */
-body.is-media .article__section .fig-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 24px 0 28px; padding: 0; list-style: none; counter-reset: fc; }
+body.is-media .article__section .fig-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: var(--a-block) 0; padding: 0; list-style: none; counter-reset: fc; }
 body.is-media .article__section .fig-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* 見出しつきの項目の並び：同じ形の箱を縦に積まず、ポイント欄（.keypoints）と同じく細い線で区切った行にする（design-guide 9章） */
 body.is-media .article__section .fig-cards > li { position: relative; margin: 0; padding: 18px 0 16px; border-top: 1px solid var(--m-line); counter-increment: fc; }
 body.is-media .article__section .fig-cards > li::before { content: none; }
 body.is-media .article__section .fig-cards--steps > li::before { content: counter(fc, decimal-leading-zero); display: block; margin-bottom: 6px; font-family: var(--font-en); font-size: 12px; letter-spacing: 0.16em; color: var(--m-num); }
-body.is-media .article__section .fig-cards__name { font-family: var(--font-serif); font-weight: 400; font-size: 15.5px; line-height: 1.5; color: var(--m-ink, #262a27); }
+body.is-media .article__section .fig-cards__name { font-family: var(--font-round); font-weight: 700; font-size: 16px; line-height: 1.5; color: var(--m-ink, #262a27); }
 body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 14px; line-height: 1.85; color: var(--m-sub, #555b56); }
 @media (max-width: 899px) { body.is-media .article__section .fig-cards, body.is-media .article__section .fig-cards--3 { grid-template-columns: 1fr; gap: 0; } }
 /* 内訳：1本の帯＋色見本つきの一覧。部分の境目は2pxのすき間で分ける（線で囲まない） */
@@ -1728,12 +1728,11 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .fig-share__value { font-family: var(--font-round); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 899px) {
-  .fig { margin: 32px 0 36px; }
   .fig__title { font-size: 15.5px; }
   .fig-cols--2, .fig-cols--3, .fig-cols--4 { grid-template-columns: 1fr 1fr; gap: 8px; }
   .fig-cols--3 .fig-col:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .fig-col { padding: 18px 12px 14px; }
-  .article__section .fig .fig-col__name { font-size: 14.5px; }
+  .article__section .fig .fig-col__name { font-size: 15px; }
   .article__section .fig .fig-col__list li { font-size: 12.5px; }
   /* 比較の図（3列・4列）は文字が多く縦に長くなるので、横にスワイプするカルーセルにする */
   .fig--compare .fig-cols--3, .fig--compare .fig-cols--4 { display: flex; gap: 12px; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
@@ -2035,8 +2034,9 @@ body.is-media .plan-brand { color: var(--m-green); font-family: var(--font-round
    ・PC（1100px〜）：表紙は見出しと画像の左右2列。本文 720px＋右に追いかける目次（今読んでいる節に印）
    値は body.is-media の変数（--m-*）と、記事だけの読む寸法（--a-*）にだけ書く
    --------------------------------------------------------------------- */
-body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px; --a-h2: 26px; --a-read: 16px; --a-lead: 17px; }
-@media (max-width: 899px) { body.is-media { --a-sec: 76px; --a-h2: 21px; --a-lead: 16px; } }
+/* 余白の4段（design-guide 5章）：段落の間（--a-para）＜ 図・表・カードの前後（--a-block）＜ 小見出しの上（--a-h3）＜ 節の間（--a-sec） */
+body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px; --a-h3: 64px; --a-block: 52px; --a-para: 1.5em; --a-h2: 26px; --a-read: 16px; --a-lead: 17px; }
+@media (max-width: 899px) { body.is-media { --a-sec: 76px; --a-h3: 52px; --a-block: 44px; --a-h2: 21px; --a-lead: 16px; } }
 .container--article { max-width: calc(var(--a-main, 720px) + var(--gutter) * 2); }
 @media (min-width: 1100px) { :is(.article, .arel) .container--article { max-width: calc(var(--a-main) + var(--a-gap) + var(--a-rail) + var(--gutter) * 2); } }
 
@@ -2082,6 +2082,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 
 /* リード */
 .article__lead { font-size: var(--a-lead); line-height: 2; letter-spacing: 0.02em; color: var(--m-ink); }
+.article__lead + .article__lead { margin-top: var(--a-para, 1.5em); } /* リードは約100字ごとに段落を分ける。段落の間は本文と同じ（design-guide 3章・5章） */
 
 /* この記事のポイント：箱にせず、上の墨の線と下の細い線で区切る（会社の一覧と同じ線の組み方。生成りの箱・角丸・太字の下線をやめた 2026-12-05） */
 .keypoints { margin-top: 40px; padding: 28px 32px 24px; border-radius: var(--m-r); background: var(--m-sand); } /* 枠の線を付けず、淡い面で本文と分ける（線の使い方。人の指摘 2026-12-13） */
@@ -2134,13 +2135,13 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .article__section h2 { margin-bottom: 28px; font-family: var(--font-serif); font-weight: 400; font-size: var(--a-h2); line-height: 1.55; letter-spacing: 0.04em; color: var(--m-ink); }
 .article__section h2::before { content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 14px; font-family: var(--font-en); font-weight: 500; font-size: calc(var(--a-h2) * 1.1); line-height: 1; letter-spacing: 0.04em; color: var(--m-num); }
 .article__section#faq h2::before { content: "FAQ"; font-size: var(--m-fs-en); letter-spacing: 0.24em; }
-.article__section h3 { margin: 48px 0 16px; font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.6; letter-spacing: 0.04em; color: var(--m-ink); } /* 小見出しも明朝（左の色の帯を付けない） */
+.article__section h3 { margin: var(--a-h3, 48px) 0 16px; font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.6; letter-spacing: 0.04em; color: var(--m-ink); } /* 小見出しも明朝（左の色の帯を付けない） */
 .article__section p { font-size: 15px; line-height: 2; }
 .article__section p + p { margin-top: 1.2em; }
 .article__section > p, .article__section > ul:not(.steps) li, .article__section > ol.steps li { font-size: var(--a-read); letter-spacing: 0.02em; color: var(--m-ink); }
 .article__section > p { line-height: 2; }
 .article__section > ul:not(.steps) li, .article__section > ol.steps li { line-height: 1.9; }
-.article__section > p + p { margin-top: 1.5em; }
+.article__section > p + p { margin-top: var(--a-para, 1.5em); } /* 行の高さ 2 の半分の行間が上下に付くので、1.5em で見た目は約1行分空く。2em（1行分）は1〜2行の段落が島のように離れたため採らない（2026-12-17 の比較） */
 .article__section > p .lead-s { font-weight: 700; }
 @media (min-width: 900px) { .article__section h2 { margin-bottom: 32px; } }
 @media (max-width: 899px) { .article__section h3 { font-size: 18px; } }
@@ -2220,7 +2221,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 }
 .article .guide-box { margin-top: 40px; }
 body.is-media .article__section > ul:not(.steps) li + li { margin-top: 10px; }
-body.is-media .article__section > ul:not(.steps), body.is-media .article__section > ol.steps { margin: 24px 0; }
+body.is-media .article__section > ul:not(.steps), body.is-media .article__section > ol.steps { margin: var(--a-para) 0; } /* 箇条書きは文の続きなので段落と同じ間 */
 body.is-media .article__section > ol.steps li { padding: 20px 0 20px 48px; }
 /* 引用・注意書き・結論ボックス */
 body.is-media .article__section blockquote { margin: 28px 0; padding: 16px 20px; border-left: 4px solid var(--m-line); background: #f4f6f3; border-radius: 0 12px 12px 0; color: var(--m-sub); font-size: 15px; line-height: 1.9; }
@@ -2240,14 +2241,14 @@ body.is-media .article__section details.fold > :not(summary) { margin-left: 18px
 body.is-media .article__section details.fold > ul.calc { margin-top: 0; border: 0; border-top: 1px solid var(--m-line); border-radius: 0; padding: 0; margin-left: 18px; margin-right: 18px; }
 body.is-media .article__section details.fold > :last-child { margin-bottom: 18px; }
 /* 表：横スクロール・余白・先頭列の強調 */
-body.is-media .table-scroll { margin: 28px 0; -webkit-overflow-scrolling: touch; }
-@media (max-width: 899px) { body.is-media .table-scroll { margin: 28px calc(var(--gutter) * -1); padding: 0 var(--gutter); } body.is-media .table-scroll .table { display: table; width: 100%; } body.is-media .article__section .table th, body.is-media .article__section .table td { padding: 10px 9px; font-size: 13px; } body.is-media .article__section .table td:first-child { min-width: 6.5em; max-width: 10em; } }
+body.is-media .table-scroll { margin: var(--a-block) 0; -webkit-overflow-scrolling: touch; }
+@media (max-width: 899px) { body.is-media .table-scroll { margin: var(--a-block) calc(var(--gutter) * -1); padding: 0 var(--gutter); } body.is-media .table-scroll .table { display: table; width: 100%; } body.is-media .article__section .table th, body.is-media .article__section .table td { padding: 10px 9px; font-size: 13px; } body.is-media .article__section .table td:first-child { min-width: 6.5em; max-width: 10em; } }
 /* 記事の表：会社の線の組み方（上に墨の線・行の間に細い線。外の枠・角丸・色の面を付けない。2026-12-05 統一） */
 body.is-media .article__section .table { margin: 0; font-size: 14px; border-collapse: separate; border-spacing: 0; border: 0; border-top: 1px solid var(--m-ink); border-bottom: 1px solid var(--m-line); }
 body.is-media .article__section .table th, body.is-media .article__section .table td { padding: 12px 14px; border: 0; border-bottom: 1px solid var(--m-line); line-height: 1.7; }
 body.is-media .article__section .table tr:last-child td { border-bottom: 0; }
-body.is-media .article__section .table th { white-space: normal; min-width: 4.5em; background: none; color: var(--m-sub); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; word-break: keep-all; overflow-wrap: normal; } /* 見出しはラベルなので語の途中で割らない（「耐用年｜数」を防ぐ。入りきらない語は列を広げる） */
-body.is-media .article__section .table td:first-child { white-space: normal; max-width: 18em; font-weight: 500; } /* 記事の表の1列目は文になることがあるので折り返す（.table の nowrap はコーポレートの短いラベル用） */
+body.is-media .article__section .table th { white-space: normal; min-width: 4.5em; background: none; color: var(--m-mute); font-size: 12.5px; font-weight: 400; letter-spacing: 0.08em; word-break: keep-all; overflow-wrap: normal; } /* 見出しはラベルなので語の途中で割らない（「耐用年｜数」を防ぐ。入りきらない語は列を広げる） */
+body.is-media .article__section .table td:first-child { white-space: normal; max-width: 18em; font-weight: 700; } /* 列の名前（th）は小さく細い灰のラベル、行の見出し（1列目）は太字で、説明のマスより強くする（design-guide 0章） */ /* 記事の表の1列目は文になることがあるので折り返す（.table の nowrap はコーポレートの短いラベル用） */
 body.is-media .article__section .table:not(.table--wide) tr > :first-child { padding-left: 0; } /* 線の始まりと文字の頭をそろえる（会社の表と同じ。横に流す広い表は、スマホで1列目が端に貼り付くので除く） */
 body.is-media .article__section .table td.num { font-variant-numeric: tabular-nums; }
 /* 固定の相談ボタンが本文・末尾を隠さない余白 */
@@ -2268,7 +2269,7 @@ body.is-media .article__section .table td.num { font-variant-numeric: tabular-nu
 
 /* ===== 記事の部品（使い方は docs/seo/components.md） ===== */
 /* 横スクロールのカルーセルカード：スナップ付き・右端が少し見える */
-.article__section .carousel { display: flex; gap: 12px; margin: 24px calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.article__section .carousel { display: flex; gap: 12px; margin: var(--a-block, 24px) calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .article__section .carousel__card { flex: 0 0 78%; max-width: 300px; scroll-snap-align: start; padding: 18px 18px 16px; border-radius: var(--m-r, 4px); background: var(--m-sand); }
 .article__section .carousel__no { display: inline-block; margin: 0; font-family: var(--font-en); font-size: 12px; letter-spacing: .1em; color: var(--m-green); line-height: 1.6; }
 .article__section .carousel__title { margin: 4px 0 0; font-family: var(--font-serif); font-weight: 400; font-size: 15.5px; line-height: 1.55; color: var(--m-ink); }
@@ -2282,11 +2283,11 @@ body.is-media .article__section .compare__col--b :is(h3, h4).compare__head { bor
 body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { border-bottom-color: #c9a227; }
 .article__section .carousel__hint { margin: -6px 0 18px; font-size: 11.5px; line-height: 1.6; color: var(--c-muted); text-align: left; }
 @media (min-width: 900px) {
-  .article__section .carousel { margin: 24px 0; padding: 4px 0 12px; }
+  .article__section .carousel { margin: var(--a-block, 24px) 0; padding: 4px 0 12px; }
   .article__section .carousel__card { flex-basis: 30%; max-width: none; }
 }
 /* 比較カード（2〜3列）：スマホは2列＝縦並び、3列＝横スワイプ */
-.article__section .compare { display: grid; gap: 12px; margin: 24px 0; }
+.article__section .compare { display: grid; gap: 12px; margin: var(--a-block, 24px) 0; }
 .article__section .compare__col { padding: 16px 16px 14px; border: 1px solid var(--m-line); border-radius: var(--m-r, 4px); background: #fff; }
 .article__section .compare__head { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--m-green); font-family: var(--font-round); font-weight: 700; font-size: 15.5px; line-height: 1.5; color: var(--m-ink); }
 .article__section .compare__col--b .compare__head { border-bottom-color: var(--m-cta); }
@@ -2322,22 +2323,23 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 /* 3列以上で文が長い表（比べる表）は、スマホでもカードにせず、1列目を止めて左右にスライドする（design-guide 6章。build.py の auto_stack_tables） */
 .table-hint { display: none; }
 @media (max-width: 899px) {
-  body.is-media .article__section .table-hint { display: block; margin: 24px 0 -16px; font-size: 12px; color: var(--c-muted); text-align: right; }
+  body.is-media .article__section .table-hint { display: block; margin: var(--a-block) 0 calc(8px - var(--a-block)); font-size: 12px; color: var(--c-muted); text-align: right; }
   body.is-media .table-scroll--wide .table--wide { width: max-content; min-width: 100%; }
   body.is-media .article__section .table--wide th, body.is-media .article__section .table--wide td { min-width: 8.5em; max-width: 13em; }
   body.is-media .article__section .table--wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; min-width: 10.5em; max-width: 11.5em; background: #fff; box-shadow: 1px 0 0 var(--m-line), calc(var(--gutter) * -1) 0 0 var(--m-bg); } /* 左の影は、表の箱の左の余白（gutter）を背景色で隠し、スライドした文字が止めた列の左に透けないようにする（人の指摘 2026-12-11）。項目名は細かく折らない（1行に8文字ほど入る幅） */
 }
 /* 2列で文が長い表（項目と内容）は、スマホ幅では1行ずつのカードに積み替える（記事データで手書きした表は data-label が項目名） */
 @media (max-width: 639px) {
-  body.is-media .table-scroll--stack { margin: 24px 0; padding: 0; overflow: visible; }
+  body.is-media .table-scroll--stack { margin: var(--a-block) 0; padding: 0; overflow: visible; }
   body.is-media .table-scroll--stack .table--stack, body.is-media .table-scroll--stack .table--stack tbody, body.is-media .table-scroll--stack .table--stack tr, body.is-media .table-scroll--stack .table--stack td { display: block; width: 100%; }
   body.is-media .table-scroll--stack .table--stack { border: 0; border-radius: 0; }
   body.is-media .table-scroll--stack .table--stack thead { display: none; }
-  body.is-media .table-scroll--stack .table--stack tr { margin: 0; padding: 6px 0 10px; border-bottom: 1px solid var(--m-line); }
+  body.is-media .table-scroll--stack .table--stack tr { margin: 0; padding: 20px 0 22px; border-bottom: 1px solid var(--m-line); }
   body.is-media .table-scroll--stack .table--stack tr:first-child { border-top: 1px solid var(--m-ink); }
-  body.is-media .article__section .table--stack td { padding: 6px 0; border-bottom: 0; font-size: 13.5px; }
-  body.is-media .article__section .table--stack td:first-child { min-width: 0; max-width: none; padding: 10px 0 4px; font-family: var(--font-serif); font-weight: 400; font-size: 16px; color: var(--m-ink); }
-  body.is-media .article__section .table--stack td[data-label]::before { content: attr(data-label); display: block; font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; color: var(--m-label); }
+  /* 3段の階層（design-guide 0章・6章）：行の見出し＝太字・大きく・墨 ＞ 説明＝本文の太さ・墨 ＞ 列の名前のラベル＝小さく・細く・灰。ラベルを見出しより目立たせない（人の指摘 2026-12-17） */
+  body.is-media .article__section .table--stack td { padding: 14px 0 0; border-bottom: 0; font-size: 14px; line-height: 1.8; color: var(--m-ink); }
+  body.is-media .article__section .table--stack td:first-child { min-width: 0; max-width: none; padding: 0 0 2px; font-family: var(--font-round); font-weight: 700; font-size: 16.5px; line-height: 1.5; letter-spacing: 0.04em; }
+  body.is-media .article__section .table--stack td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 11px; font-weight: 400; line-height: 1.6; letter-spacing: 0.1em; color: var(--m-mute); }
 }
 
 .article__section .compare__row--n > span:first-child { flex-basis: 1.4em; }

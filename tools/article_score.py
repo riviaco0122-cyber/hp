@@ -241,7 +241,8 @@ def parse_article(a):
     d = {"title": a["title"], "description": a["description"], "keypoints": list(a["keypoints"]),
          "h2": [h for _, h, _ in secs],
          "sec_lens": [len(strip_tags(body).strip()) for _, _, body in secs],
-         "para_sents": para_sents("".join(body for _, _, body in secs))}
+         "para_sents": para_sents("".join(body for _, _, body in secs)),
+         "long_paras": long_paras("".join(_split_paras(body) for _, _, body in secs))}
     d["body_text"] = (a.get("lead") or a["description"]) + "\n" + strip_tags(body_html)
     d["text_runs"] = text_runs(body_html)
     unq = re.sub(r"<blockquote\b.*?</blockquote>", "\n", body_html, flags=re.S)
@@ -393,6 +394,25 @@ def _grams(x, n=3):
     return {x[i:i + n] for i in range(len(x) - n + 1)}
 
 
+PARA_LIMIT = 120  # 自動で分けたあとの1段落の字数の上限（目安は100字＝スマホで5行ほど。話がちぎれる所は120字までまとめる。docs/design-guide.md 3章「段落はスマホで5行まで」。人の指摘 2026-12-17）
+
+
+def _split_paras(html):
+    """ページを作るときと同じく、長い段落を文の切れ目で分けた HTML（build の split_paras）"""
+    import build  # noqa: E402
+    return build.split_paras(html)
+
+
+def long_paras(html):
+    """文の切れ目で分けても PARA_LIMIT 字を超える段落（1文が長すぎる・改行で並べた段落）。文を2つに分けて書き直す"""
+    out = []
+    for m in re.finditer(r"<p>((?:(?!</?p[ >]).)*?)</p>", html, flags=re.S):
+        t = strip_tags(m.group(1)).strip()
+        if len(t) > PARA_LIMIT:
+            out.append(("1段落が長い（文を2つに分ける。スマホで6行まで）", f"{len(t)}字「{t[:24]}…」"))
+    return out
+
+
 def repeat_style(d):
     """同じ内容の言い直し（docs/seo/writing-master.md「同じ説明の繰り返し」。人の指摘 2026-12-10）。
     本文の段落の文どうしで、3文字の並びが6割以上重なる組を出す。文字数の上限は設けない（編集の基準は文字数ではなく読み手にとっての価値）"""
@@ -498,7 +518,7 @@ def score(d):
     total = sum(i["得点"] for i in items)
     return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
-            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d)]}
+            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d) + d.get("long_paras", [])]}
 
 
 def main():
