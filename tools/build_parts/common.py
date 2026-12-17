@@ -68,6 +68,108 @@ def _sentences(text):
     return sents
 
 
+# 段落の長さ（人の指摘 2026-12-17。docs/design-guide.md 3章「段落はスマホで5行まで」）。
+# 1段落は約100字（スマホ幅で5行ほど）までにし、超える段落は文の切れ目で分ける。言葉は変えない
+PARA_MAX = 100
+_PARA_TURN = ("ただ", "一方", "そこで", "また", "まず", "次に", "つまり", "なお", "しかし", "でも", "たとえば", "例えば",
+              "ほかに", "さらに", "とはいえ", "逆に", "実際", "結果", "そのうえで", "最後に", "いっぽう")
+_PARA_BACK = ("その", "それ", "この", "これ", "こう", "そう", "ここ", "そこ", "同じ")
+
+
+def para_groups(lens, heads):
+    """文の長さ lens と、各文の書き出し heads から、段落の分け方（各段落の文の数）を決める。
+    ①どの段落も PARA_MAX 字以内（1文で超える文は1段落に）②段落は少ないほど良い ③長さをそろえる
+    ④話が変わる言葉（ただ・一方…）の前で分けやすく、前の文を受ける言葉（その・これ…）の前では分けにくく ⑤短い1文だけの段落を作らない"""
+    n = len(lens)
+    INF = float("inf")
+    best = [0.0] + [INF] * n
+    cut = [0] * (n + 1)
+    for j in range(1, n + 1):
+        for i in range(j):
+            ln = sum(lens[i:j])
+            if ln > PARA_MAX and j - i > 1:
+                continue
+            c = best[i] + 40 + ((ln - 75) ** 2) / 60
+            if j - i == 1 and ln < 30 and n > 1:
+                c += 60
+            if i > 0:
+                if heads[i].startswith(_PARA_TURN):
+                    c -= 15
+                elif heads[i].startswith(_PARA_BACK):
+                    c += 15
+            if c < best[j]:
+                best[j], cut[j] = c, i
+    sizes, j = [], n
+    while j > 0:
+        sizes.append(j - cut[j]); j = cut[j]
+    return sizes[::-1]
+
+
+def _html_sentences(inner):
+    """段落の中の HTML を文に分ける（タグの中・かっこの中・リンクの中では分けない）。(HTML, 文字数) の並び。
+    強調（strong・em・span）が文をまたぐときは、切れ目で閉じて、次の文でもう一度開く"""
+    out, cur, depth, stack, k = [], "", 0, [], 0
+    while k < len(inner):
+        ch = inner[k]
+        if ch == "<":
+            j = inner.index(">", k) + 1
+            tag = inner[k:j]
+            if not tag.endswith("/>") and not re.match(r"<(br|wbr|img)\b", tag):
+                if tag.startswith("</"):
+                    if stack:
+                        stack.pop()
+                else:
+                    stack.append(tag)
+            cur += tag; k = j; continue
+        cur += ch
+        depth += (ch in "（(「『【") - (ch in "）)」』】")
+        nxt = inner[k + 1] if k + 1 < len(inner) else ""
+        inline_only = all(re.match(r"<(strong|em|span)\b", t) for t in stack)
+        if depth <= 0 and inline_only and ch in "。！？" and nxt and nxt not in "」』）)】〉》、。！？ \u3000※":
+            rest = inner[k + 1:]
+            closing = "".join("</" + re.match(r"<(\w+)", t).group(1) + ">" for t in reversed(stack))
+            # 強調がちょうどここで閉じるなら、閉じタグをこの文に含める
+            m = re.match(r"(?:</(?:strong|em|span)>)+", rest)
+            if stack and m and m.group(0).count("</") >= len(stack):
+                cur += m.group(0)[:len(closing)]; k += len(closing)
+                out.append(cur); cur = ""; stack = []
+            else:
+                out.append(cur + closing); cur = "".join(stack)
+        k += 1
+    if re.sub(r"<[^>]+>", "", cur).strip():
+        out.append(cur)
+    elif out:
+        out[-1] += cur
+    return [(s, len(re.sub(r"<[^>]+>", "", s))) for s in out]
+
+
+def split_paras(html):
+    """本文の素の段落（属性のない <p>）のうち、PARA_MAX 字を超えるものを、文の切れ目で2つ以上の段落に分ける"""
+    def one(m):
+        inner = m.group(1)
+        if len(re.sub(r"<[^>]+>", "", inner)) <= PARA_MAX or "<br" in inner:
+            return m.group(0)
+        ss = _html_sentences(inner)
+        if len(ss) < 2:
+            return m.group(0)
+        sizes = para_groups([n for _, n in ss], [re.sub(r"<[^>]+>", "", s).lstrip() for s, _ in ss])
+        parts, k = [], 0
+        for z in sizes:
+            parts.append("<p>" + "".join(s for s, _ in ss[k:k + z]).strip() + "</p>"); k += z
+        return "\n".join(parts)
+    return re.sub(r"<p>((?:(?!</?p[ >]).)*?)</p>", one, html, flags=re.S)
+
+
+def lead_paras(text):
+    """リードを、PARA_MAX 字ごとの段落（文の並び）に分ける"""
+    ss = _sentences(text)
+    sizes = para_groups([len(s.replace("|", "")) for s in ss], ss)
+    out, k = [], 0
+    for z in sizes:
+        out.append("".join(ss[k:k + z])); k += z
+    return out
+
+
 def pe(tail, cls="pe"):
     """行末の句読点を半分の幅に詰める（tail は「直前の1字＋句読点」）。直前の字と一緒に改行しないかたまりにし、句読点だけを幅0.5字の箱に入れる。
     全角の「。」「、」は点が左に寄って右半分が空くので、詰めないと中央揃えの行の見た目が左にずれる（人の指摘 2026-11-28。design-guide 3章）"""

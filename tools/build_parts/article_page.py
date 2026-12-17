@@ -242,7 +242,7 @@ def article_page(a):
             pos = m.end()
         out.append(html[pos:])
         return "".join(out)
-    secs = [(x, y, insert_figure(a["slug"], x, card_headings(tables(thin_strong(label_cards(z)))), a.get("figure"))) for x, y, z in a["sections"]]
+    secs = [(x, y, insert_figure(a["slug"], x, card_headings(tables(thin_strong(label_cards(split_paras(z))))), a.get("figure"))) for x, y, z in a["sections"]]
     # 記事の途中の相談の案内は、本文のなかほど（節の半分を読んだところ）に置く。読み始める前（ポイントの直後）に出すと、
     # まだ何も読んでいない人に相談を迫る形になるため。スマホは画面下の固定ボタンがあるので、途中は1か所だけ
     mid = max(1, len(secs) // 2)
@@ -331,7 +331,7 @@ def article_page(a):
       </header>
 
       <div class="container container--article article__body" style="--toc-rows: {toc_rows}">
-        <p class="article__lead">{lines_html(a.get("lead") or a["description"])}</p>
+        {"".join(f'<p class="article__lead">{lines_html(x)}</p>' for x in lead_paras(a.get("lead") or a["description"]))}
 
         <section class="keypoints" aria-labelledby="keypoints-title">
           <p class="keypoints__en" aria-hidden="true">Summary</p>

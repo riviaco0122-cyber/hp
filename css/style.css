@@ -2082,6 +2082,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 
 /* リード */
 .article__lead { font-size: var(--a-lead); line-height: 2; letter-spacing: 0.02em; color: var(--m-ink); }
+.article__lead + .article__lead { margin-top: 1.2em; } /* リードは約100字ごとに段落を分ける（design-guide 3章） */
 
 /* この記事のポイント：箱にせず、上の墨の線と下の細い線で区切る（会社の一覧と同じ線の組み方。生成りの箱・角丸・太字の下線をやめた 2026-12-05） */
 .keypoints { margin-top: 40px; padding: 28px 32px 24px; border-radius: var(--m-r); background: var(--m-sand); } /* 枠の線を付けず、淡い面で本文と分ける（線の使い方。人の指摘 2026-12-13） */
