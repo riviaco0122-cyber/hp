@@ -70,16 +70,32 @@ def _sentences(text):
 
 # 段落の長さ（人の指摘 2026-12-17。docs/design-guide.md 3章「段落はスマホで5行まで」）。
 # 1段落は約100字（スマホ幅で5行ほど）までにし、超える段落は文の切れ目で分ける。言葉は変えない
-PARA_MAX = 100
+PARA_MAX = 100      # これを超える段落は分ける
+PARA_HARD = 130     # 分けると不自然になるとき（短い1文だけの段落ができる・前の文を受ける・理由の文）は、ここまで1段落にまとめてよい
 _PARA_TURN = ("ただ", "一方", "そこで", "また", "まず", "次に", "つまり", "なお", "しかし", "でも", "たとえば", "例えば",
-              "ほかに", "さらに", "とはいえ", "逆に", "実際", "結果", "そのうえで", "最後に", "いっぽう")
-_PARA_BACK = ("その", "それ", "この", "これ", "こう", "そう", "ここ", "そこ", "同じ")
+              "ほかに", "さらに", "とはいえ", "逆に", "実際", "結果", "最後に", "いっぽう")
+_PARA_BACK = ("その", "それ", "この", "これ", "こう", "そう", "ここ", "そこ", "同じ", "そして")
+
+
+def _cut_cost(prev, head):
+    """prev の文と head の文の間で段落を分けるときの重み（小さいほど分けやすい）。前の文を受ける書き出しを先に見る（「そのうえで」「そのあと」も受ける側）"""
+    if head.startswith(_PARA_BACK):
+        return 55
+    if re.search(r"(からです|ためです)。$", head.strip()):
+        return 50   # 理由の文は、結論と同じ段落に
+    if prev.rstrip().endswith("か。") and head.rstrip().endswith("か。"):
+        return 50   # 対になった問い
+    if re.search(r"(つです|つあります|次の通りです|次のとおりです)。$", prev.rstrip()):
+        return 50   # 「〜は2つです」は中身と同じ段落に
+    if head.startswith(_PARA_TURN):
+        return -15
+    return 0
 
 
 def para_groups(lens, heads):
-    """文の長さ lens と、各文の書き出し heads から、段落の分け方（各段落の文の数）を決める。
-    ①どの段落も PARA_MAX 字以内（1文で超える文は1段落に）②段落は少ないほど良い ③長さをそろえる
-    ④話が変わる言葉（ただ・一方…）の前で分けやすく、前の文を受ける言葉（その・これ…）の前では分けにくく ⑤短い1文だけの段落を作らない"""
+    """文の長さ lens と、各文の文字 heads から、段落の分け方（各段落の文の数）を決める。
+    ①段落は PARA_MAX 字までが目安（超えると重くなり、PARA_HARD 字を超える組み合わせは作らない。1文で超える文は1段落に）
+    ②段落は少ないほど良い ③長さをそろえる ④切れ目の重み（_cut_cost）⑤40字未満の1文だけの段落を作らない"""
     n = len(lens)
     INF = float("inf")
     best = [0.0] + [INF] * n
@@ -87,16 +103,13 @@ def para_groups(lens, heads):
     for j in range(1, n + 1):
         for i in range(j):
             ln = sum(lens[i:j])
-            if ln > PARA_MAX and j - i > 1:
+            if ln > PARA_HARD and j - i > 1:
                 continue
-            c = best[i] + 40 + ((ln - 75) ** 2) / 60
-            if j - i == 1 and ln < 30 and n > 1:
-                c += 60
+            c = best[i] + 40 + ((min(ln, PARA_MAX) - 75) ** 2) / 60 + max(0, ln - PARA_MAX) * 10  # 100字を超えた分は重く（1字10。軽くすると長い段落が増える）
+            if j - i == 1 and ln < 40 and n > 1:
+                c += 150   # 短い1文だけの段落は浮くので、100字を15字ほど超えるまでなら前後とまとめる
             if i > 0:
-                if heads[i].startswith(_PARA_TURN):
-                    c -= 15
-                elif heads[i].startswith(_PARA_BACK):
-                    c += 15
+                c += _cut_cost(heads[i - 1], heads[i])
             if c < best[j]:
                 best[j], cut[j] = c, i
     sizes, j = [], n

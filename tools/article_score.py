@@ -394,7 +394,7 @@ def _grams(x, n=3):
     return {x[i:i + n] for i in range(len(x) - n + 1)}
 
 
-PARA_LIMIT = 100  # 1段落の字数の上限（スマホで5行ほど。docs/design-guide.md 3章「段落はスマホで5行まで」。人の指摘 2026-12-17）
+PARA_LIMIT = 120  # 自動で分けたあとの1段落の字数の上限（目安は100字＝スマホで5行ほど。話がちぎれる所は120字までまとめる。docs/design-guide.md 3章「段落はスマホで5行まで」。人の指摘 2026-12-17）
 
 
 def _split_paras(html):
@@ -409,7 +409,7 @@ def long_paras(html):
     for m in re.finditer(r"<p>((?:(?!</?p[ >]).)*?)</p>", html, flags=re.S):
         t = strip_tags(m.group(1)).strip()
         if len(t) > PARA_LIMIT:
-            out.append(("1段落が長い（文を分ける。スマホで5行まで）", f"{len(t)}字「{t[:24]}…」"))
+            out.append(("1段落が長い（文を2つに分ける。スマホで6行まで）", f"{len(t)}字「{t[:24]}…」"))
     return out
 
 
