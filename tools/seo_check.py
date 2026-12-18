@@ -583,6 +583,13 @@ def check_article(add, pp, page_url, text, p, ld_objs, types, sitemap, articles,
             add("error", pp, f"大きい数字の前の「{m.group(3).strip()}」が数字と同じ大きさ（<small class=\"…__pre\"> で小さくする。design-guide 2章）")
     if 'class="keypoints' not in text:
         add("warn", pp, "「この記事のポイント」がない（AIO向けに推奨）")
+    # 記事は結びの節（h2「まとめ：〜」）で終える。いきなり終わらせない（人の指摘 2026-12-18。writing-master 3章11番）。事例・取材の記事（case-）は対象外
+    if "/media/case-" not in page_url:
+        secs = [(sid, sec) for sid, sec in re.findall(r'<section class="article__section" id="([^"]+)"[^>]*>(.*?)</section>', text, re.S) if sid != "faq"]
+        if secs:
+            h = re.search(r"<h2[^>]*>(.*?)</h2>", secs[-1][1], re.S)
+            if not h or not re.sub(r"<[^>]+>", "", h.group(1)).strip().lstrip("0123456789 ").startswith("まとめ"):
+                add("warn", pp, "最後の節が結び（h2「まとめ：〜」）になっていない（writing-master 3章11番）")
     # 本文の中の、ほかの記事への案内（「詳しくは〜」）は、1節に1つ・1記事に5つまで（人の指摘 2026-11-14：多いと読みづらい。
     # 外した行き先は記事データの related に入れ、「あわせて読みたい」に並べる。playbook 2章）。表のマス・事例へのリンクの部品は数えない
     total, over_sec = 0, []
