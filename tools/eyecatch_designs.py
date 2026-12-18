@@ -88,6 +88,8 @@ DESIGNS = {
     "minpaku-180days-rule": dict(layout="number", big="180", unit="DAYS", lines=["民泊新法の年上限。", "[数え方と超えたとき]"], color="terra"),
     "minpaku-house-guide": dict(layout="number", big="408", unit="件", lines=["ゲストの質問を数えて分かった", "[先に送る案内の作り方]"], color="deep"),
     "minpaku-bihin-priority": dict(layout="number", big="3", unit="段階", lines=["民泊の備品は、買う順番で", "[買いすぎを防ぐ]"], color="terra"),
+    "minpaku-seisou-daikou-souba": dict(layout="number", big="約1,700", unit="円", lines=["1回5,000円の清掃も、", "3泊なら[1泊あたり]この額に"], sub="民泊の清掃費は、業者選びより連泊で下げる", pos="50% 40%"),
+    "minpaku-pms": dict(layout="number", big="3", unit="時間", lines=["民泊のPMSはいつから？", "[カレンダー同期の3時間]で決める"], sub="Airbnbの同期は3時間ごと"),
 
     # ---- 観光と地域
     "japan-tourism-market-data": dict(layout="number", big="34", unit="%", lines=["訪日客の宿泊のうち、", "[地方]はこれだけ"], color="navy"),
