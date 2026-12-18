@@ -574,7 +574,7 @@ AI は、サイトの外で「誰がこの分野で語られているか」も�
 - 図は `tools/figures.py` の部品で作る（HTML と CSS。日本語と数字が崩れず、サイトの色にそろう）。部品の役割：
   - **内訳**（ひとつの全体を分けたもの。% の合計がほぼ100）→ `bars()` が自動で**内訳バー**（1本の帯＋色見本つきの一覧）になる。㎡・円など % 以外の全体は `whole=True`。部分は6つまで、残りは「その他」にまとめる。
   - **順位・比べる量** → `bars()` の棒（大きい順。強調は1本だけ）。**順番** → `flow()`。**式** → `formula()`（スマホでは記号を左に置いた筆算の形）。**向き不向き・違い** → `compare()`。**要点** → `points()`。
-- グラフを新しく作る・部品を直すときは、先に **dataviz スキル**（データ可視化の基準）を読む。守ること：形はデータの役割で選ぶ（内訳＝帯、順位＝棒、推移＝折れ線）／縦軸は1本だけ／棒は細く、根元は四角・先だけ少し丸く／部分の境目は線でなく2pxのすき間／数字の色は文字の色（系列の色は色見本で示す）／色だけで区別させない（名前と値を必ず並べる）。
+- グラフを新しく作る・部品を直すときは、先に **dataviz スキル**を読み、その手順（形の選び方・色・縦軸は1本・細い印・色だけで区別させない）に従う。数字の色はサイトの文字の色、系列の色は `css/style.css` の色を使う。
 - 図・表を直したら、スマホ幅で撮って目で見る（site_check に加えて、`docs/design-guide.md` 8章）。
 - **ビジュアルは写真が基本。解説模型は、写真では説明できないとき（家の中の設備の場所、物の仕組みや順番を番号で指す図）だけに使う**（人の方針 2026-11-27：Unsplash の写真は質が高いので、模型を不必要に入れない）。
 - **解説模型・イラストは Figma で作る（人の方針 2026-11-26：苦手な手描きの SVG や、平たいクリップアート調で作らない）。** 手順：①Figma のファイル「アキヤド 図解リデザイン」に `generate_image`（1536×1024）で作る。プロンプトの型は「Premium architectural cutaway model, isometric 3D render in the style of a high-end architecture studio presentation（建築事務所のプレゼン模型）＋中身＋ natural wood, off-white plaster, matte clay-like finish, soft global illumination, deep forest green accents, plain warm off-white (#f6f8f4) background, no text, no letters, no numbers」。人物は小さな模型の人形にする ②`get_screenshot` で見て、部屋や設備が記事の内容と合っているかを確かめる（合わなければ作り直す） ③返ってきた URL から PNG を取り、`images/illust/<名前>.webp`（1536px）と `-768.webp` にする ④記事には `figures.py` の `MODELS` に `model()` で入れる。番号の印と説明は HTML の文字で書き、画像には文字を入れない（検索・AI・読み上げに読めるように）。番号は絵の要の部分（人の顔など）を隠さない位置に置く。説明は記事の本文にある事実だけにし、「※ イラストはイメージです」を添える。
@@ -598,7 +598,7 @@ AI は、サイトの外で「誰がこの分野で語られているか」も�
 事実の一致 25／数字の定義とミスリードのなさ 20／自分に置き換えられる材料 15／ストーリーと読みやすさ 15／失敗・限界への誠実さ 10／法務・匿名 10／用語の説明 5。機械採点（`article_score.py`）は参考値。
 
 ### 14-1b 需要の調べ方
-新規記事の前に、使えるものを順に使い、根拠を `calendar.md` に1行書く: ①Search Console ②サジェスト（`tools/suggest.py`） ③YouTube（`youtube_research.py`） ④相談フォーム・GA4 ⑤取材・一次情報。どれでも確かめられないテーマは「需要未確認」として見送る。
+`.claude/skills/seo-daily/SKILL.md` の「テーマは必ず需要を確かめてから決める」の手順で調べ、根拠を `calendar.md` に1行書く。どれでも確かめられないテーマは「需要未確認」として見送る。
 
 ### 5-7b ネガティブな情報には目的をつける
 不安になる情報（失敗・赤字・リスク）は、**同じ段落で「だから読み手はどうするか」**まで書く。目的のない文は書かない。
@@ -623,9 +623,9 @@ AI は、サイトの外で「誰がこの分野で語られているか」も�
 | 目的 | 使うもの | 使い方・注意 |
 |---|---|---|
 | 需要の確認（検索数・関連語） | **OpenSEO**（`research_keywords`・`get_keyword_metrics`。地域は日本・言語は日本語を必ず指定） | 14-1 の②サジェストの次に使う。1回の実行で100クレジットまで（残りは `whoami` で見る）。結果は `docs/seo/calendar.md` に1行で書く |
-| 上位ページ・検索結果の形（強調スニペット・AI による概要の有無） | **OpenRush** `inspect_serp`（1回3）・`inspect_keyword` | 構成案（2章）の前に、狙う語で1回。地域 Japan・言語 Japanese |
+| 上位ページ・検索結果の形（他の人はこちらも質問・AI による概要の有無） | **OpenSEO** `get_serp_results`（日本 2392・日本語。1回2〜4クレジット） | 手順は `docs/seo/serp-check.md`。OpenRush `inspect_serp` は予備 |
 | AI の回答で、どのサイトが引用されているか | **OpenRush** `discover_ai_citations`／OpenSEO の AI 可視性 | 12-3・12-8 の記録に使う。月1回まで（重い） |
-| 競合ページの中身を読む | **Firecrawl** `firecrawl_scrape`（1ページずつ）・`firecrawl_search` | 差別化（13-2）の材料。本文の引き写しはしない。`firecrawl_gov_search` は米国の法令なので使わない |
+| 競合ページ・公式ページの本文を読む | **Firecrawl** `firecrawl_scrape`（1ページずつ）・`firecrawl_search` | 1回の実行で30クレジットまで。競合は差別化（13-2）の材料で、本文は写さない。公式ページの照合にも使い、取れないときは `tools/fetch_text.py`。`firecrawl_gov_search` は米国の法令なので使わない |
 | サイトの技術点検の補助 | OpenSEO `run_site_audit`・OpenRush `audit_site` | 月1回のコードの点検のときだけ。本体は `seo_check.py`・`site_check.js` |
 | 順位・流入（自社） | 既存の `tools/analytics.py`（GA4/Search Console） | OpenSEO・OpenRush の GA/SC 連携は、つながっているときの予備 |
 | Semrush | （2026-11-26 時点で API の残りが0。使えない） | 人が API の枠を足したら、`keyword_research`・`organic_research` を OpenSEO の代わりに使ってよい |

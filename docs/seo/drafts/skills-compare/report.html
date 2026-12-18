@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMS記事の比較レポート：マニュアル版とスキル版</title>
+<meta name="claude:search" content="同じテーマ（民泊のPMS・サイトコントローラーはいつから必要か）で、社内マニュアルの工程で作った記事と、Claude Code の既存スキル・コネクタだけで作った記事を並べて比べたレポート。結論、比較表、片方にしかない中身、事実の照合、マニュアルへの提案が並ぶ。罫線の表が中心の、事務所の報告書のような体裁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#151412,#ece8e2);
+--sub:light-dark(#5c5852,#aaa49b);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ff7a5c);--ok:light-dark(#1d5f3a,#7fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.3;margin:0 0 10px}
+h2{font-size:22px;line-height:1.4;margin:44px 0 12px}
+p{margin:0 0 1em;max-width:70ch}
+.meta{font-size:13px;color:var(--sub);margin-bottom:22px}
+.verdict{background:var(--panel);border-top:4px solid var(--brick);padding:18px 20px;border-radius:4px}
+.verdict p:last-child{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--panel);padding:14px 16px;border-radius:4px}
+.kpi b{display:block;font-size:28px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px;line-height:1.6}
+th,td{border-bottom:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-size:14px}
+tbody th{font-weight:700;width:9em}
+.win{color:var(--brick);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.box{background:var(--panel);padding:16px 18px;border-radius:4px}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ol{margin:0;padding-left:1.3em}.box li{margin-bottom:.6em}
+.imp{color:var(--brick);font-weight:700}
+.cap{font-size:13px;color:var(--sub);margin-top:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start;width:auto}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--sub);font-weight:700}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack tbody td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>PMS記事の比較：中身はマニュアル版が上、<br>調べる速さと一部の事実はスキル版が上</h1>
+<p class="meta">2026年12月18日 ・ テーマ「民泊のPMS・サイトコントローラーはいつから必要？」 ・ マニュアル版は seo/daily の最新版（編集品質の再編集後）、スキル版はこのセッションの試作</p>
+
+<div class="verdict">
+<p><strong>マニュアル版を置き換える理由はありません。</strong>読み手が判断に使える材料（二重予約のキャンセル料、PMSをつなぐとAirbnbの手数料が3%から15.5%に変わること、自社の3物件のデータ）は、マニュアル版にしかありません。特に手数料の話は、スキル版を読んでPMSを入れた人が手取りを減らしかねない、<span class="imp">スキル版の大きな抜け</span>です。</p>
+<p>一方でスキル版は、半分の長さ・1回の作業で同じ判断の骨格にたどり着き、マニュアル版が書いていない事実を3つ拾いました。<strong>マニュアルの「調べる」工程に、スキル版のやり方を足す</strong>のが、いちばん効く使い方です。</p>
+</div>
+
+<div class="kpis">
+<div class="kpi"><b>9,672字 / 4,699字</b><span>本文の長さ（マニュアル版 / スキル版）。スキル版は約半分</span></div>
+<div class="kpi"><b>採点4回 / 0回</b><span>マニュアル版は79→94→98→100点。スキル版は採点なし</span></div>
+<div class="kpi"><b>判断表はほぼ同じ</b><span>どちらも「1サイトは不要→同期→直前予約が多ければ導入」</span></div>
+</div>
+
+<h2>並べて比べる</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>項目</th><th>マニュアル版</th><th>スキル版</th></tr></thead>
+<tbody>
+<tr><th>タイトル</th><td>いつから必要？カレンダー同期で済む宿の条件</td><td>いつから必要？分かれ目は「2つ目の予約サイト」</td></tr>
+<tr><th>判断の軸</th><td class="win">予約の入り方＋二重予約のキャンセル料×年の回数と、利用料・手数料の変化を比べる</td><td>予約の入り方＋料金を変える頻度＋同タイプ複数室＋180日の管理</td></tr>
+<tr><th>独自の材料</th><td class="win">3物件の質問408件の分類、下田の宿の運営、社内ダッシュボード</td><td>なし（体験は使わない条件）</td></tr>
+<tr><th>図・表</th><td>同期の時間差の時系列、手取りの比較カード、費用表、判断表、FAQ 5問</td><td>部屋数ごとの費用の折れ線（2社）、判断表</td></tr>
+<tr><th>出典</th><td>8件（Airbnbのヘルプ4件、観光庁、和歌山県、Beds24、Xの投稿）</td><td>7件（Airbnb、Booking.com、観光庁2件、Beds24、AirHost、欧州中央銀行）</td></tr>
+<tr><th>需要の確かめ方</th><td>サジェスト</td><td>OpenSEOの月間検索数（民泊 pms 約20、民泊 サイトコントローラー 約50）と上位10件</td></tr>
+<tr><th>サイトとのつながり</th><td class="win">内部リンク、相談への導線、ガイドの13番目に配置</td><td>なし（単体のページ）</td></tr>
+<tr><th>かかった手間</th><td>部署を順に回し、採点4回。使用量の上限（5時間）に1回達した</td><td class="win">1回の作業でツールの呼び出し約25回。Firecrawl 約16クレジット、OpenSEO 少量</td></tr>
+<tr><th>点検</th><td class="win">seo_check エラー0、100点・編集品質99、ゲート0</td><td>未点検（スマホ幅のはみ出しだけ確認）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>片方にしかない中身</h2>
+<div class="two">
+<div class="box">
+<h3>マニュアル版にだけある（スキル版の抜け）</h3>
+<ol>
+<li><span class="imp">PMSをAirbnbにつなぐと手数料の形が変わる。</span>ホストの負担が多くの場合3%から15.5%になり、2027年3月9日に切り替わる。掲載料金の見直しまで書いている。スキル版は費用を月額だけで比べており、判断を誤らせうる</li>
+<li>二重予約の代償を金額にしている（Airbnbのホスト都合のキャンセル料 10〜50%・最低50ドル、カレンダーの閉鎖、スーパーホストの喪失）。スキル版は「評価に響く」と出典なしで書いただけ</li>
+<li>入れ方の手順（1室で試す、同期を外して仕組みを二重にしない、導入後も見比べる）</li>
+<li>自社の一次データと運営の体験</li>
+</ol>
+</div>
+<div class="box">
+<h3>スキル版にだけある（マニュアル版が足せる）</h3>
+<ol>
+<li><strong>Booking.com側の更新は2時間ごと。</strong>マニュアル版は「Booking.com側の仕組みで決まる」と書くだけで、Booking.comのパートナー向けヘルプにある数字を引いていない</li>
+<li><strong>Booking.comのカレンダー同期を使える施設には条件がある</strong>（部屋タイプ20以下、各タイプ1室）。同じタイプの部屋を複数室で売る宿は、同期そのものが使えない。マニュアル版の「部屋が複数ある宿」の行の、いちばん強い根拠になる</li>
+<li>2社の公式料金の比較と円換算。マニュアル版はBeds24だけで、金額はユーロのまま</li>
+<li>180日の数え方（4月1日正午から、1泊1日、届出住宅ごと）を、PMSを入れる理由に結びつけた</li>
+</ol>
+</div>
+</div>
+
+<h2>事実の照合</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>点</th><th>結果</th></tr></thead>
+<tbody>
+<tr><th>Airbnbの同期は3時間ごと</th><td>両方一致（Airbnb ヘルプ 99）</td></tr>
+<tr><th>Beds24 の料金</th><td>両方一致（基本料 €14.90・部屋 €3.00・接続 €0.65、1室2サイトで €19.20）</td></tr>
+<tr><th>観光庁の名簿ソフト</th><td>スキル版は「Windows版」とだけ書いた。マニュアル版は原文の照合で「Windows版・Mac版」。スキル版が不完全</td></tr>
+<tr><th>出典のない一文</th><td>スキル版に2か所（「レビューや評価に響く」「この段階で使うお金は写真や設備」）。マニュアル版は仮定に「説明のための仮定」と注記している</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cap">スキル版は私が書き、この比較も私がしています。自分の記事に甘くならないよう、抜けを先に挙げました。比べた記事は1本だけなので、傾向としては参考程度です。</p>
+
+<h2>マニュアルへの提案</h2>
+<div class="two">
+<div class="box">
+<h3>すぐ足せること</h3>
+<ol>
+<li><strong>仕組みの説明は「両側」を公式で調べる。</strong>AirbnbとBooking.comのように相手のある仕様は、片方だけで済ませない（今回の2時間と対象の条件）。リサーチ部の手順に1行足す</li>
+<li><strong>費用は2社以上の公式料金で、円に直して比べる。</strong>換算レートと日付を注記する</li>
+<li><strong>需要の確認に検索数の実数を使う。</strong>OpenSEOで、主キーワードと言い換えの月間検索数を構成案に書く（決まりにある「月間検索数が数十以下」の判断にもそのまま使える）</li>
+</ol>
+</div>
+<div class="box">
+<h3>試す価値があること</h3>
+<ol>
+<li><strong>下調べと初稿をスキル版の流れで作り、編集・採点・体験の差し込みをマニュアルで行う。</strong>今回、骨格と事実の多くは1回の作業で揃った。マニュアル版で手間がかかったのは採点の往復なので、そこに入る前の材料を濃くすれば往復が減る見込み（未検証。次の1本で試して測る）</li>
+<li><strong>この記事に2点を足す</strong>（Booking.comの2時間と、同期を使える施設の条件）。既存記事の事実を変える作業なので、人の確認のあと seo/daily で行う</li>
+</ol>
+</div>
+</div>
+</main>
+</body>
+</html>
