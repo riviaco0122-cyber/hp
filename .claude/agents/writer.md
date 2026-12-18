@@ -14,7 +14,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 ## 最初に読むもの（毎回必ず）
 - **`docs/seo/writing-master.md`（RIVIA SEO 記事の執筆・編集指示書。人の方針 2026-12-08・12-10。いちばん上に置く決まりで、`docs/brand/`・playbook と食い違うときはこちらを優先）**
-- `docs/brand/` のすべて（文体・用語・思想・一次情報・NG）
+- `docs/brand/` の voice.md・glossary.md・ng.md・philosophy.md（文体・用語・NG・思想）。`design-system.md` は見た目の資料なので読まない。確認済みの体験は、`docs/brand/experience.md` を全体で読まず、リサーチメモの「使ってよい一次情報のリスト」に挙がった節だけを読む（`Grep -n "^## \|^### \|人が確認済み" docs/brand/experience.md` で節の場所を出し、Read の offset・limit でその節だけ開く。照合も同じやり方で）（読む量の節約。人の依頼 2026-12-18）
 - 担当の構成案 `docs/seo/briefs/<スラッグ>.md` と、そこに書かれたリサーチメモ
 - `docs/seo/content-engine.md`（記事の作り方の参考。特に3章「判断に変える」：RIVIA の1軒の数字を相場として書かない・確かさの段階を混ぜない・実践者の比較を入れる）
 - `docs/seo/playbook.md` の 2〜3 章

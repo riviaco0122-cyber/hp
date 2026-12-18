@@ -11,10 +11,10 @@ tools: Read, Grep, Glob, Bash, Edit, Write
 ## 最初に読むもの
 - **`docs/seo/writing-master.md`（RIVIA SEO 記事の執筆・編集指示書。人の方針 2026-12-08・12-10。いちばん上に置く決まりで、`docs/brand/`・playbook と食い違うときはこちらを優先）**
 - 集客・採用の記事の企画では `docs/seo/marketing-recruiting-guide.md`
-- **`docs/seo/plan.md`（CV 計画＝目標）と `docs/seo/plan-tracking.md`（毎日の進み具合）**、`docs/seo/playbook.md`（1〜3章）、`docs/seo/keywords.md`、最新の `docs/seo/reports/*.md`、`docs/site-spec.md` の「5-2. アキヤド」
+- **`docs/seo/plan.md`（CV 計画＝目標）と `docs/seo/plan-tracking.md`（週ごとの進み具合。いちばん新しい行だけ読む）**、`docs/seo/playbook.md`（1〜3章）、`docs/seo/keywords.md`、最新の `docs/seo/reports/*.md`、`docs/site-spec.md` の「5-2. アキヤド」
 
 ## 仕事
-1. **データ分析**: 環境変数 `GOOGLE_SERVICE_ACCOUNT_JSON` があれば `pip install -q -r tools/requirements.txt && python3 tools/analytics.py` を実行する。なければ、その旨を報告し、既存のレポートと seo_check の結果だけで判断する。
+1. **データ分析（月曜と月1回の見直しの日だけ。人の方針 2026-12-18。水・金は実行せず、直近の週次レポートと `docs/seo/plan-tracking.md` の最新の行で判断する）**: 環境変数 `GOOGLE_SERVICE_ACCOUNT_JSON` があれば `pip install -q -r tools/requirements.txt && python3 tools/analytics.py` を実行する。なければ、その旨を報告し、既存のレポートと seo_check の結果だけで判断する。
 2. **改善対象の選定**（既存記事）:
    - 順位5〜20位で表示が多いキーワード → そのキーワードを担当する記事の見出し・FAQ・ポイントを強化
    - 表示が多いのにクリック率が低い記事 → title と meta description の改善案
