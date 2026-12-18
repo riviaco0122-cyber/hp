@@ -3,6 +3,11 @@
 各回の作業の最後に、進行管理部が**いちばん上に**追記する（新しいものが上）。書式:
 
 ```
+## 2026-12-18（人の指摘：結びが「です。ます。」で終わりすぎて不自然）
+- 原則: 結びは読み手に話しかける段落なので、指示の「〜します。」を並べると説明書の手順に聞こえる。呼びかけ・結果・案内で言い方を変え、同じ文末を2文続けない（writing-master 3章11番に追加）
+- 点検: seo_check に「結びで『です・ます。』で終わる文が4つ以上続く」警告を追加（※注は数えない）。足す前に全記事を数え、12本が該当（4〜7文）
+- 直した: 清掃費の記事の結びに加え、ほかの11本（akiya-minpaku-suitability・minpaku-ryokin-kimekata・akiya-utilization-options・remote-renovation-tips・cleaning-linen-operations・tsunami-advisory-guest-response・minpaku-fire-safety・minpaku-off-season・minpaku-guest-question-report・minpaku-kotei-shisanzei・akiya-bank-guide）の結びの文末を編集・校閲部が直した（文末と言い回しだけ。事実・数字・リンクは変えていない。article_score は11本とも直す前と同じ点）。言い切りを弱めた2か所（※注・「でしょう」）は編集長が元に戻した
+
 ## 2026-12-18（人の方針：シンプルにしつつ、結びは必ず置く）
 - 人の指摘「いきなり記事が終わる」「結びの日本語の自然さは点検した？」「全体が冗長にならないようにシンプル化できるところはシンプルにすること、とはいえ結びは用意することはマニュアルに分かりやすいように入れといて」
 - 決まり: writing-master 3章11番（削るもの／結びに書くこと：最初にやる1つ・次を決める見方・案内／結びに書かないこと）。seo-daily SKILL に「足した文は機械だけで済ませず品質管理部か編集・校閲部が読む」「表紙の写真の切り取り位置（photo_pos）をスマホと PC で確かめる」

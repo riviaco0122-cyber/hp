@@ -590,6 +590,14 @@ def check_article(add, pp, page_url, text, p, ld_objs, types, sitemap, articles,
             h = re.search(r"<h2[^>]*>(.*?)</h2>", secs[-1][1], re.S)
             if not h or not re.sub(r"<[^>]+>", "", h.group(1)).strip().lstrip("0123456789 ").startswith("まとめ"):
                 add("warn", pp, "最後の節が結び（h2「まとめ：〜」）になっていない（writing-master 3章11番）")
+            else:  # 結びの文末が「です・ます。」だけで4文以上続くと、説明書の手順のように聞こえる（人の指摘 2026-12-18）
+                txt = " ".join(re.sub(r"<[^>]+>", "", x) for at, x in re.findall(r'<p(\s[^>]*)?>(.*?)</p>', secs[-1][1], re.S) if "table-note" not in at)  # ※注は数えない
+                run = best = 0
+                for x in [y.strip() for y in re.split(r"(?<=[。！？])", txt) if len(y.strip()) >= 5]:
+                    run = run + 1 if re.search(r"(?:ます|です)。$", x) else 0
+                    best = max(best, run)
+                if best >= 4:
+                    add("warn", pp, f"結びの文末が「です・ます。」で{best}文続く（呼びかけ・結果・案内で言い方を変える。writing-master 3章11番）")
     # 本文の中の、ほかの記事への案内（「詳しくは〜」）は、1節に1つ・1記事に5つまで（人の指摘 2026-11-14：多いと読みづらい。
     # 外した行き先は記事データの related に入れ、「あわせて読みたい」に並べる。playbook 2章）。表のマス・事例へのリンクの部品は数えない
     total, over_sec = 0, []
