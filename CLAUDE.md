@@ -69,7 +69,7 @@ YouTube 班（`.claude/agents/yt-analyst.md`・`yt-planner.md`・`yt-scriptwrite
 - **外部ツール（プラグイン）の使い分け**（OpenSEO・OpenRush・Firecrawl・Figma・Higgsfield・Mobbin など。クレジットの上限つき）: playbook 17章。図・グラフは playbook 15-4（dataviz スキル）
 - ブランド（文体・用語・思想・体験・NG）: `docs/brand/`
 - 一次情報の置き場と扱い方: `docs/sources/README.md`（人が `docs/sources/inbox/` にメモを置く）
-- **CV 計画（目標）**: `docs/seo/plan.md`（実行ごとの判定・週次レポート・毎月の見直しはこの計画に対して行う）
+- **CV 計画（目標）**: `docs/seo/plan.md`（週次（月曜）の判定・週次レポート・毎月の見直しはこの計画に対して行う）
 - カレンダー／キーワード／ログ: `docs/seo/calendar.md`、`docs/seo/keywords.md`、`docs/seo/log.md`
 - ダッシュボード（自動生成）: `docs/dashboard.md`
 - GA4/Search Console/YouTube/e-Stat の設定手順: `docs/seo/analytics-setup.md`
@@ -105,7 +105,7 @@ YouTube 班（`.claude/agents/yt-analyst.md`・`yt-planner.md`・`yt-scriptwrite
 | `python3 tools/seo_check.py [--json]` | 全ページの SEO/AIO チェック |
 | `python3 tools/article_score.py <原稿 or HTML>` | 記事の機械採点（40点分）と重大NGのゲート判定。合格は品質管理部の60点と合わせて90点以上（playbook 5章） |
 | `python3 tools/analytics.py` | GA4/Search Console のレポート（要 `pip install -r tools/requirements.txt` と環境変数） |
-| `python3 tools/plan.py simulate / check / weekly` | **CV 計画**（いつまでに何件の CV を見込むか）のシミュレーション、計画に対する実行ごとの進み具合と「今日の最優先」、週次レポート（前提は `docs/seo/plan.json`、計画は `docs/seo/plan.md`、記録は `docs/seo/plan-tracking.md`、週次は `docs/seo/reports/`） |
+| `python3 tools/plan.py simulate / check / weekly` | **CV 計画**（いつまでに何件の CV を見込むか）のシミュレーション、計画に対する進み具合と「今日の最優先」（定期実行では月曜だけ）、週次レポート（前提は `docs/seo/plan.json`、計画は `docs/seo/plan.md`、記録は `docs/seo/plan-tracking.md`、週次は `docs/seo/reports/`） |
 | `python3 tools/pdca.py new / baseline <ID> / check / report` | 改善施策（PDCA）の登録・ベースライン取得・効果の判定・集計（台帳は `docs/seo/experiments.md`） |
 | `python3 tools/youtube_research.py "キーワード"` | YouTube の動画情報・概要欄（要 `YOUTUBE_API_KEY`。コメント本文は保存しない） |
 | `python3 tools/yt_trend.py "キーワード" [--transcripts 3]` | **伸びている動画の発見**（最近・登録者が少ない・再生÷登録者が高い動画に絞る）と、上位の字幕・概要欄（`/tmp/akiyado-yt/` にだけ置く）。要 `pip install yt-dlp`（数字は `YOUTUBE_API_KEY` があれば API で取る） |
