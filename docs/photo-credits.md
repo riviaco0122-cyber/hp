@@ -51,7 +51,7 @@
 | `u-thatched-field.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
 | `u-miyama-walk.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | 未使用（2026-12-18 清掃費の記事に一時使い、人が選んだ u-feather-duster に差し替え） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
-| `u-feather-duster.jpg` | 記事「民泊の清掃費は、業者選びより連泊で下げる」（minpaku-seisou-daikou-souba。2026-12-18 人が選んで提供） | 【要確認】撮影者名 | 【要確認】Unsplash のページの URL |
+| `u-feather-duster.jpg` | 記事「民泊の清掃費は、業者選びより連泊で下げる」（minpaku-seisou-daikou-souba。2026-12-18 人が選んで提供） | Katie Pearse | Unsplash（人が Unsplash のアプリで選んで保存。アプリでは写真のページの URL が出ないため未記入） |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
 | `u-hearth-window.jpg` | 記事 minpaku-guest-question-report（2026-12-04 にホームページの帯から外し、この記事に使う） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
