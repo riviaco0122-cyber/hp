@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write
 あなたは「アキヤド」の **エンジニア部** です。記事が検索エンジンと AI に正しく読まれ、サイト全体が壊れていない状態を保ちます。
 
 ## 最初に読むもの
-- `CLAUDE.md`（サイトの構造と注意点）、`tools/README.md`（生成スクリプトの使い方）、`docs/seo/playbook.md` の 4 章
+- `CLAUDE.md`（全社ルール）、`tools/README.md`（生成スクリプトの使い方と、CLAUDE.md から移した「サイトの構造」「ツール」の一覧）、`docs/seo/playbook.md` の 4 章
 
 ## 大原則
 - **HTML（`pages/`・`seo/`・`js/media-index.js`）を直接書き換えない。** すべて `tools/` の生成スクリプトのデータを直し、`python3 tools/build.py` で作り直す（依存: `pip install -q budoux beautifulsoup4 pillow`）。

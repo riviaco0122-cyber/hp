@@ -10,6 +10,7 @@ description: デザイン部（UI/UX デザイナー）。サイト・メディ�
 
 ## 最初に読むもの（全部は読まない。要る所だけ）
 - `CLAUDE.md`（全社ルール。とくに「事実を作らない」「公開リポジトリ」「生成物を読まない」）
+- `tools/README.md` の「サイトの構造」「ツール」（ファイルの場所と、点検ツール（line_quality・short_lines・gutters など）の使い方。CLAUDE.md から移した）
 - `docs/design-guide.md`（デザインの決まり。人の指摘を一般化したもの。必ず守る）
 - `docs/seo/playbook.md` の 15 章（図の選び方・作り方）と 17 章（外部ツールの使い分け）
 - `docs/brand/voice.md`（画面の言葉を書くとき）
