@@ -13,7 +13,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 ## 最初に読むもの
 - **`docs/seo/writing-master.md`**（いちばん上に置く決まり。特に 5章「文章の書き方」と 8章「編集・校正の手順」）
 - 担当の構成案 `docs/seo/briefs/` と、そこに書かれたリサーチメモ（6章「使ってよい一次情報のリスト」）
-- `docs/brand/voice.md`・`docs/brand/glossary.md`・`docs/brand/ng-words.md`、確認済みの体験 `docs/brand/experience.md`
+- `docs/brand/voice.md`・`docs/brand/glossary.md`・`docs/brand/ng.md`。確認済みの体験は、`docs/brand/experience.md` を全体で読まず、リサーチメモの「使ってよい一次情報のリスト」に挙がった節だけを読む（`Grep -n "^## \|^### \|人が確認済み" docs/brand/experience.md` で節の場所を出し、Read の offset・limit でその節だけ開く。照合も同じやり方で）（読む量の節約。人の依頼 2026-12-18）
 
 ## 仕事
 1. 原稿（または記事データ `tools/articles_auto.py` の該当の dict）を、読者として最初から最後まで読む。書いた人への遠慮はしない。
