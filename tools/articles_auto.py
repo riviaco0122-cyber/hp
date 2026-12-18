@@ -2895,7 +2895,7 @@ dict(
 dict(
     slug="minpaku-seisou-daikou-souba",
     keyword="民泊 清掃費",
-    date="2026-12-19", updated="2026-12-19", topics=["operate", "money"], photo=("u-woods-path", "新緑の木の下の、芝の小道を歩く人の後ろ姿"),
+    date="2026-12-19", updated="2026-12-19", topics=["operate", "money"], photo=("u-feather-duster", "手袋をした手で、キッチンの椅子にはたきをかける"),
     guides=[("run", 3)],
     related=["minpaku-break-even", "cleaning-linen-operations", "case-rental-house-inn-first-year", "case-owner-pricing-mistake", "minpaku-ryokin-kimekata", "minpaku-management-company"],
     title='民泊の清掃費は、業者選びより連泊で下げる｜清掃回数を減らした実例',
