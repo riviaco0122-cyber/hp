@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>民泊のPMS・サイトコントローラーはいつから必要？（比較用の試作）</title>
+<meta name="claude:search" content="民泊のPMSとサイトコントローラーをいつ入れるべきかを、予約サイトの数・カレンダー連携の遅れ・費用から判断する記事の試作版。部屋数ごとの月額費用の折れ線グラフ、判断表、出典の一覧がある。白地に黒の文字の、新聞の解説記事のような体裁。">
+<meta name="description" content="Airbnbだけなら無料の機能で回ります。分かれ目は2つ目の予約サイトに載せたとき。カレンダー連携の最大2〜3時間の遅れをどう扱うか、費用の目安と判断表で整理します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebef);--sub:light-dark(#555b66,#a3a9b3);
+--rule:light-dark(#d9dce1,#2a2f38);--panel:light-dark(#f4f5f7,#171b22);
+--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#7fb6ee);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--grid:light-dark(#e6e8eb,#262b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:24px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+.note{font-size:13px;color:var(--sub);border:1px solid var(--rule);padding:8px 12px;border-radius:6px;margin:0 0 28px}
+h1,h2,h3{font-family:"Noto Serif JP",serif;line-height:1.35;font-weight:700}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 14px}
+h2{font-size:clamp(21px,3.6vw,26px);margin:56px 0 14px;padding-top:18px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 1.1em}
+.lead{font-size:18px}
+.answer{background:var(--panel);border-left:4px solid var(--red);padding:16px 18px;margin:24px 0;border-radius:0 6px 6px 0}
+.answer b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:16px 0 8px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.cap{font-size:13px;color:var(--sub);margin:4px 0 20px}
+ol li{margin-bottom:.6em}
+.chart{margin:20px 0 4px}
+.chart svg{width:100%;height:300px;display:block;overflow:visible}
+.chart text{font-size:12px;fill:var(--sub);font-family:"Noto Sans JP",sans-serif}
+.chart .lab{font-size:13px;fill:var(--ink);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px #0002;display:none;white-space:nowrap}
+.chartwrap{position:relative}
+.flow{display:grid;gap:10px;margin:18px 0}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.step .q{font-weight:700}
+.step .a{color:var(--blue);font-weight:700}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr)}}
+.src{font-size:14px;line-height:1.7}
+.src li{margin-bottom:.5em;overflow-wrap:anywhere}
+a{color:var(--blue)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--sub);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<p class="note">比較用の試作です。サイトのマニュアル（執筆の決まり・編集の基準）を使わず、Claude Code に入っているスキルとコネクタだけで作りました。サイトには載せていません。2026年12月18日時点の情報です。</p>
+
+<h1>民泊のPMS・サイトコントローラーはいつから必要？<br>分かれ目は「2つ目の予約サイト」</h1>
+
+<p class="lead">Airbnbだけで1部屋を回しているあいだは、PMSもサイトコントローラーも要りません。判断が必要になるのは、Booking.comなど2つ目の予約サイトに載せたときです。そこで「無料のカレンダー連携で足りるか」を決め、足りなくなったら有料の道具に移る。この順で考えれば、使わない機能に毎月お金を払わずに済みます。</p>
+
+<div class="answer">
+<p style="margin:0"><b>1サイト・1部屋</b>なら不要。<b>2サイト目</b>からは、無料のカレンダー連携（iCal）にある最大2〜3時間の反映待ちを受け入れられるかで決まります。直前の予約が多い、料金をよく変える、同じタイプの部屋を複数室売る、のどれかに当てはまったら、サイトコントローラーを入れる時期です。</p>
+</div>
+
+<h2>2つの道具は、受け持つ仕事が違う</h2>
+<p>サイトコントローラーは、予約が入る<strong>前</strong>の仕事を受け持ちます。複数の予約サイトに出している空き・料金・予約を一か所でそろえ、どこかで売れたら他のサイトをすぐにふさぎます。PMSは、予約が入った<strong>後</strong>の仕事です。宿泊者名簿、ゲストへのメッセージ、清掃の手配、売上や宿泊日数の集計をまとめます。</p>
+<p>民泊向けの製品は、この2つを1つにまとめて売っているものがほとんどです。たとえばAirHostは「サイトコントローラ＋PMS」を1つのプランにしていますし、Beds24もPMSの機能は基本料に含め、サイトコントローラーを接続ごとの追加料金にしています。実際に決めることは「2つを別々に買うか」ではなく、「一体型の製品をいつ契約するか」です。</p>
+
+<table class="stack">
+<thead><tr><th></th><th>サイトコントローラー</th><th>PMS</th></tr></thead>
+<tbody>
+<tr><td>受け持つ仕事</td><td>複数の予約サイトの空き・料金・予約をそろえる</td><td>名簿・メッセージ・清掃・集計をまとめる</td></tr>
+<tr><td>ないと困る場面</td><td>同じ日に2つのサイトから予約が入る（二重予約）</td><td>名簿や宿泊日数を、サイトごとの予約から手で集める</td></tr>
+<tr><td>無料の代わり</td><td>各予約サイトのカレンダー連携（iCal）</td><td>Airbnbの機能と、観光庁の無料の電子宿泊者名簿ソフト</td></tr>
+</tbody>
+</table>
+
+<h2>Airbnbだけなら、どちらも要らない</h2>
+<p>予約もゲストとのやりとりもAirbnbの中で完結するので、そろえる相手がいません。法律で求められる宿泊者名簿と、2か月ごとの定期報告も、観光庁が無料で配っている「電子宿泊者名簿」ソフトで作れます。名簿を入力すれば、定期報告に使うCSVファイルまで書き出せます（Windows版）。</p>
+<p>1部屋を1サイトで売っている段階で月に数千円の固定費をかけても、減る手間はほとんどありません。この段階で使うべきお金は、写真や設備のほうです。</p>
+
+<h2>2つ目のサイトに載せたら、iCalの「反映待ち」を見積もる</h2>
+<p>予約サイトを2つにすると、片方で売れた日をもう片方でふさぐ必要が出ます。どの予約サイトにも無料のカレンダー連携（iCal）がありますが、すぐには反映されません。</p>
+<p>Airbnbは、つないだ他のサイトのカレンダーを<strong>3時間ごと</strong>に取り込みます。Booking.comは<strong>2時間ごと</strong>です。両社とも、連携はリアルタイムではないとヘルプに書いており、Booking.comはこの遅れで二重予約が起こりうることも認めています。</p>
+<p>つまり、Booking.comで夜に予約が入ってから、Airbnb側でその日がふさがるまで、最長で3時間ほど同じ日がAirbnbで売れる状態が残ります。手動の「更新」ボタンで早めることはできますが、Airbnbは取り込みの回数に上限があるとしています。</p>
+
+<h3>反映待ちが問題になる物件、ならない物件</h3>
+<p>この数時間が実害になるかは、予約の入り方で決まります。数週間から数か月先の予約が中心で、1日に入る予約が数件なら、その数時間に同じ日へ別のサイトから予約が重なることはまれです。反対に、当日や前日の予約が多い物件、繁忙期に同じ週末へ問い合わせが集中する物件では、重なる確率が上がります。二重予約を起こせば、どちらかのゲストに断りを入れることになり、レビューや予約サイト側の評価に響きます。</p>
+
+<h3>iCalでは、料金はそろわない</h3>
+<p>もう一つの限界は、iCalで伝わるのが「どの日が埋まっているか」だけだという点です。料金や最低宿泊日数は、サイトごとに別々に直すことになります。Airbnbのヘルプも、他のカレンダーでふさいだ日の準備期間や予約締め切りの設定は、Airbnbに反映される場合とされない場合があると書いています。</p>
+<p>さらにBooking.comのiCal連携は、使える施設が限られます。部屋タイプが20以下で、1つの部屋タイプに1室だけの施設が対象です。同じタイプの部屋を3室まとめて1つの部屋タイプで売る、という形ではiCal連携そのものが使えません。</p>
+
+<h2>サイトコントローラーを入れる3つのサイン</h2>
+<ol>
+<li><strong>二重予約が起きた、または起きかけた。</strong>直前予約や繁忙期の予約が増え、iCalの反映待ちに収まらなくなった合図です。一度でも起きたら、次の繁忙期の前に入れます。</li>
+<li><strong>料金を週に何度も変えるようになった。</strong>曜日やイベントで料金を動かすと、サイトの数だけ同じ作業が増えます。直し忘れたサイトだけ安く売れる、という事故も起きます。</li>
+<li><strong>同じタイプの部屋を複数室で売りたい。</strong>Booking.comのiCal連携の対象から外れるので、サイトコントローラーが前提になります。</li>
+</ol>
+
+<h2>PMSを入れるサイン：数える仕事が回らなくなったとき</h2>
+<p>住宅宿泊事業法の民泊は、1年に人を泊められる日数が180日までです。数え方には決まりがあり、4月1日の正午から翌年4月1日の正午までの1年間で、1泊を1日と数え、届出住宅ごとに数えます。予約サイトが2つ以上になると、この日数をサイトをまたいで足し合わせなければなりません。</p>
+<p>2か月ごとの定期報告でも、宿泊日数・宿泊者数・延べ人数・国籍別の人数を出します。予約サイトごとに散らばった予約から、これを手で集めるのは、物件が増えるほど間違えやすくなります。PMSは予約を1か所に集めるので、日数の上限の管理と報告の材料づくりが、ほぼ自動になります。</p>
+<p>目安としては、<strong>予約サイトが2つ以上で、物件も2つ以上</strong>になったとき、または清掃や名簿づくりを家族・業者など自分以外の人に任せるようになったときが、PMSを入れる時期です。清掃担当者に予定を共有する、チェックイン案内を自動で送る、といった仕事も同じ画面で済むようになります。</p>
+
+<h2>費用の目安：小さいうちは料金の決まり方で差が出る</h2>
+<p>代表的な2社の公式料金で比べます。どちらもサイトコントローラーとPMSの両方の機能が使えるプランです。</p>
+<table class="stack">
+<thead><tr><th>製品</th><th>料金の決まり方（公式）</th><th>1部屋をAirbnbとBooking.comにつないだ場合</th></tr></thead>
+<tbody>
+<tr><td>Beds24</td><td>基本料 €14.90／月＋部屋 €3.00／月＋予約サイトとの接続1本 €0.65／月。PMSは追加料金なし。契約期間の縛りなし</td><td>€19.20／月（約3,320円）</td></tr>
+<tr><td>AirHost ONE HMS（Lite）</td><td>1室あたり月2,000円から（上位プランは2,500円・3,000円）。1〜3室は3室分の料金</td><td>6,000円／月</td></tr>
+</tbody>
+</table>
+<p class="cap">ユーロは欧州中央銀行の参照レート（2026年12月18日、1ユーロ＝172.87円）で換算。Beds24は、1部屋ずつを1つの部屋タイプとして2つの予約サイトにつなぐ前提で計算しました。AirHostの料金表には、1室あたり1,500円・1,750円の表もあり、条件によって変わります。</p>
+
+<div class="chart">
+<div class="legend"><span style="--c:var(--s1)">Beds24（2サイト接続）</span><span style="--c:var(--s2)">AirHost Lite</span></div>
+<div class="chartwrap"><svg id="cost" role="img" aria-label="部屋数ごとの月額費用。1〜3室ではAirHost Liteが6,000円で一定、Beds24は約3,320円から4,810円。6室ではBeds24が約7,040円、AirHost Liteが12,000円。"></svg><div class="tip" id="tip"></div></div>
+</div>
+<p class="cap">部屋数ごとの月額費用（税・決済手数料・初期の設定支援は含まない）。公式料金をもとに計算。</p>
+
+<table>
+<thead><tr><th>部屋数</th><th class="num">Beds24（2サイト接続）</th><th class="num">AirHost Lite</th></tr></thead>
+<tbody id="costtable"></tbody>
+</table>
+
+<p>1〜3室のうちは、AirHostが3室分の料金になる決まりのため、差が大きく開きます。ただし値段だけで決めるのは早すぎます。じゃらんや楽天トラベルなど国内の予約サイトにつなぐか、日本語のサポートが要るか、宿泊者名簿の項目を自分で足せるか、で向く製品は変わります。Beds24は無料で試せるので、まず1か月、今の予約サイトにつないで動かしてみるのが確実です。</p>
+
+<h2>判断表：今の状況から選ぶ</h2>
+<div class="flow">
+<div class="step"><div class="q">Airbnbだけ・1部屋</div><div class="a">どちらも不要。名簿は観光庁の無料ソフトで作る</div></div>
+<div class="step"><div class="q">2サイト・先の予約が中心・同じタイプは1室</div><div class="a">iCal連携で始める。二重予約が起きかけたら次の段へ</div></div>
+<div class="step"><div class="q">2サイト以上で、直前予約が多い・料金をよく変える</div><div class="a">サイトコントローラー（PMS一体型でよい）</div></div>
+<div class="step"><div class="q">同じタイプの部屋を複数室で売る</div><div class="a">サイトコントローラーが前提</div></div>
+<div class="step"><div class="q">物件が2つ以上、または清掃・名簿を人に任せる</div><div class="a">PMS一体型を入れ、180日の日数と報告を1か所で管理</div></div>
+</div>
+
+<h2>まず、先月の予約を2つの数字で見る</h2>
+<p>迷ったら、先月の予約を2つの数字で数えてみてください。1つは、予約が入ってから宿泊日までの日数。もう1つは、同じ日に2つ以上のサイトから問い合わせや予約が来た回数です。数日以内の直前予約が少なく、2つ目の数字がほぼゼロなら、iCal連携のままで困ることはまずありません。どちらかが増え始めたら、繁忙期の前にサイトコントローラーを試し、二重予約の心配と料金を直す手間がどれだけ減ったかを、翌月の数字で確かめるのが確実です。</p>
+
+<h2 style="font-size:18px">出典</h2>
+<ul class="src">
+<li>Airbnb ヘルプセンター「Sync your home host calendar to other websites」（取り込みは3時間ごと、手動更新の回数上限、他カレンダーの設定の反映）<a href="https://www.airbnb.com/help/article/99">https://www.airbnb.com/help/article/99</a></li>
+<li>Booking.com for Partners「How to synchronise your calendars across channels」（2時間ごとの取り込み、リアルタイムではない、二重予約の可能性、対象施設の条件）<a href="https://partner.booking.com/en-gb/help/rates-availability/extranet-calendar/how-synchronise-your-calendars-across-channels">https://partner.booking.com/en-gb/help/rates-availability/extranet-calendar/how-synchronise-your-calendars-across-channels</a></li>
+<li>観光庁 民泊制度ポータルサイト「電子宿泊者名簿・定期報告方法」（無料ソフト、2か月ごとの定期報告と報告項目）<a href="https://www.mlit.go.jp/kankocho/minpaku/business/system/regular_report.html">https://www.mlit.go.jp/kankocho/minpaku/business/system/regular_report.html</a></li>
+<li>観光庁 民泊制度ポータルサイト「よくあるご質問」・住宅宿泊事業法FAQ集（180日の数え方）<a href="https://www.mlit.go.jp/kankocho/minpaku/faq.html">https://www.mlit.go.jp/kankocho/minpaku/faq.html</a></li>
+<li>Beds24「Pricing」（基本料・部屋・接続ごとの料金、PMSが追加料金なし、無料試用）<a href="https://beds24.com/en/pricing/pricing">https://beds24.com/en/pricing/pricing</a></li>
+<li>AirHost「料金プラン」（1室あたりの料金、1〜3室は3室分）<a href="https://airhost.jp/pricing">https://airhost.jp/pricing</a></li>
+<li>欧州中央銀行「Euro foreign exchange reference rates」（2026年12月18日）<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html</a></li>
+</ul>
+</main>
+
+<script>
+{
+const RATE=172.87;
+const rows=[1,2,3,4,5,6].map(n=>({n,b:Math.round((14.90+3*n+0.65*2*n)*RATE),a:Math.max(n,3)*2000}));
+const yen=v=>v.toLocaleString('ja-JP')+'円';
+document.getElementById('costtable').innerHTML=rows.map(r=>`<tr><td>${r.n}室</td><td class="num">${yen(r.b)}</td><td class="num">${yen(r.a)}</td></tr>`).join('');
+const svg=document.getElementById('cost'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function draw(){
+ const W=svg.clientWidth,H=300,m={l:52,r:W<480?62:96,t:30,b:34};
+ svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x=n=>m.l+(n-1)/5*(W-m.l-m.r),y=v=>H-m.b-v/12000*(H-m.t-m.b);
+ for(const v of [0,3000,6000,9000,12000]){
+  svg.append(el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'var(--grid)','stroke-width':1}));
+  const t=el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'});t.textContent=v.toLocaleString('ja-JP');svg.append(t);
+ }
+ for(const r of rows){const t=el('text',{x:x(r.n),y:H-m.b+20,'text-anchor':'middle'});t.textContent=r.n+'室';svg.append(t)}
+ const yl=el('text',{x:m.l-8,y:12,'text-anchor':'end'});yl.textContent='円／月';svg.append(yl);
+ const series=[{k:'b',c:'var(--s1)',name:'Beds24',short:'Beds24'},{k:'a',c:'var(--s2)',name:'AirHost Lite',short:'AirHost'}];
+ for(const s of series){
+  svg.append(el('polyline',{points:rows.map(r=>x(r.n)+','+y(r[s.k])).join(' '),fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round'}));
+  for(const r of rows)svg.append(el('circle',{cx:x(r.n),cy:y(r[s.k]),r:4,fill:s.c,stroke:'var(--bg)','stroke-width':2}));
+  const last=rows[rows.length-1],t=el('text',{x:x(6)+10,y:y(last[s.k])+4,class:'lab'});t.textContent=W<480?s.short:s.name;svg.append(t);
+ }
+ const cross=el('line',{y1:m.t,y2:H-m.b,stroke:'var(--sub)','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden'});svg.append(cross);
+ const hit=el('rect',{x:m.l-20,y:0,width:W-m.l-m.r+40,height:H,fill:'transparent'});svg.append(hit);
+ const move=e=>{const b=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-b.left;
+  const n=Math.min(6,Math.max(1,Math.round((px-m.l)/(W-m.l-m.r)*5)+1)),r=rows[n-1];
+  cross.setAttribute('x1',x(n));cross.setAttribute('x2',x(n));cross.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${r.n}室</b><br>Beds24：${yen(r.b)}<br>AirHost Lite：${yen(r.a)}`;tip.style.display='block';
+  const left=Math.min(x(n)+12,W-tip.offsetWidth-4);tip.style.left=Math.max(0,left)+'px';tip.style.top='10px'};
+ hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+ hit.addEventListener('pointerleave',()=>{tip.style.display='none';cross.setAttribute('visibility','hidden')});
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
