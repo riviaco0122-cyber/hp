@@ -516,7 +516,11 @@ def score(d):
     # 出典の付いていない数値（ゲートではなく品質管理部への注意喚起）
     nums = re.findall(r"[0-9０-９][0-9,，.．]*\s?(?:%|万|億|円|件|人|泊|室|日|か月|年)", plain)
     total = sum(i["得点"] for i in items)
-    return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates,
+    # 本文の長さ（参考。点数外・目安なし）。文字数は問わない（主題を必要十分に説明できていればよい。
+    # writing-master 3章10番。人の方針 2026-12-18）。採点で見比べるための数字として出すだけ
+    body_len = len(re.sub(r"\s", "", plain))
+    length_note = f"本文 約{body_len:,}字（目安なし。主題を必要十分に説明できているかで見る）"
+    return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates, "本文の長さ（参考）": length_note,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
             "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d) + d.get("long_paras", [])]}
 
@@ -574,6 +578,7 @@ def main():
             print(f"| {i['項目']} | {i['得点']}/{i['満点']} | {i['根拠']} |")
         print(f"\nゲート違反: {'、'.join(r['ゲート違反']) or 'なし'}")
         print(f"数値の出現: {r['数値の出現数']} か所（すべて出典との照合が必要）")
+        print(f"本文の長さ（参考・点数外）: {r['本文の長さ（参考）']}")
         js = r["日本語の自然さ（参考）"]
         print(f"\n日本語の自然さ（参考・点数外。voice.md 2-7）: {len(js)} 件" + ("" if js else "（なし）"))
         for x in js[:40]:
