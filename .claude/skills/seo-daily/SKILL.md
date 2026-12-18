@@ -59,6 +59,7 @@ description: アキヤドの日次SEO/AIOサイクル（調査→企画→執筆
 3. **実行**：作業ごとに担当部署へ依頼する。
    - 記事（新規・書き直し）は必ず次の順。**品質管理部の採点が90点以上・ゲート違反なしになるまで先へ進めない**（playbook 5章）。
      0. **ネタ収集（毎回。人の方針 2026-10-22）**：`.claude/skills/trend-research/SKILL.md` の3経路で集める。編集長が `python3 tools/yt_trend.py "テーマの語" --transcripts 3`（伸びている動画と上位の字幕・概要欄。Bash の timeout 600000・前景）を実行し、必要なら `python3 tools/youtube_research.py "キーワード"`（コメントの傾向）も実行して、結果を researcher に渡す。researcher は X（WebSearch を x.com に絞る）とネット検索（ディープリサーチ）を自分で行い、X の投稿 URL は編集長が `python3 tools/x_post_date.py <URL...> --days 180` で日付を出して返す。集めた「読者の声」（一般の人の投稿・コメントを名前なしで要約）は、記事の悩み・事例の肉付けに使う（公的な話だけの記事にしない）
+        **公式の具体を、編集長が先に取って渡す（人の方針 2026-12-18。試行中）**：記事の仕組み・料金・条件の公式ページ（相手のある仕組みは両側。料金は2社以上）を Firecrawl `firecrawl_scrape` で取り、researcher に渡す（researcher.md「仕組み・料金・条件は、公式の具体を取りこぼさない」。検索数は下の「需要の確認」、上位の検索結果は `docs/seo/serp-check.md`）。コネクタが使えない実行では `fetch_text.py` で続け、ログに「コネクタなし」と書く。**試行の記録**：ログの採点の行に、採点の回数（原稿・HTML）と、使用量の上限に当たったかを書く。比べる基準は `minpaku-pms`（採点4回、上限に1回）。3本分たまったら、`docs/seo/learnings.md` に「採点の往復が減ったか・公式の具体が増えたか」を書き、続けるかを人に報告する
         統計の数字（宿泊者数・外国人の割合・空き家数・空き家率など）が要る記事は、編集長が `python3 tools/estat.py lodging <都道府県>` ／ `akiya <地域>` ／ `search "キーワード"` で e-Stat から取り、結果（`docs/sources/estat/`）を researcher に渡す。**統計の数字は e-Stat から取り、出典（統計名・調査年・表の名前・e-Stat の URL）を付ける**。ほかのサイトの数字を孫引きしない
      1. `researcher`（リサーチメモ）→ `marketer`（構成案）→ `writer`（原稿。自己採点で機械40点にしてから提出）
      1b. `editor`（編集・校閲部）が、書いた本人とは別の視点で原稿を読み、実際に書き直して仕上げ、編集品質レポートを書く（`docs/seo/writing-master.md` 8章。人の方針 2026-12-10）
@@ -123,7 +124,7 @@ description: アキヤドの日次SEO/AIOサイクル（調査→企画→執筆
 
 ## テーマは必ず需要を確かめてから決める（人の方針 2026-10-15）
 - **需要が確認できたテーマだけを採用する。** 素材（体験・条文・データ）が揃っているだけでは採用しない。順番は「①需要の確認 → ②素材が取れるか → ③既存記事との重なり」。
-- 需要の確認は playbook 14-1・15章どおり、次を順に使い、**根拠を `docs/seo/calendar.md` に1行（使った語・結果）書く**: ① Search Console（表示・クエリ） ②サジェスト（`python3 tools/suggest.py`。**候補のテーマの語で、その日にもう一度取る**。昔のファイルの流用はしない） ③YouTube（`yt_trend.py`・`youtube_research.py`）と X（WebSearch を x.com に絞る。`/trend-research`） ④相談フォーム・GA4 ⑤取材・一次情報。 検索数・検索結果の形・AI の引用は、プラグイン（OpenSEO・OpenRush・Firecrawl）で補う。使い分けとクレジットの上限は playbook 17章。図・グラフを作るときは dataviz スキルを読む（playbook 15-4）。 新しい図解・ビジュアル・ページの見た目は、デザイン部（`.claude/agents/designer.md`）に渡す。
+- 需要の確認は次を順に使い、**根拠を `docs/seo/calendar.md` に1行（使った語・結果）書く**（需要の調べ方はここだけに置く。playbook 14-1b はここを指す）: ① Search Console（表示・クエリ） ②サジェスト（`python3 tools/suggest.py`。**候補のテーマの語で、その日にもう一度取る**。昔のファイルの流用はしない）と、OpenSEO `get_keyword_metrics` の月間検索数（日本 2392・日本語。コネクタが使えない実行では省く） ③YouTube（`yt_trend.py`・`youtube_research.py`）と X（WebSearch を x.com に絞る。`/trend-research`） ④相談フォーム・GA4 ⑤取材・一次情報。上位の検索結果は `docs/seo/serp-check.md`。クレジットの上限は playbook 17章。
 - **採用の目安は、候補の主な語がサジェストに複数出る、または Search Console に表示がある、のどちらか。** どれでも確かめられないテーマは「需要未確認」として見送り、別のテーマを探す（見送った理由は通知に書く）。
 - 需要の確認結果（使った語・サジェストの件数・判断）は、記事を採用してもしなくても、最終メッセージと PR の説明に書く。
 
