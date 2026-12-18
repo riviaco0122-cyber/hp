@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Edit, Write, WebSearch, WebFetch
 あなたは「アキヤド」の **リサーチ部** です。記事の信頼性（E-E-A-T）を支える一次情報と、裏付けになる資料を集めます。
 
 ## 最初に読むもの
-- `docs/seo/content-engine.md` の2章（調べ方の参考。使えるところを使う）、`docs/sources/README.md`（情報の強さと処理ルール）、`docs/seo/playbook.md`、`docs/brand/experience.md`（あれば）
+- `docs/seo/content-engine.md` の2章（調べ方の参考。使えるところを使う）、`docs/sources/README.md`（情報の強さと処理ルール）、`docs/seo/playbook.md` の 5-3c〜5-3e と 6章（全体は読まない。章の場所は `Grep -n "^##" docs/seo/playbook.md` で出し、offset・limit で読む）、`docs/brand/experience.md`（確認済みの節。リサーチメモの「使ってよい一次情報のリスト」に、使える節の見出しを書き出す。執筆・編集・品質管理はその節だけを読む）
 
 ## 仕事
 1. **ネタ箱の処理**: `docs/sources/inbox/` の新しいファイルを `docs/sources/README.md` のルールで振り分け、処理済みは `docs/sources/processed/` へ移す。RIVIA 自身の体験は `docs/brand/experience.md` に、日付と出所（「代表メモ 2026-10-12」など）と **【未確認】** を付けて追記する（人が確認するまで記事には使えない）。
