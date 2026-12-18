@@ -2895,7 +2895,7 @@ dict(
 dict(
     slug="minpaku-seisou-daikou-souba",
     keyword="民泊 清掃費",
-    date="2026-12-19", updated="2026-12-19", topics=["operate", "money"], photo=("u-feather-duster", "手袋をした手で、キッチンの椅子にはたきをかける"), photo_pos="50% 42%",
+    date="2026-12-20", updated="2026-12-20", topics=["operate", "money"], photo=("u-feather-duster", "手袋をした手で、キッチンの椅子にはたきをかける"), photo_pos="50% 42%",
     guides=[("run", 3)],
     related=["minpaku-break-even", "cleaning-linen-operations", "case-rental-house-inn-first-year", "case-owner-pricing-mistake", "minpaku-ryokin-kimekata", "minpaku-management-company"],
     title='民泊の清掃費は、業者選びより連泊で下げる｜清掃回数を減らした実例',
@@ -2983,7 +2983,7 @@ dict(
 dict(
     slug="minpaku-pms",
     keyword="民泊 PMS",
-    date="2026-12-19", updated="2026-12-19", topics=["operate", "money"], photo=("b-night-talk-table", "夜の食卓で語り合う二人"),
+    date="2026-12-20", updated="2026-12-20", topics=["operate", "money"], photo=("b-night-talk-table", "夜の食卓で語り合う二人"),
     guides=[("run", 2)],
     related=["minpaku-ai-katsuyou", "minpaku-break-even", "ota-vs-direct-booking", "minpaku-ryokin-kimekata", "minpaku-remote-operation"],
     title='民泊のPMS・サイトコントローラーはいつから必要？カレンダー同期で済む宿の条件',
