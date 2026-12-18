@@ -246,9 +246,15 @@ def thumb(a, size=""):
     name, alt = ARTICLE_PHOTOS[a["slug"]]
     if size == "hero":
         # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
-        return f"""<figure class="article__photo">{photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)}</figure>"""
+        img = photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)
+    else:
+        img = photo(name, width=720, height=450, sizes="(max-width: 899px) 90vw, 400px")
+    if a.get("photo_pos"):  # 横長に切り取っても写真の主役が切れない位置（例 "50% 35%"。縦長の写真で、主役が真ん中にないとき。media_hero の photo_pos と同じ）
+        img = img.replace("<img ", f'<img style="object-position:{a["photo_pos"]}" ', 1)
+    if size == "hero":
+        return f"""<figure class="article__photo">{img}</figure>"""
     return f"""<div class="thumb thumb--photo">
-              {photo(name, width=720, height=450, sizes="(max-width: 899px) 90vw, 400px")}
+              {img}
             </div>"""
 
 

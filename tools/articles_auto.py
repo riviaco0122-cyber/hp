@@ -2895,7 +2895,7 @@ dict(
 dict(
     slug="minpaku-seisou-daikou-souba",
     keyword="民泊 清掃費",
-    date="2026-12-19", updated="2026-12-19", topics=["operate", "money"], photo=("u-feather-duster", "手袋をした手で、キッチンの椅子にはたきをかける"),
+    date="2026-12-19", updated="2026-12-19", topics=["operate", "money"], photo=("u-feather-duster", "手袋をした手で、キッチンの椅子にはたきをかける"), photo_pos="50% 42%",
     guides=[("run", 3)],
     related=["minpaku-break-even", "cleaning-linen-operations", "case-rental-house-inn-first-year", "case-owner-pricing-mistake", "minpaku-ryokin-kimekata", "minpaku-management-company"],
     title='民泊の清掃費は、業者選びより連泊で下げる｜清掃回数を減らした実例',
@@ -2963,8 +2963,8 @@ dict(
 <p>週割・月割や最低泊数の付け方は、<a href="media/minpaku-ryokin-kimekata.html">料金の決め方の記事</a>で扱っています。</p>
 """),
         ('matome', 'まとめ：まずは、先月の清掃回数を数えてみる', """
-<p>清掃費を下げる手がかりは、業者を探し直す前に、自分の宿に入っている予約にあります。先月の清掃回数と、1組が平均何泊したかを書き出してみてください。1泊の予約が多いなら、週末だけ最低2泊にする、週割を付けるといった小さな決まりから試せます。</p>
-<p>決まりを付けたら、翌月の清掃回数と売上を見比べます。回数が減っても売上が落ちていれば、1泊の料金を見直す合図です。費用を全部並べて黒字の境目を出す方法は、<a href="media/minpaku-break-even.html">民泊の損益分岐点の記事</a>にまとめています。清掃の手配を含めて宿の運営をまとめて任せたいときは、<a href="service-management.html">開業・運営支援事業</a>でご相談を受け付けています。</p>
+<p>業者を探し直す前に、先月の予約を見直します。清掃が何回あったか、1組が平均何泊したかを書き出すと、1泊だけの予約がどれだけ清掃を増やしているかが分かります。1泊の予約が多いなら、まず週末だけ最低2泊にしてみます。</p>
+<p>決まりを付けたら、翌月の清掃回数と売上を見比べます。清掃費が減った額より売上の減りが大きければ、1泊の料金を上げられないかを見直します。費用を全部並べて黒字の境目を出す方法は、<a href="media/minpaku-break-even.html">民泊の損益分岐点の記事</a>にまとめています。清掃の手配を含めて宿の運営をまとめて任せたいときは、<a href="service-management.html">開業・運営支援事業</a>でご相談を受け付けています。</p>
 """),
     ],
     faq=[
