@@ -36,7 +36,7 @@ DESIGNS = {
     "minpaku-kakutei-shinkoku": dict(layout="poster", big="確定申告", lines=["新法民泊の", "[所得区分と経費]"], color="mustard"),
 
     # ---- 売る・手放す
-    "akiya-inherited-house-to-inn": dict(layout="boxes", lines=["放置された実家が", "[「小さな宿」]に変わる", "理由"]),
+    "akiya-inherited-house-to-inn": dict(layout="boxes", lines=["放置した実家は", "民泊にする前に", "[「売るか」]を決める"]),
     "akiya-3000man-deduction": dict(layout="number", big="3,000", unit="万円", lines=["相続した空き家を売るときの", "[特別控除]"], color="deep"),
     "akiya-law-kanri-fuzen": dict(layout="poster", big="空家法", lines=["改正で、", "[何が変わった？]"], color="mustard"),
     "akiya-holding-costs": dict(layout="giant", big="維持費", lines=["空き家、持っているだけで", "[毎年いくらかかる？]"]),
