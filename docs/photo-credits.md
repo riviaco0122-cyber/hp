@@ -49,7 +49,7 @@
 | `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
 | `u-thatched-field.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Shing（@imshing） | https://unsplash.com/photos/Y3JwjdIt5eE |
-| `u-miyama-walk.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
+| `u-miyama-walk.jpg` | 未使用（2026-12-23 保険の記事に使う案を、中身が伝わる写真に替えた） | rishi（@beingabstrac） | https://unsplash.com/photos/kRP4MuNFCMs |
 | `u-woods-path.jpg` | 未使用（2026-12-18 清掃費の記事に一時使い、人が選んだ u-feather-duster に差し替え） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-feather-duster.jpg` | 記事「民泊の清掃費は、業者選びより連泊で下げる」（minpaku-seisou-daikou-souba。2026-12-18 人が選んで提供） | Katie Pearse | Unsplash（人が Unsplash のアプリで選んで保存。アプリでは写真のページの URL が出ないため未記入） |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
@@ -70,6 +70,7 @@
 | `u-two-houses.jpg` | minpaku-vs-ryokan-law | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
 | `u-laptop-window-bed.jpg` | ota-vs-direct-booking | Dave Weatherall（@thattravelblog） | https://unsplash.com/photos/1gL8fn9eZcA |
 | `u-yen-coins.jpg` | inn-startup-funding | Franck V.（@possessedphotography） | https://unsplash.com/photos/0rf8fQjnmAI |
+| `u-house-in-palm.jpg` | minpaku-hoken | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/Snk488INnQs |
 | `u-laptop-graph-pointing.jpg` | minpaku-investment-yield | Loui Kiær（@plutonicmedia） | https://unsplash.com/photos/CielzQJR0SQ |
 | `u-ryokan-corridor.jpg` | accommodation-tax | Darren Halstead（@darren1303） | https://unsplash.com/photos/_E_sATAkO3Q |
 | `u-house-gate-pine.jpg` | akiya-3000man-deduction | PJH（@dokae） | https://unsplash.com/photos/RGU8f2_Gfe8 |

@@ -379,7 +379,7 @@ MEDIA_GUIDES = [
              ("始めるかどうかを決める", "民泊の大変なところ、市場の見方、副業で始めるときの注意、年180日の決まり。", ["minpaku-hard-truth", "japan-tourism-market-data", "long-stay-travel-demand", "kaishain-minpaku-fukugyo", "minpaku-180days-rule", "minpaku-investment-yield"]),
              ("物件とお金を準備する", "物件の探し方、収益と赤字にならない線、資金の集め方と補助金。", ["akiya-bank-guide", "minpaku-chintai-start", "akiya-minpaku-suitability", "airdna-revenue-simulation", "minpaku-break-even", "inn-startup-funding", "small-inn-subsidies"]),
              ("家を整える", "改修の進め方、消防設備、備品と設備。", ["kominka-renovation-points", "remote-renovation-tips", "new-build-vs-used-house-inn", "minpaku-fire-safety", "minpaku-bihin-priority"]),
-             ("許可を取り、開業する", "民泊新法か旅館業か、管理の体制、案内の準備、最初の集客。", ["minpaku-start-steps", "minpaku-vs-ryokan-law", "kani-shukusho-kyoka-guide", "minpaku-management-company", "minpaku-house-guide", "minpaku-shukyaku-first-steps"]),
+             ("許可を取り、開業する", "民泊新法か旅館業か、管理の体制、案内の準備、最初の集客。", ["minpaku-start-steps", "minpaku-vs-ryokan-law", "kani-shukusho-kyoka-guide", "minpaku-hoken", "minpaku-management-company", "minpaku-house-guide", "minpaku-shukyaku-first-steps"]),
              ("先に始めた人に学ぶ", "空き家や借りた家で宿を始めた人の、費用・収支・つまずき。", ["case-rental-house-inn-first-year", "case-owner-subsidy-akiya", "case-owner-diy-cottage", "case-owner-fishing-port", "case-owner-rental-side-business", "case-owner-licensed-akiya", "case-owner-setouchi-cycling", "case-owner-castle-town-nagaya", "case-owner-satoyama-airdna"]),
          ]),
     # すでに宿を運営している方向け。集客・採用の記事の受け皿（記事データに guides=[("run", 2)] のように書く）
