@@ -179,9 +179,7 @@ def footer():
     cols = [(e(aud), [(f"service-{k}.html", e(t), "") for k, t in its]) for aud, its in NAV_INTENTS]
     cols.append(("RIVIA&amp;CO.", [
         ("about.html", "私たちについて", ""), ("services.html", "事業内容", ""), ("index.html#project", "実績", ""),
-        ("media.html", "アキヤド", ""), ("careers.html", "採用情報", ""), ("contact.html", "お問い合わせ", ""),
-        # 海外向けの英語メディア Noki（tools/okaeri/ が /noki に作る）。同じドメインの中からの入口
-        ("/noki", '<span lang="en">Noki (English)</span>', ' hreflang="en"')]))
+        ("media.html", "アキヤド", ""), ("careers.html", "採用情報", ""), ("contact.html", "お問い合わせ", "")]))
     return brand_footer(
         brand='<a href="index.html" class="logo"><img src="images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy"></a>',
         copy="地域に眠る価値を、日本の活力に。",

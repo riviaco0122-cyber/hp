@@ -3,54 +3,31 @@
 # 単独では動かない。build.py が決まった順番で読み込み、1つのファイルとして実行する
 # （ほかの部分の関数・定数はそのまま使える。import は不要）。
 
-# ---------------------------------------------------------------- メディア（アキヤド・Noki）の紹介
-# ホームページでは、2つのメディアを1つの節に並べる（人の参考 2026-11-28：同じ長い形を2回くり返さない）。
-# Noki は tools/okaeri/ が /noki に作る。入り口（状況別のページ）は「|」の位置で折る（lines_html）。
-# 入り口は「だれ向けか」の1行だけにする（中身の説明は各ページに任せる。言葉は1節1メッセージ：docs/brand/design-system.md 7章）
-NOKI_INTRO = [("/noki/stay.html", "ゆっくり|旅したい方へ"),
-              ("/noki/live.html", "日本で|暮らしたい方へ"),
-              ("/noki/own.html", "日本で|家を持ちたい方へ")]
-
-
-def media_col(key):
-    """メディア1つぶんの列（画面の見本・名前・ひとこと・状況別の入り口・ボタン）。説明の文は置かない（名前の横の一言で足りる）"""
-    if key == "akiyado":
-        href, en = "media.html", ""
-        logo = f'<a href="{href}" class="tlogo-link" aria-label="アキヤド（空き家と民泊のメディア）">{media_logo("tlogo")}</a>'
-        copy = "空き家を売る。活かす。<br>民泊をはじめる。"
-        img, name, btn = "media", "アキヤド", "アキヤドを見る"
-        rows = [(f"media/guide-{g['key']}.html", MEDIA_INTRO_WHO[g["key"]]) for g in MEDIA_GUIDES]
-    else:
-        href, en = "/noki", ' hreflang="en"'
-        logo = f'<a href="{href}" class="tlogo" hreflang="en" aria-label="Noki（海外の方向けの英語メディア）"><img class="tlogo__mark" src="/noki/assets/favicon.svg" alt="" width="40" height="40"><span class="tlogo__ja" translate="no" lang="en">Noki</span></a><span class="tlogo__sub">海外の方向けの英語メディア</span>'
-        copy = "日本を旅する。暮らす。<br>家を持つ。"
-        img, name, btn = "noki", "Noki", "Noki を見る（英語）"
-        rows = NOKI_INTRO
+# ---------------------------------------------------------------- メディア（アキヤド）の紹介
+# 入り口（状況別のガイド）は「だれ向けか」の1行だけにする（中身の説明は各ページに任せる。言葉は1節1メッセージ：docs/brand/design-system.md 7章）
+def akiyado_section():
+    """画面の見本を左、名前・ひとこと・状況別の入り口・ボタンを右に置く（スマホは縦）"""
     entries = "".join(
-        f'<li><a href="{u}" class="mcol__entry"{en}><span class="mcol__who">{lines_html(w)}</span>{ARROW}</a></li>'
-        for u, w in rows)
-    return f"""          <div class="mcol reveal">
-            <a href="{href}" class="mcol__shots" aria-label="{btn}"{en} tabindex="-1">
-              <span class="mcol__pc"><img src="images/{img}-preview-pc.webp?v={asset_version(f"images/{img}-preview-pc.webp")}" alt="{name} のトップページ（パソコン表示）" width="1440" height="900" loading="lazy" decoding="async"></span>
-              <span class="mcol__sp"><img src="images/{img}-preview-sp.webp?v={asset_version(f"images/{img}-preview-sp.webp")}" alt="{name} のトップページ（スマホ表示）" width="520" height="1040" loading="lazy" decoding="async"></span>
-            </a>
-            <h3 class="mcol__name">{logo}</h3>
-            <p class="mcol__copy">{copy}</p>
-            <ul class="mcol__entries">{entries}</ul>
-            <a href="{href}" class="btn btn--ghost mcol__btn"{en}>{btn} {ARROW}</a>
-          </div>"""
-
-
-def media_pair():
+        f'<li><a href="media/guide-{g["key"]}.html" class="mcol__entry"><span class="mcol__who">{lines_html(MEDIA_INTRO_WHO[g["key"]])}</span>{ARROW}</a></li>'
+        for g in MEDIA_GUIDES)
+    pc, sp = "images/media-preview-pc.webp", "images/media-preview-sp.webp"
     return f"""    <section class="section medias">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Media</span>
           <h2 class="section-title">私たちのメディア</h2>
         </div>
-        <div class="medias__grid">
-{media_col("akiyado")}
-{media_col("noki")}
+        <div class="mcol reveal">
+          <a href="media.html" class="mcol__shots" aria-label="アキヤドを見る" tabindex="-1">
+            <span class="mcol__pc"><img src="{pc}?v={asset_version(pc)}" alt="アキヤド のトップページ（パソコン表示）" width="1440" height="900" loading="lazy" decoding="async"></span>
+            <span class="mcol__sp"><img src="{sp}?v={asset_version(sp)}" alt="アキヤド のトップページ（スマホ表示）" width="520" height="1040" loading="lazy" decoding="async"></span>
+          </a>
+          <div class="mcol__body">
+            <h3 class="mcol__name"><a href="media.html" class="tlogo-link" aria-label="アキヤド（空き家と民泊のメディア）">{media_logo("tlogo")}</a></h3>
+            <p class="mcol__copy">空き家を売る。活かす。<br>民泊をはじめる。</p>
+            <ul class="mcol__entries">{entries}</ul>
+            <a href="media.html" class="btn btn--ghost mcol__btn">アキヤドを見る {ARROW}</a>
+          </div>
         </div>
       </div>
     </section>"""
@@ -317,7 +294,7 @@ def index_page():
 
 {project_feature()}
 
-{media_pair()}
+{akiyado_section()}
 
 {cta(text=TOP_CTA_MSG)}
 

@@ -2561,7 +2561,6 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .tlogo__by { font-size: 13px; }
 .tlogo-link { display: inline-block; transition: opacity .2s; }
 .tlogo-link:hover { opacity: 0.75; }
-.tlogo__mark { width: 44px; height: 44px; } /* Noki のマーク */
 .tlogo .tlogo__sub { flex-basis: 100%; margin: 8px 0 0; padding: 0; border: 0; line-height: 1.6; }
 .tlogo { flex-wrap: wrap; }
 @media (max-width: 899px) {
@@ -2681,23 +2680,20 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .pj__link { display: block; }
 .pj__link:hover .project__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 
-/* メディア：アキヤドと Noki を1つの節に2列で（スマホは縦に） */
-.medias__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 64px; }
-.mcol { display: flex; flex-direction: column; }
+/* メディア：左に画面の見本、右に名前と入り口（スマホは縦に） */
+.mcol { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 72px; align-items: center; }
 .mcol__shots { position: relative; display: block; padding: 0 28px 40px 0; transition: transform .4s var(--ease); }
 .mcol__shots:hover { transform: translateY(-3px); }
 .mcol__pc { display: block; overflow: hidden; border: 1px solid var(--c-line); border-radius: 8px; background: #fff; box-shadow: 0 20px 48px rgba(20, 30, 24, 0.12); }
 .mcol__sp { position: absolute; right: 0; bottom: 0; width: 24%; overflow: hidden; border: 4px solid #1f2420; border-radius: 18px; background: #fff; box-shadow: 0 16px 32px rgba(20, 30, 24, 0.2); }
 .mcol__pc img, .mcol__sp img { display: block; width: 100%; height: auto; }
-.mcol__name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 40px; }
-.tlogo__mark { width: 48px; height: 48px; }
+.mcol__name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
 .mcol__copy { margin-top: 22px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.8; letter-spacing: 0.08em; }
 .mcol__entries { margin: 28px 0 36px; border-top: 1px solid var(--c-line); }
 .mcol__entry { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 0; border-bottom: 1px solid var(--c-line); }
 .mcol__who { font-family: var(--font-serif); font-size: 16px; letter-spacing: 0.06em; transition: color .3s; }
 .mcol__entry .arrow { flex-shrink: 0; }
 .mcol__entry:hover .mcol__who { color: var(--c-shu); }
-.mcol__btn { align-self: flex-start; margin-top: auto; }
 
 
 /* お知らせと採用：ページの最後に、小さく並べる */
@@ -2757,7 +2753,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .pj__card { width: auto; margin: 0; padding: 40px 0 0; background: none; }
   .pj__card .section-title { margin-bottom: 24px; }
 
-  .medias__grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .mcol { display: block; }
   .mcol__shots { padding: 0 14px 26px 0; }
   .mcol__sp { width: 26%; border-width: 3px; border-radius: 14px; }
   .mcol__name { margin-top: 28px; }
