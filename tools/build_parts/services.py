@@ -247,10 +247,9 @@ def services_page():
          body, current="services", jsonld=ld)
 
 
-def service_page(key, name):
+def issues_section(key):
+    """こんなお悩みはありませんか？（空き家再生・開業支援・協業のページ）"""
     d = SERVICE_DATA[key]
-
-
     # 個人のお客様向けのサービスは「経営」ではなく、暮らしの言葉で見せる
     personal = key in dict((a["key"], [k for _, ks in a["groups"] for k in ks]) for a in NAV_AUDIENCES)["personal"]
     lbl = (dict(label="お悩み", scene="よくあるお声", kpi="変わること") if personal else
@@ -275,7 +274,27 @@ def service_page(key, name):
               <div class="issue__kpi"><p class="issue__sub">{lbl["kpi"]}</p><ul>{kpi}</ul></div>
             </div>
           </article>""")
-    issues_html = "\n".join(issues)
+    return f"""    <section class="section section--soft" id="{key}-issues">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Issues &amp; Solutions</span>
+          <h2 class="section-title">こんなお悩みはありませんか？</h2>
+          <p class="section-lead">{e(d["issues_lead"])}</p>
+        </div>
+        <p class="issues__hint" aria-hidden="true">全{len(d["issues"])}件・横にスワイプで続きへ →</p>
+        <div class="issues">
+{chr(10).join(issues)}
+        </div>
+      </div>
+    </section>"""
+
+
+def service_page(key, name):
+    d = SERVICE_DATA[key]
+
+    web = key in WEB_MENU  # 集客・採用は、悩みから選ぶ → メニューと料金 → 組み合わせ例 の形（web_menu.py）
+    plan_word = "メニュー" if web else "プラン"
+    price_fact = ('\n            <div><dt>料金</dt><dd><a href="#menu" class="svc-hero__link">メニューと料金を見る</a></dd></div>' if web else "")
 
     steps = "\n".join(
         f"""          <li class="timeline__step reveal" data-delay="{i - 1}">
@@ -326,32 +345,20 @@ def service_page(key, name):
           <p class="svc-hero__lead reveal" data-delay="1">{lines_html(d["overview"])}</p>
           <dl class="svc-hero__facts reveal" data-delay="2">
             <div><dt>こんな方へ</dt><dd>{e(PERSONAS[key])}</dd></div>
-            <div><dt>対応エリア</dt><dd>{area_text(key)}</dd></div>
+            <div><dt>対応エリア</dt><dd>{area_text(key)}</dd></div>{price_fact}
           </dl>
         </div>
       </div>
     </section>
 
-    <section class="section section--soft" id="{key}-issues">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Issues &amp; Solutions</span>
-          <h2 class="section-title">こんなお悩みはありませんか？</h2>
-          <p class="section-lead">{e(d["issues_lead"])}</p>
-        </div>
-        <p class="issues__hint" aria-hidden="true">全{len(d["issues"])}件・横にスワイプで続きへ →</p>
-        <div class="issues">
-{issues_html}
-        </div>
-      </div>
-    </section>
+{web_menu_sections(key) if web else issues_section(key)}
 
     <section class="section" id="flow">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Process</span>
           <h2 class="section-title">ご支援の流れ（一例）</h2>
-          <p class="section-lead">{lines_html("内容や期間は、プランや状況によって変わります。")}</p>
+          <p class="section-lead">{lines_html(f"内容や期間は、{plan_word}や状況によって変わります。")}</p>
         </div>
         <ol class="timeline">
 {steps}

@@ -4,6 +4,79 @@
 # （ほかの部分の関数・定数はそのまま使える。import は不要）。
 
 # ---------------------------------------------------------------- spec (md)
+def spec_issues(w, d):
+    w("**こんなお悩みはありませんか？（経営課題と打ち手）**")
+    w("")
+    w(f"* 導入文: {d['issues_lead']}")
+    w("")
+    for i, it in enumerate(d["issues"], 1):
+        w(f"{i}. **{it['title'].replace('|', '')}**")
+        w(f"    * 現場で起きていること: {it['voice']}")
+        w(f"    * RIVIAの打ち手: {' '.join(it['solve'])}")
+        w(f"    * 改善する経営指標: {' ／ '.join(it['kpi'])}")
+    w("")
+
+
+def price_text(price):
+    return "・".join(f"{a} {n}{u}" for a, n, u in price)
+
+
+def spec_web_menu(w, d):
+    """集客・採用のメニューの一覧（正本は web_menu.py）"""
+    names = {m["id"]: m["name"] for m in d["menus"]}
+    w("**お困りごとから選ぶ**（押すと、一覧の該当するメニューへ移る）")
+    w("")
+    for t, i in d["worries"]:
+        w(f"* {t} → {names[i]}")
+    w("")
+    w(f"**{d['title']}**（先頭に、何をするかを決める相談を横いっぱいの1件で置き、その下に個別のメニューを並べる。1メニュー＝1つのリンク。それぞれの詳しいページへ）")
+    w("")
+    for m in d["menus"]:
+        w(f"* **{m['name']}**（{price_text(m['price'])}） {m.get('catch') or m['title'].replace('|', '') + '。' + m['text']} → {m['href']}")
+    w("")
+    w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
+    w("")
+    w(f"**{d['sets_title']}**")
+    w("")
+    for s in d["sets"]:
+        w(f"* **{s['name']}**（{s['for_']}） {' ＋ '.join(s['items'])} — はじめに {s['first']}・毎月 {s['monthly']}" + (f"（{s['note']}）" if s["note"] else ""))
+    w("")
+
+
+def spec_detail(w, key):
+    """メニューごとの詳しいページ（正本は web_detail.py。ある項目だけを書く）"""
+    d = WEB_DETAIL[key]
+    def rows(title, items):
+        w(f"**{title.replace('|', '')}**")
+        w("")
+        for t, x in items:
+            w(f"* {t}: {x}")
+        w("")
+    w("---")
+    w("")
+    w(f"### {d['name']}（`service-{key}.html`。{dict(SERVICES)[d['parent']]}の下のページ）")
+    w("")
+    w(f"* **メッセージ:** {d['message'].replace('|', '')} {d['lead']}")
+    w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
+    if "price" in d:
+        w(f"* **料金:** {price_text(d['price'])}")
+    w("")
+    if "fit" in d:
+        rows(d["fit_title"], [("向いているとき", "／".join(d["fit"])), ("向いていないとき", d["unfit"])])
+    if "pages" in d:
+        rows(d["pages_title"], d["pages"])
+        rows(d["spec_title"] + "（折りたたみ）", [(t.replace("|", ""), x) for t, x in d["spec"]])
+    if "does" in d:
+        rows(d["does_title"], d["does"])
+    for p in d.get("plans", []):
+        rows(f"{p['name']}（{price_text(p['price'])}{'・おすすめ' if p.get('rec') else ''}）{p['catch']}", [(t, x.replace("|", "")) for t, x in p["spec"]] + [("向いている会社", p["fit"])])
+    if "examples" in d:
+        rows("毎月の費用の例", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
+    for k, title in (("included", "料金に含むもの"), ("common", "プランに共通"), ("points", "特徴"), ("steps", "流れ"), ("faq", "よくあるご質問")):
+        if k in d:
+            rows(title, d[k])
+
+
 def spec_md():
     L = []
     w = L.append
@@ -144,7 +217,7 @@ def spec_md():
     w("* ファイル：images/logo/（logo.svg 横組み／logo-white.svg 暗い背景用／logo-mark.svg シンボルのみ／logo-square.svg・logo.png 512px 正方形）、images/favicon.svg・favicon-48.png・apple-touch-icon.png")
     w("* 検索結果向けに、構造化データ（Organization の logo）へ logo.png を指定している。")
     w("")
-    w("### プラン例（各サービスページ）")
+    w("### プラン例（空き家再生・開業支援のページ）")
     w("* 「しくみ図（だれが何を担うか＋お金の流れ）」と「3つのプラン例カード」で、初めての方にも分かるように見せる。数字はすべてイメージで、個別提案が前提。")
     for k in PLANS:
         w(f"    * **{dict(SERVICES)[k]}** — " + " ／ ".join(("★" if pl["rec"] else "") + pl["name"] for pl in PLANS[k]["plans"]))
@@ -188,9 +261,13 @@ def spec_md():
     w("")
     w("---")
     w("")
-    w("## 5. サービスページ（全5ページ共通構造）")
+    w("## 5. サービスページ（事業ごとの5ページと、集客・採用のメニューごとのページ）")
     w("")
     w("**構成:** ページ見出し → サービス概要 → こんなお悩みはありませんか？（経営課題と打ち手） → ご支援の流れ（一例） → 運営実績 → 相談CTA → よくあるご質問 → そのほかのサービス")
+    w("")
+    w("**WEB集客支援・WEB採用支援の構成:** ページ見出し → お困りごとから選ぶ → メニューと料金の一覧 → 予算に合わせた組み合わせ例 → ご支援の流れ（一例） → 運営実績 → 相談CTA → よくあるご質問 → そのほかのサービス")
+    w("")
+    w("**メニューごとの詳しいページの構成:** 見出しと料金 → 向いているとき、または入るページ → お任せいただけること・プラン・料金 → 流れ → ほかのメニュー → 相談CTA → よくあるご質問")
     w("")
     w("### 共通のデザイン指定")
     w("")
@@ -212,18 +289,12 @@ def spec_md():
         w("")
         w(f"* **トップメッセージ:** {''.join(d['message'])}")
         w(f"* **こんな方へ:** {PERSONAS[k]}")
-        w(f"* **サービス概要:** {d['overview']}")
+        w(f"* **サービス概要:** {d['overview'].replace('|', '')}")
         w("")
-        w("**こんなお悩みはありませんか？（経営課題と打ち手）**")
-        w("")
-        w(f"* 導入文: {d['issues_lead']}")
-        w("")
-        for i, it in enumerate(d["issues"], 1):
-            w(f"{i}. **{it['title'].replace('|', '')}**")
-            w(f"    * 現場で起きていること: {it['voice']}")
-            w(f"    * RIVIAの打ち手: {' '.join(it['solve'])}")
-            w(f"    * 改善する経営指標: {' ／ '.join(it['kpi'])}")
-        w("")
+        if k in WEB_MENU:
+            spec_web_menu(w, WEB_MENU[k])
+        else:
+            spec_issues(w, d)
         w("**ご支援の流れ（一例）**")
         w("")
         for i, (t, term, desc, *who) in enumerate(d["steps"], 1):
@@ -235,6 +306,9 @@ def spec_md():
             w(f"* **Q: {q}**")
             w(f"    A: {a}")
         w("")
+        for dk, dd in WEB_DETAIL.items():
+            if dd["parent"] == k:
+                spec_detail(w, dk)
 
     w("---")
     w("")
