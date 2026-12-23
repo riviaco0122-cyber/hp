@@ -300,7 +300,7 @@ TOPICS = {
              "seo_title": "Slow Travel in Small-Town Japan: Week- and Month-Long Trips",
              "description": "Guides for travellers who want a week or a month in one small Japanese town instead of a different city every night: access, seasons, food and where to stay.",
              "intro": "For a week or a month as a visitor. One town instead of a different hotel every night: how to get there, when to go, what to eat and how a house changes the trip.",
-             "coming": ["Shimoda for a week or longer", "The Japanese countryside for a longer stay"]},
+             "coming": ["The Japanese countryside for a longer stay"]},
     "live": {"kind": "plan", "name": "Live part-time", "ja": "一年の一部を暮らす", "kanji": "暮", "photo": "town-lane",
              "photo_alt": "Quiet paved lane between hedges and low houses, with green hills behind",
              "path_label": "Living here part of the year", "path_desc": "Months at a time, or every year: remote work, visas, monthly homes.",
@@ -308,7 +308,7 @@ TOPICS = {
              "seo_title": "Living in Japan Part-Time: Long Stays, Visas, Remote Work",
              "description": "How to live in small-town Japan for months at a time or every year: how long you can stay, Japan’s digital nomad visa, monthly homes and working remotely.",
              "intro": "For months at a time, or a season every year. How long you can stay, Japan’s digital nomad visa, renting a home by the month and working remotely from a small town.",
-             "coming": ["Renting a house in Japan for a month", "Japan’s digital nomad visa, and where to base yourself", "How long can you stay in Japan?"]},
+             "coming": []},
     "own": {"kind": "plan", "name": "Own a home", "ja": "家を持つ", "kanji": "家", "photo": "empty-tatami-room",
             "photo_alt": "Empty tatami room in an old wooden house, with sliding windows open to a garden",
             "path_label": "Owning a home here", "path_desc": "Buying, restoring or running an akiya.",
@@ -2080,7 +2080,7 @@ IZU = {
  "h1": "Izu Peninsula",
  "seo_title": "Izu Peninsula Guide: Towns, Access and Long Stays",
  "description": "The Izu Peninsula is a mountainous peninsula south-west of Tokyo with beaches on the coast and onsen towns inland. Where to base yourself and how to get there.",
- "dek": "The Izu Peninsula is a mountainous peninsula south-west of Tokyo with beaches on the coast and hot-spring towns inland. Our first homes are in Shimoda and Shuzenji.",
+ "dek": "The Izu Peninsula is a mountainous peninsula south-west of Tokyo with beaches on the coast and hot-spring towns inland. Our own place, NODE Shimoda, is in Shimoda, at the southern tip.",
  "keywords": [("izu peninsula", "12,100", "7"), ("shuzenji", "1,000", "0")],
 }
 ABOUT = {
