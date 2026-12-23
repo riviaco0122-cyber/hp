@@ -498,7 +498,7 @@ ARTICLES_BASE += [
         kp_sections=["case", "national", "deadline", "conditions"],  # 要点ごとのリンク先（人の指摘 2026-11-13）
         keypoints=[
             "補助金は開業資金の足しにはなっても、中心にはなりません。私たちの下田の宿で使えた補助金は自治体の50万円で、中心は融資と自己資金でした。",
-            "国の制度で小さな宿が使いやすいのは、持続化補助金とデジタル化・AI導入補助金です。持続化補助金は、自社の予約ページや広告にかけた費用を、3分の2の割合で、通常枠なら50万円まで補います。",
+            "国の制度で小さな宿が使いやすいのは、持続化補助金とデジタル化・AI導入補助金です。持続化補助金は、通常枠で費用の3分の2を50万円まで補います。予約ページと広告への補助は、それぞれ30万円までです。",
             "静岡県内の空き家の改修補助は、三島市で上限100万円、西伊豆町で最大50万円などです。宿に使えるかは制度ごとに違うので、申請の前に窓口で確かめます。",
             "補助金は、契約や発注より先に申請します。多くは後払いで、交付が決まる前に発注した分は対象外だからです。",
         ],
@@ -524,7 +524,7 @@ ARTICLES_BASE += [
 <div class="stat"><span class="stat__num">50<small>万円</small></span><span class="stat__label">通常枠の上限</span><span class="stat__note">特例で引き上げあり</span></div>
 <div class="stat"><span class="stat__num">3<small>分の2</small></span><span class="stat__label">補助率</span><span class="stat__note">基本の割合</span></div>
 </div>
-<p>持続化補助金は、商工会議所・商工会で確認を受けた事業計画書を出して申請します。予約サイト（OTA）に頼らずに予約を受ける、自社の予約ページや広告の費用に使えます。</p>
+<p>持続化補助金は、商工会議所・商工会で確認を受けた事業計画書を出して申請します。自社の予約ページや広告の費用に使えますが、補助はそれぞれ30万円までで、ほかの経費と組み合わせて申請します。</p>
 <p>デジタル化・AI導入補助金で対象になるのは、事務局に登録されたツールだけです。申請も、登録された支援事業者と一緒に行います。起業支援金は実施している自治体だけの制度で、要件や金額は自治体ごとに決まります。</p>
 <p>補助金で埋まらない大きな金額は、融資で考えます。日本政策金融公庫の「新規開業・スタートアップ支援資金」は融資限度額7,200万円、返済期間は設備資金20年以内・運転資金10年以内です。融資の組み立て方は「<a href="media/inn-startup-funding.html">小さな宿の開業資金の集め方</a>」で説明しています。</p>
 """),
@@ -548,7 +548,7 @@ ARTICLES_BASE += [
 <div class="carousel" role="group" aria-label="申請の前に見ておく条件（横にスワイプ）">
 <div class="carousel__card"><span class="carousel__no">条件 1</span><p class="carousel__title">申請してから発注する</p><p class="carousel__text">交付が決まる前に契約・発注した経費は、原則として対象になりません。</p></div>
 <div class="carousel__card"><span class="carousel__no">条件 2</span><p class="carousel__title">お金は後から受け取る</p><p class="carousel__text">先に経費を払い、実績を報告してから受け取る制度が多くあります。その間、立て替えるお金が必要です。</p></div>
-<div class="carousel__card"><span class="carousel__no">条件 3</span><p class="carousel__title">地元業者の指定がないか見る</p><p class="carousel__text">下田の宿の補助金と同じように、河津町と松崎町の改修の補助も、町内の業者の工事が対象です。</p></div>
+<div class="carousel__card"><span class="carousel__no">条件 3</span><p class="carousel__title">地元業者の指定がないか見る</p><p class="carousel__text">下田の宿の補助金と同じように、西伊豆町・河津町・松崎町の改修の補助も、町内の業者の工事が対象です。</p></div>
 </div>
 <p class="carousel__hint">横にスワイプで続きを見られます</p>
 <p>見落としやすいのは、立て替える額です。上限100万円の補助を見込んでいても、工事の代金はいったん全額を払います。融資や自己資金でそこまで払えるかを見てから申請すれば、資金が途中で詰まりにくくなります。</p>
