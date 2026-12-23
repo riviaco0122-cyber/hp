@@ -486,8 +486,7 @@ def media_footer():
                 ("media/learn.html", "基礎から学ぶ", ""), ("media/search.html", "記事をさがす", ""), ("media/plans.html", "アキヤドのプラン", ""),
                 ("media/company.html", "運営者情報", ""),
                 (NOTE_STORY_URL, "代表・片井の体験記（note）", ' target="_blank" rel="noopener" data-cta="note-story-footer"'),
-                ("contact.html", "ご相談・お問い合わせ", ""),
-                ("/noki", '海外向けの英語メディア <span lang="en">Noki</span>', ' hreflang="en"')])]
+                ("contact.html", "ご相談・お問い合わせ", "")])]
     return brand_footer(
         brand=f'<a href="media.html" class="footer__mlogo">{media_logo()}</a>',
         copy="空き家を売る。活かす。民泊をはじめる。",

@@ -4,7 +4,7 @@
 
 - **役割の分け方**：この文書は**ブランドの骨格**（何を約束し、何を共通にし、何で分けるか）。改行・数字・表・フォームなどの**細かい決まり**は `docs/design-guide.md`、文章の書き方は `docs/brand/voice.md`。食い違ったら、この文書を直してから細則を合わせる。
 - **値の置き場**：決めた値は `css/style.css` の先頭の `:root`（`--brand-*`）にだけ書く。会社の `--c-*`（`--c-shu`・`--c-kinari`・`--c-forest`・`--c-accent`）とアキヤドの `--m-*`（`--m-cta`・`--m-cta-h`）は `--brand-*` を参照する。値を変えるときは、この文書と `:root` を同時に直す。
-- **対象**：会社のサイト（`body.is-corp`）とアキヤド（`body.is-media`）。英語のメディア Noki は別の指示書（`tools/okaeri/CLAUDE.md`）で、この文書の対象外。
+- **対象**：会社のサイト（`body.is-corp`）とアキヤド（`body.is-media`）。
 
 ---
 

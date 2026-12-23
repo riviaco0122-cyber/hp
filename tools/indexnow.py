@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://rivia-co.com"
 HOST = "rivia-co.com"
 ENDPOINT = "https://api.indexnow.org/indexnow"
-SITEMAPS = ["seo/sitemap.xml", "noki/sitemap.xml"]  # アキヤド・コーポレートと、英語メディア Noki（/noki）
+SITEMAPS = ["seo/sitemap.xml"]  # アキヤド・コーポレート
 URL_RE = re.compile(r"<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?")
 
 
