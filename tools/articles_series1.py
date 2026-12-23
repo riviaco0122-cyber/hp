@@ -670,7 +670,7 @@ ARTICLES_SERIES1 = [
 <div class="stats" role="group" aria-label="下田の宿の初期費用と稼働率">
 <div class="stat stat--accent"><span class="stat__num"><small class="stat__pre">約</small>410<small>万円</small></span><span class="stat__label">改修工事</span></div>
 <div class="stat"><span class="stat__num"><small class="stat__pre">約</small>240<small>万円</small></span><span class="stat__label">家具・家電・備品</span></div>
-<div class="stat"><span class="stat__num">33〜71<small>%</small></span><span class="stat__label">月別の稼働率</span><span class="stat__note">2025年8月〜2026年3月</span></div>
+<div class="stat"><span class="stat__num">33〜71<small>%</small></span><span class="stat__label">月別の稼働率</span><span class="stat__note">2025年8月〜26年3月</span></div>
 </div>
 <p>表の「お金」の欄は、1人あたりの金額にすると話がかみ合います。売った場合の1人あたりの手取りと、持ち続けた場合に1人が毎年負担する維持費（税と見回り・修繕）を並べれば、全員が同じ数字を見ながら決められます。維持費の内訳は<a href="media/akiya-holding-costs.html">空き家の維持費を計算した記事</a>で見積もれます。</p>
 <p>表の中でいちばん後戻りしにくいのは、控除です。一度貸したり宿にしたりすると、あとから使えるようには戻せません。いずれ売るかもしれないなら、貸す前に、売るかどうかを家族で決めておきます。</p>

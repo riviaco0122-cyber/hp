@@ -475,7 +475,7 @@ ARTICLES_SERIES2 = [
     <p>管理業者が何をしてくれるかは<a href="media/minpaku-management-company.html">住宅宿泊管理業者とは</a>で説明しています。物件を決める前に、どちらの制度で始めるかを保健所や自治体、専門家に確かめてください。</p>
     """),
             ("delegate", "どこまで自分でやり、どこから任せる？", """
-    <p><strong>遠くからでも自分でできるのは予約・料金・メッセージで、人に任せるのは清掃と駆けつけです。</strong>分かれ目は、画面の前でできる仕事か、現地に体を運ぶ仕事かです。</p>
+    <p><strong>画面の前でできる予約・料金・メッセージは自分で持ち、現地に体を運ぶ清掃と駆けつけを人に任せます。</strong></p>
     <p>私たちの宿では1年目、清掃を近くの個人事業主にお願いしました。開業2か月目には、私たちが現地に行かなくても回るようになり、現地に行く回数は次のように減っています。</p>
     <div class="stats stats--2" role="group" aria-label="下田の宿に現地へ行く頻度">
     <div class="stat"><span class="stat__num"><small class="stat__pre">月</small>1<small>回ほど</small></span><span class="stat__label">開業当時</span><span class="stat__note">現地に行く頻度</span></div>
