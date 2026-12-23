@@ -540,6 +540,18 @@ def check_photo_dups(add):
     for name, slugs in used.items():
         if len(slugs) > 1:
             add("warn", "tools/articles_*.py", f"写真 {name} を {len(slugs)} 本の記事で使っている（{'・'.join(slugs)}）。記事ごとに中身に合う写真を選ぶ")
+    # 名前が違うだけで、絵がほぼ同じ写真（同じ元の写真を別の名前で取り込んだもの）も数える
+    from PIL import Image
+    hashes = {}
+    for name in used:
+        with Image.open(ROOT / "images" / "photos" / f"{name}.jpg") as im:
+            px = list(im.convert("L").resize((17, 16), Image.LANCZOS).tobytes())
+        hashes[name] = sum(1 << i for i in range(272) if i % 17 < 16 and px[i] > px[i + 1])
+    names = sorted(hashes)
+    for i, x in enumerate(names):
+        for y in names[i + 1:]:
+            if bin(hashes[x] ^ hashes[y]).count("1") <= 40:
+                add("warn", "tools/articles_*.py", f"写真 {x} と {y} は絵がほぼ同じ（{'・'.join(used[x] + used[y])}）。どちらかを別の写真にする")
 
 
 def check_crawl_rules(add, sitemap):
