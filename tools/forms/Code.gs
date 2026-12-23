@@ -151,6 +151,9 @@ var CUSTOMER_HIDDEN_KEYS = ['流入元', 'ご相談カテゴリ', 'プライバ�
 // 項目名の日本語表記
 var LABELS = { name: 'お名前', email: 'メールアドレス', tel: '電話番号', company: '会社名', category: 'ご相談の種類', message: 'お問い合わせ内容', detail: '詳細', privacy_agree: 'プライバシーポリシーへの同意', newsletter: 'メールマガジン' };
 
+// 受け付けるフォームの種類（サイトの JS が _form で送る。知らない値は contact として扱う）
+var FORM_TYPES = ['contact', 'akiyado', 'careers', 'noki'];
+
 // ===== 受け口 =====
 function doPost(e) {
   try {
@@ -167,7 +170,7 @@ function doPost(e) {
     var suspected = !!(fields._hp || fields._gotcha || fields.website);
     // JS を通らずに届き、しかも _hp に入力があるものは、ほぼ確実にボット。記録だけして、通知メールは送らない
     if (suspected && !viaJs) {
-      if (fields.name && fields.email) record(['contact', 'akiyado', 'careers'].indexOf(fields._form) >= 0 ? fields._form : 'contact', fields, [], true);
+      if (fields.name && fields.email) record(FORM_TYPES.indexOf(fields._form) >= 0 ? fields._form : 'contact', fields, [], true);
       return json({ ok: true });
     }
 
@@ -176,11 +179,11 @@ function doPost(e) {
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: 'invalid' });
     if (!suspected && !rateLimitOk(email)) return json({ ok: false, error: 'rate_limit' });
 
-    var formType = ['contact', 'akiyado', 'careers'].indexOf(fields._form) >= 0 ? fields._form : 'contact';
+    var formType = FORM_TYPES.indexOf(fields._form) >= 0 ? fields._form : 'contact';
     var saved = saveFiles(files, name);
     var row = record(formType, fields, saved, suspected);
     // 資料請求なら、自動返信に添付する資料を読み込む（迷惑の疑いのものには送らない）
-    var doc = (!suspected && formType !== 'careers' && isDocRequest(fields)) ? loadDoc() : null;
+    var doc = (!suspected && formType !== 'careers' && formType !== 'noki' && isDocRequest(fields)) ? loadDoc() : null;
     notify(formType, fields, saved, row, suspected, doc);
     if (!suspected) autoReply(formType, fields, doc);
     return json({ ok: true });
@@ -343,7 +346,7 @@ function docNoticeLine(doc) {
 }
 
 function notify(formType, fields, saved, row, suspected, doc) {
-  var label = { contact: 'お問い合わせ', akiyado: 'アキヤドのお問い合わせ', careers: '採用エントリー' }[formType];
+  var label = { contact: 'お問い合わせ', akiyado: 'アキヤドのお問い合わせ', careers: '採用エントリー', noki: 'Noki（英語）の相談' }[formType];
   var subject = (suspected ? '【迷惑の疑い】' : '') + '【' + label + '】' + fields.name + ' 様' + (fields._subject ? '（' + fields._subject + '）' : '');
   var body = [label + 'がありました。このメールに返信すると、お客様に直接届きます。']
     .concat(suspected ? ['', '※ ボット対策の隠し項目に入力があったため「迷惑の疑い」としています。お客様への自動返信は送っていません。内容が本物なら、このメールから返信してください。'] : [])
@@ -360,7 +363,7 @@ function notify(formType, fields, saved, row, suspected, doc) {
 function autoReply(formType, fields, doc) {
   var mail = buildReply(formType, fields, doc);
   var attach = doc && doc.ok;
-  var msg = { to: fields.email, subject: mail.subject, body: mail.text, htmlBody: mail.html, name: CONFIG.SENDER_NAME, replyTo: CONFIG.NOTIFY_TO };
+  var msg = { to: fields.email, subject: mail.subject, body: mail.text, htmlBody: mail.html, name: formType === 'noki' ? 'Noki' : CONFIG.SENDER_NAME, replyTo: CONFIG.NOTIFY_TO };
   if (!attach) { MailApp.sendEmail(msg); return; }
   try {
     msg.attachments = [doc.blob];
@@ -374,8 +377,28 @@ function autoReply(formType, fields, doc) {
   }
 }
 
+// Noki（英語）の自動返信。日本語の案内（アキヤド）は載せない。相手が書いた文は「message」だけを控えとして返す
+function buildNokiReply(fields) {
+  var name = String(fields.name).trim();
+  var message = String(fields.message || '').trim();
+  var paras = [
+    'Hi ' + name + ',',
+    'Thanks for writing to Noki. Your message has reached us, and one of the founders will reply within two business days (Japan time).',
+    'If you have photos, a listing link or a floor plan, just reply to this email and add them. There’s no charge for this first conversation.',
+    'We don’t sell houses, and we can’t give legal or tax advice. If you need a specialist, we’ll say so.'
+  ];
+  var sign = ['The Noki team', 'Run by RIVIA&CO. LLC, Japan', CONFIG.SITE_URL + '/noki'];
+  var text = paras.join('\n\n') + (message ? '\n\nYour message:\n' + message : '') + '\n\n' + sign.join('\n');
+  var html = '<div lang="en" style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;line-height:1.6;color:#1c2230;max-width:600px;">'
+    + paras.map(function (p) { return '<p style="margin:0 0 16px;">' + esc(p) + '</p>'; }).join('')
+    + (message ? '<p style="margin:24px 0 6px;font-weight:bold;">Your message</p><p style="margin:0 0 24px;padding:12px 16px;background:#f7f3ea;">' + esc(message).replace(/\n/g, '<br>') + '</p>' : '')
+    + '<p style="margin:24px 0 0;">' + sign.map(esc).join('<br>') + '</p></div>';
+  return { subject: 'We’ve got your message | Noki', text: text, html: html };
+}
+
 // 自動返信の件名・本文（文字の版・HTML の版）を作る。doc があれば資料請求の文面にする
 function buildReply(formType, fields, doc) {
+  if (formType === 'noki') return buildNokiReply(fields);
   var isDoc = !!doc && !!REPLY_DOC[formType];
   var t = isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact);
   var subject = isDoc && !doc.ok ? t.subjectNoDoc : t.subject;
