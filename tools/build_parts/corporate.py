@@ -475,9 +475,6 @@ def about_page():
         <div class="about-prose">
 {prose}
         </div>
-        <div class="about-cycle">
-{cycle_html("          ")}
-        </div>
       </div>
     </section>
 
@@ -490,6 +487,12 @@ def about_page():
 {pillars}
         </ol>
         <ul class="vision__outcomes about-outcomes reveal">{"".join(f'<li><span>{e(x)}</span>{e(y)}</li>' for x, y in VISION["outcomes"])}</ul>
+      </div>
+    </section>
+
+    <section class="section about-sec">
+      <div class="container about-cycle">
+{cycle_html("        ")}
       </div>
     </section>
 
