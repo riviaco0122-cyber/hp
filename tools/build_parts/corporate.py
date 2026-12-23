@@ -491,12 +491,6 @@ def about_page():
     </section>
 
     <section class="section about-sec">
-      <div class="container about-cycle">
-{cycle_html("        ")}
-      </div>
-    </section>
-
-    <section class="section about-sec">
       <div class="container">
         <p class="about-big reveal" aria-hidden="true">Values</p>
         <h2 class="about-copy reveal">私たちが大切にすること</h2>
