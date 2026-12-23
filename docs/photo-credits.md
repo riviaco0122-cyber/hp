@@ -17,7 +17,7 @@
 | `u-calc-notebook.jpg` | minpaku-ryokin-kimekata | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/LNnmSumlwO4 |
 | `u-calculator-red.jpg` | minpaku-kotei-shisanzei | Recha Oktaviani（@rechaoktaviani） | https://unsplash.com/photos/h2aDKwigQeA |
 | `u-satoyama-farmhouse.jpg` | case-owner-satoyama-airdna | Sebastian S（@izeberg） | https://unsplash.com/photos/ZKOc8X7R_EA |
-| `u-old-wooden-house.jpg` | akiya-utilization-options | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/4dCSWiW4pvM |
+| `u-old-wooden-house.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/4dCSWiW4pvM |
 | `u-wooden-house-garden.jpg` | akiya-minpaku-suitability | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/h2gurxojhL0 |
 | `u-old-wooden-row.jpg` | case-owner-castle-town-nagaya | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/DRr9Dlhxqwk |
 | `u-fire-extinguisher.jpg` | minpaku-fire-safety | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/GCmVg5lztwI |
@@ -37,11 +37,11 @@
 | `u-tea-room.jpg` | guest-review-tips | Jens F（@jensscapes） | https://unsplash.com/photos/VE11r3TJH70 |
 | `u-laptop-night.jpg` | case-owner-rental-side-business | Avtar Singh（@avtar9w） | https://unsplash.com/photos/PaCrOFNNBz4 |
 | `u-laptop-notepad.jpg` | akiyado-consultation-flow | Nick Morrison（@nickmorrison） | https://unsplash.com/photos/FHnnjk1Yj7Y |
-| `u-waterside-house.jpg` | akiyado-what-we-do | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
+| `u-waterside-house.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
 | `u-snow-cedar-path.jpg` | 会社のホームページの表紙（冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
 | `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
-| `u-irori-hearth.jpg` | minpaku-homepage-ai（2026-12-08） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
+| `u-irori-hearth.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
 | `u-slope-to-sea.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
 | `u-ryokan-table.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
@@ -53,7 +53,7 @@
 | `u-woods-path.jpg` | 未使用（2026-12-18 清掃費の記事に一時使い、人が選んだ u-feather-duster に差し替え） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-feather-duster.jpg` | 記事「民泊の清掃費は、業者選びより連泊で下げる」（minpaku-seisou-daikou-souba。2026-12-18 人が選んで提供） | Katie Pearse | Unsplash（人が Unsplash のアプリで選んで保存。アプリでは写真のページの URL が出ないため未記入） |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
-| `u-hearth-window.jpg` | 記事 minpaku-guest-question-report（2026-12-04 にホームページの帯から外し、この記事に使う） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
+| `u-hearth-window.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（2026-12-18 清掃代行の記事に使う案を外した。京都の寺院の丸窓に見え、場所が特定できるため） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
@@ -66,6 +66,25 @@
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
 | `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
+| `u-laptop-charts-woman.jpg` | airdna-revenue-simulation | Apex Virtual Education（@apexvirtualeducation） | https://unsplash.com/photos/KNQUEQwTCY4 |
+| `u-two-houses.jpg` | minpaku-vs-ryokan-law | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
+| `u-laptop-window-bed.jpg` | ota-vs-direct-booking | Dave Weatherall（@thattravelblog） | https://unsplash.com/photos/1gL8fn9eZcA |
+| `u-yen-coins.jpg` | inn-startup-funding | Franck V.（@possessedphotography） | https://unsplash.com/photos/0rf8fQjnmAI |
+| `u-laptop-graph-pointing.jpg` | minpaku-investment-yield | Loui Kiær（@plutonicmedia） | https://unsplash.com/photos/CielzQJR0SQ |
+| `u-ryokan-corridor.jpg` | accommodation-tax | Darren Halstead（@darren1303） | https://unsplash.com/photos/_E_sATAkO3Q |
+| `u-house-gate-pine.jpg` | akiya-3000man-deduction | PJH（@dokae） | https://unsplash.com/photos/RGU8f2_Gfe8 |
+| `u-ivy-old-house.jpg` | akiya-law-kanri-fuzen | Red Shuheart（@mirrors_are_more_fun） | https://unsplash.com/photos/w23rFCeT9tM |
+| `u-roadside-house.jpg` | akiya-holding-costs | Markus Winkler（@markuswinkler） | https://unsplash.com/photos/Y5C5h2xP1_U |
+| `u-paddy-houses.jpg` | akiya-bank-guide | PJH（@dokae） | https://unsplash.com/photos/CrqQaI9_I2w |
+| `u-rubble-red-house.jpg` | akiya-demolish-or-renovate | Jack Bodine（@jackbodine） | https://unsplash.com/photos/1-NGKkvoNmQ |
+| `u-door-keypad.jpg` | minpaku-mujin-checkin | rc.xyz NFT gallery（@moneyphotos） | https://unsplash.com/photos/eNxYF6cexYU |
+| `u-emptied-tatami.jpg` | minpaku-haigyo-todoke | 5010（@isoten） | https://unsplash.com/photos/dEiBSNmahgw |
+| `u-backpacker-fuji.jpg` | minpaku-guest-question-report | Spenser Sembrat（@spensersembrat） | https://unsplash.com/photos/-4yqjcALAKI |
+| `u-wireframe-laptop.jpg` | minpaku-homepage-ai | Amper（@amperag） | https://unsplash.com/photos/FvpVY7TpwNY |
+| `u-desk-calendar.jpg` | minpaku-pms | Mille Sanders（@millesanders） | https://unsplash.com/photos/oWpartNqAnM |
+| `u-farmhouse-forest.jpg` | akiya-utilization-options | Matt Ketchum（@mkultraman） | https://unsplash.com/photos/xBJko3qhgWU |
+| `u-open-entrance.jpg` | akiyado-what-we-do | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/CqndW-gBY6U |
+| `u-fishing-port-town.jpg` | case-owner-fishing-port | ibuki shuto（@ivkky） | https://unsplash.com/photos/c7_FpZwEucM |
 
 ## ブランドの写真（社長の提供 2026-12-04）
 社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。使い方の決まりは `docs/brand/design-system.md` 2章。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。

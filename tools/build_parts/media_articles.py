@@ -126,17 +126,17 @@ ARTICLE_PHOTOS = {
     "akiya-inherited-house-to-inn": ("old-town-street", "古い町家が並ぶ路地"),
     "japan-tourism-market-data": ("fuji-lake", "湖と富士山の風景"),
     "akiya-regional-revitalization": ("rural-station", "田園と山に囲まれた地方の駅と町並み"),
-    "minpaku-vs-ryokan-law": ("temple-bridge", "緑に囲まれた寺院と朱色の橋"),
-    "airdna-revenue-simulation": ("koi-pond", "鯉の泳ぐ池"),
+    "minpaku-vs-ryokan-law": ("u-two-houses", "細い路地をはさんで並ぶ2軒の日本の家"),
+    "airdna-revenue-simulation": ("u-laptop-charts-woman", "ノートパソコンでグラフを見ながら計算する人"),
     "small-inn-subsidies": ("u-filling-forms", "机で書類に記入する様子"),
     "new-build-vs-used-house-inn": ("thatched-house", "田園に佇む茅葺きの古民家"),
     "shizuoka-yaizu-akiya-inn": ("town-railway", "住宅街を抜ける線路と町並み"),
     "minpaku-start-steps": ("u-lit-tatami", "明かりのともる畳の部屋"),
-    "akiya-bank-guide": ("green-hills", "緑の丘が連なる山あいの風景"),
+    "akiya-bank-guide": ("u-paddy-houses", "田んぼと山に囲まれた集落の家"),
     "inn-kpi-basics": ("pillow", "整えられた寝具と枕"),
     "long-stay-travel-demand": ("scene-stay", "縁側の向こうに山と町並みを望む和室"),
     "minpaku-fire-safety": ("u-fire-extinguisher", "壁に掛けられた消火器"),
-    "ota-vs-direct-booking": ("fuji-rapeseed", "菜の花畑と富士山"),
+    "ota-vs-direct-booking": ("u-laptop-window-bed", "窓辺のベッドの上で、写真の並ぶサイトを開いたノートパソコン"),
     "kominka-renovation-points": ("irori-room", "囲炉裏のある古民家の座敷"),
     "inn-local-economy": ("scene-walk", "灯りのともる夜の路地"),
     "cleaning-linen-operations": ("u-futon-room", "布団の敷かれた和室"),
@@ -145,18 +145,30 @@ ARTICLE_PHOTOS = {
     "akiya-lease-types": ("window-garden", "和室の窓から望む庭"),
     "listing-photo-tips": ("u-camera-tripod", "部屋に三脚を立てて写真を撮る準備"),
     "tourism-labor-shortage": ("terraced-fields", "海を望む棚田と茅葺きの小屋"),
-    "inn-startup-funding": ("fuji-lupin", "花畑の向こうに望む富士山"),
+    "inn-startup-funding": ("u-yen-coins", "一万円札の上に置いた硬貨"),
     "guest-review-tips": ("u-tea-room", "床の間のある和室"),
-    "accommodation-tax": ("oshino-mill", "茅葺きの水車小屋と富士山"),
-    "akiya-3000man-deduction": ("cherry-river", "川沿いの桜並木"),
+    "accommodation-tax": ("u-ryokan-corridor", "障子から光が入る、畳敷きの廊下"),
+    "akiya-3000man-deduction": ("u-house-gate-pine", "門と松のある瓦屋根の日本の家（イメージ）"),
     "kankei-jinko-and-inns": ("shrine-path", "木々に囲まれた参道"),
-    "minpaku-investment-yield": ("mountain-dawn", "朝の光に照らされた山並み"),
-    "case-rental-house-inn-first-year": ("own-sofa-room", "ソファとテーブルをそろえた宿のリビング"),
+    "minpaku-investment-yield": ("u-laptop-graph-pointing", "ノートパソコンのグラフをペンで指しながら確かめる手元"),
+    "case-rental-house-inn-first-year": ("own-shimoda-living", "下田の宿「NODE Shimoda」のリビング。白い壁と木の床に、ソファとローテーブル"),
+    # ここから下は、記事データ（articles_*.py）の photo より優先する（写真だけの差し替えは、この表に書く）
+    "akiya-law-kanri-fuzen": ("u-ivy-old-house", "つたに覆われた古い木造の建物（イメージ）"),
+    "akiya-holding-costs": ("u-roadside-house", "道路沿いに建つ瓦屋根の2階建ての家（イメージ）"),
+    "akiya-demolish-or-renovate": ("u-rubble-red-house", "がれきの残る空き地と、その奥に建つ古い家（イメージ）"),
+    "minpaku-mujin-checkin": ("u-door-keypad", "暗証番号を押して開ける金属のキーパッド"),
+    "minpaku-haigyo-todoke": ("u-emptied-tatami", "家具のない、がらんとした畳の部屋"),
+    "minpaku-guest-question-report": ("u-backpacker-fuji", "富士山に向かって歩く、リュックを背負った旅行者の後ろ姿"),
+    "minpaku-homepage-ai": ("u-wireframe-laptop", "ホームページの下書きを映したノートパソコン"),
+    "minpaku-pms": ("u-desk-calendar", "机の上に立てた1か月の予定表"),
+    "akiya-utilization-options": ("u-farmhouse-forest", "杉林を背に建つ古い農家（イメージ）"),
+    "akiyado-what-we-do": ("u-open-entrance", "庭木の向こうに、戸を開けた木造の家の玄関"),
+    "case-owner-fishing-port": ("u-fishing-port-town", "漁船が並ぶ港と家並み（イメージ）"),
 }
-# 体系的に学ぶシリーズの記事は、記事データに写真（photo）と図解（figure）を持つ
+# 体系的に学ぶシリーズなどの記事は、記事データに写真（photo）と図解（figure）を持つ。上の表に書いた記事は、表の写真を使う
 for _a in ARTICLES:
     if "photo" in _a:
-        ARTICLE_PHOTOS[_a["slug"]] = _a["photo"]
+        ARTICLE_PHOTOS.setdefault(_a["slug"], _a["photo"])
 
 
 WEBP_WIDTHS = (800,)
