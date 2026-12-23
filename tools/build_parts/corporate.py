@@ -46,11 +46,13 @@ def service_groups_html():
         rows = []
         for k in g["services"]:
             num += 1
+            subs = "".join(f"""
+              <a href="service-{sk}.html" class="sidx__sub"><span>{e(sd["name"])}</span>{ARROW}</a>""" for sk, sd in WEB_DETAIL.items() if sd["parent"] == k and sd.get("nav"))
             rows.append(f"""            <li><a href="service-{k}.html" class="sidx__item">
               <span class="sidx__num" aria-hidden="true">{num:02d}</span>
               <div class="sidx__body"><p class="sidx__catch">{e(SERVICE_CATCH[k])}</p><h3 class="sidx__name">{e(names[k])}</h3><p class="sidx__text">{lines_html(SERVICE_INTRO[k][1])}</p></div>
               {ARROW}
-            </a></li>""")
+            </a>{subs}</li>""")
         groups_html.append(f"""        <div class="sidx reveal">
           <div class="sidx__head">
             <span class="sidx__ph">{photo(v["photo"], alt="", width=v["w"], height=v["h"], sizes="(max-width: 899px) 100vw, 440px")}</span>

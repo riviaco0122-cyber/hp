@@ -18,7 +18,9 @@ BUILD_PARTS = [
     "common.py",  # 文字組み（強調のマーカー・見出しの改行位置）と、出力先・日付・計測 ID・サービス一覧・ナビの項目などの設定
     "icons.py",  # アイコン（SVG）と SNS のリンク
     "layout.py",  # ページの外枠（ヘッダー・フッター・パンくず・版番号）と、共通の部品（相談の案内・流れ・お客様の声・実績・よくある質問）
-    "plans.py",  # プラン例（料金と内容）と、協業スキームの三角形の図
+    "plans.py",  # 空き家再生・開業支援のプラン例（料金と内容）と、三者の関係を描く三角形の図
+    "web_menu.py",  # WEB集客・採用支援のページのメニューと料金の一覧
+    "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）
     "services.py",  # コーポレート：しくみの図・対応エリア・かんたんフォームと、サービス一覧・サービスごとのページ
     "corporate.py",  # コーポレート：トップ・会社概要・採用・お問い合わせ・プライバシー・送信完了のページ
     "spec.py",  # 仕様書 docs/site-spec.md の生成
@@ -46,6 +48,8 @@ if __name__ == "__main__":
     services_page()
     for k, n in SERVICES:
         service_page(k, n)
+    for key in WEB_DETAIL:
+        detail_page(key)
     careers_page()
     contact_page()
     privacy_page()

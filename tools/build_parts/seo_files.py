@@ -39,7 +39,8 @@ def llms_txt():
              "> 空き家の再生、民泊・小さな宿の開業と運営、WEB集客・採用を支援する会社です。運営メディア「アキヤド（空き家と民泊のメディア）」では、空き家を売りたい方・活かしたい方・副業で民泊をはじめたい方に向けて、悩みの順に記事を公開しています。",
              "", "## 会社", f"- [会社概要]({SITE}/about.html): ミッション・ビジョン・バリューと創業者",
              f"- [お問い合わせ]({SITE}/contact.html): 無料相談の窓口", "", "## サービス", f"- [事業内容]({SITE}/services.html): 5つの事業の一覧"]
-    lines += [f"- [{n}]({SITE}/service-{k}.html)" for k, n in SERVICES]
+    lines += [f"- [{n}]({SITE}/service-{k}.html): {SERVICE_DATA[k]['description']}" for k, n in SERVICES]
+    lines += [f"- [{d['name']}]({SITE}/service-{k}.html): {d['description']}" for k, d in WEB_DETAIL.items()]
     lines += ["", "## アキヤド（診断）", f"- [空き家で民泊できる？1分診断]({SITE}/media/{CHECK_SLUG}.html): 6つの質問で、旅館業・民泊新法で営業できそうか、宿としての目安の点数、事例の売上・稼働率がわかる",
               f"- [運営中の宿の伸びしろ診断]({SITE}/media/{YADO_SLUG}.html): 運営中の宿の稼働率・1泊の料金などを、同じ県の宿の稼働率（観光庁「宿泊旅行統計調査」）と比べ、伸びしろの大きい順に次の打ち手がわかる",
               f"- [不動産会社様向け 物件の宿向き診断]({SITE}/media/{PROP_SLUG}.html): 扱う物件が旅館業・民泊新法で営業できそうかを、用途地域・耐震・接道など14問で確かめ、そのまま物件の情報として送れる"]
@@ -53,7 +54,7 @@ def llms_txt():
 
 
 def sitemap():
-    pages = ["", "about.html", "services.html"] + [f"service-{k}.html" for k, _ in SERVICES] + \
+    pages = ["", "about.html", "services.html"] + [f"service-{k}.html" for k, _ in SERVICES] + [f"service-{k}.html" for k in WEB_DETAIL] + \
             ["media.html"] + [f"media/category-{k}.html" for k, _ in MEDIA_CATEGORIES] + [f"media/guide-{g['key']}.html" for g in MEDIA_GUIDES] + ["media/plans.html"] + [f"media/{sv['slug']}.html" for sv in MEDIA_SERVICES] + ["media/company.html", "media/learn.html", f"media/{CHECK_SLUG}.html", f"media/{YADO_SLUG}.html", f"media/{PROP_SLUG}.html", "media/contact.html"] + [f"media/{a['slug']}.html" for a in ARTICLES if a["date"] <= BUILD_DATE] + ["careers.html", "contact.html", "privacy.html"]
     # 公開日前の記事は sitemap に載せない（公開日を迎えて作り直すと載る）。
     # 記事ページは JS で転送しない（転送すると Google に「ページにリダイレクトがあります」と記録されるため。2026-10-22）

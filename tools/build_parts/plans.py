@@ -1,22 +1,13 @@
 # -*- coding: utf-8 -*-
-# build.py の一部：プラン例（料金と内容）と、協業スキームの三角形の図。
+# build.py の一部：空き家再生・開業支援のプラン例（料金と内容）と、三者の関係を描く三角形の図。
 # 単独では動かない。build.py が決まった順番で読み込み、1つのファイルとして実行する
 # （ほかの部分の関数・定数はそのまま使える。import は不要）。
 
 # ---------------------------------------------------------------- プラン例（空き家再生事業・開業コンサル）
 # 数字はすべて「一例」。物件の立地・規模・改修内容により個別に設計する前提で表示する。
-PLAN_AXES = {
-    "operation": ["初期費用の負担", "毎月の収入", "収益の伸びしろ"],
-    "management": ["運営への関わり", "ノウハウ", "アキヤドへの手数料"],
-    "marketing": ["費用の目安", "社内の手間", "RIVIAの対応範囲"],
-    "recruit": ["費用の目安", "社内の手間", "RIVIAの対応範囲"],
-}
-# 初期費用・業務の分担（誰が負担／担当するか）。owner / rivia / half
 SPLIT_ITEMS = {
     "operation": ("初期費用の負担", ["建物の補修", "内装リフォーム", "消防・許可申請", "家具・家電・備品", "毎月の運営費"]),
     "management": ("費用・業務の分担", ["物件取得", "改修・家具の費用", "開業準備・許認可", "集客・価格の調整", "ゲスト対応・清掃"]),
-    "marketing": ("業務の分担", ["集客戦略・KPIの設計", "予約・ポータルサイトの運用改善", "自社サイト・導線の構築", "広告・SNS・SEOの運用"]),
-    "recruit": ("業務の分担", ["採用計画・採用要件の設計", "求人原稿・採用ページの作成", "求人媒体・広告の運用、スカウト", "応募者対応・面接調整", "面接・採用の決定"]),
 }
 PLANS = {
     "operation": dict(
@@ -39,15 +30,15 @@ PLANS = {
             dict(split=["rivia", "rivia", "rivia", "rivia", "rivia"], name="アキヤドおまかせプラン", catch="初期費用をかけず、毎月決まった家賃を受け取る",
                  owner_share=10, init="改修・家具などの初期費用は、アキヤドがほぼ全額を負担します。",
                  monthly="毎月、決まった額の家賃", example="例：毎月 3万円（一定）",
-                 ratings=[("ほぼなし", "good"), ("毎月一定", "good"), ("控えめ", "low")], who=["手間もお金もかけずに空き家を活かしたい", "毎月の収入を安定させたい"], rec=True),
+                 who=["手間もお金もかけずに空き家を活かしたい", "毎月の収入を安定させたい"], rec=True),
             dict(split=["share", "share", "rivia", "rivia", "rivia"], name="アキヤド売上シェアプラン", catch="補修・内装をアキヤドと共同出資し、家賃＋売上に応じた上乗せを受け取る",
                  owner_share=45, init="建物の補修・内装リフォームはオーナー様とアキヤドで共同出資し、消防設備・家具・開業準備はアキヤドが負担します。",
                  monthly="最低保証の家賃 ＋ 売上の一定割合", example="例：最低保証 2.5万円 ＋ 売上の10%",
-                 ratings=[("一部を負担", "mid"), ("最低保証＋上乗せ", "good"), ("売上に応じて増える", "mid")], who=["安定した収入を確保しつつ、繁忙期の上振れも受け取りたい", "補修・内装の費用を一部なら出せる"], rec=False),
+                 who=["安定した収入を確保しつつ、繁忙期の上振れも受け取りたい", "補修・内装の費用を一部なら出せる"], rec=False),
             dict(split=["rivia", "rivia", "rivia", "rivia", "rivia"], name="アキヤド買取プラン", catch="物件をアキヤドが買い取り、管理や相続の手間をなくす",
                  owner_share=0, init="", money_label="受け取り方",
                  monthly="売却代金をまとめて受け取る", example="例：現地を拝見して査定",
-                 ratings=[("なし", "good"), ("なし（一括で受取）", "low"), ("売却代金のみ", "low")], who=["将来使う予定がない", "管理や相続の手間をなくしたい"], rec=False),
+                 who=["将来使う予定がない", "管理や相続の手間をなくしたい"], rec=False),
         ],
         note="※ 金額・割合はイメージです。条件は物件ごとにご提案します。契約は更新を前提としています。",
         advice="相続した空き家なら「アキヤドおまかせプラン」がおすすめです。<br>ご自身で運営に関わり、より大きな利益を目指すなら<a href=\"service-management.html\">開業・運営支援事業</a>がおすすめです。",
@@ -72,90 +63,20 @@ PLANS = {
             dict(split=["owner", "owner", "rivia", "rivia", "owner"], name="伴走コース", brand="アキヤド開業・運営プラン", catch="現場は自分で。開業準備と集客・価格はプロに任せる",
                  owner_share=0, init="",
                  monthly="手数料：売上の10%", example="例：売上30万円なら手数料3万円（手取り27万円）",
-                 ratings=[("現場を担う", "good"), ("集客の考え方まで", "mid"), ("手数料10%", "good")], who=["お客様との時間は自分で大切にしたい", "開業準備と集客はプロに任せたい"], rec=True),
+                 who=["お客様との時間は自分で大切にしたい", "開業準備と集客はプロに任せたい"], rec=True),
             dict(split=["owner", "owner", "rivia", "rivia", "rivia"], name="運営代行コース", brand="アキヤド開業・運営プラン", catch="開業準備から運営まで、まるごと任せる",
                  owner_share=0, init="",
                  monthly="運営手数料：売上の20%", example="例：売上30万円なら手数料6万円（手取り24万円）",
-                 ratings=[("経営の判断に集中", "mid"), ("レポートで把握", "mid"), ("手数料20%", "mid")], who=["本業が忙しく、現場に時間をかけられない", "遠方の物件や、複数の施設を持っている"], rec=False),
+                 who=["本業が忙しく、現場に時間をかけられない", "遠方の物件や、複数の施設を持っている"], rec=False),
             dict(split=["share", "share", "rivia", "rivia", "rivia"], name="共同出資コース", brand="アキヤド開業・運営プラン", catch="物件取得と初期費用をアキヤドと共同出資し、利益を分け合う",
                  owner_share=0, init="",
                  monthly="利益を、出資の割合で分配", example="例：出資 6：4 → 利益の60%",
-                 ratings=[("経営の判断に集中", "mid"), ("レポートで把握", "mid"), ("出資の割合で", "mid")], who=["初期投資の負担とリスクを抑えたい", "プロと一緒に事業として育てたい"], rec=False),
+                 who=["初期投資の負担とリスクを抑えたい", "プロと一緒に事業として育てたい"], rec=False),
         ],
         note="※ 手数料は売上に対する割合で、残りがオーナー様の手取りです（例：売上30万円・手数料10%なら、手取り27万円）。金額・割合はイメージです。清掃費などの実費は別途かかります。共同出資コースの利益分配は、開業後も継続します。手数料の対象となる売上の範囲（予約サイトの手数料・清掃費・税などの扱い）と、費用の負担・契約期間・解約の条件は、ご契約の前に書面でご説明します。",
         advice="初めての民泊で、お客様との時間は自分で大切にしたいなら、開業準備と集客をプロに任せられる「アキヤド開業・運営プラン」の伴走コースがおすすめです。",
     ),
-    "marketing": dict(
-        title="集客支援のプラン例",
-        lead="戦略の相談から集客の丸ごとまで。どこまでRIVIAが担うかで、3つのプラン例から選べます。",
-        owner_name="事業者様",
-        scheme=dict(
-            owner=("key", "オーナー様", "施設の経営", ["宿の魅力・サービスをつくる", "方針や予算の最終判断"]),
-            prop=("house", "集客チャネル", "OTA・自社サイト・広告・SNS"), prop_en="CHANNEL",
-            rivia=("sparkle", "RIVIA", "集客の設計・運用", ["集客戦略・KPIの設計", "OTA・広告・SNSなどの運用（プランによる）"]),
-            left="方針の決定", right="設計・運用",
-            money=[("users", "ゲスト（宿泊者）"), ("key", "オーナー様"), ("sparkle", "RIVIA")],
-            money_labels=["宿泊料金", "集客支援の費用"],
-            summary="集客のプロを、必要な分だけ。予約と売上が伸びるしくみをRIVIAがつくります。",
-            third=("ゲスト（宿泊者）", "宿を探す・予約する", ["OTA・検索・SNSで宿を比較", "予約して宿泊料金を支払う"]),
-            tri=[("left", [("① 集客を依頼", "rev"), ("④ 集客支援の費用", "rev")], False),
-                 ("right", [("② OTA・広告・SNSで魅力を届ける", "rev")], False),
-                 ("bottom", [("③ 予約・宿泊料金", "rev")], False)],
-        ),
-        plans=[
-            dict(split=["rivia", "owner", "owner", "owner"], name="集客コンサルプラン", catch="集客の戦略づくりと改善のアドバイスを、定期的に受ける",
-                 costs=[("コンサル", "月額5万円〜")], monthly="", example="月1回の定例＋改善提案",
-                 ratings=[("抑えめ", "good"), ("実行は自社で", "low"), ("戦略・アドバイス", "low")], who=["社内に実行できるスタッフがいる", "まずは現状の課題を整理したい"], rec=False),
-            dict(split=["rivia", "rivia", "owner", "rivia"], name="運用代行プラン", catch="広告・SNS・予約サイトの運用をまとめて任せ、成果につなげる",
-                 money_label="費用", monthly="個別見積もり", example="事業の状況と組み合わせる施策に応じてお見積もりします",
-                 ratings=[("個別見積もり", "mid"), ("ほぼなし", "good"), ("集客の運用まで", "good")], who=["集客に手が回らず、売上が伸び悩んでいる", "予約サイトや広告の見せ方を改善したい"], rec=True),
-            dict(split=["rivia", "rivia", "rivia", "rivia"], name="自社サイト構築＋運用プラン", catch="問い合わせ・予約ができる自社サイトをつくり、運用まで任せる",
-                 money_label="費用", monthly="個別見積もり", example="サイトの規模と施策に応じてお見積もりします",
-                 ratings=[("個別見積もり", "mid"), ("ほぼなし", "good"), ("サイト制作〜運用", "good")], who=["自社サイトがない、または古くて成果につながらない", "リピーターや直接の問い合わせを増やしたい"], rec=False),
-        ],
-        note="※ 金額はイメージです。広告費などの媒体費は別途実費です。",
-        advice="集客に手が回らない事業者様には、広告・SNSなどをまとめて任せられる「運用代行プラン」がおすすめです。",
-        money_label="毎月の費用",
-    ),
-    "recruit": dict(
-        title="採用支援のプラン例",
-        lead="計画の相談から応募者対応まで。どこまでRIVIAが担うかで、3つのプラン例から選べます。",
-        owner_name="事業者様",
-        scheme=dict(
-            owner=("key", "事業者様", "採用の決定", ["面接・採用の最終判断", "入社後の受け入れ・育成"]),
-            prop=("house", "採用活動", "計画・発信・応募対応"), prop_en="HIRING",
-            rivia=("sparkle", "RIVIA", "採用の設計・代行", ["採用計画・求人原稿・採用ページ", "媒体運用・応募者対応（プランによる）"]),
-            left="採用の決定", right="設計・代行",
-            money=[("key", "事業者様"), ("sparkle", "RIVIA")],
-            money_labels=["採用支援の費用"],
-            summary="採用の「手間」はRIVIAに。事業者様は「誰と働くか」の判断に集中できます。",
-            third=("求職者", "応募・入社", ["求人・採用ページで会社を知る", "応募して面接を受ける"]), third_en="CANDIDATE",
-            tri=[("left", [("① 採用を依頼", "rev"), ("④ 採用支援の費用", "rev")], False),
-                 ("right", [("② 求人・スカウトで魅力を届ける", "rev")], False),
-                 ("bottom", [("③ 応募・面接・入社", "rev")], False)],
-        ),
-        plans=[
-            dict(split=["rivia", "owner", "owner", "owner", "owner"], name="採用コンサルプラン", catch="採用計画と求人の打ち手を、プロと一緒に設計する",
-                 costs=[("コンサル", "月額5万円〜")], monthly="", example="月1回の定例＋採用計画づくり",
-                 ratings=[("抑えめ", "good"), ("実行は自社で", "low"), ("計画・アドバイス", "low")], who=["採用担当者はいるが、打ち手に迷っている", "採用計画から見直したい"], rec=False),
-            dict(split=["rivia", "rivia", "rivia", "owner", "owner"], name="求人媒体の運用プラン", catch="求人原稿の作成と媒体・広告の運用を任せ、応募を増やす",
-                 costs=[("媒体・広告運用", "広告費＋20%")], monthly="", example="例：広告費30万円なら手数料6万円（原稿作成を含む）",
-                 ratings=[("中程度", "mid"), ("応募対応は自社で", "mid"), ("原稿〜媒体運用", "mid")], who=["求人を出しても応募が集まらない", "応募者対応は社内でできる"], rec=False),
-            dict(split=["rivia", "rivia", "rivia", "rivia", "owner"], name="採用代行（RPO）プラン", catch="専任の担当者が、広告運用・スカウト・応募者対応まで採用業務をまるごと代行する",
-                 costs=[("専任担当 1名", "月額20万円〜"), ("媒体・広告", "広告費＋20%")], monthly="", example="担当1名で広告運用・スカウト・応募者対応まで。増員は人数分",
-                 ratings=[("しっかり投資", "low"), ("ほぼなし", "good"), ("応募者対応まで", "good")], who=["採用担当者がいない・手が回らない", "繁忙期までに確実に人を採りたい"], rec=True),
-        ],
-        note="※ 金額・割合はイメージです。媒体・広告の費用は、広告費に手数料20%を加えた金額です。",
-        advice="採用担当がいない企業には、採用業務をまるごと任せられる「採用代行（RPO）プラン」がおすすめです。",
-        money_label="毎月の費用",
-    ),
 }
-
-
-WHO_LABEL = {"owner": "オーナー様", "rivia": "RIVIA", "half": "折半", "co": "一緒に", "none": "不要", "share": "共同出資"}
-
-
-NO_SCHEME = {"marketing", "recruit"}   # 三角形の図を出さないサービス
 
 
 def TRI_NODES(sc, owner_name):
@@ -167,29 +88,6 @@ def TRI_NODES(sc, owner_name):
         left=(sc.get("owner_en", "OWNER" if owner_name == "オーナー様" else "CLIENT"), otitle, orole, oitems, "owner"),
         right=(sc.get("third_en", "GUEST"), gtitle, grole, gitems, "investor"),
     )
-
-
-# プランカードの中身（名前 → 見出しの項目, 一番大事な数字, 一言, 目安1, 目安2）。目安は 0=なし 1=小 2=中 3=大
-PLAN_DOTS_AXES = {
-    "operation": ("収入の伸びしろ", "初期費用の負担"),
-    "management": ("運営の手間", "初期投資の負担"),
-    "marketing": ("社内の手間", "RIVIAの対応範囲"),
-    "recruit": ("社内の手間", "RIVIAの対応範囲"),
-}
-PLAN_SIMPLE = {
-    "アキヤドおまかせプラン": ("初期費用", "0円", "初期費用をかけず、毎月決まった家賃を受け取る", 1, 0),
-    "アキヤド売上シェアプラン": ("初期費用", "共同出資", "補修・内装を共同出資し、家賃＋売上の上乗せを受け取る", 2, 2),
-    "アキヤド買取プラン": ("受け取り方", "一括で売却", "物件をアキヤドが買い取り、管理や相続の手間をなくす", 0, 0),
-    "伴走コース": ("アキヤドへの支払い", "手数料：売上の10%", "現場は自分で。開業準備と集客・価格はプロに任せる", 2, 3),
-    "運営代行コース": ("アキヤドへの支払い", "手数料：売上の20%", "開業準備から日々の運営まで、まるごと任せる", 1, 3),
-    "共同出資コース": ("アキヤドへの支払い", "利益を出資比率で分配", "物件取得と初期費用を共同出資し、利益を分け合う", 1, 2),
-    "集客コンサルプラン": ("費用の目安", "月額5万円〜", "集客の戦略づくりと改善のアドバイスを受ける", 3, 1),
-    "運用代行プラン": ("費用の目安", "個別見積もり", "広告・SNS・予約サイトの運用をまとめて任せる", 1, 2),
-    "自社サイト構築＋運用プラン": ("費用の目安", "個別見積もり", "予約・問い合わせができる自社サイトをつくり、運用まで任せる", 1, 3),
-    "採用コンサルプラン": ("費用の目安", "月額5万円〜", "採用計画と求人の打ち手を、プロと一緒に設計する", 3, 1),
-    "求人媒体の運用プラン": ("費用の目安", "広告費＋20%", "求人原稿の作成と媒体・広告の運用を任せる", 2, 2),
-    "採用代行（RPO）プラン": ("費用の目安", "月額20万円〜", "専任担当が、広告運用から応募者対応まで代行する", 1, 3),
-}
 
 
 # プランの図：1本の帯が右（スマホは下）へ行くほど高く・濃くなる。帯の高さ＝ band の大きさ。
@@ -471,99 +369,6 @@ def plans_section(key):
         return ""
     d = PLANS[key]
     sc = d["scheme"]
-    axes = PLAN_AXES[key]
-    split_label, split_items = SPLIT_ITEMS[key]
-    scheme_html = "" if key in NO_SCHEME else f"""        <div class="scheme reveal">
-          <p class="scheme__head">しくみ</p>
-          {flow_html(key) if key in FLOWS else tri_html(TRI_NODES(sc, d.get("owner_name", "オーナー様")), sc["tri"])}
-          <p class="scheme__summary">{e(sc["summary"])}</p>
-        </div>
-"""
-    owner_name = d.get("owner_name", "オーナー様")
-    who_label = dict(WHO_LABEL, owner=owner_name)
-
-    def node(n, cls):
-        ic, title, role, items = n
-        lis = "".join(f"<li>{e(x)}</li>" for x in items)
-        return f"""<div class="scheme__node scheme__node--{cls}">
-              <span class="scheme__en">{"PARTNER" if cls == "rivia" else sc.get("owner_en", "OWNER" if owner_name == "オーナー様" else "CLIENT")}</span>
-              <p class="scheme__title">{e(title)}</p>
-              <p class="scheme__role">{e(role)}</p>
-              <ul class="scheme__list">{lis}</ul>
-            </div>"""
-
-    pic, ptitle, prole = sc["prop"]
-    money = []
-    for i, (ic, label) in enumerate(sc["money"]):
-        who = "rivia" if label == "RIVIA" else ("owner" if label == owner_name else "guest")
-        money.append(f'<div class="flow-chip flow-chip--{who}">{e(label)}</div>')
-        if i < len(sc["money_labels"]):
-            money.append(f'<div class="flow-arrow"><span>{e(sc["money_labels"][i])}</span></div>')
-
-    # WEBマーケティング（集客・採用）は支援内容が伝わるよう、分担表・費用・こんな方にを載せた詳しいカード
-    cards = []
-    for i, p in enumerate(d["plans"], 1):
-        rows = "".join(
-            f'<li><span class="plan__axis">{e(a)}</span><span class="plan__val plan__val--{lv}">{e(t)}</span></li>'
-            for a, (t, lv) in zip(axes, p["ratings"]))
-        who = "".join(f"<li>{e(w)}</li>" for w in p["who"])
-        split = "".join(
-            f'<li><span class="plan__split-item">{e(it)}</span><span class="who who--{w}">{who_label[w]}</span></li>'
-            for it, w in zip(split_items, p["split"]))
-        badge = '<span class="plan__badge">おすすめ</span>' if p["rec"] else ""
-        cards.append(f"""          <article class="plan{' plan--rec' if p['rec'] else ''} reveal" data-delay="{i - 1}">
-            {badge}<span class="plan__no">PLAN {i:02d}</span>
-            {brand_kicker(p)}<h3 class="plan__name">{e(p["name"])}</h3>
-            <p class="plan__catch">{e(p["catch"])}</p>
-            <div class="plan__block">
-              <span class="plan__label">{e(split_label)}</span>
-              <ul class="plan__split{' plan__split--tall' if max(len(x) for x in split_items) > 10 else ''}">{split}</ul>
-            </div>
-            <div class="plan__block plan__money">
-              <span class="plan__label">{p.get("money_label", d.get("money_label", "毎月の受け取り方"))}</span>
-              {('<dl class="plan__costs">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["costs"]) + "</dl>") if p.get("costs") else f'<p class="plan__monthly">{e(p["monthly"]).replace(chr(10), "<br>")}</p>'}
-              <p class="plan__example">{e(p["example"])}</p>
-            </div>
-            <div class="plan__who">
-              <span class="plan__label">こんな方に</span>
-              <ul>{who}</ul>
-            </div>
-            <a href="contact.html?category={key}" class="plan__cta">{e(p.get("cta", "このプランについて相談する"))} {ARROW}</a>
-          </article>""")
-
-    detailed_cards = cards
-    plans_html = plan_diagram(key) if key in PLAN_DIAGRAM else f"""        <div class="plans__legend reveal"><span class="plans__legend-text">色の見方</span><span class="who who--owner">{e(owner_name)}</span><span class="who who--rivia">RIVIA</span>{'<span class="who who--half">折半</span>' if any("half" in p["split"] for p in d["plans"]) else ""}{'<span class="who who--co">一緒に</span>' if any("co" in p["split"] for p in d["plans"]) else ""}{'<span class="who who--share">共同出資</span>' if any("share" in p["split"] for p in d["plans"]) else ""}</div>
-        <div class="plans plans--{len(d["plans"])}">
-{chr(10).join(detailed_cards)}
-        </div>"""
-
-    # プランは「一番大事な数字」と、2つの目安（小・中・大）、一言だけのシンプルなカードで見せる
-    ax1, ax2 = PLAN_DOTS_AXES[key]
-    lv_word = {0: "なし", 1: "小", 2: "中", 3: "大"}
-
-    def dots(axis, lv):
-        marks = "".join(f'<i class="{"on" if n <= lv else ""}"></i>' for n in (1, 2, 3))
-        return f'<li><span class="pcard__axis">{e(axis)}</span><span class="pcard__dots" aria-hidden="true">{marks}</span><span class="pcard__lv">{lv_word[lv]}</span></li>'
-
-    cards = []
-    n = len(d["plans"])
-    for i, p in enumerate(d["plans"], 1):
-        label, value, desc, l1, l2 = PLAN_SIMPLE[p["name"]]
-        desc = p.get("catch") or desc  # 説明はプランの正本にそろえる
-        badge = '<span class="pcard__badge">おすすめ</span>' if p["rec"] else ""
-        cards.append(f"""          <article class="pcard{' pcard--rec' if p['rec'] else ''} reveal" data-delay="{i - 1}">
-            <div class="pcard__head pcard__head--{i if n == 3 else i + 1}">
-              {badge}{brand_kicker(p)}<p class="pcard__name">{e(p["name"])}</p>
-              <p class="pcard__label">{e(label)}</p>
-              <p class="pcard__value">{e(value)}</p>
-            </div>
-            <div class="pcard__body">
-              <ul class="pcard__meter">{dots(ax1, l1)}{dots(ax2, l2)}</ul>
-              <p class="pcard__desc">{e(desc)}</p>
-              <a href="contact.html?category={key}" class="pcard__cta">{e(p.get("cta", "このプランについて相談する"))} {ARROW}</a>
-            </div>
-          </article>""")
-
     return f"""    <section class="section section--soft" id="plans">
       <div class="container">
         <div class="section-head reveal">
@@ -572,8 +377,13 @@ def plans_section(key):
           <p class="section-lead">{e(d["lead"])}</p>
         </div>
 
-{scheme_html}
-{plans_html}
+        <div class="scheme reveal">
+          <p class="scheme__head">しくみ</p>
+          {flow_html(key) if key in FLOWS else tri_html(TRI_NODES(sc, d.get("owner_name", "オーナー様")), sc["tri"])}
+          <p class="scheme__summary">{e(sc["summary"])}</p>
+        </div>
+
+{plan_diagram(key)}
 {plan_roles_html(key)}
 {plan_sim_html(key)}
         <p class="plans__note">{e(d["note"])}</p>

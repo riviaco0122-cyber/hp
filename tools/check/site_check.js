@@ -585,7 +585,7 @@ async function checkLinks(srv, results, report) {
 
 // ---------------------------------------------------------------- 見た目の回帰テスト
 const VISUAL_PAGES = ['/', '/media.html', '/service-operation.html', '/service-management.html', '/service-marketing.html',
-  '/service-recruit.html', '/service-partnership.html', '/media/plans.html', '/media/service-kaitori.html', '/media/service-kariage.html',
+  '/service-recruit.html', '/service-website.html', '/service-recruit-site.html', '/service-sns-ads.html', '/service-partnership.html', '/media/plans.html', '/media/service-kaitori.html', '/media/service-kariage.html',
   '/media/service-kaigyo.html', '/media/guide-sell.html', '/media/guide-use.html', '/media/guide-side.html', '/media/learn.html',
   '/media/category-house.html', '/media/category-operate.html', '/media/akiya-inherited-house-to-inn.html',
   '/media/minpaku-investment-yield.html', '/media/case-rental-house-inn-first-year.html'];
