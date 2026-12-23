@@ -369,7 +369,7 @@ def _phrase_html(text):
 
 
 # 「・」でつないだ語の並び（「求人検索・スカウト・広告・SNS」）。語は、漢字・カタカナ・英数字それぞれの続き（1文字の語も含む）
-_MIDDOT_WORD = r"(?:[一-龯々〆ヵヶ]+|[ァ-ヴー]+|[A-Za-z0-9][A-Za-z0-9&.\-]*|[^\s・<>])"
+_MIDDOT_WORD = r"(?:[一-龯々〆ヵヶ]+|[ァ-ヴー]+|[A-Za-z0-9](?:&amp;|[A-Za-z0-9&.\-])*|[^\s・<>])"
 _MIDDOT_CHAIN = re.compile(rf"{_MIDDOT_WORD}(?:・{_MIDDOT_WORD})+")
 
 
