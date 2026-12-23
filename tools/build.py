@@ -21,6 +21,7 @@ BUILD_PARTS = [
     "plans.py",  # 空き家再生・開業支援のプラン例（料金と内容）と、三者の関係を描く三角形の図
     "web_menu.py",  # WEB集客・採用支援のページのメニューと料金の一覧
     "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）
+    "web_detail_menus.py",  # 同じく、残り9つのメニューの中身
     "services.py",  # コーポレート：しくみの図・対応エリア・かんたんフォームと、サービス一覧・サービスごとのページ
     "corporate.py",  # コーポレート：トップ・会社概要・採用・お問い合わせ・プライバシー・送信完了のページ
     "spec.py",  # 仕様書 docs/site-spec.md の生成

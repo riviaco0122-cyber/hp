@@ -29,11 +29,10 @@ def spec_web_menu(w, d):
     for t, i in d["worries"]:
         w(f"* {t} → {names[i]}")
     w("")
-    w(f"**{d['title']}**（先頭に、何をするかを決める相談を横いっぱいの1件で置き、その下に個別のメニューを並べる。1メニュー＝1つのリンク。詳しいページがあればそこへ、なければやることを1行で見せてお問い合わせへ）")
+    w(f"**{d['title']}**（先頭に、何をするかを決める相談を横いっぱいの1件で置き、その下に個別のメニューを並べる。1メニュー＝1つのリンク。それぞれの詳しいページへ）")
     w("")
     for m in d["menus"]:
-        to = m.get("href") or "お問い合わせ（" + "／".join(m["does"]) + "）"
-        w(f"* **{m['name']}**（{price_text(m['price'])}） {m.get('catch') or m['title'].replace('|', '') + '。' + m['text']} → {to}")
+        w(f"* **{m['name']}**（{price_text(m['price'])}） {m.get('catch') or m['title'].replace('|', '') + '。' + m['text']} → {m['href']}")
     w("")
     w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
     w("")

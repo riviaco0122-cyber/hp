@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # build.py の一部：WEB集客・WEB採用の、メニューごとの詳しいページ（service-<キー>.html）の中身と描画。
-# 単独では動かない。build.py が決まった順番で読み込み、1つのファイルとして実行する。
+# ホームページ・採用ホームページ・SNS広告のほかの9つの中身は web_detail_menus.py にある。単独では動かない。build.py が決まった順番で読み込み、1つのファイルとして実行する。
 #
 # ページを足すとき：WEB_DETAIL にデータを足し、web_menu.py の同じメニューに href を足す。書いた項目の節だけが出る。
 #   どのページも：parent（親の事業）・name・message・lead・description・photo・price・steps・faq
@@ -56,15 +56,15 @@ WEB_DETAIL = {
         plans_title="機能で選ぶ、|3つのプラン",
         plans=[
             dict(name="基本プラン", catch="会社のホームページに必要なものを、ひと通り", fit="まずきちんとしたホームページを持ちたい",
-                 price=[("新規制作", "5", "万円"), ("保守・運用", "月5,000", "円")], ld=("50000", "5000"),
+                 price=[("新規制作", "5", "万円"), ("保守・運用", "月5,000", "円")],
                  spec=[("文章", "いただいた資料をもとに整える"), ("更新", "月1回、当社で差し替え"),
                        ("機能", "問い合わせフォーム"), ("修正", "2回まで")]),
             dict(name="標準プラン", rec=True, catch="自社で発信し、問い合わせを増やす", fit="問い合わせを増やしたい",
-                 price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")], ld=("100000", "5000"),
+                 price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")],
                  spec=[("文章", "聞き取りをもとに作成"), ("更新", "お知らせと実績を、自社でも更新できる"),
                        ("機能", "基本の内容に加えて、目的別のフォームをもう1つ（見積もり依頼・資料請求など）"), ("修正", "3回まで")]),
             dict(name="機能追加プラン", catch="予約や販売まで、ホームページで受ける", fit="電話や手作業を減らしたい",
-                 price=[("新規制作", "20", "万円〜"), ("保守・運用", "月1", "万円〜")], ld=("200000", "10000"), minimum=True,
+                 price=[("新規制作", "20", "万円〜"), ("保守・運用", "月1", "万円〜")],
                  spec=[("文章", "聞き取りをもとに作成"), ("更新", "お知らせと実績を、自社でも更新できる"),
                        ("機能", "標準の内容に加えて、|予約・ネット販売・|外国語・会員ページから|必要なものを追加"), ("修正", "3回まで")]),
         ],
@@ -118,7 +118,7 @@ WEB_DETAIL = {
         ],
         spec_title="つくりと設定",
         spec=site_spec("電話、メール、応募フォーム", "応募フォーム1つ", "デザインと内容の修正は3回まで"),
-        price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")], ld=("100000", "5000"),
+        price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")],
         fee_title="料金と、|含むもの",
         included=[
             ("新規制作に含むもの", "6つのページの制作と公開の作業。文章は、聞き取りをもとに当社でつくります。修正は3回まで。"),
@@ -241,8 +241,11 @@ def detail_offers(d, url):
         return [offer("手数料（広告費の20%・最低 月3万円）", "30000", "minPrice", unitCode="MON")]
     out = []
     for p in d.get("plans") or [d]:
-        key = "minPrice" if p.get("minimum") else "price"
-        out += [offer(f"{p['name']}：新規制作", p["ld"][0], key), offer(f"{p['name']}：保守・運用（月額）", p["ld"][1], key, unitCode="MON")]
+        for label, num, unit in p["price"]:
+            yen = int(re.sub(r"\D", "", num)) * (10000 if "万" in unit else 1)
+            monthly = num.startswith("月")
+            out.append(offer(f"{p['name']}：{label}{'（月額）' if monthly else ''}", str(yen), "minPrice" if "〜" in unit else "price",
+                             **({"unitCode": "MON"} if monthly else {})))
     return out
 
 
@@ -252,7 +255,9 @@ def detail_page(key):
     parent = d["parent"]
     pname = dict(SERVICES)[parent]
     menus = {m["id"]: m for m in WEB_MENU[parent]["menus"]}
-    contract = f'\n          <p class="wmenu__contract">{e(WEB_CONTRACT_NOTE)}</p>'
+    # 契約期間の一文は、毎月の料金があるメニューだけに出す
+    monthly = any(n.startswith("月") for p in d.get("plans") or [d] for _, n, _ in p["price"])
+    contract = f'\n          <p class="wmenu__contract">{e(WEB_CONTRACT_NOTE)}</p>' if monthly else ""
     plans = "plans" in d
     hero_price = "".join(price_num(p["name"], *p["price"][0][1:]) for p in d["plans"]) if plans else "".join(price_num(*p) for p in d["price"])
     note = ('新規制作の金額（税別）です。<a href="#price">プランの違いを見る</a>' if plans
@@ -284,7 +289,7 @@ def detail_page(key):
         <div class="wother">
           <div><h3 class="wother__title">{lines_html(ot)}</h3><p class="wother__text">{e(o["catch"])}</p></div>
           <p class="wfee__price">{"".join(price_num(*x) for x in o["price"])}</p>
-          <a href="{menu_href(ok, o)}" class="wmore">{e(o["name"])} {ARROW}</a>
+          <a href="{o["href"]}" class="wmore">{e(o["name"])} {ARROW}</a>
         </div>""", lead=contract))
     else:
         right = fee_examples(d["examples"]) + f'\n          <p class="wmenu__foot">{e(d["extra"])}</p>' if "examples" in d else f'          <dl class="wrows">{dl_rows(d["included"])}</dl>'
@@ -303,11 +308,11 @@ def detail_page(key):
     secs.append(detail_section("flow", "Process", d.get("steps_title", "ご支援の流れ"), f'        <ol class="flow">\n{steps}\n        </ol>', soft="does" not in d))
     # ほかのメニュー：next（id の並び）があればそれだけ、なければ同じ事業のほかのメニューを全部
     own = f"service-{key}.html"
-    others = [menus[i] for i in d["next"]] if "next" in d else [m for m in menus.values() if m.get("href") != own]
+    others = [menus[i] for i in d["next"]] if "next" in d else [m for m in menus.values() if m["href"] != own]
     more = f'\n          <a href="service-{parent}.html#menu" class="wmore">{e(pname)}の料金一覧 {ARROW}</a>'
     text = f'\n          <p class="section-lead">{e(d["next_text"])}</p>' if "next_text" in d else ""
     secs.append(detail_section("next", "Menu", d.get("next_title", "あわせて頼める|メニュー"), link_rows(
-        [(m.get("href") or f"service-{parent}.html#menu-{m['id']}", m["name"], m.get("catch") or m["title"].replace("|", "")) for m in others]), split=True, lead=text + more))
+        [(m["href"], m["name"], m.get("catch") or m["title"].replace("|", "")) for m in others]), split=True, lead=text + more))
     sections = "\n\n".join(secs)
     body = f"""    <section class="whero">
       <div class="container whero__grid">
