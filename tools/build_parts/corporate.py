@@ -475,9 +475,6 @@ def about_page():
         <div class="about-prose">
 {prose}
         </div>
-        <div class="about-cycle">
-{cycle_html("          ")}
-        </div>
       </div>
     </section>
 

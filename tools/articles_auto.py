@@ -3140,7 +3140,7 @@ dict(
 dict(
     slug="minpaku-hoken",
     keyword="民泊 保険",
-    date="2026-12-25", updated="2026-12-25", topics=["start", "operate"], photo=("u-miyama-walk", "山あいに並ぶ木造の家と、家の前を歩く二人"),
+    date="2026-12-25", updated="2026-12-25", topics=["start", "operate"], photo=("u-house-in-palm", "手のひらにのせた小さな家の模型"),
     guides=[("side", 4)],
     related=["minpaku-start-steps", "minpaku-fire-safety", "minpaku-chintai-start", "minpaku-neighbor-rules"],
     title='民泊の保険は何が必要？Airbnbの補償が効かない4つの場面',

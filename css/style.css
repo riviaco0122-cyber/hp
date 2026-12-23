@@ -2890,8 +2890,6 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 }
 @media (max-width: 899px) { .is-corp .about-values { gap: 12px; } .is-corp .about-values li { padding: 24px 20px; } .is-corp .about-value__num { font-size: 44px; } }
 
-.about-cycle { max-width: 520px; margin: 72px auto 0; }
-@media (max-width: 899px) { .about-cycle { margin-top: 48px; } }
 
 /* 創業者：2人を縦の線で区切った2列（スマホは1列）。丸い顔写真・経歴の線・強みの細い線のタグ */
 .founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--c-rule); }

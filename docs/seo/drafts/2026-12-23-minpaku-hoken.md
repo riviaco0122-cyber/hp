@@ -13,8 +13,8 @@ reading_time: 11
 short: 民泊の保険、
 Airbnbだけで足りる？
 blurb: 補償が効かない4つの場面
-photo: u-miyama-walk
-photo_alt: 山あいに建つ木造の家
+photo: u-house-in-palm
+photo_alt: 手のひらにのせた小さな家の模型
 ---
 民泊の準備を進めていると、Airbnbには無料の補償が付いていると知ります。「それなら、保険に入らなくてもいいのでは」と考えたくなるところです。
 
