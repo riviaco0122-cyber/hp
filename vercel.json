@@ -49,6 +49,11 @@
   ],
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/media/category-akiya.html",
       "destination": "/media/category-house.html",
       "permanent": true

@@ -36,8 +36,10 @@ def not_found_page():
 def llms_txt():
     """AI（LLM）向けにサイトとメディアの概要をまとめた llms.txt（https://llmstxt.org/ の形式）"""
     lines = ["# 合同会社RIVIA&CO.", "",
-             "> 空き家の再生、民泊・小さな宿の開業と運営、WEB集客・採用を支援する会社です。運営メディア「アキヤド（空き家と民泊のメディア）」では、空き家を売りたい方・活かしたい方・副業で民泊をはじめたい方に向けて、悩みの順に記事を公開しています。",
-             "", "## 会社", f"- [会社概要]({SITE}/about.html): ミッション・ビジョン・バリューと創業者",
+             f"> {ORG_DESC}運営メディア「アキヤド（空き家と民泊のメディア）」では、空き家を売りたい方・活かしたい方・副業で民泊をはじめたい方に向けて、悩みの順に記事を公開しています。",
+             "", f"社名の読みは「{ORG_KANA}」です。「アキヤド」は、{BRAND_DESC}記事は公的な資料と自社の宿の運営経験をもとに書き、出典と更新日を付けています。",
+             "", "## 会社", f"- [会社概要]({SITE}/about.html): 2026年9月1日設立。本店は東京都足立区。ミッション・ビジョン・バリューと創業者",
+             f"- [アキヤドの運営者情報]({SITE}/media/company.html): 記事の書き手と監修者、記事の作り方、運営している宿の一例",
              f"- [お問い合わせ]({SITE}/contact.html): 無料相談の窓口", "", "## サービス", f"- [事業内容]({SITE}/services.html): 5つの事業の一覧"]
     lines += [f"- [{n}]({SITE}/service-{k}.html): {SERVICE_DATA[k]['description']}" for k, n in SERVICES]
     lines += [f"- [{d['name']}]({SITE}/service-{k}.html): {d['description']}" for k, d in WEB_DETAIL.items()]

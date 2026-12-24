@@ -289,6 +289,7 @@ def media_index_page():
         "url": f"{SITE}/media.html",
         "inLanguage": "ja",
         "isPartOf": {"@id": WEBSITE_ID},
+        "about": brand_entity(),
         "publisher": org_ref(),
         "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{SITE}/media/{a['slug']}.html"} for a in ordered],
     }, {
@@ -344,7 +345,13 @@ def media_category_page(k, n):
             {"@type": "ListItem", "position": 1, "name": "TOP", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "アキヤド", "item": f"{SITE}/media.html"},
             {"@type": "ListItem", "position": 3, "name": n},
-        ]}]
+        ]}, {
+        # テーマの一覧に載せている記事（公開日を迎えたものだけ）を、名前つきで伝える
+        "@context": "https://schema.org", "@type": "CollectionPage", "name": n, "description": MEDIA_CAT_INFO[k][1],
+        "url": f"{SITE}/media/category-{k}.html", "inLanguage": "ja", "isPartOf": {"@id": WEBSITE_ID},
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": a["title"], "url": f"{SITE}/media/{a['slug']}.html"}
+            for i, a in enumerate((a for a in ordered if a["date"] <= BUILD_DATE), 1)]}}]
     page(f"media/category-{k}.html", MEDIA_CAT_TITLE[k], MEDIA_CAT_INFO[k][1], body, current="media", jsonld=ld, mnav="themes")
 
 
