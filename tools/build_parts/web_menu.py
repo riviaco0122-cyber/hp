@@ -18,7 +18,7 @@ WEB_MENU = {
     "marketing": dict(
         menus=[
             dict(id="strategy", stages=("知る", "探す", "確かめる", "連絡する"), name="戦略・ブランドづくり",
-                 voice="いろいろ試したが、何が効いているか分からない",
+                 voice="色々試したが、何が効いているか分からない",
                  scope="強みと来てほしいお客様を整理し、進める順番と予算を計画にまとめます。月1回の打ち合わせで見直します。",
                  title="何から始めるか、|一緒に決めます",
                  text="同じ予算でも、地図から始めたほうがよい会社と、広告から始めたほうがよい会社があります。来てほしいお客様と会社の強みを整理して、進める順番を決めます。",
@@ -58,7 +58,7 @@ WEB_MENU = {
             dict(name="検索から見つけてもらう", for_="広告だけに頼りたくない", why="地図とホームページを整えたうえで、検索から来る入口になる記事を毎月足していきます。",
                  items=[("探す", "Googleマップ対策"), ("探す", "SEO対策・記事づくり"), ("確かめる", "ホームページ制作（基本プラン）")],
                  first="8万円", monthly="6万5,000円", note=""),
-            dict(name="広告で早く見つけてもらう", for_="繁忙期や新サービスに間に合わせたい", why="記事が読まれるようになるのを待たず、いま探している人に広告を届けます。",
+            dict(name="広告で早く見つけてもらう", for_="繁忙期や新サービスに間に合わせたい", why="記事が読まれるようになるのを待たず、今探している人に広告を届けます。",
                  items=[("探す", "検索広告"), ("確かめる", "ホームページ制作（基本プラン）")],
                  first="5万円", monthly="13万5,000円", note="広告費10万円を含む"),
         ],
@@ -112,7 +112,7 @@ _PRICE_FIRST = {"新規制作", "初期設定", "1職種"}  # はじめに1回�
 
 
 def price_num(pre, num, unit):
-    """金額：数字だけを大きく、前置き（月・広告費の）と単位は小さく。縦に並べたとき数字の右端がそろうよう、3つの列に分ける"""
+    """金額：数字だけを大きく、前置き（月・広告費の）と単位は小さく。縦に並べたとき数字の右端が揃うよう、3つの列に分ける"""
     head, digits = re.match(r"(\D*)(.*)", num).groups()
     return (f'<span class="wprice"><span class="wprice__label">{e(pre)}</span><span class="wprice__val"><span class="wprice__pre">{e(head)}</span>'
             f'<b class="wprice__num">{e(digits)}</b><span class="wprice__unit">{e(unit)}</span></span></span>')
@@ -139,7 +139,7 @@ def proof_bars(items, cls=""):
 
 
 def proof_src(note, src, attrs=""):
-    """数字のすぐ下に置く、だれに・いつ聞いた調査かと、出典。省かない"""
+    """数字のすぐ下に置く、誰に・いつ聞いた調査かと、出典。省かない"""
     links = "、".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in src)
     return f'<p class="wproof__src"{attrs}>{_keep_numbers(note, whole=True)}</p><details class="wproof__more"><summary>出典</summary><p>{links}</p></details>'
 

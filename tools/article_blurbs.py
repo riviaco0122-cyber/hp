@@ -31,7 +31,7 @@ BLURBS = {
     "inbound-regional-dispersion": "地方の小さな宿のチャンス",
     "minpaku-management-company": "決め手は駆けつけの早さ",
     "akiya-lease-types": "契約と貸し方は別々に決める",
-    "listing-photo-tips": "だれに泊まってほしいかから",
+    "listing-photo-tips": "誰に泊まってほしいかから",
     "tourism-labor-shortage": "清掃の外注・スマートロックで回す",
     "inn-startup-funding": "融資も補助金もない前提で",
     "guest-review-tips": "弱点を先に・早く返す・清潔に",

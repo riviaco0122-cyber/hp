@@ -161,8 +161,8 @@
     operation: '【空き家再生事業について】\n・物件の所在地：\n・物件の状況（空き家・相続など）：\n・ご希望（売りたい／貸したい／まだ決めていない）：\n',
     management: '【宿泊施設の開業・運営支援について】\n・物件の有無（ある／探している）：\n・はじめたい宿のイメージ：\n・任せたい範囲（開業準備のみ／運営まで）：\n',
     partnership: '【不動産事業者様との協業について】\n・会社名・ご担当：\n・ご紹介・ご相談したい物件や案件：\n・ご希望の協業の形：\n',
-    marketing: '【WEB集客支援について】\n・事業・施設の概要：\n・いまの集客の課題：\n・ご予算の目安：\n',
-    recruit: '【WEB採用支援について】\n・募集したい職種・人数：\n・いまの採用の課題：\n・採用したい時期：\n',
+    marketing: '【WEB集客支援について】\n・事業・施設の概要：\n・今の集客の課題：\n・ご予算の目安：\n',
+    recruit: '【WEB採用支援について】\n・募集したい職種・人数：\n・今の採用の課題：\n・採用したい時期：\n',
     property: '【物件についてのご相談】\n・物件の所在地：\n・物件の種類・状況（空き家・相続・賃貸中など）：\n・気になっていること：\n',
     other: '',
     document: 'サービス資料を希望します。\n'
@@ -871,7 +871,7 @@
     blk.style.fontSize = n ? fs * (1 - 0.01 * n) + 'px' : '';
     if (n) blk.setAttribute('data-pull', '');
   };
-  var textBlocks = function () { // 文字が並ぶいちばん内側のまとまり（段落・項目・見出し・表のマスなど）
+  var textBlocks = function () { // 文字が並ぶ一番内側のまとまり（段落・項目・見出し・表のマスなど）
     return Array.prototype.filter.call(document.querySelectorAll('main :is(p, li, dd, dt, h1, h2, h3, h4, td, th, figcaption, summary, blockquote, .kp__main, .ml-s)'), function (b) {
       return !b.querySelector('p, li, dd, div, ul, ol, table, h2, h3, h4, .kp__main, .ml-s') && b.textContent.trim().length > 0;
     });

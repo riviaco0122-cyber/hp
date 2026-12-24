@@ -82,7 +82,7 @@
     // ① まとめ：いちばん大きい伸びしろ（大がなければ中、どれも測れなければ数字を集めるところから）
     var anyBig = res[top].lv === 'big', anyMid = res[top].lv === 'mid';
     out('verdict').innerHTML = anyBig || anyMid
-      ? '<span class="mchk-top__pre">' + (anyBig ? clauses('伸びしろがいちばん大きいのは、') : '大きな穴はありません。<br>次の伸びしろは、') + '</span><span class="mtool-key">「' + esc(name(top)) + '」</span><span class="mchk-top__post">です</span>'
+      ? '<span class="mchk-top__pre">' + (anyBig ? clauses('伸びしろが一番大きいのは、') : '大きな穴はありません。<br>次の伸びしろは、') + '</span><span class="mtool-key">「' + esc(name(top)) + '」</span><span class="mchk-top__post">です</span>'
       : '<span class="mchk-top__pre is-only">' + clauses(res[top].lv === 'small' ? 'どれもよく伸ばせています、次は細かな磨き込みです' : '数字がそろうと、伸びしろを測れます') + '</span>';
     out('verdictNote').textContent = '5つの伸びしろを、' + (occ != null ? o.pref + 'の宿の稼働率（観光庁の統計）と比べて' : 'いただいた答えから') + '判定しました。将来の売上を約束するものではありません。';
 
@@ -92,13 +92,13 @@
     var gain = '';
     if (occ != null && adr != null && res.occ.lv === 'big') {
       var g = yr(capOcc(o.kani), adr) - yr(occ, adr);
-      gain = ['県の簡易宿所の平均（' + pct(o.kani) + '%）まで埋まると', '年 +約' + yen(g) + '万円', rooms + '室で計算。いまの1泊の料金のまま'];
+      gain = ['県の簡易宿所の平均（' + pct(o.kani) + '%）まで埋まると', '年 +約' + yen(g) + '万円', rooms + '室で計算。今の1泊の料金のまま'];
     } else if (occ != null && adr != null && res.price.lv === 'big') {
       gain = ['1泊の料金を1割上げて、埋まり方が変わらなければ', '年 +約' + yen(yr(occ, adr) * 0.1) + '万円', rooms + '室で計算した例'];
     }
-    // 伸びしろを、年の売上の棒で並べる（いま／県の簡易宿所の平均まで／すべての宿の平均まで／料金を1割上げる）
+    // 伸びしろを、年の売上の棒で並べる（今／県の簡易宿所の平均まで／すべての宿の平均まで／料金を1割上げる）
     if (occ != null && adr != null) {
-      var now = yr(occ, adr), rows = [['いまの年の売上', now, 'is-now']];
+      var now = yr(occ, adr), rows = [['今の年の売上', now, 'is-now']];
       if (capOcc(o.kani) > occ + 0.5) rows.push([capOcc(o.kani) < o.kani ? '民泊新法の上限（年180日・約49%）まで埋まると' : o.pref + 'の簡易宿所の平均（' + pct(o.kani) + '%）まで埋まると', yr(capOcc(o.kani), adr), '']);
       if (capOcc(o.all) > occ + 0.5) rows.push([capOcc(o.all) < o.all ? '民泊新法の上限（年180日・約49%）まで埋まると' : o.pref + 'のすべての宿の平均（' + pct(o.all) + '%）まで埋まると', yr(capOcc(o.all), adr), '']);
       rows.push(['1泊の料金を1割上げて、埋まり方が同じなら', yr(occ, adr * 1.1), '']);
@@ -170,7 +170,7 @@
     // ③ 県の季節の波（簡易宿所の月ごとの客室稼働率。公表のない月は年の値）
     var mo = o.monthly.map(function (v) { return v != null ? v : o.kani; });
     var peak = mo.indexOf(Math.max.apply(null, mo)), low = mo.indexOf(Math.min.apply(null, mo)), top100 = Math.max.apply(null, mo);
-    out('seasonTitle').textContent = o.pref + 'の簡易宿所は、' + (peak + 1) + '月がいちばん埋まり、' + (low + 1) + '月がいちばん空きます';
+    out('seasonTitle').textContent = o.pref + 'の簡易宿所は、' + (peak + 1) + '月が一番埋まり、' + (low + 1) + '月が一番空きます';
     // グラフは1分診断・物件の診断と同じ部品（js/tool-core.js の charts().drawOcc。見えてから幅を測って描く）
     seasonO = { pref: o.pref, monthly: mo };
     var gap = o.monthly.some(function (v) { return v == null; });
