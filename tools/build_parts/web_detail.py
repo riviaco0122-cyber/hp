@@ -55,7 +55,7 @@ WEB_VS = {
 
 WEB_DETAIL = {
     "website": dict(
-        case="reform",
+        case=["reform"],
         parent="marketing", name="ホームページ制作", service="ホームページ制作", nav="ホームページをつくりたい",
         title="ホームページ制作（5万円から・3つのプラン）",
         claim=dict(kind="proof", title="お店を選ぶ前に、|ホームページで|確かめる人がいます", text="気になる飲食店を調べるとき、店のホームページは、口コミのサイトとほぼ同じくらい使われています。見に来た人に、何の会社か、どう連絡すればよいかが伝わるページをつくります。",
@@ -127,7 +127,7 @@ WEB_DETAIL = {
         ],
     ),
     "recruit-site": dict(
-        case="ryokan",
+        case=["ryokan"],
         parent="recruit", name="採用ホームページ制作", service="採用ホームページ制作",
         title="採用ホームページ制作（10万円・月5,000円）",
         claim=dict(kind="proof", title="応募を考えるときに、|会社のページが|見られています", text="アルバイトを探す人の{0}%が、会社のホームページや採用サイトを見ています。そのときに、仕事の中身と職場の様子が分かるページを用意します。".format(survey_value("recruit-site", "見る")),
@@ -172,6 +172,7 @@ WEB_DETAIL = {
         ],
     ),
     "sns-ads": dict(
+        case=["seitai", "kengakukai"],
         parent="marketing", name="SNS広告", service="SNS広告の運用",
         message="地域の人に、|SNSで知ってもらう。",
         lead="InstagramやFacebookなどの広告を、広告づくりから配信、毎月の見直しまで引き受けます。",

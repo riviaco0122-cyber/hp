@@ -90,7 +90,7 @@ WEB_DETAIL.update({
         ],
     ),
     "seo": dict(
-        case="reform",
+        case=["reform"],
         parent="marketing", name="SEO対策・記事づくり", service="SEO対策・記事制作",
         title="SEO対策・記事づくり（月5万円から）",
         claim=dict(kind="vs", vs="search", title="記事は、|公開したあとも|残ります", text="途中で契約を終えても、つくった記事はそのままホームページに残ります。ただ、検索で見つかるようになるまでには、数か月は見ておいてください。"),
@@ -133,6 +133,7 @@ WEB_DETAIL.update({
         ],
     ),
     "search-ads": dict(
+        case=["koumuten"],
         parent="marketing", name="検索広告", service="検索広告（リスティング広告）の運用",
         title="検索広告（リスティング広告）の運用（手数料は広告費の20%）",
         claim=dict(kind="vs", vs="search", title="いま探している人に|見てもらうための|広告です", text="費用をかけている間、検索結果の広告の枠に出ます。早く問い合わせがほしいときは検索広告、長く問い合わせを得たいときはSEO対策が向いています。"),

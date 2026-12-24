@@ -1477,7 +1477,8 @@ body.is-media .header--media .mnav__list a[aria-current] { border-bottom-color: 
 
 /* 順番：番号の丸を細い線でつなぐ（PC は横、スマホは縦） */
 .fig-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
-.fig-step { position: relative; padding: 0 8px; text-align: center; }
+.fig-step { position: relative; padding: 0 8px; }
+.article__section .fig .fig-step { text-align: center; } /* 本文の li の左そろえに負けて、丸と文字の中心がずれないように */
 .fig .fig-step:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: calc(50% + 24px); right: calc(-50% + 24px); height: 2px; border-radius: 1px; background: var(--fig-g2); }
 .fig-step__no { display: block; width: 38px; height: 38px; margin: 0 auto 12px; border-radius: 50%; background: var(--fig-g2); font-family: var(--font-sans); font-size: 13px; font-weight: 700; text-align: center; align-content: center; text-box: trim-both cap alphabetic; letter-spacing: 0; line-height: 1; color: var(--fig-g); }
 .fig-step:first-child .fig-step__no { background: var(--fig-g); color: #fff; }
@@ -1562,6 +1563,56 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .fig-share__sub { grid-column: 2 / -1; font-size: 11.5px; line-height: 1.6; color: var(--fig-sub); }
 .fig-share__value { font-family: var(--font-round); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
 
+/* 推移の縦棒・積み上げ棒・工程表・前後の比較（tools/figures.py の columns・stacks・gantt・before_after） */
+.fig-key { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.article__section .fig .fig-key { margin-bottom: 14px; }
+.article__section .fig .fig-key li { font-size: 12px; line-height: 1.5; color: var(--fig-sub); }
+.fig-key__sw { display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; } /* 言葉のまとまりの span に包まれても消えないよう、inline-block にする */
+.fig-key__line { display: inline-block; width: 18px; margin-right: 7px; border-top: 1.5px dashed var(--fig-sub); vertical-align: 4px; }
+.article__section .fig .fig-key .fig-key__unit { margin-left: auto; }
+
+.fig-cc { --plot: 170px; --top: 24px; position: relative; } /* --top は、いちばん高い棒の上に値を書く余白 */
+.article__section .fig .fig-cc__cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+.fig-cc__plot { position: relative; display: flex; align-items: flex-end; justify-content: center; height: var(--plot); margin-top: var(--top); border-bottom: 1px solid #bcc6bd; }
+.fig-cc__fill { display: block; width: min(80%, 44px); border-radius: 4px 4px 0 0; background: #a9c7b2; }
+.fig-cc__col.is-top .fig-cc__fill { background: #24573a; }
+.fig-cc__value { position: absolute; left: 50%; margin-bottom: 4px; transform: translateX(-50%); font-family: var(--font-round); font-weight: 700; font-size: 13px; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fig-cc__label { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.4; text-align: center; color: var(--fig-sub); }
+.fig-cc__ref { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--top) + var(--plot) * (1 - var(--ref))); border-top: 1.5px dashed var(--fig-sub); pointer-events: none; }
+
+.article__section .fig .fig-stack { display: grid; gap: 16px; }
+.article__section .fig .fig-stack__row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.fig-stack__label { font-size: 13.5px; font-weight: 500; line-height: 1.5; }
+.fig-stack__value { font-size: 13px; line-height: 1.5; color: var(--fig-sub); font-variant-numeric: tabular-nums; }
+.fig-stack__track { grid-column: 1 / -1; }
+.fig-stack__bar { display: flex; gap: 2px; height: 26px; }
+.fig-stack__seg { display: flex; align-items: center; justify-content: center; flex-basis: 0; min-width: 0; border-radius: 4px; font-family: var(--font-round); font-weight: 700; font-size: 12.5px; line-height: 1; color: var(--fig-ink); }
+.fig-stack__seg.is-dark { color: #fff; }
+
+.fig-gantt__axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); font-size: 13px; line-height: 1.4; text-align: center; color: var(--fig-sub); }
+.fig-gantt__axis small { font-size: 10.5px; }
+.article__section .fig .fig-gantt__rows { display: grid; }
+.article__section .fig .fig-gantt__row { padding: 12px 0; border-top: 1px solid var(--fig-line); }
+.article__section .fig .fig-gantt__name { font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--fig-ink); }
+.article__section .fig .fig-gantt__sub { font-size: 12px; line-height: 1.6; color: var(--fig-sub); }
+.fig-gantt__track { position: relative; display: block; height: 26px; margin-top: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-line) 1px, transparent 1px) 0 0 / calc(100% / var(--n)) 100%, var(--fig-g3); }
+.fig-gantt__bar { position: absolute; inset-block: 0; display: grid; place-items: center; border-radius: 4px; background: #24573a; color: #fff; font-weight: 700; font-size: 12px; line-height: 1; white-space: nowrap; }
+
+.article__section .fig .fig-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
+.article__section .fig .fig-ba__name { margin-bottom: 6px; font-weight: 500; font-size: 13.5px; line-height: 1.5; color: var(--fig-ink); }
+.fig-ba__row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 6em; gap: 12px; align-items: center; }
+.fig-ba__row .visually-hidden { left: 0; }
+.fig-ba__row + .fig-ba__row { margin-top: 2px; }
+.fig-ba__fill { display: block; height: 14px; border-radius: 0 4px 4px 0; background: #a9c7b2; }
+.fig-ba__value { font-size: 13px; line-height: 1.6; color: var(--fig-sub); font-variant-numeric: tabular-nums; }
+.fig-ba__row.is-top .fig-ba__fill { background: var(--fig-g); }
+.fig-ba__row.is-top .fig-ba__value { font-weight: 700; color: var(--fig-ink); }
+@media (max-width: 899px) {
+  .fig-cc { --plot: 150px; }
+  .fig-cc__value { font-size: 12px; }
+  .article__section .fig .fig-ba { grid-template-columns: 1fr; gap: 18px; }
+}
+
 @media (max-width: 899px) {
   .fig__title { font-size: 15.5px; }
   .fig-cols--2, .fig-cols--3, .fig-cols--4 { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1576,7 +1627,8 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
   .fig--compare .fig-col__count { display: block; margin-bottom: 4px; font-family: var(--font-en); font-size: 11px; letter-spacing: .12em; color: var(--fig-g); }
   .fig--compare .fig-cols__hint { display: block; margin: -6px 0 12px; white-space: nowrap; font-size: 12px; line-height: 1.6; color: var(--fig-g); font-weight: 500; }
   .fig-steps { grid-auto-flow: row; grid-auto-columns: auto; }
-  .fig-step { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 0 0 18px; text-align: left; }
+  .fig-step { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 0 0 18px; }
+  .article__section .fig .fig-step { text-align: left; }
   .fig-step:last-child { padding-bottom: 0; }
   .fig-step__no { grid-row: 1 / 3; margin: 0; }
   .article__section .fig .fig-step__name { padding-top: 8px; }
@@ -3382,6 +3434,11 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .wcase__rows > div:last-child { border-bottom: 1px solid var(--c-rule); }
 .wcase__rows dt { font-weight: 700; }
 .wcase__note { margin-top: 14px; font-size: 13px; color: var(--c-sub); }
+.wcase__grid + .wcase__grid { margin-top: 88px; }
+.wcase__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--c-line-strong); }
+.wcase__more a { display: block; }
+.wcase__more b { display: block; margin: 8px 0 12px; font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.75; }
+.wcase__more .ml-s > span { display: inline-block; }
 .wcase--dark { color: #fff; background: var(--c-forest-deep); }
 .wcase--dark .wcase__who { color: var(--c-shu-light); }
 .wcase--dark .wcase__rows > div { border-color: rgba(255, 255, 255, 0.28); }
@@ -3495,6 +3552,9 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .wwork__text { margin-top: 4px; font-size: 14px; line-height: 1.75; }
   .wcase__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .wcase__title { margin-top: 10px; font-size: 23px; }
+  .wcase__grid + .wcase__grid { margin-top: 56px; }
+  .wcase__more { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; padding-top: 24px; }
+  .wcase__more b { margin: 4px 0 6px; font-size: 18px; }
   .wcase__rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; }
   .wcost { grid-auto-flow: row; grid-template: none; gap: 16px; }
   .wpeople { grid-template-columns: minmax(0, 1fr); gap: 28px; }

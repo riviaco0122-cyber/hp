@@ -16,6 +16,26 @@ note.com
 www.youtube.com
 ```
 
+### 民間の調査データ（2026-12-24 に追加。使い方は `docs/sources/README.md`）
+
+```
+jrc.jalan.net
+www.dbj.jp
+prtimes.jp
+prtimes.com
+www.expediagroup.com
+www.travelvoice.jp
+yamatogokoro.jp
+www.jata-net.or.jp
+hello.pricelabs.co
+www.athome.co.jp
+lifull.com
+www.tdb.co.jp
+www.tsr-net.co.jp
+www.yano.co.jp
+www.murc.jp
+```
+
 ## 2. 追加するもの（静岡県内の自治体を網羅するとき）
 
 いちばん簡単なのは、次の1行です（静岡県・県内35市町の公式サイトは、ほぼすべて `*.shizuoka.jp` か `*.lg.jp` の下にあります）。

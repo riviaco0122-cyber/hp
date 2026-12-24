@@ -337,6 +337,24 @@ WEB_CASES = {
         rows=[("依頼の前", "15年ほど前につくったホームページを、少しずつ直しながら使っていました。"),
               ("当社がしたこと", "ホームページをすべてつくり直し、検索から見つけてもらうための計画も一緒に考えました。"),
               ("そのあと", "ホームページを見た方からの直接の問い合わせが、毎月10数件ほど来るようになりました。")]),
+    "koumuten": dict(
+        who="地方の工務店（住宅リフォーム）", title="月3件だった見積もりの依頼が、|9件に増えました",
+        rows=[("依頼の前", "紹介と月30万円の折込チラシでお客様を集めていましたが、チラシへの反応は年々減っていました。Web広告も試したものの、配信する地域が広すぎて、依頼は月3件でした。1件あたり5万円の広告費がかかっていました。"),
+              ("当社がしたこと", "検索広告を出す地域を、車で40分以内の市町村に絞りました。施工事例は、地域と悩みごとに整理しました。スマートフォンの画面の下には、電話とLINEで相談できるボタンを置きました。"),
+              ("6か月後", "見積もりの依頼が、月平均9件になりました。"),
+              ("担当者の声", "「正直、この地域でネットから問い合わせが来るとは半信半疑でした。」「チラシの予算を減らしても安定した集客ができるようになりました。」")]),
+    "seitai": dict(
+        who="地方の整体院", title="月6件だった初めての予約が、|24件に増えました",
+        rows=[("依頼の前", "口コミとチラシの投函で新しいお客様を集めていましたが、近くに競合が増え、反応が減っていました。予約サイトにも載せていたものの、価格の比べ合いになり、初めての予約は月6件ほどでした。"),
+              ("当社がしたこと", "車で30分以内に住む35〜65歳の方に絞り、Instagramに広告を出しました。初めての方向けのページをつくり、LINEで空き状況の確認と予約ができるようにしました。"),
+              ("3か月後", "初めての予約が、月平均24件になりました。"),
+              ("担当者の声", "「SNSは若い人向けだと思っていましたが、実際には40代〜60代の方もInstagramを見て来院してくださり驚きました。」")]),
+    "kengakukai": dict(
+        who="地方の工務店（注文住宅）", title="月4組だった見学会の予約が、|15組に増えました",
+        rows=[("依頼の前", "毎月の完成見学会を、フリーペーパーと新聞の折込チラシ（月25万円）で案内していました。子育て世代にチラシが届きにくくなり、予約は月4組ほどに減っていました。"),
+              ("当社がしたこと", "市内と隣の市に住む28〜45歳の方に、InstagramとFacebookで広告を出しました。広告には、家事のしやすさや収納の広さを紹介する15秒の動画を使いました。予約フォームは、入力する項目を減らしました。"),
+              ("6か月後", "見学会の予約が、月平均15組になりました。"),
+              ("担当者の声", "「チラシの予算を減らしたにもかかわらず、毎月安定して子育て世代のご家族が予約してくださるようになりました。」")]),
     "ryokan": dict(
         who="旅館", title="ゼロだった直接の応募が、|毎月来るようになりました",
         rows=[("依頼の前", "会社のホームページに、採用情報を簡単に載せているだけでした。直接の応募はありませんでした。"),
@@ -346,20 +364,30 @@ WEB_CASES = {
 }
 
 
-def web_case(cid, dark=False):
-    c = WEB_CASES[cid]
-    rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c["rows"])
-    return f"""    <section class="section {"section--dark wcase--dark" if dark else "section--soft"} wcase" id="case">
-      <div class="container wcase__grid reveal">
+# 集客の一覧で題だけを添える例と、詳しく載せたページ
+WEB_MORE_CASES = [("koumuten", "service-search-ads.html"), ("seitai", "service-sns-ads.html"), ("kengakukai", "service-sns-ads.html")]
+
+
+def web_case(ids, dark=False, more=()):
+    """ids の例を詳しく載せる。more は（id, 詳しく載せたページ）の並びで、題だけを添えてつなぐ"""
+    def grid(n, cid):
+        c = WEB_CASES[cid]
+        rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c["rows"])
+        return f"""      <div class="container wcase__grid reveal">
         <div>
           <p class="wcase__who">支援した会社の例：{e(c["who"])}</p>
           <h2 class="wcase__title">{lines_html(c["title"])}</h2>
         </div>
         <div>
-          <dl class="wcase__rows">{rows}</dl>
-          <p class="wcase__note">1社の例です。結果は、業種や地域、時期によって変わります。</p>
+          <dl class="wcase__rows">{rows}</dl>{note if n == len(ids) - 1 else ""}
         </div>
-      </div>
+      </div>"""
+    note = '\n          <p class="wcase__note">結果は、業種や地域、時期によって変わります。</p>'
+    grids = "\n".join(grid(n, cid) for n, cid in enumerate(ids))
+    links = "".join(f'<li><a href="{href}#case"><span class="wcase__who">{e(WEB_CASES[c]["who"])}</span><b>{lines_html(WEB_CASES[c]["title"])}</b><span class="wmore">詳しく見る {ARROW}</span></a></li>' for c, href in more)
+    others = f'\n      <div class="container"><ul class="wcase__more reveal">{links}</ul></div>' if more else ""
+    return f"""    <section class="section {"section--dark wcase--dark" if dark else "section--soft"} wcase" id="case">
+{grids}{others}
     </section>"""
 
 
@@ -413,7 +441,7 @@ def web_index_sections(key, name, flow):
 
 {web_order(key)}
 
-{web_case("ryokan" if key == "recruit" else "reform")}
+{web_case(["ryokan"]) if key == "recruit" else web_case(["reform"], more=WEB_MORE_CASES)}
 
 {web_own(key)}{cost}
 
