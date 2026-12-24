@@ -261,7 +261,7 @@ def media_index_page():
     facts = "\n".join(f"""              <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small>{e(pre)}</small>{num}<small>{e(unit)}</small></dd></div>"""
                       for pre, num, unit, label in MRECORD_FACTS)
     # 注目の事例（大手メディアの「人気記事」の場所。閲覧数の順ではないので、人気・順位の言葉と番号は付けない）：新しい順に、大きい1本と小さい4本。
-    # 最初の画面の4本とは重ねない。全部の事例は「基礎から学ぶ」の事例の章にある
+    # 最初の画面の記事とは重ねない。全部の事例は「基礎から学ぶ」の事例の章にある
     all_cases = live(CASE_SLUGS)
     case_picks = [article_card(ARTICLE_BY_SLUG[x]) for x in all_cases if x not in MTOP_PICKS][:MCASE_SHOW]
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]

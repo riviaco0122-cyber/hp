@@ -164,6 +164,7 @@ def parse_html(text):
     d["h2"] = [strip_tags(h).strip() for _, s in body_secs for h in re.findall(r"<h2[^>]*>(.*?)</h2>", s, re.S)]
     d["sec_lens"] = [len(strip_tags(re.sub(r"<h2[^>]*>.*?</h2>", "", s, flags=re.S)).strip()) for _, s in body_secs]
     d["para_sents"] = para_sents("".join(s for _, s in body_secs))
+    d["unknown"] = unknown_names([s for _, s in body_secs])
     body = "".join(s for _, s in body_secs)
     lead = re.search(r'<p class="article__lead">(.*?)</p>', text, re.S)
     d["body_text"] = (strip_tags(lead.group(1)) if lead else "") + "\n" + strip_tags(body)
@@ -426,6 +427,23 @@ def long_paras(html):
     return out
 
 
+def unknown_names(sections):
+    """章の中で最初に出る「Aさん」「下田の宿」に、誰・どこの宿かの紹介がない所（docs/seo/writing-master.md 10章の①。人の指摘 2026-12-24）。
+    その人を1本まるごと紹介する記事（10回以上出る・本人の発言「Aさん「…」」がある）と、
+    直前に説明が付く所（「別荘を週末のDIYで直したBさん」）は数えない"""
+    texts = [strip_tags(re.sub(r"<(figure|table|h2)\b.*?</\1>", "", s, flags=re.S)) for s in sections]
+    whole, hits = "".join(texts), []
+    for t in texts:
+        for name in sorted(set(re.findall(r"[A-H]さん", t))):
+            i = t.index(name)
+            if whole.count(name) < 10 and name + "「" not in whole and t[max(0, i - 1):i] not in ("た", "る") and not re.search(r"取材|オーナー|会社員|夫婦|経営者|営む", t[max(0, i - 60):i]):
+                hits.append(("章の最初に出る人の紹介がない（「取材した民泊オーナーのAさん」のように）", t[max(0, i - 12):i + 16].replace("\n", " ")))
+        i = t.find("下田の宿")
+        if i >= 0 and not re.search(r"私たち|創業メンバー|RIVIA|アキヤド|当社", t[:i]):
+            hits.append(("章の最初に出る宿の紹介がない（「私たちが下田市で運営する宿」のように）", t[max(0, i - 12):i + 16].replace("\n", " ")))
+    return hits
+
+
 def repeat_style(d):
     """同じ内容の言い直し（docs/seo/writing-master.md「同じ説明の繰り返し」。人の指摘 2026-12-10）。
     本文の段落の文どうしで、3文字の並びが6割以上重なる組を出す。文字数の上限は設けない（編集の基準は文字数ではなく読み手にとっての価値）"""
@@ -535,7 +553,7 @@ def score(d):
     length_note = f"本文 約{body_len:,}字（目安なし。主題を必要十分に説明できているかで見る）"
     return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates, "本文の長さ（参考）": length_note,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
-            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d) + d.get("long_paras", [])]}
+            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + d.get("unknown", []) + repeat_style(d) + d.get("long_paras", [])]}
 
 
 def main():
