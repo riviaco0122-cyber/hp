@@ -846,14 +846,30 @@
   // 実際の表示（iPhone の Safari など、端末ごとのフォントの幅）で測ってから詰めるので、機種による1文字のずれにも合う
   var pullTail = function (blk, lines) {
     var cs = getComputedStyle(blk), fs = parseFloat(cs.fontSize), base = parseFloat(cs.letterSpacing) || 0, n0 = lines.length;
+    var floor = /^H[1-3]$/.test(blk.tagName) && blk.closest('.article') ? 0.02 : -0.05; // 記事の見出しは大きな文字なので、詰まって見えない 0.02em まで（人の指摘 2026-12-24）
     for (var k = 1; k <= 15; k++) {
       var ls = base - fs * 0.01 * k;
-      if (ls < -fs * 0.05) break;
+      if (ls < fs * floor - 0.01) break;
       blk.style.letterSpacing = ls + 'px';
       if (lineCount(blk) < n0) { blk.setAttribute('data-pull', ''); return true; }
     }
     blk.style.letterSpacing = '';
     return false;
+  };
+  // 記事のタイトルは、行末まで詰めて右の空きを作らない（右詰め。人の指摘 2026-12-24「文字サイズもしくは文字数を調整して」）。
+  // 最後の行が3文字以下か、途中の行に1文字分を超える空きがあるときは、文字の大きさを最大1割まで下げ、いちばん空きの少ない大きさにする
+  var fitTitle = function (blk) {
+    var fs = parseFloat(getComputedStyle(blk).fontSize), best = null;
+    for (var k = 0; k <= 10; k++) {
+      blk.style.fontSize = k ? fs * (1 - 0.01 * k) + 'px' : '';
+      if (lineCount(blk) < 2) { best = k; break; }
+      var score = Math.max(0, maxGap(blk) - 1) + (tailChars(blk) <= 3 ? 10 : 0);
+      if (best === null || score < best.score) best = { k: k, score: score };
+      if (!score) break;
+    }
+    var n = typeof best === 'number' ? best : best.k;
+    blk.style.fontSize = n ? fs * (1 - 0.01 * n) + 'px' : '';
+    if (n) blk.setAttribute('data-pull', '');
   };
   var textBlocks = function () { // 文字が並ぶいちばん内側のまとまり（段落・項目・見出し・表のマスなど）
     return Array.prototype.filter.call(document.querySelectorAll('main :is(p, li, dd, dt, h1, h2, h3, h4, td, th, figcaption, summary, blockquote, .kp__main, .ml-s)'), function (b) {
@@ -963,7 +979,7 @@
       if (both) box.classList.add('ml-flow');
     });
     document.querySelectorAll('n-b.keep').forEach(unwrap);
-    document.querySelectorAll('[data-pull]').forEach(function (b) { b.style.letterSpacing = ''; b.removeAttribute('data-pull'); });
+    document.querySelectorAll('[data-pull]').forEach(function (b) { b.style.letterSpacing = ''; b.style.fontSize = ''; b.removeAttribute('data-pull'); });
     document.querySelectorAll('.jfy').forEach(function (b) { b.classList.remove('jfy'); });
   };
   // まとまり1つ分の組み直し（右端をそろえる・短い最後の行を防ぐ）。画面に近づいたものから順に呼ぶ（fitAll の予定表）
@@ -974,6 +990,7 @@
       var cs = getComputedStyle(blk), fsz = parseFloat(cs.fontSize);
       var lines = lineBoxes(blk);
       if (!lines.length) return;
+      if (blk.matches('.article__title') && lines.length > 1) { fitTitle(blk); lines = lineBoxes(blk); }
       if (lines.length > 1 && lines[lines.length - 1].n <= 4 && tailChars(blk) <= 2 && pullTail(blk, lines)) lines = lineBoxes(blk);
       // 直前のまとまり（同じ親の中で、すぐ前に並ぶもの）も最後の行が3文字以下なら、続けて起きないように最後の4文字をまとめる。
       // 見出しは文字の大きさも形も違い、続けて並んでも目立たないので数えない（見出しのあとは数え直す）
