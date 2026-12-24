@@ -333,11 +333,35 @@ def web_own(key):
 
 
 
+# SNS採用広告の、応募1件あたりの広告費（万円）。当社が支援した配信の数字を、職種ごとに会社単位の真ん中の値（中央値）にしたもの。
+# 4社以上ある職種だけ。会社名・1社だけの数字は出さない（人の確認 2026-12-24）。出どころの記録は docs/brand/experience.md
+WEB_AD_COST = [
+    ("店舗スタッフ（アルバイト）", 1.0), ("事務", 3.1), ("店舗スタッフ", 3.6), ("倉庫・製造", 3.7), ("介護", 4.3),
+    ("営業", 4.7), ("看護", 4.9), ("ドライバー", 5.5), ("エンジニア", 6.0), ("施工管理", 7.8),
+]
+
+
+def web_ad_cost():
+    full = max(v for _, v in WEB_AD_COST)
+    items = "".join(f'<li><span class="wproof__name">{e(n)}</span><span class="wproof__val">約<b>{v}</b>万円</span><span class="wproof__bar" style="--v: {v / full:.3f}"></span></li>' for n, v in WEB_AD_COST)
+    return f"""    <section class="section" id="cost">
+      <div class="container">
+        <div class="wown__head reveal">
+          <h2 class="wprices__title">{lines_html("応募1件に、|広告費はいくらかかるか")}</h2>
+          <p>当社が支援してきたSNS採用広告の数字を、職種ごとにまとめました。たとえば介護職なら、広告費20万円に対して、応募4件ほどが目安です。</p>
+        </div>
+        <ul class="wproof wcost reveal">{items}</ul>
+        <p class="wproof__src wcost__note">InstagramとFacebookの広告の実績をもとにした目安です。職種ごとに4社以上の数字を集め、真ん中の値を載せています。「アルバイト」と書いていない職種は、中途採用です。広告費だけの金額で、当社の手数料は別にかかります。地域や時期、求人の内容によって変わり、応募の数をお約束するものではありません。</p>
+      </div>
+    </section>"""
+
+
 def web_index_sections(key, name, flow):
     """一覧のページの、見出しから自社の宿まで。flow はご相談からの流れの節（services.py。相談から下も、ほかのサービスのページと共通）"""
     d = WEB_INDEX[key]
     menus = {m["id"]: m for m in WEB_MENU[key]["menus"]}
     stages = "\n".join(road_stage(i, st, menus) for i, st in enumerate(d["road"]))
+    cost = "\n\n" + web_ad_cost() if key == "recruit" else ""
     return f"""{web_hero(key, name)}
 
     <section class="section section--soft wroad" id="road">
@@ -359,7 +383,7 @@ def web_index_sections(key, name, flow):
 
 {web_order(key)}
 
-{web_own(key)}
+{web_own(key)}{cost}
 
 {web_prices(key)}
 

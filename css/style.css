@@ -3410,6 +3410,9 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .wpeople { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
 .wpeople li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; font-size: 15px; line-height: 1.95; }
 .wpeople img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.wcost { grid-auto-flow: column; grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr)); gap: 26px 64px; margin-top: 0; }
+.wcost .wproof__name { font-size: 15px; }
+.wcost__note { max-width: 760px; margin-top: 32px; font-size: 13px; }
 .wperson__role { font-size: 13px; color: var(--c-sub); }
 .wperson__name { margin-bottom: 8px; font-family: var(--font-serif); font-weight: 500; font-size: 22px; line-height: 1.6; }
 
@@ -3513,6 +3516,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .wwork__kind { margin-top: 0; }
   .wwork__name { font-size: 18px; }
   .wwork__text { margin-top: 4px; font-size: 14px; line-height: 1.75; }
+  .wcost { grid-auto-flow: row; grid-template: none; gap: 16px; }
   .wpeople { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .wpeople li { grid-template-columns: 108px minmax(0, 1fr); gap: 16px; font-size: 14px; line-height: 1.85; }
   .wperson__name { margin-bottom: 4px; font-size: 19px; }
