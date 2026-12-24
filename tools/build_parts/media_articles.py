@@ -302,17 +302,15 @@ def list_name_html(a):
 
 
 def article_card(a, kind="", title=""):
-    """記事のカード。種類は3つだけで、全ページで同じものを使う：ふつう（写真つきの小）・"lead"（写真つきの大。要約も出す）・"text"（文字だけ）。
+    """記事のカード。種類は3つだけで、全ページで同じものを使う：ふつう（写真つきの小）・"lead"（写真つきの大）・"text"（文字だけ）。
     行の形（写真を左に置く）は、置き場所の側（スマホの .media-grid・.media-rows）で決める。title は題名の代わりに出す読者の言葉"""
     # 題名は、短い名前の行（short の1行）ごとの折れないかたまりにして、語の途中で折らない。読者の言葉は「、」で折ってよい
     name = "".join(f'<span class="media-card__ln">{e(x)}</span>' for x in (re.split(r"(?<=、)", title) if title else [l.strip() for l in a["short"].split("\n")]) if x)
-    lead = f"""
-              <p class="media-card__text">{e(a["description"])}</p>""" if kind == "lead" else ""
     return f"""          <a href="media/{a["slug"]}.html" class="media-card{f" media-card--{kind}" if kind else ""}" data-category="{a["category"]}" data-date="{a["date"]}">
             {"" if kind == "text" else thumb(a, kind)}
             <div class="media-card__body">
               {card_tags(a)}
-              <h3 class="media-card__title">{name}</h3>{lead}
+              <h3 class="media-card__title">{name}</h3>
               <p class="media-card__meta"><time class="media-card__date" datetime="{a["date"]}">{fmt_date(a["date"])}</time><span>約{read_minutes(a)}分</span></p>
             </div>
           </a>"""
@@ -539,13 +537,17 @@ def media_cta_title(category=""):
     return re.sub(r'(.)。$', lambda m: pe(m.group(1) + "。", "pe pe--c"), title)
 
 
-def media_cta(category="operation"):
+def media_cta(category="operation", plans=False):
     """アキヤドの相談の節（トップと、記事以外のページの最後）。左に言葉とボタン、右に「ご相談のあとの流れ」（PLAN_FLOW の手順の名前だけ）。
-    宿の集客・採用の相談（MEDIA_CTA_TEXT にある分野）は手順が違うので、流れを出さない"""
+    宿の集客・採用の相談（MEDIA_CTA_TEXT にある分野）は手順が違うので、流れを出さない。
+    plans はプランへのリンクの行（トップだけ。3つの道の表から会社のプランを外し、ここに寄せた）"""
     title, lead = media_cta_title(category), MEDIA_CTA_TEXT.get(category, MEDIA_CTA_TEXT[""])[1]
     flow = "" if category in MEDIA_CTA_TEXT else f"""
         <div class="mcta__flow"><p class="mcta__label">ご相談のあとの流れ</p>
           <ol>{"".join(f"<li>{e(n)}</li>" for n, _ in PLAN_FLOW)}</ol></div>"""
+    links = "".join(f'<a href="media/{MEDIA_SERVICE_BY_KEY[k]["slug"]}.html">{e(MEDIA_SERVICE_BY_KEY[k]["name"])}</a>' for k in ("sell", "use", "side"))
+    plan_row = f"""
+          <div class="mcta__plans">{links}{msec_more("media/plans.html", "プランの条件を見る")}{msec_more("media/akiyado-consultation-flow.html", "相談から開業までの流れ")}</div>""" if plans else ""
     return f"""    <section class="mcta" aria-label="ご相談">
       <div class="container mcta__grid{"" if flow else " mcta__grid--solo"}">
         <div class="mcta__box">
@@ -555,7 +557,7 @@ def media_cta(category="operation"):
           <div class="mcta__btns">
             <a href="contact.html?category={category}&amp;from=akiyado" class="mbtn" data-cta="media-bottom">無料で相談する {ARROW}</a>
             {plan_doc_link("bottom")}
-          </div>
+          </div>{plan_row}
         </div>{flow}
       </div>
     </section>"""

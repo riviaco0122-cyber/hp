@@ -758,7 +758,7 @@ def media_company_page():
           <dl class="mprofile reveal">
 {profile}
           </dl>
-          <p class="mcta__plans"><a href="about.html">ミッション・ビジョン・バリューを見る {ARROW}</a></p>
+          {msec_more("about.html", "ミッション・ビジョン・バリューを見る")}
         </div>
       </div>
     </section>

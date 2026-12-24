@@ -4,6 +4,7 @@
 
 /* ---------- 最初の画面（診断がすぐ見えるよう、ふつうの見出しより詰める） ---------- */
 .mchk-hero .mhead__grid { padding-bottom: 56px; }
+.mhead.mchk-hero .mhead__lead { margin-top: 24px; } /* 診断の頭は1列なので、2列の頭の「余白0」を戻す */
 .mchk-hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .mchk-hero__chips li { padding: 5px 14px; border: 1px solid rgba(35, 38, 31, 0.28); border-radius: 999px; color: var(--m-ink); font-size: var(--m-fs-small); letter-spacing: 0.06em; }
 
@@ -376,7 +377,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mtool-yield__track { grid-column: 1 / -1; grid-row: 2; }
   .mchk-hero .crumbs { margin-bottom: 20px; }
   .mchk-hero .mhead__grid { padding-bottom: 28px; }
-  .mchk-hero .mhead__lead { margin-top: 14px; }
+  .mhead.mchk-hero .mhead__lead { margin-top: 14px; }
   .mchk-hero__chips { margin-top: 16px; }
   .mchk-sec { padding-top: 24px; }
   .mchk__panel { padding: var(--m-pad); }

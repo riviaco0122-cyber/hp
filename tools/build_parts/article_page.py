@@ -9,11 +9,25 @@
 _CHECK_TOPICS = {"sell", "lend", "house", "start", "money"}
 
 
-def _second_cta(a, cta, cls="mbtn mbtn--sub"):
-    """相談の次の、軽い一歩（診断か資料）。本文の中ほどでは文字のリンク（cls="inline-cta__plan"）にして、相談のボタンより軽く見せる"""
-    if a["services"][0] not in ("marketing", "recruit") and _CHECK_TOPICS & set(a["topics"]):
-        return f'<a href="media/minpaku-check.html" class="{cls}" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
-    return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="{cls}" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
+def _wants_check(a):
+    """相談の次の軽い一歩を、1分診断にする記事か（ほかは資料）"""
+    return a["services"][0] not in ("marketing", "recruit") and bool(_CHECK_TOPICS & set(a["topics"]))
+
+
+def _second_cta(a, cta):
+    """記事の最後の相談の、2つ目のボタン（診断か資料）"""
+    if _wants_check(a):
+        return f'<a href="media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
+    return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
+
+
+def _inline_second(a):
+    """記事の途中の案内の、相談の次の軽い一歩。診断はトップの最初の画面と同じ部品（都道府県を選んで始める）、ほかは資料への文字のリンク"""
+    if _wants_check(a):
+        start = check_start("inline", "mstart-inline").replace('data-cta="check-inline"', 'data-cta="media-inline-check"')
+        return f'<div class="inline-cta__check"><p class="inline-cta__check-title">空き家で民泊できる？1分診断</p>{start}</div>'
+    return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="msec__more" data-cta="media-inline-doc">資料をもらう（無料） {ARROW}</a>'
+
 
 def source_parts(s):
     """参考資料の1行を（資料名, URL）に分ける。末尾に URL がなければ URL は空"""
@@ -95,41 +109,23 @@ def article_page(a):
                 return f'<ul class="calc"{m.group(1)}>{m.group(2)}</ul>'
             return m.group(0)
         return re.sub(r"<ul([^>]*)>(.*?)</ul>", lambda m: sub(m) if 'class=' not in m.group(1) else m.group(0), html, flags=re.S)
-    def auto_stack_tables(html):
-        """スマホで1列目が細く縦に伸びる表を、見やすい形に変える（人の方針 2026-10-12。比べる表は design-guide 6章）。
-        見出し行があり、1列目の文字が長い（12字超）か、ほかのマスが長い（24字超）表が対象。
-        - 2列の表（項目と内容）：文字が長いときだけ、1行ずつのカード（table--stack）に積み替える。項目名がカードの見出しになるので、ラベルは付けない
-        - 3列の表で、2列目からが文のもの：項目ごとに積み上げ（table--stack）、各マスに列の名前のラベル（data-label）を付ける
-        - 4列以上の表と、数字を比べる表：1列目を止めて左右にスライドする表（table--wide）にする
-          （短い表もスマホで潰れないように。表が画面に収まるときは、js/main.js がスライドの案内を隠す）"""
+    def table_kinds(html):
+        """スマホでも表のまま読めるように、表を2種類に分ける（項目ごとの縦積みにすると、本文と同じ文字の列に見えて「ぱんぱん」になる。社長の指摘 2026-12-24）。
+        - table--fit：2列の表と、マスの文が短い（34字まで）3列の表。画面の幅に収める
+        - table--wide：4列以上の表と、文の長い3列の表。1列目を止めて左右にスライドする（右の列が少し見える幅にして、続きがあると分かるようにする。
+          画面に収まるときは js/main.js がスライドの案内を隠す）
+        記事データで手書きした種類（table--stack など）と data-label は外し、ここで1つの決まりにそろえる"""
         def conv(m):
-            t = m.group(0)
-            heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
-            rows = re.findall(r"<tr>(.*?)</tr>", t.split("</thead>")[-1], re.S) if "</thead>" in t else []
-            if len(heads) < 2 or not rows:
-                return t
-            parsed = [re.findall(r"<td([^>]*)>(.*?)</td>", r, re.S) for r in rows]
-            if any(len(c) != len(heads) for c in parsed):
-                return t
-            first = max(len(re.sub(r"<[^>]+>", "", c[0][1]).strip()) for c in parsed)
-            other = max(len(re.sub(r"<[^>]+>", "", x[1]).strip()) for c in parsed for x in c[1:])
-            # 3列で、2列目からが文（数字だけではない）の表は、項目ごとに積み上げる（スマホで3列目が画面の外に出て読まれないため。
-            # 列の名前を小さなラベルとして各マスに付ける。デザイン部の講評 2026-12-06）。4列以上と、数字を比べる表は、左右にスライドする
-            numeric = all(re.search(r"\d", re.sub(r"<[^>]+>", "", x[1])) and len(re.sub(r"<[^>]+>", "", x[1]).strip()) <= 12 for c in parsed for x in c[1:])
-            if len(heads) == 3 and not numeric:
-                def lab(r):
-                    cells = re.findall(r"<td([^>]*)>(.*?)</td>", r, re.S)
-                    return "".join(f'<td{a}>{v}</td>' if i == 0 or "data-label" in a else f'<td{a} data-label="{e(heads[i])}">{v}</td>' for i, (a, v) in enumerate(cells))
-                body = re.sub(r"<tr>(.*?)</tr>", lambda r: f"<tr>{lab(r.group(1))}</tr>", t.split("</thead>")[-1], flags=re.S)
-                t = t.split("</thead>")[0] + "</thead>" + body
-                return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):] + "</div>"
-            if len(heads) >= 3:
+            t = re.sub(r' data-label="[^"]*"', "", m.group(0))
+            t = re.sub(r'^<table class="table[^"]*">', "", t)
+            rows = [[re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S)]
+            cols = max(map(len, rows), default=0)
+            longest = max((len(c) for r in rows for c in r[1:]), default=0)
+            if cols >= 4 or (cols == 3 and longest > 34):
                 return ('<p class="table-hint" aria-hidden="true">表は左右にスライドできます →</p>'
-                        '<div class="table-scroll table-scroll--wide"><table class="table table--wide">' + t[len('<table class="table">'):] + "</div>")
-            if first <= 12 and other <= 24:
-                return t
-            return '<div class="table-scroll table-scroll--stack"><table class="table table--stack">' + t[len('<table class="table">'):] + "</div>"
-        return re.sub(r'<table class="table">.*?</table>', conv, html, flags=re.S)
+                        f'<div class="table-scroll table-scroll--wide"><table class="table table--wide">{t}</div>')
+            return f'<div class="table-scroll"><table class="table table--fit table--c{cols}">{t}</div>'
+        return re.sub(r'<table class="table[^"]*">.*?</table>', conv, html, flags=re.S)
     def label_cards(html):
         """「<strong>見出し</strong>：説明」だけが2〜6個並ぶ箇条書きを、カード型の図（fig-cards）にする（人の指摘 2026-11-27：
         文字ばかりで読むのがしんどい）。順番のある <ol> は番号つきの手順カードにする。中身の言葉は変えない"""
@@ -213,13 +209,7 @@ def article_page(a):
         # （以前はすべての </table> に </div> を足していたため、手書きの包みと重なって本文の枠が途中で閉じ、
         #   スマホで本文が画面の端に張り付いた。2026-12-10 の採点で見つかった。seo_check で検出する）
         html = re.sub(r'<div class="table-scroll[^"]*">\s*(<table class="table[^"]*">.*?</table>)(?:</div>)?', r"\1", html, flags=re.S)
-        html = auto_stack_tables(html)
-        def wrap(m):
-            if m.group(1):  # auto_stack_tables が包んだもの
-                return m.group(0)
-            mod = re.search(r"table--(stack|wide)", m.group(2))
-            return f'<div class="table-scroll{" table-scroll--" + mod.group(1) if mod else ""}">{m.group(2)}</div>'
-        html = re.sub(r'(<div class="table-scroll[^"]*">)?(<table class="table[^"]*">.*?</table>)', wrap, html, flags=re.S)
+        html = table_kinds(html)
         # 数字のマス（改行しない）は、かっこ書きが4字まで（「（推計）」など）。長い注記つきのマスは改行できるようにする
         # （iPhone の Safari は改行しないマスを1行のまま隣のマスへはみ出させる。「約30%（開業前の準備期間を含む）」で起きた。人の指摘 2026-11-15）
         html = re.sub(r"<td>((?:約|―|—)?[0-9０-９.,]+(?:%|倍|か月)?(?:（[^<]{0,4}）)?)</td>", r'<td class="num">\1</td>', html)
@@ -338,7 +328,6 @@ def article_page(a):
         {"".join(f'<p class="article__lead">{lines_html(x)}</p>' for x in lead_paras(a.get("lead") or a["description"]))}
 
         <section class="keypoints" aria-labelledby="keypoints-title">
-          <p class="keypoints__en" aria-hidden="true">Summary</p>
           <h2 id="keypoints-title" class="keypoints__title">この記事のポイント</h2>
           <ol>{keypoints}</ol>
         </section>
@@ -346,7 +335,7 @@ def article_page(a):
         <a class="to-toc" href="#toc" hidden>目次に戻る<span aria-hidden="true"> ↑</span></a>
         <nav class="toc" id="toc" aria-label="目次">
           <details class="toc__details">
-            <summary class="toc__title"><span class="toc__en" aria-hidden="true">Contents</span>目次<span class="toc__count">全{len(a["sections"]) + 1}章</span></summary>
+            <summary class="toc__title">目次<span class="toc__count">全{len(a["sections"]) + 1}章</span></summary>
             <ol>{toc}<li><a href="#faq">よくある質問</a></li></ol>
           </details>
         </nav>
@@ -354,12 +343,11 @@ def article_page(a):
 {sections}
 
         <aside class="inline-cta">
-          <p class="inline-cta__en" aria-hidden="true">Consultation</p>
-          <p class="inline-cta__text">{e(cv_text)}</p>
-          <div class="inline-cta__actions">
+          <div class="inline-cta__talk">
+            <p class="inline-cta__text">{e(cv_text)}</p>
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
-            {_second_cta(a, "media-inline", "inline-cta__plan")}
           </div>
+          {_inline_second(a)}
         </aside>
 
 {sections_after}

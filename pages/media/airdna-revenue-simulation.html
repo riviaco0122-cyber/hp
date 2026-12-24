@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=6f3219f4">
+  <link rel="stylesheet" href="../../css/style.css?v=c3fa6d64">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -109,7 +109,6 @@
         <p class="article__lead"><span class="ml-s"><span class="ml-l"><n-w class="h">AirDNAで<wbr>町の<wbr>稼働率を<wbr>調<n-b>べたら、</n-b></n-w></span><span><n-w class="h">思ったよ<n-b>り高い。</n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">この<wbr>数字で<wbr>計算<n-b>すれば、</n-b></n-w></span><span><n-w class="h">何年で<wbr>元が<wbr>取れ<n-b>そ<n-b>うだ。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">そう<wbr>考えた<wbr>と<n-b>きこそ、</n-b></n-w></span><span><n-w class="h">少し<wbr>立ち止まりたい<wbr>とこ<n-b>ろ<n-b>です。</n-b></n-b></n-w></span></span></p><p class="article__lead"><span class="ml-s"><span><n-w class="h">AirDNAの<wbr>数字は<wbr><n-b>推計で、</n-b></n-w></span><span class="ml-l"><n-w class="h">平均を<wbr>そのまま<wbr>使うと<wbr>収支は<wbr>甘くな<n-b>り<n-b>ます。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">似た<wbr>宿<n-b>に絞り、</n-b></n-w></span><span><n-w class="h">稼働率に<wbr>幅を<wbr>持たせて<wbr>計算<n-b>すれば、</n-b></n-w></span><span class="ml-l"><n-w class="h">開業前の<wbr>試算は<wbr>ぐっと<wbr>現実に<wbr>近づ<n-b>き<n-b>ます。</n-b></n-b></n-w></span></span></p>
 
         <section class="keypoints" aria-labelledby="keypoints-title">
-          <p class="keypoints__en" aria-hidden="true">Summary</p>
           <h2 id="keypoints-title" class="keypoints__title"><n-w class="h">この<wbr>記事の<wbr><n-b>ポイント</n-b></n-w></h2>
           <ol><li><a class="kp__link" href="#what"><span class="kp__main"><n-w class="h">AirDNAで、<wbr>町の<wbr>稼働率と<wbr>1泊の<wbr>平均単価<wbr><n-b>（A</n-b>DR）の<wbr>目安を、<wbr>開業前に<wbr>つか<n-b>め<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#formula"><span class="kp__main"><n-w class="h">年間売上は<wbr><n-b>「A</n-b>DR×営業日数×稼働率」で<wbr>出し、<wbr>費用を<wbr>引いて<wbr>利益と<wbr>回収年数まで<wbr><n-b>見<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#limits"><span class="kp__main"><n-w class="h">AirDNAの<wbr>平均を<wbr>そのまま<wbr>使うと、<wbr>収支が<wbr>甘くな<n-b>り<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">数字は<wbr>推計で、<wbr>自社サイトなどの<wbr>直接<wbr>予約も<wbr>数字に<wbr>入らないか<n-b>ら<n-b>です。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#repro"><span class="kp__main"><n-w class="h">似た<wbr>宿だけを<wbr>比べると、<wbr>試算の<wbr>ぶれが<wbr>減<n-b>り<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">稼働率と<wbr>ADRは<wbr><n-b><n-b><n-b class="num">悲観・</n-b><n-b class="num">標準・</n-b><n-b class="num">楽観</n-b></n-b>の</n-b><wbr>3つで<wbr>置き、<wbr>悲観でも<wbr>赤字に<wbr>ならないかを<wbr><n-b>見<n-b>ます。</n-b></n-b></n-w></span></li></ol>
         </section>
@@ -117,7 +116,7 @@
         <a class="to-toc" href="#toc" hidden><n-w class="h">目次に戻る</n-w><span aria-hidden="true"> ↑</span></a>
         <nav class="toc" id="toc" aria-label="目次">
           <details class="toc__details">
-            <summary class="toc__title"><span class="toc__en" aria-hidden="true">Contents</span><n-w class="h">目次</n-w><span class="toc__count"><n-w class="h">全6章</n-w></span></summary>
+            <summary class="toc__title"><n-w class="h">目次</n-w><span class="toc__count"><n-w class="h">全6章</n-w></span></summary>
             <ol><li><a href="#what"><n-w class="h">AirDNAを<wbr>使えば、<wbr>開業前に<wbr>町の<wbr>稼働率と<wbr>部屋代の<wbr>相場<n-b>が分かる</n-b></n-w></a></li><li><a href="#formula"><n-w class="h">売上と<wbr>利益は<wbr>3つの<wbr>式で<wbr>出し、<wbr>稼働率は<wbr>3<n-b>段階で置く</n-b></n-w></a></li><li><a href="#limits"><n-w class="h">AirDNAの<wbr>平均を<wbr>そのまま<wbr>使うと、<wbr>収支が<wbr>甘<n-b>く見える</n-b></n-w></a></li><li><a href="#repro"><n-w class="h">似た<wbr>宿に<wbr>絞り、<wbr>開業直後の<wbr>弱さまで<wbr>見込めば、<wbr>試算の<wbr>ぶ<n-b>れは減る</n-b></n-w></a></li><li><a href="#summary"><n-w class="h">まとめ：似た<wbr>宿の<wbr>数字で、<wbr>悲観でも<wbr>赤字に<wbr>ならない<n-b>かを見る</n-b></n-w></a></li><li><a href="#faq"><n-w class="h">よくある質問</n-w></a></li></ol>
           </details>
         </nav>
@@ -147,7 +146,7 @@
 <p><n-w class="h">AirDNAで<wbr>分かるのは、<wbr>1つ目の<wbr>式に<wbr>入れる<wbr>ADRと<wbr>稼働率だ<n-b>け<n-b>です。</n-b></n-b><br class="sb">費用は<wbr>自分で<wbr>積み上<n-b>げ<n-b>ます。</n-b></n-b></n-w></p>
 <h3><n-w class="h">地方の<wbr>一棟貸し<wbr><n-b>（定</n-b>員6名）なら、<wbr>利益は<wbr><n-b>い<n-b>くら？</n-b></n-b></n-w></h3>
 <p><n-w class="h">下の<wbr>条件で<wbr>計算すると、<wbr>手元に<wbr>残る<wbr>利益は<wbr>年に<wbr>約127万〜<n-b>257万円<n-b>です。</n-b></n-b></n-w></p>
-<div class="table-scroll table-scroll--stack"><table class="table table--stack">
+<div class="table-scroll"><table class="table table--fit table--c2">
 <thead><tr><th><n-w class="h">項目</n-w></th><th><n-w class="h">仮定</n-w></th></tr></thead>
 <tbody>
 <tr><td><n-w class="h">施設</n-w></td><td><n-w class="h">地方の<wbr>空き家を<wbr>改修した<wbr>一棟貸し<wbr><n-b>（定</n-b>員6名）、<wbr>簡易宿所で<wbr><n-b>年間営業</n-b></n-w></td></tr>
@@ -177,18 +176,22 @@
         </section>
 
         <aside class="inline-cta">
-          <p class="inline-cta__en" aria-hidden="true">Consultation</p>
-          <p class="inline-cta__text"><n-w class="h">物件選び、<wbr>許可、<wbr>収支の<wbr><n-b>見通し。</n-b><br class="sb">民泊を<wbr>始める<wbr>前の<wbr>疑問に、<wbr>アキヤドが<wbr>無料で<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-          <div class="inline-cta__actions">
+          <div class="inline-cta__talk">
+            <p class="inline-cta__text"><n-w class="h">物件選び、<wbr>許可、<wbr>収支の<wbr><n-b>見通し。</n-b><br class="sb">民泊を<wbr>始める<wbr>前の<wbr>疑問に、<wbr>アキヤドが<wbr>無料で<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
             <a href="../media/contact.html?category=management&amp;from=akiyado" class="mbtn" data-cta="media-inline"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-            <a href="../media/minpaku-check.html" class="inline-cta__plan" data-cta="media-inline-check"><n-w class="h">1分で<wbr><n-b>物件を診断</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
           </div>
+          <div class="inline-cta__check"><p class="inline-cta__check-title"><n-w class="h">空き家で<wbr>民泊で<n-b>きる？</n-b><wbr><n-b>1分診断</n-b></n-w></p><form class="mstart" action="../media/minpaku-check.html" method="get" data-cta="media-inline-check">
+            <p class="mstart__q" id="mstart-inline"><n-w class="h">物件の<wbr>ある<wbr><n-b>都道府県は？</n-b></n-w></p>
+            <div class="mchk__select"><select required name="place" aria-labelledby="mstart-inline"><option value="" selected disabled>選んでください</option><optgroup label="北海道・東北"><option value="北海道">北海道</option><option value="青森県">青森県</option><option value="岩手県">岩手県</option><option value="宮城県">宮城県</option><option value="秋田県">秋田県</option><option value="山形県">山形県</option><option value="福島県">福島県</option></optgroup><optgroup label="関東"><option value="茨城県">茨城県</option><option value="栃木県">栃木県</option><option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option><option value="千葉県">千葉県</option><option value="東京都">東京都</option><option value="神奈川県">神奈川県</option></optgroup><optgroup label="中部"><option value="新潟県">新潟県</option><option value="富山県">富山県</option><option value="石川県">石川県</option><option value="福井県">福井県</option><option value="山梨県">山梨県</option><option value="長野県">長野県</option><option value="岐阜県">岐阜県</option><option value="静岡県">静岡県</option><option value="愛知県">愛知県</option></optgroup><optgroup label="近畿"><option value="三重県">三重県</option><option value="滋賀県">滋賀県</option><option value="京都府">京都府</option><option value="大阪府">大阪府</option><option value="兵庫県">兵庫県</option><option value="奈良県">奈良県</option><option value="和歌山県">和歌山県</option></optgroup><optgroup label="中国"><option value="鳥取県">鳥取県</option><option value="島根県">島根県</option><option value="岡山県">岡山県</option><option value="広島県">広島県</option><option value="山口県">山口県</option></optgroup><optgroup label="四国"><option value="徳島県">徳島県</option><option value="香川県">香川県</option><option value="愛媛県">愛媛県</option><option value="高知県">高知県</option></optgroup><optgroup label="九州・沖縄"><option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option><option value="長崎県">長崎県</option><option value="熊本県">熊本県</option><option value="大分県">大分県</option><option value="宮崎県">宮崎県</option><option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option></optgroup></select></div>
+            <button type="submit" class="mstart__btn"><n-w class="h">診断を<wbr><n-b>はじめる</n-b></n-w></button>
+            <p class="mstart__note"><n-w class="h"><n-b>6<n-b>問・約</n-b>1<n-b>分・名前</n-b>の</n-b><wbr><n-b>入力なし</n-b></n-w></p>
+          </form></div>
         </aside>
 
         <section class="article__section" id="limits">
           <h2><n-w class="h">AirDNAの<wbr>平均を<wbr>そのまま<wbr>使うと、<wbr>収支が<wbr>甘<n-b>く見える</n-b></n-w></h2>
 <p><strong>AirDNAの数字は推計なので、平均値をそのまま使うと、収支が実際より良く見え<n-b>ます。</n-b></strong><n-w>予約サイトの<wbr>外で<wbr>起きている<wbr>ことや、<wbr>宿の<wbr>少ない<wbr>町の<wbr>事情までは<wbr>拾いきれないか<n-b>ら<n-b>です。</n-b></n-b></n-w></p>
-<div class="table-scroll table-scroll--stack"><table class="table table--stack">
+<div class="table-scroll"><table class="table table--fit table--c2">
 <thead><tr><th><n-w class="h">ずれる理由</n-w></th><th><n-w class="h">何が起きるか</n-w></th></tr></thead>
 <tbody>
 <tr><td><n-w class="h">推計値で、<wbr>実績そのもの<n-b>ではない</n-b></n-w></td><td><n-w class="h">予約が<wbr>ない<wbr>日と、<wbr>オーナーが<wbr>販売を<wbr>止めた<wbr>日を<wbr>完全には<wbr>見分けられず、<wbr>稼働率に<wbr><n-b>誤差が出る</n-b></n-w></td></tr>
@@ -1035,6 +1038,6 @@
     </div>
   </footer>
   <nav class="mbar" aria-label="よく使うメニュー"><ul><li><a href="../media.html" class="mbar__item mbar__item--top" data-cta="bar-home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5M6.5 9.5v10h11v-10"/></svg><n-w class="h">ホーム</n-w></a></li><li><a href="../media.html#questions" class="mbar__item mbar__item--guide" data-cta="bar-guide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg><n-w class="h">状況</n-w></a></li><li><a href="../media/search.html" class="mbar__item mbar__item--search" data-cta="bar-search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><n-w class="h">さがす</n-w></a></li><li><a href="../media/minpaku-check.html" class="mbar__item mbar__item--check" data-cta="check-bar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15H6zM9 11.5l2 2 4-4.5"/></svg><n-w class="h">診断</n-w></a></li><li><a href="../media/contact.html?category=management&amp;from=akiyado" class="mbar__item mbar__item--talk" data-cta="media-fixed"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15V16h-8l-4 3.5V16h-3z"/></svg><n-w class="h">相談</n-w></a></li></ul></nav>
-  <script src="../../js/main.js?v=5f3b4417"></script>
+  <script src="../../js/main.js?v=a5b01d29"></script>
 </body>
 </html>

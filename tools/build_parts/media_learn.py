@@ -39,11 +39,11 @@ def media_learn_page():
         for i, (t, d, slugs) in enumerate(c["chapters"], 1):
             links = "".join(f'<li data-date="{ARTICLE_BY_SLUG[sl]["date"]}"><a href="media/{sl}.html" class="lchap__link" title="{e(ARTICLE_BY_SLUG[sl]["title"])}">'
                             f'<span class="lchap__name">{list_name_html(ARTICLE_BY_SLUG[sl])}</span><span class="lchap__go" aria-hidden="true">{ARROW}</span></a></li>' for sl in slugs)
-            chs.append(f"""            <li class="lchap reveal">
+            chs.append(f"""            <li class="lchap reveal"{' id="cases"' if slugs is CASE_SLUGS else ""}>
               <p class="lchap__no">第{i}章</p>
               <h3 class="lchap__title">{e(t)}</h3>
               <p class="lchap__text">{e(d)}</p>
-              <ul class="lchap__list"{' data-fold-sp="3" data-fold-text="残りの{n}本を見る ＋"' if len(slugs) > 4 else ""}>{links}</ul>
+              <ul class="lchap__list"{' data-fold-sp="3" data-fold-text="残りの{n}本を見る ＋"' if len(slugs) > 4 and slugs is not CASE_SLUGS else ""}>{links}</ul>
             </li>""")
         courses.append(f"""        <section class="lcourse" id="{c["key"]}" aria-labelledby="course-{c["key"]}">
           <div class="lcourse__head reveal">

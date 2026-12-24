@@ -71,27 +71,6 @@
       });
     });
   });
-  // アキヤド：横に送る行（.mrail）の前後のボタン。1画面分ずつ送り、端では押せなくする
-  document.querySelectorAll('.mrail').forEach(function (rail) {
-    var list = rail.querySelector('.mrail__list'), wrap = document.createElement('div');
-    wrap.className = 'mrail__btns';
-    var make = function (cls, label, dir) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'mrail__btn mrail__btn--' + cls; b.setAttribute('aria-label', label);
-      b.addEventListener('click', function () { list.scrollBy({ left: dir * list.clientWidth, behavior: 'smooth' }); });
-      wrap.appendChild(b);
-      return b;
-    };
-    var prev = make('prev', '前の記事を見る', -1), next = make('next', '次の記事を見る', 1);
-    var sync = function () {
-      prev.disabled = list.scrollLeft < 4;
-      next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 4;
-    };
-    rail.insertBefore(wrap, list);
-    list.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  });
   var menuBtn = document.querySelector('.menu-btn');
   function setMenu(open) {
     if (!menuBtn || !header) return;
