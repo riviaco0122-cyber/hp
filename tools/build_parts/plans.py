@@ -199,7 +199,7 @@ PLAN_SIM_ROWS["management"] = _mgmt_rows  # ページを作るときに _mgmt_si
 
 
 def plan_roles_html(key):
-    """だれが何をするかの表。PC は作業×プランの表、スマホはプランのタブで1列ずつ見る（同じ表を CSS で切り替える）"""
+    """誰が何をするかの表。PC は作業×プランの表、スマホはプランのタブで1列ずつ見る（同じ表を CSS で切り替える）"""
     if key not in PLAN_ROLES:
         return ""
     r = PLAN_ROLES[key]
@@ -378,7 +378,7 @@ def plans_section(key):
         </div>
 
         <div class="scheme reveal">
-          <p class="scheme__head">しくみ</p>
+          <p class="scheme__head">仕組み</p>
           {flow_html(key) if key in FLOWS else tri_html(TRI_NODES(sc, d.get("owner_name", "オーナー様")), sc["tri"])}
           <p class="scheme__summary">{e(sc["summary"])}</p>
         </div>
@@ -416,7 +416,7 @@ def tri_html(nodes, edges):
         for pos, flows, dashed in edges:
             a, b, ca, cb = ends[pos]
             dx, dy = b[0] - a[0], b[1] - a[1]; n = math.hypot(dx, dy); ux, uy = dx / n, dy / n
-            px, py = -uy, ux                      # 辺に垂直な向き（外側を正にそろえる）
+            px, py = -uy, ux                      # 辺に垂直な向き（外側を正に揃える）
             mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
             if (mx + px - C[0]) ** 2 + (my + py - C[1]) ** 2 < (mx - C[0]) ** 2 + (my - C[1]) ** 2:
                 px, py = -px, -py

@@ -48,7 +48,7 @@ def _kp_grams(s):
 def keypoint_sections(a):
     """「この記事のポイント」の各項目が、どの節の答えかを推定する（なければ None）。
     要点と節（見出し＋本文）の2文字の重なりを、ほかの節にもある言葉ほど軽く、見出しにある言葉ほど重く数え、
-    いちばん重なる節に対応づける（すべての要点をリンクにする。人の指摘 2026-11-13）。ずれる所は記事データの kp_sections で直す。
+    一番重なる節に対応づける（すべての要点をリンクにする。人の指摘 2026-11-13）。ずれる所は記事データの kp_sections で直す。
     「まとめ」の節とよくある質問は対象外。記事データに kp_sections=[節のid か None, …] があれば、それを使う"""
     if a.get("kp_sections"):
         return list(a["kp_sections"]) + [None] * (len(a["keypoints"]) - len(a["kp_sections"]))
@@ -375,7 +375,7 @@ def article_page(a):
           <details class="sources__fold">
             <summary class="sources__title">参考資料（{len(a["sources"])}件）</summary>
             <ul>{sources}</ul>
-            <p class="sources__note">※ 本記事の数値・制度は公開日時点で公表されている資料にもとづきます。最新の情報は各機関の発表をご確認ください。</p>
+            <p class="sources__note">※ 本記事の数値・制度は公開日時点で公表されている資料に基づきます。最新の情報は各機関の発表をご確認ください。</p>
           </details>
         </section>
 

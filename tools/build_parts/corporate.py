@@ -730,7 +730,7 @@ def contact_page():
             </div>
           </div>
           <div class="form__step">
-            <p class="form__step-head"><span>03</span>くわしく教えてください</p>
+            <p class="form__step-head"><span>03</span>詳しく教えてください</p>
           <div class="form__field">
             <label for="message">お問い合わせ内容 <span class="req">必須</span></label>
             <textarea id="message" name="message" placeholder="ご相談内容をご記入ください。まだ考えがまとまっていない段階でも構いません。" required></textarea>

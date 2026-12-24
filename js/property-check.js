@@ -94,7 +94,7 @@
       '運営費・運営の委託料・改修の費用を引く前の値で、実際の利回りは、現地と周辺の宿を調べて算出します。';
 
     var o = k.o, peak = o.monthly.indexOf(Math.max.apply(null, o.monthly));
-    out('occTitle').textContent = o.pref + 'の宿は、' + (peak + 1) + '月がいちばん埋まります';
+    out('occTitle').textContent = o.pref + 'の宿は、' + (peak + 1) + '月が一番埋まります';
     var gap = (D.occ[o.pref].kaniMonthly || []).some(function (v) { return v == null; });
     out('occSrc').textContent = '簡易宿所の客室稼働率（観光庁「宿泊旅行統計調査」' + D.year + '年）。横の線は全国の値。' + (gap ? '公表のない月は、年の値で描いています。' : '');
   }

@@ -233,7 +233,7 @@ def asset_version(path):
 
 
 def with_breadcrumbs(filename, title, jsonld, noindex):
-    """パンくずの構造化データ（BreadcrumbList）を、全ページ「ホーム（rivia-co.com/）」から始まる同じ形にそろえる。
+    """パンくずの構造化データ（BreadcrumbList）を、全ページ「ホーム（rivia-co.com/）」から始まる同じ形に揃える。
     ないページ（コーポレートのページ）には「ホーム > ページ名」を足す。Google にサイトの階層を伝え、サイトリンクの選び方を助ける"""
     jsonld = list(jsonld or [])
     found = False
