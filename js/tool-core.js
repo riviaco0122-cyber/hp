@@ -138,7 +138,9 @@
       opts.onReset();
       show(1); scrollTop();
     });
-    return { show: show, answers: answers, N: N, setCur: function (n) { cur = n; } };
+    // start(): 前のページで1問目に答えて来たとき（?place=）の記録。選んだときと同じ tool_start・tool_step を1回ずつ送る
+    var start = function () { touch(); opts.send('tool_step', { step: 1 }); };
+    return { show: show, answers: answers, N: N, start: start, setCur: function (n) { cur = n; } };
   }
 
   // 結果の見出しを、固定のヘッダーのすぐ下に出す

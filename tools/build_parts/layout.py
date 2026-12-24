@@ -161,7 +161,7 @@ def header(current):
   </header>"""
 
 
-def brand_footer(brand, copy, cta, cols, bottom, mark):
+def brand_footer(brand, copy, cta, cols, bottom, mark=""):
     """会社とアキヤドで共通のフッター（2026-12-05 第3段：1つのブランドに見せる）。
     深い森の緑に、名札・一言・相談のボタン → 列ごとのリンク → 住所・運営・著作権 → 大きな名前の透かし。
     cols は [(列の名前, [(URL, 文字, 付け足す属性)])]"""
@@ -184,8 +184,7 @@ def brand_footer(brand, copy, cta, cols, bottom, mark):
         <p>&copy; 2026 合同会社RIVIA&amp;CO.</p>
       </div>
     </div>
-    <p class="footer__mark" aria-hidden="true">{mark}</p>
-  </footer>"""
+{f'    <p class="footer__mark" aria-hidden="true">{mark}</p>' + chr(10) if mark else ""}  </footer>"""
 
 
 def footer():
@@ -262,10 +261,9 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
                  if category else "")
     is_media = current == "media"
     # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
-    fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700") if is_media else FONTS_CSS
+    fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700").replace("Noto+Serif+JP:wght@200;300;400", "Noto+Serif+JP:wght@400;500") if is_media else FONTS_CSS
     if is_media and filename not in ("media/contact.html", "media/thanks.html"):
-        fixed_cta = (f'  <div class="fixed-cta fixed-cta--media"><a href="contact.html?category={cv_category}&amp;from=akiyado" class="btn" data-cta="media-fixed">'
-                     f'無料で相談する {ARROW}</a></div>')
+        fixed_cta = media_bar(mnav, cv_category)
     # コーポレートページは英語版（/en/）があるため、言語の対応を検索エンジンに伝え、ヘッダーに切り替えを置く
     has_en = not is_media and filename in EN_PAGES
     en_url = f"{SITE}/en/" + ("" if filename == "index.html" else filename)
@@ -339,7 +337,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     setTimeout(function () {{ if (!window.RIVIA_READY) document.documentElement.classList.remove('js'); }}, 2000);
   </script>
 {ld}</head>
-<body class="{"is-media" if is_media else "is-corp"}{" is-top" if filename in ("index.html", "media.html") else ""}">
+<body class="{"is-media" if is_media else "is-corp"}{" is-top" if filename == "index.html" else ""}">
 {"" if is_media else '  <div class="progress" aria-hidden="true"><span></span></div>' + chr(10)}
 {media_header(mnav) if is_media else header(current).replace('<button type="button" class="menu-btn"', lang_switch + '<button type="button" class="menu-btn"', 1)}
 
@@ -383,7 +381,7 @@ def relative_to_root(html, filename):
         if url.startswith("../"):
             return m.group(0) if is_page else f'{attr}="../{url}"'
         return f'{attr}="{(page_prefix if is_page else asset_prefix)}{url}"'
-    html = _re.sub(r'\b(href|src|poster)="([^"]*)"', fix, html)
+    html = _re.sub(r'\b(href|src|poster|action)="([^"]*)"', fix, html)
     # srcset（"画像 幅w, 画像 幅w"）の各画像にも同じ直しをかける
     def fix_srcset(m):
         parts = []

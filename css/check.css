@@ -22,7 +22,7 @@
 .mchk__progress { height: 6px; margin-top: 8px; border-radius: 999px; background: var(--m-line); overflow: hidden; }
 .mchk__progress i { display: block; height: 100%; border-radius: inherit; background: var(--m-green); transition: width .4s var(--ease); }
 .mchk__step { margin-top: calc(var(--m-head) * 0.75); }
-.mchk__q { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: var(--m-fs-h2); line-height: 1.5; color: var(--m-ink); outline: none; }
+.mchk__q { font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: var(--m-fs-h2); line-height: 1.5; color: var(--m-ink); outline: none; }
 .mchk__q .ml-s > span, .mchk-ways__title .ml-s > span { display: inline-block; } /* 見出しは「|」の区切りで折り、語の途中で折らない（lines_html） */
 .mchk__subq { margin-top: 28px; font-weight: 500; font-size: var(--m-fs-h3); color: var(--m-ink); }
 .mchk__q + .mchk__group .mchk__subq { margin-top: 20px; }
@@ -81,7 +81,7 @@
 .mchk-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 56px; align-items: start; margin-top: 12px; padding: 44px 48px 28px;
   grid-template-areas: "meta unc" "verdict unc" "verdict know" "note know" "cta know" "foot foot" "msg msg"; }
 .mchk-top__meta { grid-area: meta; color: var(--m-mute); font-size: var(--m-fs-small); }
-.mchk-top__verdict { grid-area: verdict; margin-top: 8px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; color: var(--m-ink); }
+.mchk-top__verdict { grid-area: verdict; margin-top: 8px; font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; color: var(--m-ink); }
 .mchk-top__pre, .mchk-top__post { display: block; font-size: 24px; line-height: 1.5; }
 .mchk-top__pre.is-only { font-size: 30px; }
 .mchk-top__num { display: block; margin: 4px 0 2px; color: var(--m-green); line-height: 1.1; white-space: nowrap; }
@@ -111,7 +111,7 @@
 /* ② 3つの道の比べる表（道を列、比べることを行。合う道の列を薄い緑に。スマホも同じ表のまま3列に収める） */
 .mchk-ways { margin-top: calc(var(--m-head) * 1.5); }
 .mchk-ways__en { color: var(--m-green); font-family: var(--font-en); font-weight: 600; font-size: 14px; letter-spacing: 0.06em; }
-.mchk-ways__title { margin-top: 4px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 30px; line-height: 1.5; color: var(--m-ink); }
+.mchk-ways__title { margin-top: 4px; font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: 30px; line-height: 1.5; color: var(--m-ink); }
 .mchk-ways__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; color: var(--m-sub); font-size: 12px; }
 .mchk-ways__legend li { display: inline-flex; align-items: center; gap: 6px; }
 .mchk-ways__legend .mchk-mk { width: 14px; height: 14px; margin: 0; }
@@ -129,7 +129,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mchk-ways__col.is-off { opacity: 0.55; }
 .mchk-ways__tag.is-empty { visibility: hidden; }
 .mchk-ways__tag { display: inline-block; margin-bottom: 8px; padding: 2px 12px; border-radius: 999px; background: var(--m-green); color: var(--m-card); font-weight: 500; font-size: 12px; }
-.mchk-ways__name { display: block; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 20px; line-height: 1.4; color: var(--m-ink); }
+.mchk-ways__name { display: block; font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: 20px; line-height: 1.4; color: var(--m-ink); }
 .mchk-ways__plan { display: block; margin-top: 2px; color: var(--m-mute); font-size: 12px; font-weight: 400; line-height: 1.5; }
 .mchk-ways__table tr.is-who td { color: var(--m-sub); font-size: 13px; }
 .mchk-ways__num { display: block; margin-top: 2px; color: var(--m-green); font-family: var(--font-en); font-weight: 600; font-size: 24px; line-height: 1.15; }
@@ -137,22 +137,16 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mchk-ways__table .mbtn { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 14px; }
 .mchk-ways__more { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--m-green); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
 .mchk-ways__note { margin-top: 12px; color: var(--m-mute); font-size: 12px; line-height: 1.8; }
-/* 評価の記号は、文字ではなく図形で描く（docs/design-guide.md 6章）。◎とてもよい／○よい／△負担・注意／−比べない */
-.mchk-mk { display: block; width: 20px; height: 20px; margin: 0 auto 6px; background: center / contain no-repeat; }
-.mchk-mk.is-best { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232e6b47' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='8.5'/%3E%3Ccircle cx='10' cy='10' r='4.2'/%3E%3C/svg%3E"); }
-.mchk-mk.is-good { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232e6b47' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3C/svg%3E"); }
-.mchk-mk.is-warn { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23555950' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M10 3 17.6 16.5H2.4z'/%3E%3C/svg%3E"); }
-.mchk-mk.is-none { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b6e65' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 10h10'/%3E%3C/svg%3E"); }
 
 /* ③ くわしい数字（タブ） */
 .mchk-more { margin-top: calc(var(--m-head) * 1.5); }
-.mchk-more__title { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 22px; color: var(--m-ink); }
+.mchk-more__title { font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: 22px; color: var(--m-ink); }
 .mchk-tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--m-line); }
 .mchk-tabs [role="tab"] { min-height: 44px; margin-bottom: -1px; padding: 0 22px; border-bottom: 2px solid transparent; color: var(--m-sub); font-weight: 500; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
 .mchk-tabs [aria-selected="true"] { border-bottom-color: var(--m-ink); color: var(--m-ink); }
 .mchk-tabs [role="tab"]:focus-visible { outline: 2px solid var(--m-green); outline-offset: 2px; }
 .mchk-tabpanel { margin-top: 28px; }
-.mchk-more__h { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 18px; line-height: 1.6; color: var(--m-ink); }
+.mchk-more__h { font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: 18px; line-height: 1.6; color: var(--m-ink); }
 .mchk-more__split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--m-line); }
 .mchk-plot { margin: 16px 0 0; min-width: 0; }
 .mchk-plot svg { display: block; overflow: visible; }
@@ -181,7 +175,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mchk-law__mark svg { width: 18px; height: 18px; }
 .mchk-law__item.is-ok .mchk-law__mark { background: var(--m-green-soft); color: var(--m-green); }
 .mchk-law__item.is-consult .mchk-law__mark, .mchk-law__item.is-hold .mchk-law__mark { background: var(--m-sand); color: var(--m-ink); }
-.mchk-law__name { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 15px; color: var(--m-ink); line-height: 1.5; }
+.mchk-law__name { font-family: var(--m-font-head); font-weight: 500; letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: 15px; color: var(--m-ink); line-height: 1.5; }
 .mchk-law__name small { margin-left: 8px; color: var(--m-mute); font-family: var(--font-sans); font-weight: 400; font-size: 12px; }
 .mchk-law__res { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin-top: 2px; font-weight: 500; font-size: 16px; color: var(--m-ink); }
 .mchk-law__item.is-ok .mchk-law__res { color: var(--m-green); }
@@ -227,7 +221,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 /* ---------- 検索で読まれる本文（判定のしくみ・前提と出典・よくある質問） ---------- */
 .mchk-doc { padding: var(--section-y) 0; background: var(--m-sand); }
 .mchk-doc__wrap { max-width: calc(860px + var(--gutter) * 2); }
-.mchk-doc__title { margin: var(--m-head) 0 16px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: var(--m-fs-h2); color: var(--m-ink); }
+.mchk-doc__title { margin: var(--m-head) 0 16px; font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: var(--m-fs-h2); color: var(--m-ink); }
 .mchk-doc__title:first-child { margin-top: 0; }
 .mchk-doc p { font-size: var(--m-fs-body); color: var(--m-ink); }
 .mchk-doc p + p { margin-top: 12px; }
@@ -236,7 +230,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 
 /* 結果のあとの次の一歩（資料請求。相談のボタンは結果のまとめと3つの道の表にある） */
 .mchk-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: calc(var(--m-head) * 1.25); padding: 28px 0; border-top: 1px solid var(--m-ink); border-bottom: 1px solid var(--m-line); }
-.mchk-next__lead { font-family: var(--font-serif); font-size: 18px; line-height: 1.7; letter-spacing: 0.04em; color: var(--m-ink); }
+.mchk-next__lead { font-family: var(--m-font-head); font-weight: 500; font-size: 18px; line-height: 1.7; letter-spacing: 0.02em; color: var(--m-ink); }
 
 /* ---------- 宿の伸びしろ診断・物件の宿向き診断（mtool-*。仕様 docs/tools/yado-check.md・property-check.md） ---------- */
 /* ① まとめ：PC は左に結論・伸びしろのお金・相談、右に稼働率の比べ（物件診断は、旅館業・民泊新法の判定） */
@@ -329,7 +323,7 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
 .mtool-lever.is-top { margin: 0 -20px; padding: 24px 20px; background: var(--m-green-soft); }
 .mtool-lever__head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px 14px; }
 .mtool-lever__no { grid-row: span 2; color: var(--m-mute); font-family: var(--font-en); font-weight: 600; font-size: 14px; line-height: 2; }
-.mtool-lever__name { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-feature-settings: "palt"; font-size: 21px; line-height: 1.4; color: var(--m-ink); }
+.mtool-lever__name { font-family: var(--m-font-head); font-weight: var(--m-fw-head); letter-spacing: 0.02em; font-feature-settings: "palt"; font-size: 21px; line-height: 1.4; color: var(--m-ink); }
 .mtool-lever__en { display: block; color: var(--m-green); font-family: var(--font-en); font-weight: 600; font-size: 11px; letter-spacing: 0.08em; }
 .mtool-lever__lv { display: inline-flex; align-items: center; gap: 8px; color: var(--m-sub); font-weight: 500; font-size: 13px; }
 .mtool-lever.is-big .mtool-lever__lv { color: var(--m-green); font-weight: 700; }
@@ -464,6 +458,3 @@ tfoot .mchk-ways__col.is-rec { border-radius: 0 0 var(--m-r-s) var(--m-r-s); }
   .mchk-more__h { font-size: 15px; }
   .mchk-more__split { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; padding-top: 24px; }
 }
-
-/* このページでは診断そのものが相談の入口。画面下の固定ボタンは「次へ」に重なるので出さない */
-.fixed-cta { display: none; }

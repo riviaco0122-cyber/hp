@@ -38,6 +38,60 @@
     // PC：メニューの外をクリックしたら閉じる
     document.addEventListener('click', function (e) { if (mheader.classList.contains('is-mnav-open') && !mheader.contains(e.target)) setMmenu(false); });
   }
+  // アキヤド：PC のヘッダーの「状況から選ぶ」（押すと4つのガイドが開く。外を押す・Esc・フォーカスが外れると閉じる）
+  var drop = document.querySelector('.mtabs__drop');
+  if (drop) {
+    var dropBtn = drop.querySelector('button');
+    var setDrop = function (open) { dropBtn.setAttribute('aria-expanded', String(open)); };
+    dropBtn.addEventListener('click', function () { setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!drop.contains(e.target)) setDrop(false); });
+    drop.addEventListener('focusout', function (e) { if (e.relatedTarget && !drop.contains(e.relatedTarget)) setDrop(false); });
+    drop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setDrop(false); dropBtn.focus(); } });
+  }
+  // アキヤド：切り替え（トップの「ご自身の状況から選ぶ」）。左右の矢印・Home・End でも選べる
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var select = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(tabs[(to + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+  // アキヤド：横に送る行（.mrail）の前後のボタン。1画面分ずつ送り、端では押せなくする
+  document.querySelectorAll('.mrail').forEach(function (rail) {
+    var list = rail.querySelector('.mrail__list'), wrap = document.createElement('div');
+    wrap.className = 'mrail__btns';
+    var make = function (cls, label, dir) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mrail__btn mrail__btn--' + cls; b.setAttribute('aria-label', label);
+      b.addEventListener('click', function () { list.scrollBy({ left: dir * list.clientWidth, behavior: 'smooth' }); });
+      wrap.appendChild(b);
+      return b;
+    };
+    var prev = make('prev', '前の記事を見る', -1), next = make('next', '次の記事を見る', 1);
+    var sync = function () {
+      prev.disabled = list.scrollLeft < 4;
+      next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 4;
+    };
+    rail.insertBefore(wrap, list);
+    list.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
   var menuBtn = document.querySelector('.menu-btn');
   function setMenu(open) {
     if (!menuBtn || !header) return;
@@ -378,6 +432,10 @@
     v.addEventListener('play', function () { if (!started) { started = true; track('video_play', { video_name: v.getAttribute('data-video'), page_path: location.pathname }); } });
     v.addEventListener('ended', function () { track('video_complete', { video_name: v.getAttribute('data-video'), page_path: location.pathname }); });
   });
+  // 1分診断の1問目を選んで始めるフォーム（トップ・ガイド・プランのページ）
+  document.querySelectorAll('form.mstart').forEach(function (f) {
+    f.addEventListener('submit', function () { track('cta_click', { cta_position: f.getAttribute('data-cta'), link_text: '診断をはじめる', page_path: location.pathname }); });
+  });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
@@ -426,24 +484,15 @@
     }, { passive: true });
     toToc.addEventListener('click', function () { if (tocDetails) tocDetails.open = true; toToc.hidden = true; });
   }
-  var fixedMedia = document.querySelector('.fixed-cta');
-  // 冒頭の入口・フォーム・相談ブロックが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
-  var hideTargets = document.querySelectorAll('.qform, .mcta__box, .msv-band, .inline-cta, .article-cta');
-  if (hideTargets.length && fixedMedia && 'IntersectionObserver' in window) {
+  // 会社のサービスページ：かんたんフォームが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
+  var fixedCta = document.querySelector('.fixed-cta'), qforms = document.querySelectorAll('.qform');
+  if (qforms.length && fixedCta && 'IntersectionObserver' in window) {
     var visible = new Set();
-    // 記事では、「この記事のポイント」を読み終えるまで出さない（何の記事か分かる前に相談を出さない。デザイン部の講評 2026-12-06）
-    var kp = document.querySelector('.keypoints'), before = !!kp;
-    var update = function () { fixedMedia.classList.toggle('is-hidden', visible.size > 0 || before); };
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) {
-        if (x.target === kp) { before = x.isIntersecting || x.boundingClientRect.top > 0; return; }
-        if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target);
-      });
-      update();
+      en.forEach(function (x) { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
+      fixedCta.classList.toggle('is-hidden', visible.size > 0);
     }, { threshold: 0.05 });
-    hideTargets.forEach(function (t) { io.observe(t); });
-    if (kp) io.observe(kp);
-    update();
+    qforms.forEach(function (t) { io.observe(t); });
   }
   // お問い合わせフォーム：流入元（例：アキヤドの記事）を一緒に送る
   var fromField = document.getElementById('from-field');
@@ -494,10 +543,10 @@
       var a = h.a;
       return '<a href="' + a.slug + '.html" class="media-card is-visible">' +
         '<div class="thumb thumb--photo"><img src="../../images/photos/w/' + a.thumb + '-800.webp" alt="" loading="lazy" decoding="async" width="720" height="450"></div>' +
-        '<div class="media-card__body"><span class="media-card__cat">' + esc(a.cat) + '</span>' +
+        '<div class="media-card__body"><p class="ctags"><span class="ctag">' + esc(a.cat) + '</span></p>' +
         '<h3 class="media-card__title">' + tailKeep(a.title) + '</h3>' +
         (q ? '<p class="media-card__snippet">' + snippet(a) + '</p>' : '') +
-        '<time class="media-card__date" datetime="' + a.date + '">' + a.date.replace(/-/g, '.') + '</time></div></a>';
+        '<p class="media-card__meta"><time class="media-card__date" datetime="' + a.date + '">' + a.date.replace(/-/g, '.') + '</time></p></div></a>';
     };
     var strong = hits.filter(function (h) { return h.strong; });
     var weak = hits.filter(function (h) { return !h.strong; });
@@ -548,6 +597,8 @@
     var spSize = window.matchMedia('(max-width: 899px)').matches && mediaList.getAttribute('data-page-size-sp');
     var pageSize = parseInt(spSize || mediaList.getAttribute('data-page-size'), 10) || 6;
     var shown = pageSize;
+    // 「もっと見る」で足す数（格子に案内の1枚がはさまるトップは、最初だけ1枚少ない）
+    var step = parseInt(mediaList.getAttribute('data-page-step'), 10) || pageSize;
     var current = 'all';
 
     var renderMedia = function () {
@@ -574,7 +625,7 @@
     });
     if (moreBtn) {
       moreBtn.addEventListener('click', function () {
-        shown += pageSize;
+        shown += step;
         renderMedia();
       });
     }

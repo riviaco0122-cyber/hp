@@ -341,5 +341,16 @@
 
   root.classList.add('is-ready');
   // 共有された URL（#r=…）で開いたときは、同じ結果をすぐ出す。ふつうに開いた直後は、質問にフォーカスを移さない
-  if (!fromHash()) W.show(1, true);
+  // トップなどで都道府県を選んで来たとき（?place=静岡県）は、1問目に答えたことにして2問目から始める。選択肢にない値は無視する
+  function fromPlace() {
+    var place = window.URLSearchParams && new URLSearchParams(location.search).get('place');
+    var sel = root.querySelector('select[name="place"]');
+    if (!place || !sel || !Array.prototype.some.call(sel.options, function (o) { return !o.disabled && o.value === place; })) return false;
+    sel.value = place;
+    W.start(); // GA4 の tool_start と、1問目の tool_step を1回ずつ送る
+    W.show(2, true);
+    root.scrollIntoView({ block: 'start', behavior: 'instant' });
+    return true;
+  }
+  if (!fromHash() && !fromPlace()) W.show(1, true);
 })();

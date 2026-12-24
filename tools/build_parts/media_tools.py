@@ -157,7 +157,6 @@ def tool_hero(title, lead, chips, crumb):
     return f"""    <section class="mhead mchk-hero">
       <div class="container">{crumbs}
         <div class="mhead__grid">
-          <p class="mhead__en">Check</p>
           <h1 class="mhead__title mchk-hero__title">{lines_html(title)}</h1>
           <p class="mhead__lead mchk-hero__lead">{lead}</p>
           <ul class="mchk-hero__chips">{chip}</ul>
@@ -261,7 +260,7 @@ def yado_check_page():
     body = css + body + "\n" + tool_data(data) + js
     page(f"media/{YADO_SLUG}.html", "運営中の宿の伸びしろ診断｜稼働率・料金・予約の入口を県の統計と比べる｜アキヤド",
          "今の稼働率・1泊の料金・予約の入り方・レビュー・運営の手間に答えると、同じ県の宿の稼働率（観光庁の統計）と比べて、伸びしろの大きい順に次の打ち手がわかります。名前・連絡先の入力はいりません。",
-         body, current="media", jsonld=tool_ld("運営中の宿の伸びしろ診断", YADO_SLUG, YADO_FAQ), mnav="run")
+         body, current="media", jsonld=tool_ld("運営中の宿の伸びしろ診断", YADO_SLUG, YADO_FAQ), mnav="yado")
 
 
 def property_check_page():
@@ -357,19 +356,28 @@ def memo_script(field_id, extra=""):
         </script>"""
 
 
-# アキヤドのトップに置くときの短い案内（文字を減らしたい場所。ただし、何がわかるかは残す。人の指摘 2026-12-06）
-CHECK_LEAD_SHORT = "6問・約1分で、営業できるかと売上の目安がわかります。"
+def check_start(cta, uid):
+    """1分診断の1問目（都道府県）を、その場で選んで始めるフォーム（トップの最初の画面・ガイド・プランのページ）。
+    GET で診断のページの ?place= に渡し、js/check.js が1問目に答えた状態にして2問目から始める"""
+    q = CHECK_QUESTIONS[0][0][1]
+    return f"""<form class="mstart" action="{CHECK_URL}" method="get" data-cta="check-{cta}">
+            <p class="mstart__q" id="{uid}">{e(q)}</p>
+            {tool_select("place", uid).replace("<select ", "<select required ")}
+            <button type="submit" class="mstart__btn">診断をはじめる</button>
+            <p class="mstart__note">6問・約1分・名前の入力なし</p>
+          </form>"""
 
 
-def check_promo(cta, kind="minpaku", lead=None):
-    """診断への案内。相談・資料請求より軽い一歩として置く（docs/brand/design-system.md 0章）。
-    主なボタンの朱は相談・資料請求だけに使うので、ここは線のボタン。計測は data-cta="check-<置き場所>"（cta_click）"""
-    title, base = TOOL_PROMO[kind]
-    lead = lead or base
-    return f"""        <aside class="mcheck reveal" aria-label="{e(title.replace("|", ""))}">
-          <div class="mcheck__head"><p class="mcheck__en">Check</p><p class="mcheck__title">{lines_html(title)}</p></div>
-          <p class="mcheck__lead">{lead}</p>
-          <a href="{TOOL_URL[kind]}" class="mbtn mbtn--sub mcheck__btn" data-cta="check-{cta}">診断する {ARROW}</a>
+def check_promo(cta, kind="minpaku"):
+    """診断への案内。相談・資料請求より軽い一歩として置く（docs/brand/design-system.md 0章）。1分診断は1問目をその場で選べる。
+    ボタンは緑（朱は相談・資料請求だけ）。計測は data-cta="check-<置き場所>"（cta_click）"""
+    title, lead = TOOL_PROMO[kind]
+    act = (check_start(cta, f"mstart-{cta}") if kind == "minpaku" else
+           f'<a href="{TOOL_URL[kind]}" class="mstart__btn" data-cta="check-{cta}">診断をはじめる</a>')
+    return f"""        <aside class="mcheck" aria-label="{e(title.replace("|", ""))}">
+          <div><p class="mcheck__title">{lines_html(title)}</p>
+          <p class="mcheck__lead">{lead}</p></div>
+          {act}
         </aside>"""
 
 

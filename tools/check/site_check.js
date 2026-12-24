@@ -19,7 +19,7 @@
  *   - sitemap.xml の全 URL と pages/ 以下の全 HTML（noindex も）、存在しない URL（404 ページ）を、幅 390px と 1280px で開く
  *   - 重大: JS のエラー（pageerror・console.error）、内部のリソースの読み込み失敗（4xx/5xx）、内部リンク切れ、
  *           表示されない画像（naturalWidth 0）、横はみ出し（scrollWidth > 画面幅）、ヘッダー・フッター・h1 がない、ページ自体が開けない
- *   - 警告: 予約公開の記事が公開日前に一覧・ガイド・よくある悩みなどに見えている、公開日前の記事ページが転送される、
+ *   - 警告: 予約公開の記事が公開日前に一覧・ガイドなどに見えている、公開日前の記事ページが転送される、
  *           ページ内リンク（#）の飛び先がない、転送（リダイレクト）される URL へのリンク、スマホのメニューが開かない、
  *           フェードイン（.reveal）が表示されないまま、読み込みが遅い、スマホで画像が重い、
  *           見た目の崩れ（スマホ幅のみ。図・カード・囲み枠の中身が左端／右端から 10px/6px 未満でくっついている、文字が枠や画面からはみ出している、
@@ -288,7 +288,7 @@ function inspectInPage() {
   const pending = imgs.filter(i => !i.complete).map(i => i.currentSrc || i.src);
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id).concat([...document.querySelectorAll('a[name]')].map(e => e.getAttribute('name')));
   const links = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
-  const sel = '.media-card[data-date], .mq li[data-date], .mcases__list li[data-date], .lchap__list li[data-date], .guide-box__list li[data-date]';
+  const sel = '.media-card[data-date], .lchap__list li[data-date], .guide-box__list li[data-date]';
   const futureVisible = [...document.querySelectorAll(sel)].filter(e => e.getAttribute('data-date') > today && visible(e))
     .map(e => (e.getAttribute('href') || (e.querySelector('a') && e.querySelector('a').getAttribute('href')) || desc(e)) + `（公開日 ${e.getAttribute('data-date')}）`);
   const guideFutureLinked = [...document.querySelectorAll('.gitem[data-date]')].filter(li => li.getAttribute('data-date') > today && li.querySelector('a'))
@@ -296,7 +296,7 @@ function inspectInPage() {
   const unrevealed = [...document.querySelectorAll('.reveal')].filter(e => !e.classList.contains('is-visible') && visible(e)).map(desc);
   const mediaList = document.querySelector('#media-list');
   // 一覧・関連記事・ガイド・よくある悩み・体系的に学ぶ・検索結果に見えている記事へのリンク（公開日はページの外で確かめる）
-  const listSel = '.media-card, .mq li a, .mcases__list li a, .mcase--lead, .lchap__list li a, .guide-box__list li a, .gitem a, .msearch-weak__item';
+  const listSel = '.media-card, .lchap__list li a, .guide-box__list li a, .gitem a, .msearch-weak__item';
   const listed = [...new Set([...document.querySelectorAll(listSel)].filter(visible).map(e => e.getAttribute('href')).filter(Boolean))];
   const sr = document.getElementById('search-results');
   return {

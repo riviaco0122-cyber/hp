@@ -84,7 +84,7 @@ def media_plans_page():
         voices = f"""
     <section class="section msec" id="voices">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Voices</p><h2 class="msec__title">ご利用いただいた方の声</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">ご利用いただいた方の声</h2></div>
         <div class="mvoices">
 {vs}
         </div>
@@ -94,7 +94,7 @@ def media_plans_page():
     flow = "\n".join(f"""          <li class="mflow__step reveal"><span class="mflow__no">{i:02d}</span><h3 class="mflow__title">{e(t)}</h3><p class="mflow__text">{e(d)}</p></li>"""
                      for i, (t, d) in enumerate(PLAN_FLOW, 1))
     crumbs = media_crumbs([("アキヤド", "media.html"), ("アキヤドのプラン", "")])
-    body = f"""{media_hero("Services", "アキヤドのプラン", "記事を読んで、具体的に考えたくなったら。買取・借り上げから、宿の開業・運営まで。宿を運営するアキヤドに、ご相談ください。", crumbs)}
+    body = f"""{media_hero("アキヤドのプラン", "記事を読んで、具体的に考えたくなったら。買取・借り上げから、宿の開業・運営まで。宿を運営するアキヤドに、ご相談ください。", crumbs)}
 
     <section class="section msec msec--first">
       <div class="container">
@@ -112,7 +112,7 @@ def media_plans_page():
 
     <section class="section msec" id="flow">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Flow</p><h2 class="msec__title">ご相談から開業まで</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">ご相談から開業まで</h2></div>
         <ol class="mflow">
 {flow}
         </ol>
@@ -125,7 +125,7 @@ def media_plans_page():
 
     <section class="section section--soft msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">FAQ</p><h2 class="msec__title">よくある質問</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">よくある質問</h2></div>
         <div class="faq reveal">
 {faq_html(PLAN_FAQ)}
         </div>
@@ -154,7 +154,7 @@ GUIDE_VIDEO = dict(src="videos/akiyado-guide.mp4", poster="images/video/akiyado-
 def guide_video(compact=False):
     """解説動画のブロック。押したときだけ読み込む（preload="none"）。字幕は映像に入っている"""
     v = GUIDE_VIDEO
-    head = "" if compact else f"""<div class="mvideo__text"><p class="msec__en">Movie</p><h2 class="msec__title">{e(v["title"])}</h2><p class="mvideo__lead">{e(v["lead"])}</p></div>"""
+    head = "" if compact else f"""<div class="mvideo__text"><h2 class="msec__title">{e(v["title"])}</h2><p class="mvideo__lead">{e(v["lead"])}</p></div>"""
     return f"""<div class="mvideo{' mvideo--compact' if compact else ''} reveal">{head}<div class="mvideo__frame"><video class="mvideo__player" controls playsinline preload="none" poster="{v["poster"]}" width="1920" height="1080" data-video="akiyado-guide"><source src="{v["src"]}" type="video/mp4"></video></div></div>"""
 
 

@@ -259,8 +259,10 @@ def thumb(a, size=""):
     if size == "hero":
         # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
         img = photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)
+    elif size == "lead":  # トップの最初の画面の大きいカード（最初に出る写真なので、遅延読み込みにしない）
+        img = photo(name, alt=alt, width=1200, height=675, sizes="(max-width: 899px) 100vw, 640px", lazy=False, priority=True)
     else:
-        img = photo(name, width=720, height=450, sizes="(max-width: 899px) 90vw, 400px")
+        img = photo(name, width=720, height=480, sizes="(max-width: 899px) 40vw, 400px")
     if a.get("photo_pos"):  # 横長に切り取っても写真の主役が切れない位置（例 "50% 35%"。縦長の写真で、主役が真ん中にないとき。media_hero の photo_pos と同じ）
         img = img.replace("<img ", f'<img style="object-position:{a["photo_pos"]}" ', 1)
     if size == "hero":
@@ -299,13 +301,19 @@ def list_name_html(a):
     return "".join(f'<span class="nobr">{e(x)}</span>' for x in segs)
 
 
-def article_card(a, extra_class=""):
-    return f"""          <a href="media/{a["slug"]}.html" class="media-card reveal{extra_class}" data-category="{a["category"]}" data-date="{a["date"]}">
-            {thumb(a)}
+def article_card(a, kind="", title=""):
+    """記事のカード。種類は3つだけで、全ページで同じものを使う：ふつう（写真つきの小）・"lead"（写真つきの大。要約も出す）・"text"（文字だけ）。
+    行の形（写真を左に置く）は、置き場所の側（スマホの .media-grid・.media-rows）で決める。title は題名の代わりに出す読者の言葉"""
+    # 題名は、短い名前の行（short の1行）ごとの折れないかたまりにして、語の途中で折らない。読者の言葉は「、」で折ってよい
+    name = "".join(f'<span class="media-card__ln">{e(x)}</span>' for x in (re.split(r"(?<=、)", title) if title else [l.strip() for l in a["short"].split("\n")]) if x)
+    lead = f"""
+              <p class="media-card__text">{e(a["description"])}</p>""" if kind == "lead" else ""
+    return f"""          <a href="media/{a["slug"]}.html" class="media-card{f" media-card--{kind}" if kind else ""}" data-category="{a["category"]}" data-date="{a["date"]}">
+            {"" if kind == "text" else thumb(a, kind)}
             <div class="media-card__body">
               {card_tags(a)}
-              <h3 class="media-card__title">{e("".join(l.strip() for l in a["short"].split(chr(10))))}</h3>
-              <time class="media-card__date" datetime="{a["date"]}">{fmt_date(a["date"])}</time>
+              <h3 class="media-card__title">{name}</h3>{lead}
+              <p class="media-card__meta"><time class="media-card__date" datetime="{a["date"]}">{fmt_date(a["date"])}</time><span>約{read_minutes(a)}分</span></p>
             </div>
           </a>"""
 
@@ -331,13 +339,13 @@ def media_section(articles, eyebrow="Media", title="関連する記事", lead=""
 
 # メディアの骨格：カテゴリ（一覧ページ）と、目的別のガイド（記事を読む順に並べた特集）
 MEDIA_CAT_INFO = {
-    "sell": ("Sell", "相続した家を手放すときの流れ、売るときの税金の特例、放置したときのリスク。売るかどうか迷っている段階から読める記事をまとめています。"),
-    "lend": ("Lease", "家を貸すときの契約の種類、借り上げ、管理会社への委託。家を手放さずに、毎月の収入に変えるための選択肢をまとめています。"),
-    "house": ("House", "空き家バンクでの探し方、宿に向く物件と場所の見極め、古い家の改修。建物と場所選びで失敗しないための知識をまとめています。"),
-    "start": ("Start", "民泊と旅館業の違い、届出の流れ、消防設備。小さな宿を開業するまでに必要な手続きを、つまずきやすい点とあわせてまとめています。"),
-    "money": ("Money", "開業資金の用意の仕方、補助金、税金、利回り。小さな宿や空き家活用を始める前に押さえておきたい、お金の話をまとめています。"),
-    "operate": ("Operation", "稼働率と客室単価、予約サイトの使い方、清掃、レビュー。開業したあとに宿の売上と評判を育てる、運営の知識をまとめています。"),
-    "trend": ("Trend", "訪日客の動向、長期滞在の広がり、関係人口。観光と地域の変化を公的なデータをもとに読み解き、地方の小さな宿の可能性を考えます。"),
+    "sell": "相続した家を手放すときの流れ、売るときの税金の特例、放置したときのリスク。売るかどうか迷っている段階から読める記事をまとめています。",
+    "lend": "家を貸すときの契約の種類、借り上げ、管理会社への委託。家を手放さずに、毎月の収入に変えるための選択肢をまとめています。",
+    "house": "空き家バンクでの探し方、宿に向く物件と場所の見極め、古い家の改修。建物と場所選びで失敗しないための知識をまとめています。",
+    "start": "民泊と旅館業の違い、届出の流れ、消防設備。小さな宿を開業するまでに必要な手続きを、つまずきやすい点とあわせてまとめています。",
+    "money": "開業資金の用意の仕方、補助金、税金、利回り。小さな宿や空き家活用を始める前に押さえておきたい、お金の話をまとめています。",
+    "operate": "稼働率と客室単価、予約サイトの使い方、清掃、レビュー。開業したあとに宿の売上と評判を育てる、運営の知識をまとめています。",
+    "trend": "訪日客の動向、長期滞在の広がり、関係人口。観光と地域の変化を公的なデータをもとに読み解き、地方の小さな宿の可能性を考えます。",
 }
 # テーマ一覧ページの title。検索結果ではタイトルしか見られないことが多いので、何の話か（民泊・空き家・宿）を前に置く
 MEDIA_CAT_TITLE = {
@@ -480,7 +488,6 @@ def media_header(current=""):
       <a href="media.html" class="mheader__logo">{media_logo()}</a>
       {media_tabs(current)}
       <div class="mheader__right">
-      <a href="media/search.html" class="mheader__search" aria-label="記事をさがす"{' aria-current="page"' if current == "search" else ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc">資料請求</a>
       <a href="contact.html?from=akiyado" class="mheader__cta" data-cta="media-header">無料相談</a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
@@ -491,22 +498,21 @@ def media_header(current=""):
 
 
 def media_footer():
-    # 会社のフッターと同じ形（brand_footer）。下の段で「RIVIA&CO. のメディア」であることを、会社のロゴとともに示す
-    cols = [("状況から読む", [(f'media/guide-{g["key"]}.html', e(g["title"]), "") for g in MEDIA_GUIDES]),
-            ("テーマから探す", [(f"media/category-{k}.html", e(n), "") for k, n in MEDIA_CATEGORIES]),
-            ("アキヤドについて", [
-                ("media/learn.html", "基礎から学ぶ", ""), ("media/search.html", "記事をさがす", ""), ("media/plans.html", "アキヤドのプラン", ""),
-                ("media/company.html", "運営者情報", ""),
-                (NOTE_STORY_URL, "代表・片井の体験記（note）", ' target="_blank" rel="noopener" data-cta="note-story-footer"'),
-                ("contact.html", "ご相談・お問い合わせ", "")])]
+    # 会社のフッターと同じ形（brand_footer）。列はヘッダー・メニューと同じ用事（media_menu）に、テーマを足したもの
+    menu = {label: [(h, e(n), "") for h, n, _ in links] for label, links in media_menu()}
+    cols = [("状況から選ぶ", menu["状況から選ぶ"]),
+            ("テーマからさがす", [(f"media/category-{k}.html", e(n), "") for k, n in MEDIA_CATEGORIES]),
+            ("調べる・確かめる", menu["調べる"] + menu["確かめる"]),
+            ("頼む", menu["頼む"] + [
+                ("contact.html", "ご相談・お問い合わせ", ""),
+                (NOTE_STORY_URL, "代表・片井の体験記（note）", ' target="_blank" rel="noopener" data-cta="note-story-footer"')])]
     return brand_footer(
         brand=f'<a href="media.html" class="footer__mlogo">{media_logo()}</a>',
         copy="空き家を売る。活かす。民泊をはじめる。",
         cta=f'<a href="contact.html?from=akiyado-footer" class="footer__cta" data-cta="media-footer">無料で相談する {ARROW}</a>',
         cols=cols,
         bottom=('<a href="index.html" class="footer__corp"><img src="images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy">'
-                '<span>アキヤドは、合同会社RIVIA&amp;CO.が運営するメディアです</span></a>'),
-        mark="Akiyado")
+                '<span>アキヤドは、合同会社RIVIA&amp;CO.が運営するメディアです</span></a>'))
 
 
 MEDIA_CTA_TEXT = {
@@ -534,14 +540,15 @@ def media_cta_title(category=""):
 
 
 def media_cta(category="operation"):
-    """アキヤドの相談ブロック。気軽さ（無料・全国・営業なし）を先に伝える。
-    2026-12-05 第3段：会社のホームページの「写真の1枚」と同じ文法で、宿の夜の焚き火の写真に白い明朝の言葉を重ねる（社長提供の写真・第3弾。人は写らない）"""
+    """アキヤドの相談の節（トップと、記事以外のページの最後）。左に言葉とボタン、右に「ご相談のあとの流れ」（PLAN_FLOW の手順の名前だけ）。
+    宿の集客・採用の相談（MEDIA_CTA_TEXT にある分野）は手順が違うので、流れを出さない"""
     title, lead = media_cta_title(category), MEDIA_CTA_TEXT.get(category, MEDIA_CTA_TEXT[""])[1]
-    return f"""    <section class="section mcta">
-      {photo("b-ember-night", cls="mcta__bg", alt="", width=1667, height=2500, sizes="100vw")}
-      <div class="container">
-        <div class="mcta__box reveal">
-          <p class="mcta__en">Consultation</p>
+    flow = "" if category in MEDIA_CTA_TEXT else f"""
+        <div class="mcta__flow"><p class="mcta__label">ご相談のあとの流れ</p>
+          <ol>{"".join(f"<li>{e(n)}</li>" for n, _ in PLAN_FLOW)}</ol></div>"""
+    return f"""    <section class="mcta" aria-label="ご相談">
+      <div class="container mcta__grid{"" if flow else " mcta__grid--solo"}">
+        <div class="mcta__box">
           <h2 class="mcta__title">{title}</h2>
           <p class="mcta__lead">{lead}</p>
           {MCTA_POINTS}
@@ -549,6 +556,6 @@ def media_cta(category="operation"):
             <a href="contact.html?category={category}&amp;from=akiyado" class="mbtn" data-cta="media-bottom">無料で相談する {ARROW}</a>
             {plan_doc_link("bottom")}
           </div>
-        </div>
+        </div>{flow}
       </div>
     </section>"""

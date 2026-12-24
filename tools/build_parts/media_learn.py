@@ -56,7 +56,7 @@ def media_learn_page():
           </ol>
         </section>""")
     crumbs = media_crumbs([("アキヤド", "media.html"), ("基礎から学ぶ", "")])
-    body = f"""{media_hero("Learn", "空き家と民泊を、|ゼロから体系的に学ぶ", "なぜ空き家を活かすのか、なぜ宿なのか、どんな課題があるのか、アキヤドに何を任せられるのか。4つのコースに、学ぶ順番で記事を並べました。", crumbs, search_form("search.html"))}
+    body = f"""{media_hero("空き家と民泊を、|ゼロから体系的に学ぶ", "なぜ空き家を活かすのか、なぜ宿なのか、どんな課題があるのか、アキヤドに何を任せられるのか。4つのコースに、学ぶ順番で記事を並べました。", crumbs, search_form("search.html"))}
 
     <nav class="ltoc-wrap" aria-label="コース">
       <div class="container"><ol class="gtoc gtoc--{len(MEDIA_COURSES)} reveal">{toc}</ol></div>

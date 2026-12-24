@@ -698,14 +698,11 @@ def media_service_page(sv):
       </div>
     </section>
 
-    <section class="section section--soft msec mcases">
+    <section class="section section--soft msec">
       <div class="container">
-        {msec_head("Cases", more["cases_title"])}
-        <div class="mcases__grid{" mcases__grid--solo" if len(cases) == 1 else ""}">
-        {mcase_item(cases[0], lead=True)}{f"""
-        <ul class="mcases__list reveal">
-{chr(10).join(mcase_item(a) for a in cases[1:])}
-        </ul>""" if len(cases) > 1 else ""}
+        {msec_head(more["cases_title"])}
+        <div class="media-grid">
+{chr(10).join(article_card(a) for a in cases)}
         </div>
       </div>
     </section>
@@ -752,11 +749,11 @@ def media_company_page():
     crumbs = media_crumbs([("アキヤド", "media.html"), ("運営者情報", "")])
     # 運営者情報：読み手は「だれが書いているのか」を確かめたい人。表紙 → 会社概要 → 運営する理由と監修者 → 記事の作り方（AI の使い方と人の確認。Google の「誰が・どう・なぜ」の勧めに沿う。人の了承 2026-12-05）→ 相談できること → 運営している宿の一例。
     # 節はどれも「左に見出し・右に中身」の同じ組み方（ガイドの Step と同じ）
-    body = f"""{media_hero("About us", "運営者情報", "アキヤドは、宿泊施設の運営と空き家の再生を行う、合同会社RIVIA&CO.が運営しています。", crumbs)}
+    body = f"""{media_hero("運営者情報", "アキヤドは、宿泊施設の運営と空き家の再生を行う、合同会社RIVIA&CO.が運営しています。", crumbs)}
 
     <section class="section msec mcomp" id="company">
       <div class="container mcomp__grid">
-        <div class="msec__head reveal"><div><p class="msec__en">Company</p><h2 class="msec__title">会社概要</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">会社概要</h2></div>
         <div class="mcomp__body">
           <dl class="mprofile reveal">
 {profile}
@@ -768,7 +765,7 @@ def media_company_page():
 
     <section class="section section--soft msec mcomp">
       <div class="container mcomp__grid">
-        <div class="msec__head reveal"><div><p class="msec__en">Why we write</p><h2 class="msec__title">{lines_html("アキヤドを|運営する理由")}</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">{lines_html("アキヤドを|運営する理由")}</h2></div>
         <div class="mcomp__body">
           <div class="mcomp-why reveal">
             <p>私たちは、自ら宿を運営する「当事者」です。空き家を宿として再生し、旅行者を迎え、地域のお店や人とつながる。その現場で確かめたことを、空き家に悩む方や、宿をはじめたい方に届けたいと考えています。</p>
@@ -788,7 +785,7 @@ def media_company_page():
 
     <section class="section msec mcomp" id="how">
       <div class="container mcomp__grid">
-        <div class="msec__head reveal"><div><p class="msec__en">How we write</p><h2 class="msec__title">記事の作り方</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">記事の作り方</h2></div>
         <div class="mcomp__body">
           <div class="mcomp-why reveal">
             <p><strong>題材は、読み手の悩みから選びます。</strong>空き家を持つ方、宿をはじめたい方、宿を運営している方が、判断に迷うことを取り上げます。</p>
@@ -803,7 +800,7 @@ def media_company_page():
 
     <section class="section msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Services</p><h2 class="msec__title">{lines_html("アキヤドに|ご相談いただけること")}</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">{lines_html("アキヤドに|ご相談いただけること")}</h2></div>
         <ul class="mcomp-svcs reveal">
 {services}
         </ul>
@@ -812,7 +809,7 @@ def media_company_page():
 
     <section class="section section--soft msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Our inn</p><h2 class="msec__title">運営している宿の一例<span class="pc-only">：</span><br class="sp-only">NODE Shimoda</h2></div></div>
+        <div class="msec__head"><h2 class="msec__title">運営している宿の一例<span class="pc-only">：</span><br class="sp-only">NODE Shimoda</h2></div>
         <p class="msv-record__lead"><span class="ex-badge">運営施設の一例</span>複数ある運営施設のうちの1つです。<a href="https://share.google/2OGfd8WOEyEwFTSPP" target="_blank" rel="noopener">Googleの掲載ページを見る（別タブで開きます）</a></p>
         <p class="msv-record__label">ゲストの声（Airbnbのレビューより抜粋）</p>
         <div class="mvoices">

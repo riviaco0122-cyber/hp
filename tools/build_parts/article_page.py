@@ -416,7 +416,6 @@ def article_page(a):
         <aside class="article-cta">
           <span class="article-cta__ph">{photo(CTA_PHOTO[0], alt=CTA_PHOTO[1], width=CTA_PHOTO[2], height=CTA_PHOTO[3], sizes="(max-width: 899px) 100vw, 300px")}</span>
           <div class="article-cta__body">
-          <p class="mcta__en">Consultation</p>
           <p class="mcta__title">{media_cta_title("marketing" if svc in ("marketing", "recruit") else "")}</p>
           {MCTA_POINTS}
           <div class="article-cta__actions">
@@ -435,7 +434,7 @@ def article_page(a):
 
     <section class="section arel">
       <div class="container container--article">
-        {msec_head("Related", "あわせて読みたい記事")}
+        {msec_head("あわせて読みたい記事")}
         <div class="media-grid media-grid--scroll" data-limit="3">
 {chr(10).join(article_card(x) for x in related)}
         </div>
