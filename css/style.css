@@ -1185,6 +1185,7 @@ html[lang="en"] .sflow__back::before { content: "↑ Returned: "; }
 }
 @media (min-width: 900px) { body:has(.fixed-cta--media) { padding-bottom: 0; } }
 .fixed-cta { transition: transform .35s var(--ease); }
+@media (min-width: 900px) { body:has(.wintro, .whero) .fixed-cta { display: none; } body:has(.wintro, .whero) { padding-bottom: 0; } } /* 集客・採用のページの PC は、上に固定したメニューに相談のボタンがある */
 .fixed-cta.is-hidden { transform: translateY(110%); }
 /* =====================================================================
    アキヤド：会社サイトとは別のトーン（親しみやすく、でも安っぽくない）
@@ -3265,8 +3266,9 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .wintro__lead { margin-top: 28px; font-size: 16px; line-height: 2.05; }
 .wintro__btn { display: flex; align-items: center; gap: 32px; margin-top: 32px; }
 .wintro__btn .wmore { margin: 0; font-size: 15px; }
+.wintro__note { margin-top: 18px; font-size: 13.5px; color: var(--c-sub); }
 .wintro__ph { height: clamp(440px, 41vw, 600px); overflow: hidden; margin-right: calc((min(100vw, var(--container) + var(--gutter) * 2) - 100vw) / 2 - var(--gutter)); }
-.wintro__ph img { width: 100%; height: 108%; object-fit: cover; object-position: var(--pos); }
+.wintro__ph img { width: 106%; max-width: none; height: 108%; object-fit: cover; object-position: var(--pos); }
 .wfacts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; padding: 28px 0; }
 .wfacts li { display: flex; align-items: center; gap: 18px; font-size: 15px; line-height: 1.65; }
 .wfacts__num { font-size: 17px; font-weight: 500; white-space: nowrap; }
@@ -3303,8 +3305,9 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .wproof__val b { margin-right: 1px; font-family: var(--font-serif); font-weight: 500; font-size: 30px; font-variant-numeric: lining-nums; }
 .wproof__bar { grid-column: 1 / -1; height: 6px; background: linear-gradient(var(--c-forest), var(--c-forest)) 0 / calc(100% * var(--v)) 100% no-repeat rgba(26, 71, 42, 0.14); }
 .wproof__src { margin-top: 14px; font-size: 12px; line-height: 1.75; color: var(--c-sub); }
-.wproof__src span { display: block; }
-.wproof__src a { text-decoration: underline; text-underline-offset: 3px; }
+.wproof__more { font-size: 12px; line-height: 1.75; color: var(--c-sub); }
+.wproof__more summary { display: inline-block; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.wproof__more a { text-decoration: underline; text-underline-offset: 3px; }
 .wroad__menus { margin-top: 28px; }
 .wroad__sub { padding-bottom: 8px; font-size: 13px; color: var(--c-sub); }
 .wroad__menus li a { display: block; padding: 10px 0; border-top: 1px solid var(--c-rule); }
@@ -3397,7 +3400,18 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .wease__title { font-family: var(--font-serif); font-weight: 500; font-size: 22px; line-height: 1.6; }
 .wease p { margin-top: 12px; font-size: 15px; line-height: 1.95; }
 .wown__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; margin-bottom: 40px; font-size: 15px; line-height: 2; }
-.wown__note { margin-top: 16px; font-size: 13px; color: var(--c-sub); }
+.wworks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.wwork { display: block; }
+.wwork img { width: 100%; aspect-ratio: 960 / 560; object-fit: cover; }
+.wwork > span, .wwork > b { display: block; }
+.wwork__kind { margin-top: 18px; font-size: 13px; color: var(--c-forest); }
+.wwork__name { margin-top: 2px; font-family: var(--font-serif); font-weight: 500; font-size: 21px; line-height: 1.6; }
+.wwork__text { margin-top: 8px; font-size: 15px; line-height: 1.9; }
+.wpeople { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+.wpeople li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; font-size: 15px; line-height: 1.95; }
+.wpeople img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.wperson__role { font-size: 13px; color: var(--c-sub); }
+.wperson__name { margin-bottom: 8px; font-family: var(--font-serif); font-weight: 500; font-size: 22px; line-height: 1.6; }
 
 @media (hover: hover) { :is(.wtop:hover .wtop__title, .wmenu__row:hover .wmenu__name, .wroad__menus a:hover b) { color: var(--brand-shu-deep); } }
 @media (max-width: 1099px) and (min-width: 900px) {
@@ -3409,7 +3423,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 @media (max-width: 899px) {
   .wintro__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .wintro { padding: 28px 0 0; }
-  .wintro ~ .section { --section-y: 72px; }
+  .wintro ~ .section { --section-y: 60px; }
   .wintro ~ .section:not(.wroad) .section-head { margin-bottom: 24px; }
   .wintro__copy { margin-top: 10px; font-size: clamp(29px, 9vw, 37px); letter-spacing: 0.01em; }
   .wintro__lead { margin-top: 18px; font-size: 15px; line-height: 1.95; }
@@ -3491,7 +3505,17 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .wease { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
   .wease__title { font-size: 19px; }
   .wease p { margin-top: 6px; }
+  .wset__why { display: none; }
   .wown__head { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 24px; }
+  .wworks { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .wwork { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: 16px; align-content: start; }
+  .wwork img { grid-row: 1 / span 3; }
+  .wwork__kind { margin-top: 0; }
+  .wwork__name { font-size: 18px; }
+  .wwork__text { margin-top: 4px; font-size: 14px; line-height: 1.75; }
+  .wpeople { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .wpeople li { grid-template-columns: 108px minmax(0, 1fr); gap: 16px; font-size: 14px; line-height: 1.85; }
+  .wperson__name { margin-bottom: 4px; font-size: 19px; }
 }
 
 

@@ -363,7 +363,7 @@ def service_page(key, name):
               <span class="related__worry">{e(PERSONAS[k])}</span>
               <span class="related__name">{e(names[k])}</span>{ARROW}
             </a>"""
-            for k in g["services"] if k != key
+            for k in g["services"] if k != key and (not web or k in WEB_MENU)  # 集客・採用からは、もう片方だけを案内する（宿の事業はフッターから）
         )
         if not cards:
             continue
@@ -379,7 +379,7 @@ def service_page(key, name):
     related_groups.sort(key=lambda t: t[0])
     related = "\n".join(h for _, h in related_groups)
 
-    flow = f"""    <section class="section" id="flow">
+    flow = f"""    <section class="section{" section--soft" if web else ""}" id="flow">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Process</span>
@@ -394,7 +394,7 @@ def service_page(key, name):
     body = f"""{web_index_sections(key, name, flow) if web else service_hero(key, name) + issues_section(key)}{"" if web else chr(10) * 2 + flow}
 
 {plans_section(key)}{triangle_section(key)}{"" if web else project_section()}
-{property_send_section() if key == "partnership" else cta(key, title=WEB_INDEX[key]["cta"], btn="無料で相談する") if web else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
+{property_send_section() if key == "partnership" else cta(key, title=WEB_INDEX[key]["cta"], text=WEB_ASK_TEXT, btn="無料で相談する") if web else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
 
     <section class="section" id="faq">
       <div class="container container--narrow">
