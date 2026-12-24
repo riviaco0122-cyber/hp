@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=c126a70c">
+  <link rel="stylesheet" href="../css/style.css?v=b6ab3aad">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -52,7 +52,7 @@
     setTimeout(function () { if (!window.RIVIA_READY) document.documentElement.classList.remove('js'); }, 2000);
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "SNS運用", "url": "https://rivia-co.com/service-sns.html", "description": "地方の会社・お店のSNS運用代行。投稿の企画と年間の予定づくり、画像・文章の作成と投稿、毎月の報告を行います。月10万円から、1か月から契約できます。", "provider": {"@type": "Organization", "@id": "https://rivia-co.com/about.html#organization", "name": "合同会社RIVIA&CO.", "url": "https://rivia-co.com/", "logo": {"@type": "ImageObject", "url": "https://rivia-co.com/images/logo/logo.png"}}, "areaServed": {"@type": "Country", "name": "日本"}, "serviceType": "SNS運用の代行", "offers": [{"@type": "Offer", "name": "SNS運用：運用（月額）", "url": "https://rivia-co.com/service-sns.html#price", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": "100000", "priceCurrency": "JPY", "valueAddedTaxIncluded": false, "unitCode": "MON"}}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月に何回投稿しますか？", "acceptedAnswer": {"@type": "Answer", "text": "目的と予算に合わせて、始める前に決めます。回数は見積もりに書いてお渡しします。"}}, {"@type": "Question", "name": "どのSNSに対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "Instagramなど、来てほしいお客様が使っているSNSを相談して選びます。"}}, {"@type": "Question", "name": "写真はどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "スマートフォンで撮った写真を送っていただければ、こちらで整えます。撮り方もお伝えします。"}}, {"@type": "Question", "name": "フォロワーは増えますか？", "acceptedAnswer": {"@type": "Answer", "text": "人数のお約束はできません。フォロワーを買うこともしません。"}}, {"@type": "Question", "name": "契約期間の決まりはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "1か月から契約できます。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月に何回投稿しますか？", "acceptedAnswer": {"@type": "Answer", "text": "目的と予算に合わせて、始める前に決めます。回数は見積もりに書いてお渡しします。"}}, {"@type": "Question", "name": "どのSNSに対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "Instagramなど、来てほしいお客様が使っているSNSを相談して選びます。"}}, {"@type": "Question", "name": "写真はどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "スマートフォンで撮った写真を送っていただければ、こちらで整えます。撮り方もお伝えします。"}}, {"@type": "Question", "name": "フォロワーは増えますか？", "acceptedAnswer": {"@type": "Answer", "text": "人数のお約束はできません。フォロワーを買うこともしません。"}}, {"@type": "Question", "name": "契約期間の決まりはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "1か月から契約できます。解約は、やめたい日の1週間前までにお知らせください。"}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "name": "ホーム", "item": "https://rivia-co.com/", "position": 1}, {"@type": "ListItem", "name": "事業内容", "item": "https://rivia-co.com/services.html", "position": 2}, {"@type": "ListItem", "name": "WEB集客支援事業", "item": "https://rivia-co.com/service-marketing.html", "position": 3}, {"@type": "ListItem", "name": "SNS運用", "position": 4}]}</script>
 </head>
 <body class="is-corp">
@@ -90,24 +90,29 @@
           <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html"><n-w class="h">事業内容</n-w></a><span class="crumbs__sep" aria-hidden="true">/</span><a href="service-marketing.html"><n-w class="h">WEB<n-b>集客支援事業</n-b></n-w></a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page"><n-w class="h">SNS運用</n-w></span></nav>
           <h1><span class="whero__label reveal"><n-w class="h">SNS運用</n-w></span>
             <span class="whero__copy reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">続かない<wbr>S<n-b>NSを、</n-b></n-w></span><span><n-w class="h">代わりに<wbr>続<n-b>け<n-b>ます。</n-b></n-b></n-w></span></span></span></h1>
-          <p class="whero__lead reveal" data-delay="1"><n-w class="h">何を<wbr>投稿するかの<wbr>企画から、<wbr>画像と<wbr>文章の<wbr>作成、<wbr><n-b>投稿<n-b>まで。</n-b></n-b><br class="sb">会社や<wbr>お店の<wbr>日々を、<wbr>続けて<wbr>伝<n-b>え<n-b>ます。</n-b></n-b></n-w></p>
+          <p class="whero__lead reveal" data-delay="1"><n-w class="h">何を<wbr>投稿するかを<wbr>決め、<wbr>画像と<wbr>文章を<wbr>つくり、<wbr>投稿する<wbr>ところまで<wbr>引き受<n-b>け<n-b>ます。</n-b></n-b></n-w></p>
+          <a href="service-marketing.html#road" class="wstage"><span class="wtrack" aria-hidden="true"><i class="is-on"></i><i class=""></i><i class=""></i><i class=""></i></span><span><n-w class="h"><n-b>「知</n-b>る」の<wbr>場面に<wbr><n-b>役立ちます</n-b></n-w></span></a>
           <p class="wfee__price wfee__price--hero reveal" data-delay="2"><span class="wprice"><span class="wprice__label"><n-w class="h">運用</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">10</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></p>
           <p class="whero__note"><n-w class="h">金額は<wbr><n-b>税別<n-b>です。</n-b></n-b></n-w><a href="#price"><n-w class="h">料金を<wbr>詳<n-b>しく見る</n-b></n-w></a></p>
           <div class="whero__btn"><a href="contact.html?category=marketing" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
         </div>
-        <span class="whero__ph reveal" style="--pos: 50% 50%"><img src="../images/photos/u-cycle-shopfront.jpg" srcset="../images/photos/w/u-cycle-shopfront-800.webp 800w, ../images/photos/u-cycle-shopfront.jpg 1920w" sizes="(max-width: 899px) 100vw, 640px" alt="のれんの掛かる古い商店と、店先に止めた自転車" width="1920" height="1655" fetchpriority="high" decoding="async"></span>
+        <span class="whero__ph reveal" style="--pos: 50% 50%; --zoom: 1.08"><img src="../images/photos/u-cycle-shopfront.jpg" srcset="../images/photos/w/u-cycle-shopfront-800.webp 800w, ../images/photos/u-cycle-shopfront.jpg 1920w" sizes="(max-width: 899px) 100vw, 640px" alt="のれんの掛かる古い商店と、店先に止めた自転車" width="1920" height="1655" fetchpriority="high" decoding="async"></span>
       </div>
     </section>
 
-    <section class="section section--soft" id="fit">
-      <div class="container wworry">
-        <div class="section-head reveal">
-          <span class="eyebrow">For you</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">こんなときに</n-w></span><span><n-w class="h">向いています</n-w></span></span></h2>
-        </div>
-        <div class="reveal">
-          <ul class="wfit"><li><n-w class="h">見せたい<wbr>商品や<wbr>現場は<wbr>あるのに、<wbr>発信の<wbr>手が<wbr><n-b>足りない</n-b></n-w></li><li><n-w class="h">アカウントを<wbr>つくったが、<wbr>投稿が<wbr>止ま<n-b>っている</n-b></n-w></li><li><n-w class="h">お客様との<wbr>関係を、<wbr>時間を<wbr>かけて<wbr><n-b>育てたい</n-b></n-w></li></ul>
-          <p class="wfit__note"><n-w class="h">短い<wbr>期間で<wbr>多くの<wbr>人に<wbr>知って<wbr>もらいたい<wbr>ときは、<wbr>SNS広告の<wbr>ほうが<wbr>向いて<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+    <section class="section section--soft wfit" id="fit">
+      <div class="container reveal">
+        <h2 class="section-title"><span class="ml-s"><span><n-w class="h">こんな<wbr>ときに<wbr>向い<n-b>ています</n-b></n-w></span></span></h2>
+        <ul class="wfit__list"><li><n-w class="h">見せたい<wbr>商品や<wbr>現場は<wbr>あるのに、<wbr>発信の<wbr>手が<wbr><n-b>足りない</n-b></n-w></li><li><n-w class="h">アカウントを<wbr>つくったが、<wbr>投稿が<wbr>止ま<n-b>っている</n-b></n-w></li><li><n-w class="h">お客様と、<wbr>長く<wbr>お付き合<n-b>いしたい</n-b></n-w></li></ul>
+        <dl class="wfit__not"><div><dt><n-w class="h">向いてい<n-b>ないとき</n-b></n-w></dt><dd><n-w class="h">短い<wbr>期間で<wbr>多くの<wbr>人に<wbr>知って<wbr>もらいたい<wbr><n-b>ときは、</n-b></n-w><a href="service-sns-ads.html"><n-w class="h">SNS広告</n-w></a><n-w class="h">の<wbr>ほうが<wbr>向いて<n-b>い<n-b>ます。</n-b></n-b></n-w></dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="container">
+        <div class="wclaim reveal">
+          <div><h2 class="section-title"><span class="ml-s"><span><n-w class="h">お願いす<n-b>るのは、</n-b></n-w></span><span><n-w class="h">写真を<wbr>送る<wbr><n-b>ことと、</n-b></n-w></span><span><n-w class="h">内容の<wbr><n-b>確認です</n-b></n-w></span></span></h2><p class="wclaim__text"><n-w>スマートフォンで<wbr>撮った<wbr>写真を<wbr>送っていただければ、<wbr>画像と<wbr>文章は<wbr>こちらで<wbr>つくり<n-b>ます。</n-b><wbr>内容を<wbr>確かめていただいてから、<wbr>予定に<wbr>沿って<wbr>投稿<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div>
+          <div><table class="wvs"><thead><tr><td></td><th scope="col"><a href="service-sns-ads.html"><span class="ml-s"><span><n-w class="h">SNS広告</n-w></span></span></a></th><th scope="col" class="is-on"><span class="ml-s"><span><n-w class="h">SNS運用</n-w></span></span></th></tr></thead><tbody><tr><th scope="row"><n-w class="h">見て<wbr>も<n-b>らう相手</n-b></n-w></th><td><n-w class="h">まだ<wbr>つながり<n-b>のない人</n-b></n-w></td><td class="is-on"><n-w class="h">アカウントを<wbr>見て<n-b>くれる人</n-b></n-w></td></tr><tr><th scope="row"><n-w class="h">すること</n-w></th><td><n-w class="h">費用を<wbr>かけて、<wbr><n-b>広告を出す</n-b></n-w></td><td class="is-on"><n-w class="h">会社や<wbr>店の<wbr>様子を、<wbr>投稿<n-b>し続ける</n-b></n-w></td></tr><tr><th scope="row"><n-w class="h">向いて<n-b>いるとき</n-b></n-w></th><td><n-w class="h">短い<wbr>期間で、<wbr>多くの<wbr>人に<wbr>知って<wbr>も<n-b>らいたい</n-b></n-w></td><td class="is-on"><n-w class="h">お客様と、<wbr>長く<wbr>お付き合<n-b>いしたい</n-b></n-w></td></tr></tbody></table></div>
         </div>
       </div>
     </section>
@@ -115,8 +120,7 @@
     <section class="section" id="does">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Support</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">お任せいただ<n-b>けること</n-b></n-w></span></span></h2>
+          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">企画から<wbr><n-b>投稿まで、</n-b></n-w></span><span><n-w class="h">代わりに<wbr><n-b>続けます</n-b></n-w></span></span></h2>
         </div>
         <ul class="wpoint wpoint--4 reveal">
           <li><h3 class="wpoint__title"><n-w class="h">予定を立てる</n-w></h3><p class="wpoint__text"><n-w class="h">季節や<wbr>行事に<wbr>合わせて、<wbr>投稿の<wbr>企画と<wbr>年間の<wbr>予定を<wbr>つく<n-b>り<n-b>ます。</n-b></n-b></n-w></p></li>
@@ -124,20 +128,20 @@
           <li><h3 class="wpoint__title"><n-w class="h">投稿する</n-w></h3><p class="wpoint__text"><n-w class="h">内容を<wbr>確かめていただいてから、<wbr>予定に<wbr>沿って<wbr>投稿<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li>
           <li><h3 class="wpoint__title"><n-w class="h">毎月、<wbr><n-b>報告する</n-b></n-w></h3><p class="wpoint__text"><n-w class="h">見られた<wbr>回数や<wbr>反応と、<wbr>次に<wbr>変える<wbr>ことを<wbr>お伝え<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li>
         </ul>
+        <div class="wask whero__btn"><p><span class="ml-s"><span><n-w class="h">どの<wbr>メニューが<wbr>合うか<wbr>迷う<wbr><n-b>ときは、</n-b></n-w></span><span><n-w class="h">そのまま<wbr>ご相談く<n-b>だ<n-b>さい。</n-b></n-b></n-w></span></span></p><a href="contact.html?category=marketing" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </section>
 
     <section class="section section--soft" id="price">
       <div class="container wworry">
         <div class="section-head reveal">
-          <span class="eyebrow">Price</span>
           <h2 class="section-title"><span class="ml-s"><span><n-w class="h">料金と、</n-w></span><span><n-w class="h">含むもの</n-w></span></span></h2>
-          <p class="wmenu__contract"><n-w class="h">毎月の<wbr>料金が<wbr>かかる<wbr>メニューは、<wbr>1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b></n-w></p>
+          <p class="wmenu__contract"><n-w class="h">毎月の<wbr>料金が<wbr>かかる<wbr>メニューは、<wbr>1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b><br class="sb">解約は、<wbr>やめたい<wbr>日の<wbr>1週間前までに<wbr>お知らせ<wbr>く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p>
         </div>
         <div class="reveal">
           <p class="wfee__price"><span class="wprice"><span class="wprice__label"><n-w class="h">運用</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">10</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></p>
-          <dl class="wrows"><div><dt><n-w class="h">運用に<wbr><n-b>含むもの</n-b></n-w></dt><dd><n-w class="h">投稿の<wbr>企画と<wbr>年間の<wbr>予定づくり、<wbr><n-b><n-b>画像・文章</n-b>の</n-b><wbr>作成と<wbr>投稿、<wbr>毎月の<wbr>結果<n-b>の報告。</n-b></n-w></dd></div><div><dt><n-w class="h">別に<wbr>見積<n-b>もるもの</n-b></n-w></dt><dd><n-w class="h">現地での<wbr>撮影、<wbr>広告<n-b>の配信。</n-b></n-w></dd></div></dl>
-          <p class="wmenu__foot"><n-w>金額は<wbr>税別<n-b>です。</n-b><wbr><n-b><n-b class="num">広告費・</n-b><n-b class="num">ドメイン</n-b></n-b><n-b>代・撮影費</n-b>などの<wbr>実費は<wbr>別に<wbr>かかり<n-b>ます。</n-b><wbr>作業の<wbr>前に<wbr>見積もりを<wbr>お出しし、<wbr>ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
+          <dl class="wrows"><div><dt><n-w class="h">運用に<wbr><n-b>含むもの</n-b></n-w></dt><dd><n-w class="h">投稿の<wbr>企画と<wbr>年間の<wbr>予定づくり、<wbr><n-b><n-b>画像・文章</n-b>の</n-b><wbr>作成と<wbr>投稿、<wbr>毎月の<wbr>結果<n-b>の報告。</n-b></n-w></dd></div><div><dt><n-w class="h">投稿の回数</n-w></dt><dd><n-w class="h">目的と<wbr>予算に<wbr>合わせて、<wbr>始める<wbr>前に<wbr>決<n-b>め<n-b>ます。</n-b></n-b><br class="sb">見積もりに<wbr>書いて<wbr>お渡し<n-b>し<n-b>ます。</n-b></n-b></n-w></dd></div><div><dt><n-w class="h">別に<wbr>見積<n-b>もるもの</n-b></n-w></dt><dd><n-w class="h">現地での<wbr>撮影、<wbr>広告<n-b>の配信。</n-b></n-w></dd></div></dl>
+          <p class="wmenu__foot"><n-w>金額は<wbr>税別<n-b>です。</n-b><wbr><n-b><n-b class="num">広告費・</n-b><n-b class="num">ドメイン</n-b></n-b><n-b>代・撮影費</n-b>などの<wbr>実費は<wbr>別に<wbr>かかり<n-b>ます。</n-b><wbr>作業の<wbr>前に<wbr>見積もりを<wbr>お出しし<n-b>ます。</n-b><wbr>ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
         </div>
       </div>
     </section>
@@ -145,49 +149,26 @@
     <section class="section" id="flow">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Process</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">ご支援の流れ</n-w></span></span></h2>
+          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">内容と<wbr>回数を<wbr>決め<n-b>てから、</n-b></n-w></span><span><n-w class="h">始めます</n-w></span></span></h2>
         </div>
-        <ol class="flow">
-          <li class="flow__step reveal" data-delay="0">
-            <span class="flow__num">01</span>
-            <h3 class="flow__title"><n-w class="h">相談</n-w></h3>
-            <p class="flow__desc"><n-w class="h">見てほしい<wbr>人と、<wbr>伝えたい<wbr>ことを<wbr>伺<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+        <ol class="wflow">
+          <li class="wflow__step reveal" data-delay="0">
+            <h3 class="wflow__title"><span class="wflow__num">01</span><n-w class="h">相談</n-w></h3>
+            <p class="wflow__desc"><n-w class="h">見てほしい<wbr>人と、<wbr>伝えたい<wbr>ことを<wbr>伺<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
           </li>
-          <li class="flow__step reveal" data-delay="1">
-            <span class="flow__num">02</span>
-            <h3 class="flow__title"><n-w class="h">企画と<wbr><n-b>見積もり</n-b></n-w></h3>
-            <p class="flow__desc"><n-w class="h">投稿の<wbr>内容と<wbr>回数を<wbr>決め、<wbr>見積もりを<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+          <li class="wflow__step reveal" data-delay="1">
+            <h3 class="wflow__title"><span class="wflow__num">02</span><n-w class="h">企画と<wbr><n-b>見積もり</n-b></n-w></h3>
+            <p class="wflow__desc"><n-w class="h">投稿の<wbr>内容と<wbr>回数を<wbr>決め、<wbr>見積もりを<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
           </li>
-          <li class="flow__step reveal" data-delay="2">
-            <span class="flow__num">03</span>
-            <h3 class="flow__title"><n-w class="h">投稿づくり</n-w></h3>
-            <p class="flow__desc"><n-w class="h">写真を<wbr>送っていただき、<wbr>画像と<wbr>文章を<wbr>つく<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
+          <li class="wflow__step reveal" data-delay="2">
+            <h3 class="wflow__title"><span class="wflow__num">03</span><n-w class="h">投稿づくり</n-w></h3>
+            <p class="wflow__desc"><n-w class="h">写真を<wbr>送っていただき、<wbr>画像と<wbr>文章を<wbr>つく<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
           </li>
-          <li class="flow__step reveal" data-delay="3">
-            <span class="flow__num">04</span>
-            <h3 class="flow__title"><n-w class="h"><n-b><n-b>投稿・見直</n-b>し</n-b></n-w></h3>
-            <p class="flow__desc"><n-w class="h">投稿を<wbr>続け、<wbr>毎月の<wbr>反応を<wbr>もとに<wbr>内容を<wbr>見直<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+          <li class="wflow__step reveal" data-delay="3">
+            <h3 class="wflow__title"><span class="wflow__num">04</span><n-w class="h"><n-b><n-b>投稿・見直</n-b>し</n-b></n-w></h3>
+            <p class="wflow__desc"><n-w class="h">投稿を<wbr>続け、<wbr>毎月の<wbr>反応を<wbr>もとに<wbr>内容を<wbr>見直<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <section class="section" id="next">
-      <div class="container wworry">
-        <div class="section-head reveal">
-          <span class="eyebrow">Menu</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">あわせ<n-b>て頼める</n-b></n-w></span><span><n-w class="h">メニュー</n-w></span></span></h2>
-          <a href="service-marketing.html#menu" class="wmore"><n-w class="h">WEB集客支援事業の<wbr><n-b>料金一覧</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-        </div>
-        <ul class="wworry__list reveal">
-          <li><a href="service-strategy.html" class="wworry__item"><span class="wworry__text"><n-w class="h">戦略・<n-b>ブランドづくり</n-b></n-w></span><span class="wworry__to"><n-w class="h">何から<wbr>始めるか、<wbr>一緒に<wbr><n-b>決めます</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-website.html" class="wworry__item"><span class="wworry__text"><n-w class="h"><n-b>ホームページ制作</n-b></n-w></span><span class="wworry__to"><n-w class="h">会社の<wbr>顔に<wbr>なる<wbr>ページを<wbr>つくり、<wbr>公開後も<wbr>管理<n-b>し<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-map.html" class="wworry__item"><span class="wworry__text"><n-w class="h">Google<n-b>マップ対策</n-b></n-w></span><span class="wworry__to"><n-w class="h">近くで<wbr>探している<wbr>人に、<wbr>地図で<wbr>見つけて<wbr>もら<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-seo.html" class="wworry__item"><span class="wworry__text"><n-w class="h">SEO対策・<n-b>記事づくり</n-b></n-w></span><span class="wworry__to"><n-w class="h">検索で<wbr>見つかる<wbr>ページを、<wbr>毎月<wbr>増や<n-b>し<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-search-ads.html" class="wworry__item"><span class="wworry__text"><n-w class="h">検索広告</n-w></span><span class="wworry__to"><n-w class="h">今まさに<wbr>探している<wbr>人に、<wbr>検索結果で<wbr>見つけて<wbr>もら<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-sns-ads.html" class="wworry__item"><span class="wworry__text"><n-w class="h">SNS広告</n-w></span><span class="wworry__to"><n-w class="h">まだ<wbr>知らない<wbr>地域の<wbr>人に、<wbr>写真や<wbr>動画で<wbr>知って<wbr>もら<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-        </ul>
       </div>
     </section>
 
@@ -195,8 +176,9 @@
       <div class="container cta__grid">
         <span class="cta__ph"><img src="../images/photos/b-morning-tea-engawa.jpg" srcset="../images/photos/w/b-morning-tea-engawa-800.webp 800w, ../images/photos/b-morning-tea-engawa.jpg 1672w" sizes="(max-width: 899px) 100vw, 640px" alt="古い家の居間で、庭を眺めてお茶を飲む人" width="1672" height="941" loading="lazy" decoding="async"></span>
         <div class="cta__body reveal">
-          <h2 class="cta__title"><n-w class="h">まずは、</n-w><br><n-b><n-w class="h">現状を<wbr>お聞かせ<wbr>く<n-b>だ<n-b>さい。</n-b></n-b></n-w></n-b></h2>
-          <div class="cta__btn"><a href="contact.html?category=marketing" class="btn btn--lg"><n-w class="h">ご相談は<wbr>こ<n-b>ちらから</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+          <h2 class="cta__title"><n-w class="h">どんな<wbr>投稿を<wbr><n-b>するか、</n-b></n-w><br><n-b><n-w class="h">一緒に<wbr>決<n-b>め<n-b>ます。</n-b></n-b></n-w></n-b></h2>
+          <div class="cta__btn"><a href="contact.html?category=marketing" class="btn btn--lg"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+          <p class="cta__text"><n-w class="h">今の<wbr>状況を<wbr>お聞きして、<wbr>進め方と<wbr>お見積りを<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w><br><n-w class="h">ご契約までに<wbr>費用は<wbr>かかり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
         </div>
       </div>
     </section>
@@ -204,7 +186,6 @@
     <section class="section" id="faq">
       <div class="container container--narrow">
         <div class="section-head section-head--center reveal">
-          <span class="eyebrow">FAQ</span>
           <h2 class="section-title"><n-w class="h">よく<wbr>あ<n-b>るご質問</n-b></n-w></h2>
         </div>
         <div class="faq reveal">
@@ -226,9 +207,26 @@
           </details>
           <details class="faq__item">
             <summary class="faq__q"><span class="faq__mark">Q</span><span class="faq__qt"><n-w class="h">契約期間の<wbr>決まりは<wbr>あり<n-b>ま<n-b>すか？</n-b></n-b></n-w></span><span class="faq__toggle" aria-hidden="true"></span></summary>
-            <div class="faq__a"><span class="faq__mark">A</span><p><n-w class="h">1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b></n-w></p><span></span></div>
+            <div class="faq__a"><span class="faq__mark">A</span><p><n-w class="h">1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b><br class="sb">解約は、<wbr>やめたい<wbr>日の<wbr>1週間前までに<wbr>お知らせ<wbr>く<n-b>だ<n-b>さい。</n-b></n-b></n-w></p><span></span></div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="next">
+      <div class="container wworry">
+        <div class="section-head reveal">
+          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">あわせ<n-b>て頼める</n-b></n-w></span><span><n-w class="h">メニュー</n-w></span></span></h2>
+          <a href="service-marketing.html#menu" class="wmore"><n-w class="h">WEB集客支援事業の<wbr><n-b>料金一覧</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <ul class="wworry__list reveal">
+          <li><a href="service-strategy.html" class="wworry__item"><span class="wworry__text"><n-w class="h">戦略・<n-b>ブランドづくり</n-b></n-w></span><span class="wworry__to"><n-w class="h">何から<wbr>始めるか、<wbr>一緒に<wbr><n-b>決めます</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-website.html" class="wworry__item"><span class="wworry__text"><n-w class="h"><n-b>ホームページ制作</n-b></n-w></span><span class="wworry__to"><n-w class="h">会社の<wbr>顔に<wbr>なる<wbr>ページを<wbr>つくり、<wbr>公開後も<wbr>管理<n-b>し<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-map.html" class="wworry__item"><span class="wworry__text"><n-w class="h">Google<n-b>マップ対策</n-b></n-w></span><span class="wworry__to"><n-w class="h">近くで<wbr>探している<wbr>人に、<wbr>地図で<wbr>見つけて<wbr>もら<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-seo.html" class="wworry__item"><span class="wworry__text"><n-w class="h">SEO対策・<n-b>記事づくり</n-b></n-w></span><span class="wworry__to"><n-w class="h">検索で<wbr>見つかる<wbr>ページを、<wbr>毎月<wbr>増や<n-b>し<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-search-ads.html" class="wworry__item"><span class="wworry__text"><n-w class="h">検索広告</n-w></span><span class="wworry__to"><n-w class="h">今まさに<wbr>探している<wbr>人に、<wbr>検索結果で<wbr>見つけて<wbr>もら<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-sns-ads.html" class="wworry__item"><span class="wworry__text"><n-w class="h">SNS広告</n-w></span><span class="wworry__to"><n-w class="h">まだ<wbr>知らない<wbr>地域の<wbr>人に、<wbr>写真や<wbr>動画で<wbr>知って<wbr>もら<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+        </ul>
       </div>
     </section>
   </main>

@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=c126a70c">
+  <link rel="stylesheet" href="../css/style.css?v=b6ab3aad">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -89,8 +89,9 @@
         <div class="whero__text">
           <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html"><n-w class="h">事業内容</n-w></a><span class="crumbs__sep" aria-hidden="true">/</span><a href="service-recruit.html"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w></a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page"><n-w class="h"><n-b>求人原稿の作成</n-b></n-w></span></nav>
           <h1><span class="whero__label reveal"><n-w class="h"><n-b>求人原稿の作成</n-b></n-w></span>
-            <span class="whero__copy reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">応募する人が</n-w></span><span><n-w class="h">知りたい<wbr>順に、<wbr>書<n-b>き直す。</n-b></n-w></span></span></span></h1>
+            <span class="whero__copy reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">求人票を、<wbr>応募<n-b>する人が</n-b></n-w></span><span><n-w class="h">知りたい<wbr>順に<wbr>直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span></span></h1>
           <p class="whero__lead reveal" data-delay="1"><n-w class="h">経営者と<wbr>現場の<wbr>方に<wbr>お話を<wbr>伺い、<wbr>仕事の<wbr>中身と<wbr>職場の<wbr>様子が<wbr>伝わる<wbr>求人票に<wbr><n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+          <a href="service-recruit.html#road" class="wstage"><span class="wtrack" aria-hidden="true"><i class=""></i><i class=""></i><i class="is-on"></i><i class=""></i></span><span><n-w class="h"><n-b>「決</n-b>める」の<wbr>場面に<wbr><n-b>役立ちます</n-b></n-w></span></a>
           <p class="wfee__price wfee__price--hero reveal" data-delay="2"><span class="wprice"><span class="wprice__label"><n-w class="h">1職種</n-w></span><span class="wprice__val"><span class="wprice__pre"></span><b class="wprice__num">3</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></p>
           <p class="whero__note"><n-w class="h">金額は<wbr><n-b>税別<n-b>です。</n-b></n-b></n-w><a href="#price"><n-w class="h">料金を<wbr>詳<n-b>しく見る</n-b></n-w></a></p>
           <div class="whero__btn"><a href="contact.html?category=recruit" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
@@ -99,92 +100,60 @@
       </div>
     </section>
 
-    <section class="section section--soft" id="fit">
-      <div class="container wworry">
-        <div class="section-head reveal">
-          <span class="eyebrow">For you</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">こんなときに</n-w></span><span><n-w class="h">向いています</n-w></span></span></h2>
-        </div>
-        <div class="reveal">
-          <ul class="wfit"><li><n-w class="h">求人を<wbr>出しているのに、<wbr>応募<n-b>が少ない</n-b></n-w></li><li><n-w class="h">何年も<wbr>同じ<wbr>求人票を<wbr>使<n-b>っている</n-b></n-w></li><li><n-w class="h">仕事の<wbr>良さを、<wbr>うまく<wbr>言葉に<wbr><n-b>できない</n-b></n-w></li></ul>
-          <p class="wfit__note"><n-w class="h">求人票を<wbr>見る<wbr>人そのものを<wbr>増やしたい<wbr>ときは、<wbr><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b>採用広告と<wbr>組み合わ<n-b>せ<n-b>ます。</n-b></n-b></n-w></p>
+    <section class="section section--soft wfit" id="fit">
+      <div class="container reveal">
+        <h2 class="section-title"><span class="ml-s"><span><n-w class="h">こんな<wbr>ときに<wbr>向い<n-b>ています</n-b></n-w></span></span></h2>
+        <ul class="wfit__list"><li><n-w class="h">求人を<wbr>出しているのに、<wbr>応募<n-b>が少ない</n-b></n-w></li><li><n-w class="h">何年も<wbr>同じ<wbr>求人票を<wbr>使<n-b>っている</n-b></n-w></li><li><n-w class="h">仕事の<wbr>良さを、<wbr>うまく<wbr>言葉に<wbr><n-b>できない</n-b></n-w></li></ul>
+        <dl class="wfit__not"><div><dt><n-w class="h">向いてい<n-b>ないとき</n-b></n-w></dt><dd><n-w class="h">求人票を<wbr>見る<wbr>人の<wbr>数を<wbr>増やしたい<wbr>ときは、<wbr>求人票を<wbr>直すだけでは<wbr>足り<n-b>ま<n-b>せん。</n-b></n-b></n-w><a href="service-recruit-ads.html"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></a><n-w class="h">と<wbr>組み合わ<n-b>せ<n-b>ます。</n-b></n-b></n-w></dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section" id="data">
+      <div class="container">
+        <div class="wclaim reveal">
+          <div><h2 class="section-title"><span class="ml-s"><span><n-w class="h">給与を<wbr>変えな<n-b>くても、</n-b></n-w></span><span><n-w class="h">求人票<n-b>で直せる</n-b></n-w></span><span><n-w class="h">所があります</n-w></span></span></h2><p class="wclaim__text"><n-w>応募を<wbr>ためらう<wbr>理由で<wbr>いちばん<wbr>多いのは<wbr>給与<n-b>です。</n-b><wbr>ただ、<wbr>雰囲気や<wbr>仕事内容の<wbr>分かりにくさも、<wbr><n-b>4〜</n-b><wbr><n-b>5人</n-b><wbr>に<wbr><n-b>1人</n-b><wbr>が<wbr>挙げてい<n-b>ます。</n-b><wbr>この<wbr><n-b>2つ</n-b><wbr>は、<wbr>求人票の<wbr>書き方で<wbr>直<n-b>せ<n-b>ます。</n-b></n-b></n-w></p></div>
+          <div><p class="wclaim__cap"><n-w class="h">求人票で<wbr>直<n-b>せること</n-b></n-w></p><ul class="wproof wproof--lg"><li><span class="wproof__name"><n-w class="h">雰囲気が<wbr>分か<n-b>りにくい</n-b></n-w></span><span class="wproof__val"><b>24.3</b>％</span><span class="wproof__bar" style="--v: 0.243"></span></li><li><span class="wproof__name"><n-w class="h">仕事内容が<wbr>分か<n-b>りにくい</n-b></n-w></span><span class="wproof__val"><b>22.5</b>％</span><span class="wproof__bar" style="--v: 0.225"></span></li></ul><p class="wclaim__cap"><n-w class="h">条件そのもの</n-w></p><ul class="wproof wproof--lg"><li class="is-sub"><span class="wproof__name"><n-w class="h">給与が低い</n-w></span><span class="wproof__val"><b>39.6</b>％</span><span class="wproof__bar" style="--v: 0.396"></span></li><li class="is-sub"><span class="wproof__name"><n-w class="h">休日が少ない</n-w></span><span class="wproof__val"><b>32.4</b>％</span><span class="wproof__bar" style="--v: 0.324"></span></li><li class="is-sub"><span class="wproof__name"><n-w class="h">勤務地が<wbr><n-b>希望と違う</n-b></n-w></span><span class="wproof__val"><b>24.4</b>％</span><span class="wproof__bar" style="--v: 0.244"></span></li><li class="is-sub"><span class="wproof__name"><n-w class="h">福利厚生<n-b>が少ない</n-b></n-w></span><span class="wproof__val"><b>23.7</b>％</span><span class="wproof__bar" style="--v: 0.237"></span></li></ul><p class="wproof__src"><n-w class="h">応募を<wbr>ためらう<wbr>理由<wbr>（<n-b>複数回答。上位</n-b></n-w><n-b><n-w class="h">6つ）。</n-w></n-b><n-b><n-w class="h">2025年</n-w></n-b><n-w class="h">に転職した</n-w><n-b>20〜</n-b><n-b><n-w class="h">50代</n-w></n-b><n-w class="h">の正社員</n-w><n-b><n-w class="h">1,446人</n-w></n-b><n-w class="h">の答え。</n-w></p><details class="wproof__more"><summary><n-w class="h">出典</n-w></summary><p><a href="https://career-research.mynavi.jp/wp-content/uploads/2026/03/tenshoku_report_20261021.pdf" target="_blank" rel="noopener"><n-w class="h">マイナビ<wbr><n-b>「転</n-b>職動向調査2026年版<wbr><n-b>（2</n-b>025年実績）」<wbr><n-b>2025年12月調査</n-b></n-w></a></p></details></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="does">
+    <section class="section section--soft" id="does">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Support</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">お任せいただ<n-b>けること</n-b></n-w></span></span></h2>
+          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">経営者と<wbr><n-b>現場の方に</n-b></n-w></span><span><n-w class="h">お話を<wbr>伺っ<n-b>てから、</n-b></n-w></span><span><n-w class="h">書きます</n-w></span></span></h2>
         </div>
-        <ul class="wpoint wpoint--4 reveal">
-          <li><h3 class="wpoint__title"><n-w class="h">お話を伺う</n-w></h3><p class="wpoint__text"><n-w class="h">経営者と<wbr>現場の<wbr>方に、<wbr>仕事の<wbr>内容と<wbr>職場の<wbr>様子を<wbr>伺<n-b>い<n-b>ます。</n-b></n-b></n-w></p></li>
-          <li><h3 class="wpoint__title"><n-w class="h">題をつくる</n-w></h3><p class="wpoint__text"><n-w class="h">求人の<wbr>一覧で<wbr>目に<wbr>留まり、<wbr>仕事が<wbr>分かる<wbr>題に<wbr><n-b>し<n-b>ます。</n-b></n-b></n-w></p></li>
-          <li><h3 class="wpoint__title"><n-w class="h">本文をつくる</n-w></h3><p class="wpoint__text"><n-w class="h">1日の<wbr>流れや<wbr>働く<wbr>条件を、<wbr>応募する<wbr>人が<wbr>知りたい<wbr>順に<wbr>書<n-b>き<n-b>ます。</n-b></n-b></n-w></p></li>
-          <li><h3 class="wpoint__title"><n-w class="h">写真を選ぶ</n-w></h3><p class="wpoint__text"><n-w class="h">お持ちの<wbr>写真から、<wbr>職場が<wbr>伝わる<wbr>ものの<wbr>選び方を<wbr>お伝え<n-b>し<n-b>ます。</n-b></n-b></n-w></p></li>
-        </ul>
+        <ol class="wflow wflow--rows" id="flow">
+          <li class="wflow__step reveal" data-delay="0">
+            <h3 class="wflow__title"><span class="wflow__num">01</span><n-w class="h">相談</n-w></h3>
+            <p class="wflow__desc"><n-w class="h">募集する<wbr>職種と、<wbr>今の<wbr>求人票を<wbr>見せていただ<n-b>き<n-b>ます。</n-b></n-b></n-w></p>
+          </li>
+          <li class="wflow__step reveal" data-delay="1">
+            <h3 class="wflow__title"><span class="wflow__num">02</span><n-w class="h">聞き取り</n-w></h3>
+            <p class="wflow__desc"><n-w class="h">経営者と<wbr>現場の<wbr>方に、<wbr>仕事の<wbr>内容と<wbr>職場の<wbr>様子を<wbr>伺<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+          </li>
+          <li class="wflow__step reveal" data-delay="2">
+            <h3 class="wflow__title"><span class="wflow__num">03</span><n-w class="h">原稿づくり</n-w></h3>
+            <p class="wflow__desc"><n-w class="h">題と<wbr>本文を<wbr>つくり、<wbr>内容を<wbr>確かめていただ<n-b>き<n-b>ます。</n-b></n-b></n-w></p><dl class="wflow__sub"><dt><n-w class="h">題をつくる</n-w></dt><dd><n-w class="h">求人の<wbr>一覧で<wbr>目に<wbr>留まり、<wbr>仕事が<wbr>分かる<wbr>題に<wbr><n-b>し<n-b>ます。</n-b></n-b></n-w></dd><dt><n-w class="h">本文をつくる</n-w></dt><dd><n-w class="h">1日の<wbr>流れや<wbr>働く<wbr>条件を、<wbr>応募する<wbr>人が<wbr>知りたい<wbr>順に<wbr>書<n-b>き<n-b>ます。</n-b></n-b></n-w></dd><dt><n-w class="h">写真を選ぶ</n-w></dt><dd><n-w class="h">お持ちの<wbr>写真から、<wbr>職場が<wbr>伝わる<wbr>ものの<wbr>選び方を<wbr>お伝え<n-b>し<n-b>ます。</n-b></n-b></n-w></dd></dl>
+          </li>
+          <li class="wflow__step reveal" data-delay="3">
+            <h3 class="wflow__title"><span class="wflow__num">04</span><n-w class="h">お渡し</n-w></h3>
+            <p class="wflow__desc"><n-w class="h">求人サイトや<wbr>ハローワークで<wbr>使える<wbr>形で<wbr>お渡し<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+          </li>
+        </ol>
+        <div class="wask whero__btn"><p><span class="ml-s"><span><n-w class="h">どの<wbr>メニューが<wbr>合うか<wbr>迷う<wbr><n-b>ときは、</n-b></n-w></span><span><n-w class="h">そのまま<wbr>ご相談く<n-b>だ<n-b>さい。</n-b></n-b></n-w></span></span></p><a href="contact.html?category=recruit" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </section>
 
-    <section class="section section--soft" id="price">
+    <section class="section" id="price">
       <div class="container wworry">
         <div class="section-head reveal">
-          <span class="eyebrow">Price</span>
           <h2 class="section-title"><span class="ml-s"><span><n-w class="h">料金と、</n-w></span><span><n-w class="h">含むもの</n-w></span></span></h2>
         </div>
         <div class="reveal">
           <p class="wfee__price"><span class="wprice"><span class="wprice__label"><n-w class="h">1職種</n-w></span><span class="wprice__val"><span class="wprice__pre"></span><b class="wprice__num">3</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></p>
           <dl class="wrows"><div><dt><n-w class="h">1職種に<wbr><n-b>含むもの</n-b></n-w></dt><dd><n-w class="h">聞き取り、<wbr>求人の<wbr>題と<wbr>本文の<wbr>作成、<wbr>写真の<wbr>選び方<n-b>の助言。</n-b></n-w></dd></div><div><dt><n-w class="h">別に<wbr>か<n-b>かるもの</n-b></n-w></dt><dd><n-w class="h">求人サイトの<wbr>掲載費、<wbr>写真<n-b>の撮影。</n-b></n-w></dd></div></dl>
-          <p class="wmenu__foot"><n-w>金額は<wbr>税別<n-b>です。</n-b><wbr><n-b><n-b class="num">広告費・</n-b><n-b class="num">ドメイン</n-b></n-b><n-b>代・撮影費</n-b>などの<wbr>実費は<wbr>別に<wbr>かかり<n-b>ます。</n-b><wbr>作業の<wbr>前に<wbr>見積もりを<wbr>お出しし、<wbr>ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
+          <p class="wmenu__foot"><n-w>金額は<wbr>税別<n-b>です。</n-b><wbr><n-b><n-b class="num">広告費・</n-b><n-b class="num">ドメイン</n-b></n-b><n-b>代・撮影費</n-b>などの<wbr>実費は<wbr>別に<wbr>かかり<n-b>ます。</n-b><wbr>作業の<wbr>前に<wbr>見積もりを<wbr>お出しし<n-b>ます。</n-b><wbr>ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="flow">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Process</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">ご支援の流れ</n-w></span></span></h2>
-        </div>
-        <ol class="flow">
-          <li class="flow__step reveal" data-delay="0">
-            <span class="flow__num">01</span>
-            <h3 class="flow__title"><n-w class="h">相談</n-w></h3>
-            <p class="flow__desc"><n-w class="h">募集する<wbr>職種と、<wbr>今の<wbr>求人票を<wbr>見せていただ<n-b>き<n-b>ます。</n-b></n-b></n-w></p>
-          </li>
-          <li class="flow__step reveal" data-delay="1">
-            <span class="flow__num">02</span>
-            <h3 class="flow__title"><n-w class="h">聞き取り</n-w></h3>
-            <p class="flow__desc"><n-w class="h">経営者と<wbr>現場の<wbr>方に<wbr>お話を<wbr>伺<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
-          </li>
-          <li class="flow__step reveal" data-delay="2">
-            <span class="flow__num">03</span>
-            <h3 class="flow__title"><n-w class="h">原稿づくり</n-w></h3>
-            <p class="flow__desc"><n-w class="h">題と<wbr>本文を<wbr>つくり、<wbr>内容を<wbr>確かめていただ<n-b>き<n-b>ます。</n-b></n-b></n-w></p>
-          </li>
-          <li class="flow__step reveal" data-delay="3">
-            <span class="flow__num">04</span>
-            <h3 class="flow__title"><n-w class="h">お渡し</n-w></h3>
-            <p class="flow__desc"><n-w class="h">求人サイトや<wbr>ハローワークで<wbr>使える<wbr>形で<wbr>お渡し<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="next">
-      <div class="container wworry">
-        <div class="section-head reveal">
-          <span class="eyebrow">Menu</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">あわせ<n-b>て頼める</n-b></n-w></span><span><n-w class="h">メニュー</n-w></span></span></h2>
-          <a href="service-recruit.html#menu" class="wmore"><n-w class="h">WEB採用支援事業の<wbr><n-b>料金一覧</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-        </div>
-        <ul class="wworry__list reveal">
-          <li><a href="service-recruit-plan.html" class="wworry__item"><span class="wworry__text"><n-w class="h">採用戦略・<n-b>計画づくり</n-b></n-w></span><span class="wworry__to"><n-w class="h">誰に<wbr>来てほしいか、から<wbr><n-b>決めます</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-recruit-site.html" class="wworry__item"><span class="wworry__text"><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></span><span class="wworry__to"><n-w class="h">働く<wbr>人に<wbr>選ばれる<wbr>ための、<wbr>採用専用の<wbr>ホームページを<wbr>つく<n-b>り<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-recruit-ads.html" class="wworry__item"><span class="wworry__text"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></span><span class="wworry__to"><n-w class="h">求人サイトや<wbr>Instagramで、<wbr>働きたい<wbr>人に<wbr>届<n-b>け<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="service-recruit-rpo.html" class="wworry__item"><span class="wworry__text"><n-w class="h">採用代行</n-w></span><span class="wworry__to"><n-w class="h">専任の<wbr>担当者が、<wbr>採用の<wbr>実務を<wbr>引き受<n-b>け<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-        </ul>
       </div>
     </section>
 
@@ -192,8 +161,9 @@
       <div class="container cta__grid">
         <span class="cta__ph"><img src="../images/photos/b-morning-tea-engawa.jpg" srcset="../images/photos/w/b-morning-tea-engawa-800.webp 800w, ../images/photos/b-morning-tea-engawa.jpg 1672w" sizes="(max-width: 899px) 100vw, 640px" alt="古い家の居間で、庭を眺めてお茶を飲む人" width="1672" height="941" loading="lazy" decoding="async"></span>
         <div class="cta__body reveal">
-          <h2 class="cta__title"><n-w class="h">まずは、</n-w><br><n-b><n-w class="h">現状を<wbr>お聞かせ<wbr>く<n-b>だ<n-b>さい。</n-b></n-b></n-w></n-b></h2>
-          <div class="cta__btn"><a href="contact.html?category=recruit" class="btn btn--lg"><n-w class="h">ご相談は<wbr>こ<n-b>ちらから</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+          <h2 class="cta__title"><n-w class="h">今の<wbr><n-b>求人票を、</n-b></n-w><br><n-b><n-w class="h">一緒に<wbr>見直<n-b>し<n-b>ます。</n-b></n-b></n-w></n-b></h2>
+          <div class="cta__btn"><a href="contact.html?category=recruit" class="btn btn--lg"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+          <p class="cta__text"><n-w class="h">今の<wbr>状況を<wbr>お聞きして、<wbr>進め方と<wbr>お見積りを<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b></n-w><br><n-w class="h">ご契約までに<wbr>費用は<wbr>かかり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
         </div>
       </div>
     </section>
@@ -201,7 +171,6 @@
     <section class="section" id="faq">
       <div class="container container--narrow">
         <div class="section-head section-head--center reveal">
-          <span class="eyebrow">FAQ</span>
           <h2 class="section-title"><n-w class="h">よく<wbr>あ<n-b>るご質問</n-b></n-w></h2>
         </div>
         <div class="faq reveal">
@@ -226,6 +195,21 @@
             <div class="faq__a"><span class="faq__mark">A</span><p><n-w class="h">応募の<wbr>数は<wbr>お約束でき<n-b>ま<n-b>せん。</n-b></n-b><br class="sb">地域や<wbr>条件に<wbr>よっても<wbr>変わる<wbr>ため、<wbr>募集の<wbr>方法と<wbr>合わせて<wbr>ご提案<n-b>し<n-b>ます。</n-b></n-b></n-w></p><span></span></div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="next">
+      <div class="container wworry">
+        <div class="section-head reveal">
+          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">あわせ<n-b>て頼める</n-b></n-w></span><span><n-w class="h">メニュー</n-w></span></span></h2>
+          <a href="service-recruit.html#menu" class="wmore"><n-w class="h">WEB採用支援事業の<wbr><n-b>料金一覧</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <ul class="wworry__list reveal">
+          <li><a href="service-recruit-plan.html" class="wworry__item"><span class="wworry__text"><n-w class="h">採用戦略・<n-b>計画づくり</n-b></n-w></span><span class="wworry__to"><n-w class="h">どんな<wbr>人に<wbr>来てほしいか、<wbr>一緒に<wbr><n-b>決めます</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-recruit-site.html" class="wworry__item"><span class="wworry__text"><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></span><span class="wworry__to"><n-w class="h">働く<wbr>人に<wbr>選ばれる<wbr>ための、<wbr>採用専用の<wbr>ホームページを<wbr>つく<n-b>り<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-recruit-ads.html" class="wworry__item"><span class="wworry__text"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></span><span class="wworry__to"><n-w class="h">求人サイトや<wbr>Instagramで、<wbr>働きたい<wbr>人に<wbr>届<n-b>け<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+          <li><a href="service-recruit-rpo.html" class="wworry__item"><span class="wworry__text"><n-w class="h">採用代行</n-w></span><span class="wworry__to"><n-w class="h">専任の<wbr>担当者が、<wbr>採用の<wbr>実務を<wbr>引き受<n-b>け<n-b>ます。</n-b></n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
+        </ul>
       </div>
     </section>
   </main>
