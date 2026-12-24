@@ -212,6 +212,21 @@ def before_after(title, names, rows, note=""):
     return _figure("ba", title, f'            <ul class="fig-key">{keys}</ul>\n            <ul class="fig-ba">\n{body}\n            </ul>', note)
 
 
+PERSON = '<svg viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 20c0-6 3-9 7-9s7 3 7 9z"/></svg>'
+
+
+def rooms(title, cases, note=""):
+    """部屋割りの比較：何人が何室に分かれるかを、部屋の枠と人の印で見せる。
+    cases = [(見出し, [(宿の名前, [部屋ごとの人数], 金額などの一言（「／」で改行）, 強調するか)])]"""
+    def option(name, split, sub, accent):
+        boxes = "".join(f'<span class="fig-room" style="--p:{n}">{PERSON * n}</span>' for n in split)
+        return (f'<div class="fig-rooms__opt{" is-top" if accent else ""}"><p class="fig-rooms__name">{e(name)}</p>'
+                f'<div class="fig-rooms__plan" role="img" aria-label="{e("・".join(f"{n}人" for n in split))}で{len(split)}室">{boxes}</div><p class="fig-rooms__sub">{"<br>".join(e(s) for s in sub.split("／"))}</p></div>')
+    body = "\n".join(f'              <li><p class="fig-rooms__case">{e(h)}</p><div class="fig-rooms__opts">{"".join(option(*o) for o in opts)}</div></li>'
+                     for h, opts in cases)
+    return _figure("rooms", title, f'            <ul class="fig-rooms">\n{body}\n            </ul>', note)
+
+
 def tax_premise(factors, ask="税理士か税務署"):
     """税金の前提の注記（voice.md 2-6・人の指摘 2026-12-07）。税の説明を始める節の頭に1つだけ置く。
     factors = 何によって変わるか（例: "所得の種類やほかの収入、個人か会社か"）。短く1文で（長い断り書きにしない）。
