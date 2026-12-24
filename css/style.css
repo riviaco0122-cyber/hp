@@ -2021,7 +2021,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 112px;
    小見出しは左の短い線。番号と英字のラベルは付けない */
 .article__section { margin-top: var(--a-sec); }
 /* 見出しは文節で折り返す（「選／んで」のように単語の途中で切らない。対応していないブラウザではふつうの折り返し） */
-:is(.article__title, .article__section h2, .article__section h3) { word-break: auto-phrase; }
+:is(.article__title, .article__section h2, .article__section h3, .media-card__title) { word-break: auto-phrase; }
 .article__section h2 { margin-bottom: 28px; padding-top: 22px; border-top: 3px solid var(--m-ink); font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: var(--a-h2); line-height: 1.5; letter-spacing: 0.02em; color: var(--m-ink); }
 .article__section h3 { margin: var(--a-h3, 48px) 0 16px; padding-left: 14px; border-left: 4px solid var(--m-green); font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: 20px; line-height: 1.6; letter-spacing: 0.02em; color: var(--m-ink); }
 .article__section p { font-size: 15px; line-height: 2; }
