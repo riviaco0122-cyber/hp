@@ -15,12 +15,16 @@ def _second_cta(a, cta, cls="mbtn mbtn--sub"):
         return f'<a href="media/minpaku-check.html" class="{cls}" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
     return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="{cls}" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
 
+def source_parts(s):
+    """参考資料の1行を（資料名, URL）に分ける。末尾に URL がなければ URL は空"""
+    m = re.match(r"^(.*?)\s*(https?://\S+)$", s)
+    return (m.group(1), m.group(2)) if m else (s, "")
+
+
 def source_li(s):
     """参考資料の1行。末尾に URL があれば、その資料名をリンクにする（URL は画面に出さない）。"""
-    m = re.match(r"^(.*?)\s*(https?://\S+)$", s)
-    if not m:
-        return f"<li>{e(s)}</li>"
-    return f'<li><a href="{e(m.group(2))}" target="_blank" rel="noopener noreferrer">{e(m.group(1))}</a></li>'
+    name, url = source_parts(s)
+    return f'<li><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(name)}</a></li>' if url else f"<li>{e(name)}</li>"
 
 
 def first_sentence_end(text):
@@ -448,9 +452,12 @@ def article_page(a):
             "dateModified": a["updated"],
             "image": (f"{SITE}/{eyecatch_path(a)}" if has_eyecatch(a) else f"{SITE}/images/ogp.jpg"),
             "mainEntityOfPage": f"{SITE}/media/{a['slug']}.html",
-            "author": {"@type": "Organization", "name": "アキヤド編集部（合同会社RIVIA&CO.）", "url": f"{SITE}/about.html", "parentOrganization": {"@id": ORG_ID}},
+            "author": {"@type": "Organization", "name": "アキヤド編集部（合同会社RIVIA&CO.）", "url": f"{SITE}/media/company.html#how", "parentOrganization": {"@id": ORG_ID}},
             "contributor": {"@type": "Person", "@id": person_id(SUPERVISOR["key"]), "name": SUPERVISOR["name"], "jobTitle": "合同会社RIVIA&CO. 代表社員（監修）", "url": f"{SITE}/about.html#founders", "sameAs": [u for _, u in SUPERVISOR["links"]]},
             "publisher": org_ref(),
+            "isPartOf": {"@id": WEBSITE_ID},
+            # 画面の「参考資料」と同じ出典（URL のあるもの）。根拠をたどれるようにする
+            "citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in map(source_parts, a["sources"]) if u],
             "articleSection": MEDIA_CAT_NAMES[a["category"]],
             "inLanguage": "ja",
         },

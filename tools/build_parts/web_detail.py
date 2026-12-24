@@ -506,9 +506,7 @@ def detail_page(key):
 
 {nxt}"""
     ld = [
-        {"@context": "https://schema.org", "@type": "Service", "name": d["name"], "serviceType": d["service"], "url": url,
-         "description": d["description"], "provider": org_ref(), "areaServed": {"@type": "Country", "name": "日本"},
-         "offers": detail_offers(d, url + "#price")},
+        service_ld(d["name"], d["description"], url, serviceType=d["service"], offers=detail_offers(d, url + "#price")),
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

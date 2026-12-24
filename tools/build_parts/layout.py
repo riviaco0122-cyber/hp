@@ -312,7 +312,8 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
   <title>{e(full_title)}</title>
   <meta name="description" content="{e(description)}">
   <link rel="canonical" href="{url}">{hreflang}
-{'  <meta name="robots" content="noindex">' + chr(10) if noindex else ""}  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="{"noindex" if noindex else "max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
