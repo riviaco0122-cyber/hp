@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=c9f0c2bf">
+  <link rel="stylesheet" href="../css/style.css?v=4830baf6">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -82,152 +82,191 @@
   </header>
 
   <main>
-    <section class="svc-hero">
-      <div class="container svc-hero__grid">
-        <div class="svc-hero__photos reveal" aria-hidden="true"><img style="object-position:50% 50%" class="svc-hero__ph svc-hero__ph--0" src="../images/photos/rural-station.jpg" srcset="../images/photos/w/rural-station-800.webp 800w, ../images/photos/rural-station.jpg 1918w" sizes="(max-width: 899px) 64vw, 420px" alt="" width="1918" height="1080" fetchpriority="high" decoding="async"><img style="object-position:50% 50%" class="svc-hero__ph svc-hero__ph--1" src="../images/photos/town-railway.jpg" srcset="../images/photos/w/town-railway-800.webp 800w, ../images/photos/town-railway.jpg 1080w" sizes="(max-width: 899px) 36vw, 240px" alt="" width="1080" height="1620" decoding="async"><img style="object-position:50% 50%" class="svc-hero__ph svc-hero__ph--2" src="../images/photos/green-hills.jpg" srcset="../images/photos/w/green-hills-800.webp 800w, ../images/photos/green-hills.jpg 1620w" sizes="(max-width: 899px) 36vw, 240px" alt="" width="1620" height="1080" decoding="async"><p class="svc-hero__v"><n-w class="h">人と、<wbr><n-b>出会う。</n-b></n-w></p></div>
-        <div class="svc-hero__text">
-          <p class="eyebrow svc-hero__no reveal">Service 05</p>
-          <h1 class="svc-hero__name reveal" data-delay="1"><span class="nw"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w></span></h1>
-          <p class="svc-hero__lead reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">採用<n-b>ホームページ、</n-b></n-w></span><span><n-w class="h">求人原稿、</n-w></span><span><n-w class="h">広告、<wbr>応募者へ<n-b>の連絡。</n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">必要な<wbr>ものを、<wbr>1つから<wbr>頼<n-b>め<n-b>ます。</n-b></n-b></n-w></span></span></p>
-          <dl class="svc-hero__facts reveal" data-delay="2">
-            <div><dt><n-w class="h">こんな方へ</n-w></dt><dd><n-w class="h">人手が<wbr>足りず、<wbr>採用に<wbr>悩<n-b>んでいる</n-b></n-w></dd></div>
-            <div><dt><n-w class="h">対応エリア</n-w></dt><dd><n-w class="h">全国可・<n-b>オンライン対応</n-b></n-w></dd></div>
-            <div><dt><n-w class="h">料金</n-w></dt><dd><a href="#menu" class="svc-hero__link"><n-w class="h">メニューと<wbr><n-b>料金を見る</n-b></n-w></a></dd></div>
-          </dl>
+    <section class="wintro">
+      <div class="container wintro__grid">
+        <div class="wintro__text">
+          <h1><span class="whero__label reveal"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w></span>
+            <span class="wintro__copy reveal" data-delay="1"><span class="ml-s"><span><n-w class="h">応募が来ない</n-w></span><span><n-w class="h">理由を<wbr>見<n-b>つけて、</n-b></n-w></span><span><n-w class="h">そこから<wbr>直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span></span></h1>
+          <p class="wintro__lead reveal" data-delay="1"><n-w>採用ホームページ、<wbr>求人原稿、<wbr>広告、<wbr>応募者への<wbr>連絡。<wbr>全部を<wbr>やる<wbr>必要は<wbr>ありま<n-b>せん。</n-b><wbr>どこで<wbr>応募者が<wbr>離れているかを<wbr>一緒に<wbr>確かめ、<wbr>効く<wbr>ところから<wbr>手を<wbr>付<n-b>け<n-b>ます。</n-b></n-b></n-w></p>
+          <div class="whero__btn wintro__btn"><a href="contact.html?category=recruit" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a><a href="#menu" class="wmore"><n-w class="h">料金を見る</n-w></a></div>
         </div>
+        <span class="wintro__ph" style="--pos: 50% 50%"><img src="../images/photos/b-three-talk-sea.jpg" srcset="../images/photos/w/b-three-talk-sea-800.webp 800w, ../images/photos/b-three-talk-sea.jpg 1536w" sizes="(max-width: 899px) 100vw, 56vw" alt="窓辺のテーブルを囲んで話す三人" width="1536" height="1024" fetchpriority="high" decoding="async"></span>
+      </div>
+      <div class="container"><ul class="wfacts"><li><p class="wfacts__num"><n-b><b>1</b>つから</n-b></p><p><span class="ml-s"><span><n-w class="h">必要な<wbr><n-b>ものだけ</n-b></n-w></span><span><n-w class="h">頼めます</n-w></span></span></p></li><li><p class="wfacts__num"><n-b><b>1</b>か月から</n-b></p><p><span class="ml-s"><span><n-w class="h">毎月の契約が</n-w></span><span><n-w class="h">できます</n-w></span></span></p></li><li><p class="wfacts__num"><n-b><b>10</b>万円で</n-b></p><p><span class="ml-s"><span><n-w class="h">採用<n-b>ホームページを</n-b></n-w></span><span><n-w class="h">つくれます<wbr><n-b><n-b>（税</n-b>別）</n-b></n-w></span></span></p></li></ul></div>
+    </section>
+
+    <section class="section section--soft wroad" id="road">
+      <div class="container">
+        <div class="wroad__head reveal">
+          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">応募者は、</n-w></span><span><n-w class="h">どこで<wbr>離れて<n-b>いますか</n-b></n-w></span></span></h2>
+          <p class="wroad__lead"><n-w class="h">求人を<wbr>知ってから<wbr>入社するまでに、<wbr>応募者は<wbr>4つの<wbr>場面を<wbr>通<n-b>り<n-b>ます。</n-b></n-b><br class="sb">離れている<wbr>場面が<wbr>違えば、<wbr>打つ手も<wbr>違<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+        </div>
+        <div class="wroad__fig">
+          <svg class="wroad__svg" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wroad-leave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-shu)"/><stop offset="1" stop-color="var(--c-shu)" stop-opacity="0"/></linearGradient></defs><path class="wroad__band" d="M-1,0 H1168 L1200,19.0 L1168,38 H1050 V52 H750 V76 H450 V104 H150 V136 H-1 Z"/><g class="wroad__leave"><path d="M149,104 C225,104 255,144 255,228 H223 C223,168 207,136 149,136 Z"/><path d="M449,76 C525,76 555,116 555,200 H527 C527,140 507,104 449,104 Z"/><path d="M749,52 C825,52 855,92 855,176 H831 C831,116 807,76 749,76 Z"/><path d="M1049,38 C1125,38 1155,78 1155,162 H1141 C1141,102 1107,52 1049,52 Z"/></g></svg>
+          <p class="wroad__key"><n-w class="h">離れてい<n-b>く応募者</n-b></n-w><small><n-w class="h"><n-b>（太</n-b>さは<wbr><n-b>イメージ）</n-b></n-w></small></p>
+          <ol class="wroad__list">
+          <li class="wroad__stage" style="--h: 136px; --w: 32px">
+            <h3 class="wroad__name"><a href="#menu-jobads"><n-w class="h">知る</n-w><span class="visually-hidden"><n-w class="h">場面に<wbr>効く<wbr>メニュー<n-b>と料金へ</n-b></n-w></span></a></h3>
+            <p class="wroad__act"><n-w class="h">働きたい<wbr>人の<wbr>目に、<wbr>求人が<wbr>入<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
+            <p class="wroad__worry"><span class="ml-s"><span><n-w class="h"><n-b>「求</n-b>人を<wbr>出<n-b>しても、</n-b></n-w></span><span><n-w class="h">見られて<n-b>いない」</n-b></n-w></span></span></p>
+            <div class="wroad__why">
+              <p class="wroad__claim"><n-w class="h">採りたい<wbr>人の<wbr>年代に<wbr>よって、<wbr>求人を<wbr>届ける<wbr>場所は<wbr>変わ<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
+              <ul class="wproof"><li><span class="wproof__name"><n-w class="h">求人広告で<wbr>見つけ<n-b>た20代</n-b></n-w></span><span class="wproof__val"><b>29.4</b>％</span><span class="wproof__bar" style="--v: 0.294"></span></li><li><span class="wproof__name"><n-w class="h">求人広告で<wbr>見つけた<wbr><n-b>60代以上</n-b></n-w></span><span class="wproof__val"><b>14.1</b>％</span><span class="wproof__bar" style="--v: 0.141"></span></li></ul>
+              <p class="wproof__src">転職で中小企業に入った人が、仕事を見つけた方法。<n-b>2023年</n-b>の調査。<span><n-w class="h">出典：</n-w><a href="https://www.chusho.meti.go.jp/pamflet/hakusyo/2026/chusho/b2_3_1.html" target="_blank" rel="noopener"><n-w class="h">厚生労働省<wbr><n-b>「雇</n-b>用動向調査」を<wbr>中小企業庁が<wbr><n-b>再編加工。</n-b><br class="sb">中<wbr>小企業庁<wbr><n-b>「2</n-b>026年版 中<wbr>小企業白書」<wbr> 第2-<n-b>3-2図</n-b></n-w></a></span></p>
+            </div>
+            <div class="wroad__menus"><p class="wroad__sub"><n-w class="h">効くメニュー</n-w></p><ul><li><a href="#menu-jobads"><b><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></b><span><n-w class="h">広告費の<wbr>20%<wbr><n-b>（最</n-b>低 月<n-b>3万円）</n-b></n-w></span></a></li></ul></div>
+          </li>
+          <li class="wroad__stage" style="--h: 104px; --w: 25px">
+            <h3 class="wroad__name"><a href="#menu-site"><n-w class="h">調べる</n-w><span class="visually-hidden"><n-w class="h">場面に<wbr>効く<wbr>メニュー<n-b>と料金へ</n-b></n-w></span></a></h3>
+            <p class="wroad__act"><n-w class="h">求人票の<wbr>次に、<wbr>会社の<wbr>ことを<wbr>調<n-b>べ<n-b>ます。</n-b></n-b></n-w></p>
+            <p class="wroad__worry"><span class="ml-s"><span><n-w class="h"><n-b>「求</n-b>人票<n-b>だけで、</n-b></n-w></span><span><n-w class="h">会社のことが</n-w></span><span><n-w class="h">伝わって<n-b>いない」</n-b></n-w></span></span></p>
+            <div class="wroad__why">
+              <p class="wroad__claim"><n-w class="h">応募する<wbr>前に、<wbr>会社の<wbr>ホームページを<wbr>見て<wbr>確かめる<wbr>人が<wbr>多く<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+              <ul class="wproof"><li><span class="wproof__name"><n-w class="h">会社の<wbr>ホームページや<wbr>採用サイト<n-b>を見る人</n-b></n-w></span><span class="wproof__val"><b>85.9</b>％</span><span class="wproof__bar" style="--v: 0.859"></span></li></ul>
+              <p class="wproof__src">アルバイトを探す人の<n-b>うち。</n-b><n-b>2024年</n-b><n-b>7〜</n-b><n-b>8月</n-b>の調査。<span><n-w class="h">出典：</n-w><a href="https://nalevi.mynavi.jp/seeker-trends/21704/" target="_blank" rel="noopener"><n-w class="h">マイナビ<wbr><n-b>「非</n-b>正規雇用に<wbr>関する<wbr><n-b><n-b><n-b class="num">求職者・</n-b><n-b class="num">新規就業者</n-b></n-b>の</n-b><wbr>活動状況調査<wbr><n-b>（2</n-b>024年7〜<n-b>8月）」</n-b></n-w></a></span></p>
+            </div>
+            <div class="wroad__menus"><p class="wroad__sub"><n-w class="h">効くメニュー</n-w></p><ul><li><a href="#menu-site"><b><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></b><span><n-w class="h">10万円＋月<n-b>5,000円</n-b></n-w></span></a></li></ul></div>
+          </li>
+          <li class="wroad__stage wroad__stage--first" style="--h: 76px; --w: 18px">
+            <h3 class="wroad__name"><a href="#menu-copy"><n-w class="h">決める</n-w><span class="visually-hidden"><n-w class="h">場面に<wbr>効く<wbr>メニュー<n-b>と料金へ</n-b></n-w></span></a></h3>
+            <p class="wroad__act"><span class="wroad__first"><n-w class="h">当社が<wbr>最初に<wbr>確か<n-b>める場所</n-b></n-w></span><n-w class="h">自分に<wbr>合いそうかを<wbr>考え、<wbr>応募するかを<wbr>決<n-b>め<n-b>ます。</n-b></n-b></n-w></p>
+            <p class="wroad__worry"><span class="ml-s"><span><n-w class="h"><n-b>「見</n-b>られてい<n-b>るのに、</n-b></n-w></span><span><n-w class="h">応募がない」</n-w></span></span></p>
+            <div class="wroad__why">
+              <p class="wroad__claim"><n-w class="h">ためらう<wbr>理由の<wbr>1位は<wbr><n-b>給与<n-b>です。</n-b></n-b><br class="sb">ただ、<wbr>職場や<wbr>仕事が<wbr>分からない<wbr>ことも、<wbr>応募を<wbr>止めて<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+              <ul class="wproof"><li><span class="wproof__name"><n-w class="h">給与が低い</n-w></span><span class="wproof__val"><b>39.6</b>％</span><span class="wproof__bar" style="--v: 0.396"></span></li><li><span class="wproof__name"><n-w class="h">雰囲気が<wbr>分か<n-b>りにくい</n-b></n-w></span><span class="wproof__val"><b>24.3</b>％</span><span class="wproof__bar" style="--v: 0.243"></span></li><li><span class="wproof__name"><n-w class="h">仕事内容が<wbr>分か<n-b>りにくい</n-b></n-w></span><span class="wproof__val"><b>22.5</b>％</span><span class="wproof__bar" style="--v: 0.225"></span></li></ul>
+              <p class="wproof__src">応募をためらう理<n-b>由（複</n-b>数回答）。<n-b>2025年</n-b>に転職した<n-b>20〜</n-b><n-b>50代</n-b>の正社員に聞いた調査。<span><n-w class="h">出典：</n-w><a href="https://career-research.mynavi.jp/wp-content/uploads/2026/03/tenshoku_report_20261021.pdf" target="_blank" rel="noopener"><n-w class="h">マイナビ<wbr><n-b>「転</n-b>職動向調査2026年版<wbr><n-b>（2</n-b>025年実績）」<wbr><n-b>2025年12月調査</n-b></n-w></a></span></p>
+            </div>
+            <div class="wroad__menus"><p class="wroad__sub"><n-w class="h">効くメニュー</n-w></p><ul><li><a href="#menu-copy"><b><n-w class="h"><n-b>求人原稿の作成</n-b></n-w></b><span><n-w class="h">3万円〜</n-w></span></a></li></ul></div>
+          </li>
+          <li class="wroad__stage" style="--h: 52px; --w: 11px">
+            <h3 class="wroad__name"><a href="#menu-rpo"><n-w class="h"><n-b><n-b>面接・入社</n-b></n-b></n-w><span class="visually-hidden"><n-w class="h">場面に<wbr>効く<wbr>メニュー<n-b>と料金へ</n-b></n-w></span></a></h3>
+            <p class="wroad__act"><n-w class="h">会社と<wbr>連絡を<wbr>取り、<wbr>面接を<wbr>受けて<wbr>入社<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
+            <p class="wroad__worry"><span class="ml-s"><span><n-w class="h"><n-b>「応</n-b>募が<wbr><n-b>来ても、</n-b></n-w></span><span><n-w class="h">途中でいな<n-b>くなる」</n-b></n-w></span></span></p>
+            <div class="wroad__why">
+              <p class="wroad__claim"><n-w class="h">応募の<wbr>あとも、<wbr>会社は<wbr>比べられて<n-b>い<n-b>ます。</n-b></n-b><br class="sb">返事の<wbr>遅さが、<wbr>辞退の<wbr>理由に<wbr>なることもあ<n-b>り<n-b>ます。</n-b></n-b></n-w></p>
+              <ul class="wproof"><li><span class="wproof__name"><n-w class="h">選考の<wbr>途中で<wbr>辞退した<wbr>会社<n-b>がある人</n-b></n-w></span><span class="wproof__val"><b>47.6</b>％</span><span class="wproof__bar" style="--v: 0.476"></span></li></ul>
+              <p class="wproof__src">辞退した人の<n-b>14.4%</n-b>は、返事がな<n-b>い・遅</n-b>いことを理由に挙げてい<n-b>ます。</n-b><n-b>2025年</n-b>に転職した<n-b>20〜</n-b><n-b>50代</n-b>の正社員に聞いた調査。<span><n-w class="h">出典：</n-w><a href="https://career-research.mynavi.jp/wp-content/uploads/2026/03/tenshoku_report_20261021.pdf" target="_blank" rel="noopener"><n-w class="h">マイナビ<wbr><n-b>「転</n-b>職動向調査2026年版<wbr><n-b>（2</n-b>025年実績）」<wbr><n-b>2025年12月調査</n-b></n-w></a></span></p>
+            </div>
+            <div class="wroad__menus"><p class="wroad__sub"><n-w class="h">効くメニュー</n-w></p><ul><li><a href="#menu-rpo"><b><n-w class="h">採用代行</n-w></b><span><n-w class="h">月20万円〜</n-w></span></a></li></ul></div>
+          </li>
+          </ol>
+        </div>
+        <div class="wroad__ask whero__btn"><p><span class="ml-s"><span><n-w class="h">どの<wbr>場面か<wbr>分からない<wbr><n-b>ときは、</n-b></n-w></span><span><n-w class="h">そのまま<wbr>お聞かせ<wbr>く<n-b>だ<n-b>さい。</n-b></n-b></n-w></span></span></p><a href="contact.html?category=recruit" class="btn"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </section>
 
-    <section class="section section--soft" id="worries">
-      <div class="container wworry">
-        <div class="section-head reveal">
-          <span class="eyebrow">Find</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">お困り<n-b>ごとから</n-b></n-w></span><span><n-w class="h">選ぶ</n-w></span></span></h2>
+    <section class="section section--dark worder" id="order">
+      <div class="container">
+        <div class="worder__grid">
+          <div class="reveal">
+            <h2 class="worder__title"><span class="ml-s"><span><n-w class="h">広告を<wbr>増や<n-b>す前に、</n-b></n-w></span><span><n-w class="h">見直す<wbr>所が<wbr><n-b>あります</n-b></n-w></span></span></h2>
+            <p class="worder__text"><n-w>広告で<wbr>求人を<wbr>見る<wbr>人が<wbr>増えても、<wbr>仕事の<wbr>中身や<wbr>職場の<wbr>様子が<wbr>分からなければ、<wbr>応募には<wbr>進みま<n-b>せん。</n-b><wbr>広告費だけが<wbr>かかり<n-b>ます。</n-b><wbr>だから、<wbr>先に<wbr>求人の<wbr>中身を<wbr>整<n-b>え<n-b>ます。</n-b></n-b></n-w></p>
+          </div>
+          <ul class="worder__list reveal">
+          <li class="worder__row worder__row--ng">
+            <h3 class="worder__label"><n-w class="h">広告から<wbr><n-b>始めると</n-b></n-w></h3>
+            <ol class="worder__steps"><li><span class="ml-s"><span><n-w class="h">広告を増やす</n-w></span></span></li><li><span class="ml-s"><span><n-w class="h">求人を見る</n-w></span></span></li><li><span class="ml-s"><span><n-w class="h">仕事の中身が</n-w></span><span><n-w class="h">分からない</n-w></span></span></li><li><span class="ml-s"><span><n-w class="h">応募しない</n-w></span></span></li></ol>
+          </li>
+          <li class="worder__row">
+            <h3 class="worder__label"><n-w class="h">求人の<wbr>中身から<wbr><n-b>始めると</n-b></n-w></h3>
+            <ol class="worder__steps"><li><span class="ml-s"><span><n-w class="h">求人を整える</n-w></span></span></li><li><span class="ml-s"><span><n-w class="h">広告を出す</n-w></span></span></li><li><span class="ml-s"><span><n-w class="h">自分に合うか</n-w></span><span><n-w class="h">考えられる</n-w></span></span></li><li><span class="ml-s"><span><n-w class="h">応募できる</n-w></span></span></li></ol>
+          </li>
+          </ul>
         </div>
-        <ul class="wworry__list reveal">
-          <li><a href="#menu-plan" class="wworry__item"><span class="wworry__text"><n-w class="h">採用の<wbr>進め方から<wbr><n-b>見直したい</n-b></n-w></span><span class="wworry__to"><n-w class="h">採用戦略・<n-b>計画づくり</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#menu-site" class="wworry__item"><span class="wworry__text"><n-w class="h">会社の<wbr>ことが<wbr>応募者に<wbr>伝<n-b>わらない</n-b></n-w></span><span class="wworry__to"><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#menu-copy" class="wworry__item"><span class="wworry__text"><n-w class="h">求人を<wbr>出しても<wbr>応募<n-b>が来ない</n-b></n-w></span><span class="wworry__to"><n-w class="h"><n-b>求人原稿の作成</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#menu-jobads" class="wworry__item"><span class="wworry__text"><n-w class="h">もっと<wbr>多くの<wbr>人に<wbr>求人を<wbr><n-b>届けたい</n-b></n-w></span><span class="wworry__to"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-          <li><a href="#menu-rpo" class="wworry__item"><span class="wworry__text"><n-w class="h">応募者との<wbr>やり取りに<wbr>手が<wbr><n-b>回らない</n-b></n-w></span><span class="wworry__to"><n-w class="h">採用代行</n-w></span><span class="arrow" aria-hidden="true"></span></a></li>
-        </ul>
+        <a href="service-recruit-plan.html" class="wtop reveal">
+          <span class="wtop__ph"><img src="../images/photos/u-documents-review.jpg" srcset="../images/photos/w/u-documents-review-800.webp 800w, ../images/photos/u-documents-review.jpg 1600w" sizes="(max-width: 899px) 100vw, 480px" alt="机の上で書類を一緒に確かめる二人の手元" width="1600" height="1067" loading="lazy" decoding="async"></span>
+          <span class="wtop__body">
+            <span class="wtop__for"><n-w class="h">どこから<wbr>直すか<wbr>分から<n-b>ない方へ</n-b></n-w></span>
+            <b class="wtop__title"><span class="ml-s"><span><n-w class="h">誰に<wbr>来てほ<n-b>しいか、</n-b></n-w></span><span><n-w class="h">から決めます</n-w></span></span></b>
+            <span class="wtop__text"><n-w>給与や<wbr>休日だけで<wbr>比べられると、<wbr>条件の<wbr>よい<wbr>会社に<wbr>負けてしまい<n-b>ます。</n-b><wbr>どんな<wbr>人に<wbr>来てほしいか、<wbr>その<wbr>人に<wbr>とって<wbr>何が<wbr>魅力かを<wbr>整理して、<wbr>募集の<wbr>方法を<wbr>選<n-b>び<n-b>ます。</n-b></n-b></n-w></span>
+            <span class="wtop__does"><span><n-w class="h">採りたい<wbr>人と、<wbr>自社で<wbr>働く<wbr><n-b>魅力の整理</n-b></n-w></span><span><n-w class="h">募集の<wbr><n-b>時期・方法</n-b>・<n-b>予算の計画</n-b></n-w></span><span><n-w class="h">月1回の<wbr>打ち合わせと<wbr><n-b>改善の提案</n-b></n-w></span></span>
+            <span class="wtop__foot"><span class="wtop__name"><n-w class="h">採用戦略・<n-b>計画づくり</n-b></n-w></span><span class="wfee__price"><span class="wprice"><span class="wprice__label"></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">5</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></span><span class="wmenu__go"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span></span>
+          </span>
+        </a>
       </div>
     </section>
 
     <section class="section" id="menu">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Menu &amp; Price</span>
-          <h2 class="section-title"><span class="ml-s"><span><n-w class="h">頼める<wbr><n-b>ことと、</n-b></n-w></span><span><n-w class="h">料金</n-w></span></span></h2>
-          <p class="wmenu__contract"><n-w class="h">毎月の<wbr>料金が<wbr>かかる<wbr>メニューは、<wbr>1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b></n-w></p>
+      <div class="container wprices">
+        <div class="wprices__head reveal">
+          <h2 class="wprices__title"><n-w class="h"><n-b>メニューと料金</n-b></n-w></h2>
+          <p class="wmenu__contract"><n-w class="h">1つから<wbr>頼<n-b>め<n-b>ます。</n-b></n-b><br class="sb">毎月の<wbr>料金が<wbr>かかる<wbr>メニューは、<wbr>1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b></n-w></p>
+          <p class="wmenu__contract"><n-w class="h">緑の<wbr>帯は、<wbr>上の<wbr>図の<wbr>どの<wbr>場面に<wbr>効くかを<wbr>表して<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+          <p class="wmenu__foot"><n-w class="h">金額は<wbr><n-b>税別<n-b>です。</n-b></n-b><br class="sb"><n-b><n-b class="num">広告費・</n-b><n-b class="num">ドメイン</n-b></n-b><n-b>代・撮影費</n-b>などの<wbr>実費は<wbr>別に<wbr>かか<n-b>り<n-b>ます。</n-b></n-b><br class="sb">作業の<wbr>前に<wbr>見積もりを<wbr>お出しし、<wbr>ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
         </div>
-        <a href="service-recruit-plan.html" class="wtop" id="menu-plan">
-          <span class="wtop__ph"><img src="../images/photos/b-three-talk-sea.jpg" srcset="../images/photos/w/b-three-talk-sea-800.webp 800w, ../images/photos/b-three-talk-sea.jpg 1536w" sizes="460px" alt="窓辺のテーブルを囲んで話す三人" width="1536" height="1024" loading="lazy" decoding="async"></span>
-          <span class="wtop__body">
-            <b class="wtop__name"><n-w class="h">採用戦略・<n-b>計画づくり</n-b></n-w></b>
-            <span class="wtop__title"><span class="ml-s"><span><n-w class="h">誰に<wbr>来てほ<n-b>しいか、</n-b></n-w></span><span><n-w class="h">から決めます</n-w></span></span></span>
-            <span class="wtop__text"><n-w>給与や<wbr>休日だけで<wbr>比べられると、<wbr>条件の<wbr>よい<wbr>会社に<wbr>負けてしまい<n-b>ます。</n-b><wbr>どんな<wbr>人に<wbr>来てほしいか、<wbr>その<wbr>人に<wbr>とって<wbr>何が<wbr>魅力かを<wbr>整理して、<wbr>募集の<wbr>方法を<wbr>選<n-b>び<n-b>ます。</n-b></n-b></n-w></span>
-            <span class="wmenu__does"><n-w class="h">採りたい<wbr>人と、<wbr>自社で<wbr>働く<wbr>魅力の<wbr>整理／募集の<wbr><n-b><n-b><n-b class="num">時期・</n-b><n-b class="num">方法・</n-b><n-b class="num">予算</n-b></n-b>の</n-b><wbr>計画／月1回の<wbr>打ち合わせと<wbr><n-b>改善の提案</n-b></n-w></span>
-            <span class="wtop__foot"><span class="wfee__price"><span class="wprice"><span class="wprice__label"><n-w class="h">相談</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">5</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></span><span class="wmenu__go"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span></span>
-          </span>
-        </a>
-        <h3 class="wmenu__sub"><span class="ml-s"><span><n-w class="h">やることが<wbr>決まってい<n-b>る方は、</n-b></n-w></span><span><n-w class="h">1つから<wbr><n-b>頼めます</n-b></n-w></span></span></h3>
-        <div class="wmenu__cols" aria-hidden="true"><span><n-w class="h">メニュー</n-w></span><span><n-w class="h">はじめに</n-w></span><span><n-w class="h">毎月</n-w></span></div>
-        <ul class="wmenu">
+        <div>
+          <div class="wmenu__cols" aria-hidden="true"><span><n-w class="h">効く場面</n-w></span><span><n-w class="h">メニュー</n-w></span><span><n-w class="h">はじめに</n-w></span><span><n-w class="h">毎月</n-w></span></div>
+          <ul class="wmenu">
+          <li id="menu-plan"><a href="service-recruit-plan.html" class="wmenu__row">
+            <span class="wmenu__stage"><span class="wtrack" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span><span><n-w class="h">すべての場面</n-w></span></span>
+            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h">採用戦略・<n-b>計画づくり</n-b></n-w></b><span class="wmenu__voice"><n-w class="h"><n-b>「求</n-b>人に<wbr>お金を<wbr>かけているが、<wbr>合っているか<wbr>分か<n-b>らない」</n-b></n-w></span><span class="wmenu__scope"><n-w class="h">採りたい<wbr>人と<wbr>働く<wbr>魅力を<wbr>整理し、<wbr>募集の<wbr><n-b><n-b><n-b class="num">時期・</n-b><n-b class="num">方法・</n-b><n-b class="num">予算</n-b></n-b>を</n-b><wbr>計画に<wbr>まと<n-b>め<n-b>ます。</n-b></n-b><br class="sb">月1回の<wbr>打ち合わせで<wbr>見直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span>
+            <span class="wmenu__price wmenu__price--first"><span class="wmenu__none" aria-hidden="true">—</span></span>
+            <span class="wmenu__price wmenu__price--monthly"><span class="wprice"><span class="wprice__label"><n-w class="h">相談</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">5</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></span>
+            <span class="wmenu__go"><span class="visually-hidden"><n-w class="h"><n-b><n-b class="num">採用戦略・</n-b><n-b class="num">計画</n-b></n-b><n-b>づくりを</n-b></n-w></span><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+          </a></li>
           <li id="menu-site"><a href="service-recruit-site.html" class="wmenu__row">
-            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></b><span class="wmenu__catch"><n-w class="h">働く<wbr>人に<wbr>選ばれる<wbr>ための、<wbr>採用専用の<wbr>ホームページを<wbr>つく<n-b>り<n-b>ます。</n-b></n-b></n-w></span></span>
+            <span class="wmenu__stage"><span class="wtrack" aria-hidden="true"><i class=""></i><i class="is-on"></i><i class=""></i><i class=""></i></span><span><n-w class="h">調べる</n-w></span></span>
+            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></b><span class="wmenu__voice"><n-w class="h"><n-b>「求</n-b>人票だけでは、<wbr>会社の<wbr>ことが<wbr>伝わ<n-b>らない」</n-b></n-w></span><span class="wmenu__scope"><n-w class="h">仕事の<wbr>中身、<wbr>職場の<wbr>様子、<wbr>募集要項、<wbr>応募フォームなど、<wbr>6つの<wbr>ページを<wbr>つく<n-b>り<n-b>ます。</n-b></n-b><br class="sb">公開した<wbr>あとの<wbr>管理も<wbr>引き受<n-b>け<n-b>ます。</n-b></n-b></n-w></span></span>
             <span class="wmenu__price wmenu__price--first"><span class="wprice"><span class="wprice__label"><n-w class="h">新規制作</n-w></span><span class="wprice__val"><span class="wprice__pre"></span><b class="wprice__num">10</b><span class="wprice__unit"><n-w class="h">万円</n-w></span></span></span></span>
             <span class="wmenu__price wmenu__price--monthly"><span class="wprice"><span class="wprice__label"><n-w class="h"><n-b><n-b>保守・運用</n-b></n-b></n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">5,000</b><span class="wprice__unit"><n-w class="h">円</n-w></span></span></span></span>
-            <span class="wmenu__go"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+            <span class="wmenu__go"><span class="visually-hidden"><n-w class="h">採用ホ<n-b>ームページ制作を</n-b></n-w></span><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
           </a></li>
           <li id="menu-copy"><a href="service-recruit-copy.html" class="wmenu__row">
-            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h"><n-b>求人原稿の作成</n-b></n-w></b><span class="wmenu__catch"><n-w class="h">応募する<wbr>人が<wbr>知りたい<wbr>順に、<wbr>求人票を<wbr>書き直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span>
+            <span class="wmenu__stage"><span class="wtrack" aria-hidden="true"><i class=""></i><i class=""></i><i class="is-on"></i><i class=""></i></span><span><n-w class="h">決める</n-w></span></span>
+            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h"><n-b>求人原稿の作成</n-b></n-w></b><span class="wmenu__voice"><n-w class="h"><n-b>「何</n-b>年も<wbr>同じ<wbr>求人票を<wbr>使っ<n-b>ている」</n-b></n-w></span><span class="wmenu__scope"><n-w class="h">経営者と<wbr>現場の<wbr>方に<wbr>お話を<wbr>伺い、<wbr>題と<wbr>本文を<wbr>書き直<n-b>し<n-b>ます。</n-b></n-b><br class="sb">求人サイトや<wbr>ハローワークで<wbr>使える<wbr>形で<wbr>お渡し<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span>
             <span class="wmenu__price wmenu__price--first"><span class="wprice"><span class="wprice__label"><n-w class="h">1職種</n-w></span><span class="wprice__val"><span class="wprice__pre"></span><b class="wprice__num">3</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></span>
             <span class="wmenu__price wmenu__price--monthly"><span class="wmenu__none" aria-hidden="true">—</span></span>
-            <span class="wmenu__go"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+            <span class="wmenu__go"><span class="visually-hidden"><n-w class="h">求人原稿<n-b>の作成を</n-b></n-w></span><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
           </a></li>
-          <li id="menu-jobads"><a href="service-recruit-ads.html" class="wmenu__row wmenu__row--monthly">
-            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></b><span class="wmenu__catch"><n-w class="h">求人サイトや<wbr>Instagramで、<wbr>働きたい<wbr>人に<wbr>届<n-b>け<n-b>ます。</n-b></n-b></n-w></span></span>
+          <li id="menu-jobads"><a href="service-recruit-ads.html" class="wmenu__row">
+            <span class="wmenu__stage"><span class="wtrack" aria-hidden="true"><i class="is-on"></i><i class=""></i><i class=""></i><i class=""></i></span><span><n-w class="h">知る</n-w></span></span>
+            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></b><span class="wmenu__voice"><n-w class="h"><n-b>「求</n-b>人を<wbr>出しているが、<wbr>見られて<n-b>いない」</n-b></n-w></span><span class="wmenu__scope"><n-w class="h">職種と<wbr>地域に<wbr>合わせて出す<wbr>場所を<wbr>選び、<wbr>広告文と<wbr>画像を<wbr>つくって<wbr>配信<n-b>し<n-b>ます。</n-b></n-b><br class="sb">毎月、<wbr>応募の<wbr>数と<wbr>費用を<wbr>報告<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span>
             <span class="wmenu__price wmenu__price--first"><span class="wmenu__none" aria-hidden="true">—</span></span>
             <span class="wmenu__price wmenu__price--monthly"><span class="wprice"><span class="wprice__label"><n-w class="h">手数料</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">広告費の</n-w></span><b class="wprice__num">20</b><span class="wprice__unit">%</span></span></span><span class="wprice"><span class="wprice__label"><n-w class="h">最低</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">3</b><span class="wprice__unit"><n-w class="h">万円</n-w></span></span></span></span>
-            <span class="wmenu__go"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+            <span class="wmenu__go"><span class="visually-hidden"><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告を</n-b></n-w></span><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
           </a></li>
-          <li id="menu-rpo"><a href="service-recruit-rpo.html" class="wmenu__row wmenu__row--monthly">
-            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h">採用代行</n-w></b><span class="wmenu__catch"><n-w class="h">専任の<wbr>担当者が、<wbr>採用の<wbr>実務を<wbr>引き受<n-b>け<n-b>ます。</n-b></n-b></n-w></span></span>
+          <li id="menu-rpo"><a href="service-recruit-rpo.html" class="wmenu__row">
+            <span class="wmenu__stage"><span class="wtrack" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="is-on"></i></span><span><n-w class="h"><n-b><n-b>面接・入社</n-b></n-b></n-w></span></span>
+            <span class="wmenu__head"><b class="wmenu__name"><n-w class="h">採用代行</n-w></b><span class="wmenu__voice"><n-w class="h"><n-b>「応</n-b>募が<wbr>来ても、<wbr>連絡が<wbr>遅れて<n-b>しまう」</n-b></n-w></span><span class="wmenu__scope"><n-w class="h">広告の<wbr>運用や<wbr>スカウト、<wbr>応募者への<wbr>連絡、<wbr>面接の<wbr>日程調整まで<wbr>引き受<n-b>け<n-b>ます。</n-b></n-b><br class="sb">面接と<wbr>採用の<wbr>判断は、<wbr>会社に<wbr>お願い<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span>
             <span class="wmenu__price wmenu__price--first"><span class="wmenu__none" aria-hidden="true">—</span></span>
             <span class="wmenu__price wmenu__price--monthly"><span class="wprice"><span class="wprice__label"><n-w class="h">担当1名</n-w></span><span class="wprice__val"><span class="wprice__pre"><n-w class="h">月</n-w></span><b class="wprice__num">20</b><span class="wprice__unit"><n-w class="h">万円〜</n-w></span></span></span></span>
-            <span class="wmenu__go"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+            <span class="wmenu__go"><span class="visually-hidden"><n-w class="h">採用代行を</n-w></span><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
           </a></li>
-        </ul>
-        <p class="wmenu__foot"><n-w>金額は<wbr>税別<n-b>です。</n-b><wbr><n-b><n-b class="num">広告費・</n-b><n-b class="num">ドメイン</n-b></n-b><n-b>代・撮影費</n-b>などの<wbr>実費は<wbr>別に<wbr>かかり<n-b>ます。</n-b><wbr>作業の<wbr>前に<wbr>見積もりを<wbr>お出しし、<wbr>ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
-      </div>
-    </section>
-
-    <section class="section" id="data">
-      <div class="container">
-        <span class="eyebrow reveal">Data</span>
-        <div class="wchart wchart--wide reveal">
-          <h2 class="wchart__title"><span class="ml-s"><span><n-w class="h">必要な人数を</n-w></span><span><n-w class="h">採れなかった<wbr><n-b>会社は、</n-b></n-w></span><span><n-w class="h">5割を<wbr>超え<n-b>ています</n-b></n-w></span></span></h2>
-          <figure class="wchart__fig">
-          <p class="wchart__what"><n-w class="h">中途採用で、<wbr>必要な<wbr>人数を<wbr>確保できなかった<wbr>会社の<wbr>割合<wbr><n-b><n-b>（％</n-b>・各年度の</n-b><wbr><n-b>下半期）</n-b></n-w></p>
-          <div class="wchart__plot" role="img" aria-label="中途採用で、必要な人数を確保できなかった会社の割合（％・各年度の下半期）：2013 33.6％、2014 36.4％、2015 40.3％、2016 44.3％、2017 49.9％、2018 49.9％、2019 42.7％、2020 36.3％、2021 45.4％、2022 52.7％、2023 53.2％、2024 54.7％、2025 51.5％"><div class="wline wline--long"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="3.85,100 3.85,38.57 11.54,33.46 19.23,26.33 26.92,19.01 34.62,8.78 42.31,8.78 50.00,21.94 57.69,33.64 65.38,17.00 73.08,3.66 80.77,2.74 88.46,0.00 96.15,5.85 96.15,100"/><polyline points="3.85,38.57 11.54,33.46 19.23,26.33 26.92,19.01 34.62,8.78 42.31,8.78 50.00,21.94 57.69,33.64 65.38,17.00 73.08,3.66 80.77,2.74 88.46,0.00 96.15,5.85"/></svg><ul class="wline__dots"><li class="" style="left: 3.85%; bottom: 61.43%" title="2013 33.6％"><span class="wchart__val"><b>33.6</b></span></li><li class="is-minor" style="left: 11.54%; bottom: 66.54%" title="2014 36.4％"></li><li class="is-minor" style="left: 19.23%; bottom: 73.67%" title="2015 40.3％"></li><li class="is-minor" style="left: 26.92%; bottom: 80.99%" title="2016 44.3％"></li><li class="is-minor" style="left: 34.62%; bottom: 91.22%" title="2017 49.9％"></li><li class="" style="left: 42.31%; bottom: 91.22%" title="2018 49.9％"><span class="wchart__val"><b>49.9</b></span></li><li class="is-minor is-low" style="left: 50.00%; bottom: 78.06%" title="2019 42.7％"></li><li class="is-low" style="left: 57.69%; bottom: 66.36%" title="2020 36.3％"><span class="wchart__val"><b>36.3</b></span></li><li class="is-minor" style="left: 65.38%; bottom: 83.00%" title="2021 45.4％"></li><li class="is-minor" style="left: 73.08%; bottom: 96.34%" title="2022 52.7％"></li><li class="is-minor" style="left: 80.77%; bottom: 97.26%" title="2023 53.2％"></li><li class="" style="left: 88.46%; bottom: 100.00%" title="2024 54.7％"><span class="wchart__val"><b>54.7</b></span></li><li class="is-last is-low" style="left: 96.15%; bottom: 94.15%" title="2025 51.5％"><span class="wchart__val"><b>51.5</b></span></li></ul></div><ul class="wline__axis"><li>2013</li><li class="is-minor">2014</li><li class="is-minor">2015</li><li>2016</li><li class="is-minor">2017</li><li class="is-minor">2018</li><li>2019</li><li class="is-minor">2020</li><li class="is-minor">2021</li><li>2022</li><li class="is-minor">2023</li><li class="is-minor">2024</li><li>2025</li></ul></div>
-          <figcaption class="wchart__foot">
-            <p><n-w class="h">従業員5人以上の<wbr>会社の<wbr>うち、<wbr>中途採用を<wbr>した<wbr>会社<n-b>の答え。</n-b></n-w></p>
-            <p><n-w class="h">出典：</n-w><a href="https://www.works-i.com/surveys/item/260612_midcareer.pdf" target="_blank" rel="noopener"><n-w class="h">リクルートワークス研究所<wbr><n-b>「中</n-b>途採用実態調査<wbr><n-b>（2</n-b>025年度<wbr>実績、<wbr><n-b>正規社員）」</n-b></n-w></a></p>
-          </figcaption>
-          </figure>
-        </div>
-        <div class="wchart reveal">
-          <h2 class="wchart__title"><span class="ml-s"><span><n-w class="h"><n-b>2035年に最も</n-b></n-w></span><span><n-w class="h">人が<wbr>足りなくな<n-b>るのは、</n-b></n-w></span><span><n-w class="h"><n-b>サービス業です</n-b></n-w></span></span></h2>
-          <figure class="wchart__fig">
-          <p class="wchart__what"><n-w class="h">2035年に<wbr>足りなくなる<wbr>働き手の<wbr>人数<wbr><n-b><n-b>（万</n-b><n-b>人・推計</n-b>。</n-b><wbr>上位<n-b>6業種）</n-b></n-w></p>
-          <div class="wchart__plot" role="img" aria-label="2035年に足りなくなる働き手の人数（万人・推計。上位6業種）：サービス 115万人、卸売・小売 77万人、医療・福祉 49万人、建設 44万人、製造 35万人、運輸・郵便 23万人"><ul class="wbars"><li class="wbars__row is-hot"><span class="wbars__name"><n-w class="h">サービス</n-w></span><span class="wbars__track"><span class="wbar" style="--v: 1.0000"></span><span class="wchart__val"><b>115</b><n-w class="h">万人</n-w></span></span></li><li class="wbars__row"><span class="wbars__name"><n-w class="h"><n-b><n-b>卸売・小売</n-b></n-b></n-w></span><span class="wbars__track"><span class="wbar" style="--v: 0.6696"></span><span class="wchart__val"><b>77</b><n-w class="h">万人</n-w></span></span></li><li class="wbars__row"><span class="wbars__name"><n-w class="h"><n-b><n-b>医療・福祉</n-b></n-b></n-w></span><span class="wbars__track"><span class="wbar" style="--v: 0.4261"></span><span class="wchart__val"><b>49</b><n-w class="h">万人</n-w></span></span></li><li class="wbars__row"><span class="wbars__name"><n-w class="h">建設</n-w></span><span class="wbars__track"><span class="wbar" style="--v: 0.3826"></span><span class="wchart__val"><b>44</b><n-w class="h">万人</n-w></span></span></li><li class="wbars__row"><span class="wbars__name"><n-w class="h">製造</n-w></span><span class="wbars__track"><span class="wbar" style="--v: 0.3043"></span><span class="wchart__val"><b>35</b><n-w class="h">万人</n-w></span></span></li><li class="wbars__row"><span class="wbars__name"><n-w class="h"><n-b><n-b>運輸・郵便</n-b></n-b></n-w></span><span class="wbars__track"><span class="wbar" style="--v: 0.2000"></span><span class="wchart__val"><b>23</b><n-w class="h">万人</n-w></span></span></li></ul></div>
-          <figcaption class="wchart__foot">
-            <p><n-w class="h">全体では<wbr>384万人が<wbr>足りなくなる<wbr>見込<n-b>み<n-b>です。</n-b></n-b></n-w></p>
-            <p><n-w class="h">出典：</n-w><a href="https://rc.persol-group.co.jp/wp-content/uploads/thinktank/data/roudou2035.pdf" target="_blank" rel="noopener"><n-w class="h">パーソル<n-b><n-b class="num">総合研究所・</n-b><n-b class="num">中央大学</n-b></n-b><wbr><n-b>「労</n-b>働市場の<wbr>未来推計2<n-b>035」</n-b></n-w></a></p>
-          </figcaption>
-          </figure>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="section section--soft" id="sets">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Examples</span>
-          <h2 class="section-title"><n-w class="h">予算に<wbr>合わせた<wbr>組み<n-b>合わせ例</n-b></n-w></h2>
-          <p class="section-lead"><n-w class="h">金額は<wbr><n-b>税別<n-b>です。</n-b></n-b></n-w></p>
+        <div class="wsets__head reveal">
+          <h2 class="wprices__title"><n-w class="h">始め方の例</n-w></h2>
+          <p><n-w class="h">1つから<wbr>始めて、<wbr>あとから<wbr>足すこともで<n-b>き<n-b>ます。</n-b></n-b><br class="sb">金額は<wbr><n-b>税別<n-b>です。</n-b></n-b></n-w></p>
         </div>
         <ol class="wsets reveal">
           <li class="wset">
-            <p class="wset__for"><n-w class="h">求人票だけで<wbr>募集<n-b>している</n-b></n-w></p>
-            <h3 class="wset__name"><n-w class="h">まず<wbr>伝わるよ<n-b>うにする</n-b></n-w></h3>
-            <ul class="wset__items"><li><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></li><li><n-w class="h">求人原稿の<wbr>作成<wbr>（<n-b>1職種）</n-b></n-w></li></ul>
+            <div class="wset__head"><p class="wset__for"><n-w class="h">求人票だけで<wbr>募集<n-b>している</n-b></n-w></p><h3 class="wset__name"><n-w class="h">まず<wbr>伝わるよ<n-b>うにする</n-b></n-w></h3><p class="wset__why"><n-w class="h">広告費を<wbr>かける<wbr>前に、<wbr>求人を<wbr>見た<wbr>人が<wbr>仕事と<wbr>会社を<wbr>分かるように<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div>
+            <dl class="wset__items"><div><dt><n-w class="h">調べる</n-w></dt><dd><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></dd></div><div><dt><n-w class="h">決める</n-w></dt><dd><n-w class="h">求人原稿の<wbr>作成<wbr>（<n-b>1職種）</n-b></n-w></dd></div></dl>
             <dl class="wset__price">
               <div><dt><n-w class="h">はじめに</n-w></dt><dd><n-b><b>13</b>万円</n-b></dd></div>
               <div><dt><n-w class="h">毎月</n-w></dt><dd><n-b><b>5,000</b>円</n-b></dd></div>
             </dl>
-            <p class="wset__note"></p>
           </li>
           <li class="wset">
-            <p class="wset__for"><n-w class="h">募集を<wbr>急<n-b>いでいる</n-b></n-w></p>
-            <h3 class="wset__name"><n-w class="h">応募を増やす</n-w></h3>
-            <ul class="wset__items"><li><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></li><li><n-w class="h">求人原稿の<wbr>作成<wbr>（<n-b>1職種）</n-b></n-w></li><li><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></li></ul>
+            <div class="wset__head"><p class="wset__for"><n-w class="h">募集を<wbr>急<n-b>いでいる</n-b></n-w></p><h3 class="wset__name"><n-w class="h">応募を増やす</n-w></h3><p class="wset__why"><n-w class="h">原稿と<wbr>ホームページを<wbr>整えてから、<wbr>広告で<wbr>見る人を<wbr>増や<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div>
+            <dl class="wset__items"><div><dt><n-w class="h">知る</n-w></dt><dd><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></dd></div><div><dt><n-w class="h">調べる</n-w></dt><dd><n-w class="h">採用<n-b>ホームページ制作</n-b></n-w></dd></div><div><dt><n-w class="h">決める</n-w></dt><dd><n-w class="h">求人原稿の<wbr>作成<wbr>（<n-b>1職種）</n-b></n-w></dd></div></dl>
             <dl class="wset__price">
               <div><dt><n-w class="h">はじめに</n-w></dt><dd><n-b><b>13</b>万円</n-b></dd></div>
-              <div><dt><n-w class="h">毎月</n-w></dt><dd><b>13</b><n-w class="h">万</n-w><n-b><b>5,000</b>円</n-b></dd></div>
+              <div><dt><n-w class="h">毎月</n-w></dt><dd><b>13</b><n-w class="h">万</n-w><n-b><b>5,000</b>円</n-b></dd><dd class="wset__note"><n-w class="h">広告費<n-b>10万円を含む</n-b></n-w></dd></div>
             </dl>
-            <p class="wset__note"><n-w class="h">広告費<n-b>10万円を含む</n-b></n-w></p>
           </li>
           <li class="wset">
-            <p class="wset__for"><n-w class="h">採用担当者<n-b>がいない</n-b></n-w></p>
-            <h3 class="wset__name"><n-w class="h">採用の<wbr>実務<n-b>を任せる</n-b></n-w></h3>
-            <ul class="wset__items"><li><n-w class="h">採用代行</n-w></li><li><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></li></ul>
+            <div class="wset__head"><p class="wset__for"><n-w class="h">採用担当者<n-b>がいない</n-b></n-w></p><h3 class="wset__name"><n-w class="h">採用の<wbr>実務<n-b>を任せる</n-b></n-w></h3><p class="wset__why"><n-w class="h">求人を<wbr>出す<wbr>ところから<wbr>応募者への<wbr>連絡まで、<wbr>途中で<wbr>止まらないように<n-b>し<n-b>ます。</n-b></n-b></n-w></p></div>
+            <dl class="wset__items"><div><dt><n-w class="h">知る</n-w></dt><dd><n-w class="h"><n-b><n-b class="num">求人広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>採用広告</n-b></n-w></dd></div><div><dt><n-w class="h"><n-b><n-b>面接・入社</n-b></n-b></n-w></dt><dd><n-w class="h">採用代行</n-w></dd></div></dl>
             <dl class="wset__price">
               <div><dt><n-w class="h">はじめに</n-w></dt><dd><n-b><b>0</b>円</n-b></dd></div>
-              <div><dt><n-w class="h">毎月</n-w></dt><dd><n-b><b>33</b>万円〜</n-b></dd></div>
+              <div><dt><n-w class="h">毎月</n-w></dt><dd><n-b><b>33</b>万円〜</n-b></dd><dd class="wset__note"><n-w class="h">広告費<n-b>10万円を含む</n-b></n-w></dd></div>
             </dl>
-            <p class="wset__note"><n-w class="h">広告費<n-b>10万円を含む</n-b></n-w></p>
           </li>
         </ol>
       </div>
@@ -237,15 +276,15 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Process</span>
-          <h2 class="section-title"><n-w class="h">ご支援の<wbr>流れ<wbr><n-b><n-b>（一</n-b>例）</n-b></n-w></h2>
-          <p class="section-lead"><span class="ml-s"><span><n-w class="h">内容や<wbr><n-b>期間は、</n-b></n-w></span><span class="ml-l"><n-w class="h">メニューや<wbr>状況に<wbr>よって<wbr>変わ<n-b>り<n-b>ます。</n-b></n-b></n-w></span></span></p>
+          <h2 class="section-title"><n-w class="h">ご相談か<n-b>らの流れ</n-b></n-w></h2>
+          <p class="section-lead"><span class="ml-s"><span class="ml-l"><n-w class="h">見積もりを<wbr>確かめていただい<n-b>てから、</n-b></n-w></span><span><n-w class="h">作業に<wbr>入<n-b>り<n-b>ます。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">内容や<wbr><n-b>期間は、</n-b></n-w></span><span class="ml-l"><n-w class="h">メニューや<wbr>状況に<wbr>よって<wbr>変わ<n-b>り<n-b>ます。</n-b></n-b></n-w></span></span></p>
         </div>
         <ol class="timeline">
           <li class="timeline__step reveal" data-delay="0">
             <span class="timeline__num">STEP 01</span>
             <h3 class="timeline__title"><n-w class="h">今の<wbr><n-b>採用の確認</n-b></n-w></h3>
             <span class="timeline__term"><n-w class="h">1〜2週間</n-w></span>
-            <p class="timeline__desc"><n-w class="h">採りたい<wbr>人と、<wbr>今の<wbr>募集の<wbr>様子を<wbr>伺<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
+            <p class="timeline__desc"><n-w class="h">採りたい<wbr>人と<wbr>今の<wbr>募集の<wbr>様子を<wbr>伺い、<wbr>何から<wbr>始めるかを<wbr>決<n-b>め<n-b>ます。</n-b></n-b></n-w></p>
           </li>
           <li class="timeline__step reveal" data-delay="1">
             <span class="timeline__num">STEP 02</span>
@@ -269,11 +308,22 @@
       </div>
     </section>
 
+    <section class="section" id="ease">
+      <div class="container">
+        <h2 class="wease__copy reveal"><span class="ml-s"><span><n-w class="h">小さく<wbr><n-b>始めて、</n-b></n-w></span><span><n-w class="h">合わなければ</n-w></span><span><n-w class="h">やめられます</n-w></span></span></h2>
+        <ul class="wease reveal">
+          <li><h3 class="wease__title"><span class="ml-s"><span><n-w class="h">まず<wbr><n-b>1か月だけ、</n-b></n-w></span><span><n-w class="h">頼めます</n-w></span></span></h3><p><n-w class="h">毎月の<wbr>料金が<wbr>かかる<wbr>メニューは、<wbr>1か<wbr>月から<wbr>契約で<n-b>き<n-b>ます。</n-b></n-b><br class="sb">続けるかどうかは、<wbr>様子を<wbr>見て<wbr>決めてく<n-b>だ<n-b>さい。</n-b></n-b></n-w></p></li>
+          <li><h3 class="wease__title"><span class="ml-s"><span><n-w class="h">知らな<n-b>いうちに</n-b></n-w></span><span><n-w class="h">費用は<wbr>増<n-b>えません</n-b></n-w></span></span></h3><p><n-w class="h">作業の<wbr>前に<wbr>見積もりを<wbr>お出し<n-b>し<n-b>ます。</n-b></n-b><br class="sb">ご了承なしに<wbr>費用が<wbr>増える<wbr>ことは<wbr>あり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p></li>
+          <li><h3 class="wease__title"><span class="ml-s"><span><n-w class="h">やめる<wbr><n-b>ときは、</n-b></n-w></span><span><n-w class="h">データを<wbr>お渡<n-b>しします</n-b></n-w></span></span></h3><p><n-w class="h">ホームページの<wbr>管理を<wbr>解約する<wbr>ときは、<wbr>ページの<wbr>データを<wbr>お渡し<n-b>し<n-b>ます。</n-b></n-b><br class="sb">公開の<wbr>維持と<wbr>更新は、<wbr>そこで<wbr>終わ<n-b>り<n-b>ます。</n-b></n-b></n-w></p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="project">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Project</span>
-          <h2 class="section-title"><n-w class="h">RIVIAの<wbr><n-b>運営実績</n-b></n-w></h2>
+        <div class="wown__head reveal">
+          <h2 class="wprices__title"><span class="ml-s"><span><n-w class="h">私たちも<n-b>、地方で</n-b></n-w></span><span><n-w class="h">宿を<wbr>運営し<n-b>ています</n-b></n-w></span></span></h2>
+          <p><n-w class="h">静岡県下田市の<wbr>宿で、<wbr>運営と<wbr>集客を<wbr>担って<n-b>い<n-b>ます。</n-b></n-b><br class="sb">地方で<wbr>事業を<wbr>する<wbr>会社と<wbr>同じ<wbr>立場で、<wbr>採用の<wbr>進め方を<wbr>一緒に<wbr>考<n-b>え<n-b>ます。</n-b></n-b></n-w></p>
         </div>
         <a href="https://nodeshimoda.com/" class="project project--compact reveal" target="_blank" rel="noopener">
           <div class="project__img">
@@ -287,15 +337,17 @@
             <div class="project__rating"><strong><span class="project__star" aria-hidden="true">★</span><span data-count="4.88">4.88</span></strong><span><n-w class="h">Airbnb評価<wbr>（<n-b>51件）</n-b></n-w></span></div>
           </div>
         </a>
+        <p class="wown__note"><n-w class="h">評価は、<wbr>宿に<wbr>泊まった<wbr>方に<wbr>よる<wbr>も<n-b>の<n-b>です。</n-b></n-b><br class="sb"><n-b><n-b>集客・採用</n-b>の</n-b><wbr>支援の<wbr>成果を<wbr>示す<wbr>ものではあり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
       </div>
     </section>
+
 
     <section class="section cta cta--side">
       <div class="container cta__grid">
         <span class="cta__ph"><img src="../images/photos/b-morning-tea-engawa.jpg" srcset="../images/photos/w/b-morning-tea-engawa-800.webp 800w, ../images/photos/b-morning-tea-engawa.jpg 1672w" sizes="(max-width: 899px) 100vw, 640px" alt="古い家の居間で、庭を眺めてお茶を飲む人" width="1672" height="941" loading="lazy" decoding="async"></span>
         <div class="cta__body reveal">
-          <h2 class="cta__title"><n-w class="h">まずは、</n-w><br><n-b><n-w class="h">現状を<wbr>お聞かせ<wbr>く<n-b>だ<n-b>さい。</n-b></n-b></n-w></n-b></h2>
-          <div class="cta__btn"><a href="contact.html?category=recruit" class="btn btn--lg"><n-w class="h">ご相談は<wbr>こ<n-b>ちらから</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
+          <h2 class="cta__title"><n-w class="h">どこで<wbr>離れて<n-b>いるか、</n-b></n-w><br><n-b><n-w class="h">一緒に<wbr>確か<n-b>め<n-b>ます。</n-b></n-b></n-w></n-b></h2>
+          <div class="cta__btn"><a href="contact.html?category=recruit" class="btn btn--lg"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
         </div>
       </div>
     </section>
@@ -339,48 +391,7 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Media</span>
-          <h2 class="section-title"><n-w class="h">関連する記事</n-w></h2>
-          <p class="section-lead"><n-w class="h">この<wbr>サービスに<wbr>関連する<wbr>テーマを、<wbr><n-b>「ア</n-b>キヤド」で<wbr>詳しく<wbr>解説して<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
-        </div>
-        <div class="media-grid media-grid--scroll" data-limit="3">
-          <a href="media/minpaku-seisou-daikou-souba.html" class="media-card reveal" data-category="operate" data-date="2026-12-20">
-            <div class="thumb thumb--photo">
-              <img style="object-position:50% 42%" src="../images/photos/u-feather-duster.jpg" srcset="../images/photos/w/u-feather-duster-800.webp 800w, ../images/photos/u-feather-duster.jpg 1717w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">民泊の<wbr>清掃費は<wbr>連泊<n-b>で下げる</n-b></n-w></h3>
-              <time class="media-card__date" datetime="2026-12-20">2026.12.20</time>
-            </div>
-          </a>
-          <a href="media/minpaku-staff-atsumekata.html" class="media-card reveal" data-category="operate" data-date="2026-11-15">
-            <div class="thumb thumb--photo">
-              <img src="../images/photos/u-made-bed.jpg" srcset="../images/photos/w/u-made-bed-800.webp 800w, ../images/photos/u-made-bed.jpg 1920w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h"><n-b><n-b>民泊・宿</n-b>の</n-b><wbr>スタッフは<wbr>どう<wbr><n-b>集<n-b>める？</n-b></n-b></n-w></h3>
-              <time class="media-card__date" datetime="2026-11-15">2026.11.15</time>
-            </div>
-          </a>
-          <a href="media/cleaning-linen-operations.html" class="media-card reveal" data-category="operate" data-date="2026-10-11">
-            <div class="thumb thumb--photo">
-              <img src="../images/photos/u-futon-room.jpg" srcset="../images/photos/w/u-futon-room-800.webp 800w, ../images/photos/u-futon-room.jpg 1920w" sizes="(max-width: 899px) 90vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="media-card__body">
-              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></span><span class="ctag"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></span></span>
-              <h3 class="media-card__title"><n-w class="h">民泊の<wbr>清掃を<wbr>遠くから<wbr>任せ<n-b>る3段階</n-b></n-w></h3>
-              <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
-            </div>
-          </a>
-        </div>
-        <div class="media-more reveal"><a href="media.html" class="btn btn--ghost"><n-w class="h"><n-b>記事一覧を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-      </div>
-    </section>
+
 
     <section class="section section--soft">
       <div class="container">

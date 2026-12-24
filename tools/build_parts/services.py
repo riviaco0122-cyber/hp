@@ -289,12 +289,61 @@ def issues_section(key):
     </section>"""
 
 
+def project_section():
+    return f"""    <section class="section" id="project">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Project</span>
+          <h2 class="section-title">RIVIAの運営実績</h2>
+        </div>
+{project_card(compact=True)}
+      </div>
+    </section>
+"""
+
+
+def service_hero(key, name):
+    """見出し：左に名前と事実、右に写真3枚のコラージュ"""
+    d = SERVICE_DATA[key]
+    shots = SERVICE_COLLAGE[key]
+    collage = "".join(
+        photo(n, cls=f"svc-hero__ph svc-hero__ph--{i}", width=w, height=h, sizes=("(max-width: 899px) 64vw, 420px" if i == 0 else "(max-width: 899px) 36vw, 240px"),
+              lazy=False, priority=(i == 0)).replace("<img ", f'<img style="object-position:{pos}" ', 1)
+        for i, (n, w, h, pos) in enumerate(shots))
+    no = [k for k, _ in SERVICES].index(key) + 1
+    return f"""    <section class="svc-hero">
+      <div class="container svc-hero__grid">
+        <div class="svc-hero__photos reveal" aria-hidden="true">{collage}<p class="svc-hero__v">{e(SERVICE_VERTICAL[key])}</p></div>
+        <div class="svc-hero__text">
+          <p class="eyebrow svc-hero__no reveal">Service {no:02d}</p>
+          <h1 class="svc-hero__name reveal" data-delay="1">{" ".join(f'<span class="nw">{e(w)}</span>' for w in name.split(" "))}</h1>
+          <p class="svc-hero__lead reveal" data-delay="1">{lines_html(d["overview"])}</p>
+          <dl class="svc-hero__facts reveal" data-delay="2">
+            <div><dt>こんな方へ</dt><dd>{e(PERSONAS[key])}</dd></div>
+            <div><dt>対応エリア</dt><dd>{area_text(key)}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+"""
+
+
+def service_extra(key, web):
+    """FAQ の後ろに置く補助の案内。集客・採用は業種を問わないページなので、宿の記事は並べない（宿の方には診断だけを案内する）"""
+    if web:
+        return corp_tool_band("yado", "service-marketing") if key == "marketing" else ""
+    articles = [a for a in ARTICLES if key in a["services"]]
+    if not articles:
+        return ""
+    return media_section(articles, eyebrow="Media", title="関連する記事", lead="このサービスに関連するテーマを、「アキヤド」で詳しく解説しています。")
+
+
 def service_page(key, name):
     d = SERVICE_DATA[key]
 
-    web = key in WEB_MENU  # 集客・採用は、悩みから選ぶ → メニューと料金 → 組み合わせ例 の形（web_menu.py）
-    plan_word = "メニュー" if web else "プラン"
-    price_fact = ('\n            <div><dt>料金</dt><dd><a href="#menu" class="svc-hero__link">メニューと料金を見る</a></dd></div>' if web else "")
+    web = key in WEB_MENU  # 集客・採用は、見出しから自社の宿までが別の組み立て（web_index.py）
+    d_flow = "ご相談からの流れ" if web else "ご支援の流れ（一例）"
 
     steps = "\n".join(
         f"""          <li class="timeline__step reveal" data-delay="{i - 1}">
@@ -330,53 +379,22 @@ def service_page(key, name):
     related_groups.sort(key=lambda t: t[0])
     related = "\n".join(h for _, h in related_groups)
 
-    shots = SERVICE_COLLAGE[key]
-    collage = "".join(
-        photo(n, cls=f"svc-hero__ph svc-hero__ph--{i}", width=w, height=h, sizes=("(max-width: 899px) 64vw, 420px" if i == 0 else "(max-width: 899px) 36vw, 240px"),
-              lazy=False, priority=(i == 0)).replace("<img ", f'<img style="object-position:{pos}" ', 1)
-        for i, (n, w, h, pos) in enumerate(shots))
-    no = [k for k, _ in SERVICES].index(key) + 1
-    body = f"""    <section class="svc-hero">
-      <div class="container svc-hero__grid">
-        <div class="svc-hero__photos reveal" aria-hidden="true">{collage}<p class="svc-hero__v">{e(SERVICE_VERTICAL[key])}</p></div>
-        <div class="svc-hero__text">
-          <p class="eyebrow svc-hero__no reveal">Service {no:02d}</p>
-          <h1 class="svc-hero__name reveal" data-delay="1">{" ".join(f'<span class="nw">{e(w)}</span>' for w in name.split(" "))}</h1>
-          <p class="svc-hero__lead reveal" data-delay="1">{lines_html(d["overview"])}</p>
-          <dl class="svc-hero__facts reveal" data-delay="2">
-            <div><dt>こんな方へ</dt><dd>{e(PERSONAS[key])}</dd></div>
-            <div><dt>対応エリア</dt><dd>{area_text(key)}</dd></div>{price_fact}
-          </dl>
-        </div>
-      </div>
-    </section>
-
-{web_menu_sections(key) if web else issues_section(key)}
-
-    <section class="section" id="flow">
+    flow = f"""    <section class="section" id="flow">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Process</span>
-          <h2 class="section-title">ご支援の流れ（一例）</h2>
-          <p class="section-lead">{lines_html(f"内容や期間は、{plan_word}や状況によって変わります。")}</p>
+          <h2 class="section-title">{d_flow}</h2>
+          <p class="section-lead">{lines_html("見積もりを確かめていただいてから、作業に入ります。内容や期間は、メニューや状況によって変わります。" if web else "内容や期間は、プランや状況によって変わります。")}</p>
         </div>
         <ol class="timeline">
 {steps}
         </ol>
       </div>
-    </section>
+    </section>"""
+    body = f"""{web_index_sections(key, name, flow) if web else service_hero(key, name) + issues_section(key)}{"" if web else chr(10) * 2 + flow}
 
-{plans_section(key)}{triangle_section(key)}    <section class="section" id="project">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Project</span>
-          <h2 class="section-title">RIVIAの運営実績</h2>
-        </div>
-{project_card(compact=True)}
-      </div>
-    </section>
-
-{property_send_section() if key == "partnership" else corp_tool_band("yado", "service-marketing") + cta(key) if key == "marketing" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
+{plans_section(key)}{triangle_section(key)}{"" if web else project_section()}
+{property_send_section() if key == "partnership" else cta(key, title=WEB_INDEX[key]["cta"], btn="無料で相談する") if web else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
 
     <section class="section" id="faq">
       <div class="container container--narrow">
@@ -390,7 +408,7 @@ def service_page(key, name):
       </div>
     </section>
 
-{media_section([a for a in ARTICLES if key in a["services"]], eyebrow="Media", title="関連する記事", lead="このサービスに関連するテーマを、「アキヤド」で詳しく解説しています。") if any(key in a["services"] for a in ARTICLES) else ""}
+{service_extra(key, web)}
 
     <section class="section section--soft">
       <div class="container">

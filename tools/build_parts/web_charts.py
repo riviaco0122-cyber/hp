@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# build.py の一部：WEB集客・WEB採用のページに載せるグラフのデータ（数字・見出し・出典）。描画は同じファイルの下。単独では動かない。
+# build.py の一部：メニューごとの詳しいページに載せるグラフのデータ（数字・見出し・出典）。描画は同じファイルの下。単独では動かない。
 #
 # 数字は出典の原典で確かめたものだけ（2026-12-23 に確認）。直すときも原典を開いて確かめる。
 #   title＝グラフから言えること（1文。「|」は改行してよい所）／what＝何のグラフか（対象・単位）／note＝読み方の注意
@@ -9,32 +9,10 @@
 # ordinal＝項目に順番があるとき（内訳の帯を、同じ緑の薄い→濃いで塗る）
 # hot＝朱で目立たせる項目の番号（1つだけ。ほかは落ち着いた色）
 
-_DENTSU = ("電通「2025年 日本の広告費」", "https://www.dentsu.co.jp/knowledge/ad_cost/2025/media.html")
 _KOYO = "厚生労働省「雇用動向調査」を中小企業庁が再編加工。中小企業庁「2026年版 中小企業白書」"
 _HAKUSHO = "https://www.chusho.meti.go.jp/pamflet/hakusyo/2026/chusho/b2_3_1.html"
 
 WEB_CHARTS = {
-    "marketing": [
-        dict(kind="stack", title="広告費の半分は、|インターネットに|使われています", what="日本の広告費の内訳（％）",
-             series=["インターネット", "新聞・雑誌・ラジオ・テレビ", "屋外・交通・チラシなど"], hot=0,
-             rows=[("2023年", [45.5, 31.7, 22.8]), ("2024年", [47.6, 30.4, 22.0]), ("2025年", [50.2, 28.5, 21.3])],
-             note="", source=_DENTSU),
-        dict(kind="bars", title="1日でいちばん|長く見られているのは、|スマートフォンです", what="メディアに触れる時間（1日あたり・分）", unit="分", hot=0,
-             rows=[("スマートフォン", 332), ("テレビ", 229), ("パソコン", 110), ("タブレット", 68), ("ラジオ", 17), ("新聞・雑誌", 10)],
-             note="12〜69歳の11,112人に聞いた、2026年6月の調査。",
-             source=("博報堂 メディア環境研究所「メディア定点/ex 2026」", "https://mekanken.com/data/9193/")),
-    ],
-    "recruit": [
-        dict(kind="line", title="必要な人数を|採れなかった会社は、|5割を超えています", what="中途採用で、必要な人数を確保できなかった会社の割合（％・各年度の下半期）", unit="％", hot=0,
-             rows=[("2013", 33.6), ("2014", 36.4), ("2015", 40.3), ("2016", 44.3), ("2017", 49.9), ("2018", 49.9), ("2019", 42.7),
-                   ("2020", 36.3), ("2021", 45.4), ("2022", 52.7), ("2023", 53.2), ("2024", 54.7), ("2025", 51.5)],
-             note="従業員5人以上の会社のうち、中途採用をした会社の答え。",
-             source=("リクルートワークス研究所「中途採用実態調査（2025年度実績、正規社員）」", "https://www.works-i.com/surveys/item/260612_midcareer.pdf")),
-        dict(kind="bars", title="2035年に最も|人が足りなくなるのは、|サービス業です", what="2035年に足りなくなる働き手の人数（万人・推計。上位6業種）", unit="万人", hot=0,
-             rows=[("サービス", 115), ("卸売・小売", 77), ("医療・福祉", 49), ("建設", 44), ("製造", 35), ("運輸・郵便", 23)],
-             note="全体では384万人が足りなくなる見込みです。",
-             source=("パーソル総合研究所・中央大学「労働市場の未来推計2035」", "https://rc.persol-group.co.jp/wp-content/uploads/thinktank/data/roudou2035.pdf")),
-    ],
     "strategy": [
         dict(kind="pair", title="違いを意識している|会社ほど、売上が|増える見通しです", what="2024年の見通しが「増加」と答えた会社の割合（％）", unit="％",
              series=["ほかの会社との違いを意識している", "意識していない"], hot=0,
@@ -137,8 +115,8 @@ for _k, _cs in WEB_CHARTS.items():
 # 色（--ch-2〜）は dataviz スキルの validate_palette.js で確かめた並び。朱のとなりは必ず明るい緑（--ch-2）にする。
 
 def chart_layout(c, prev):
-    """置き方：横に長い図（内訳の帯・日程・点の多い折れ線）は見出しの下に横いっぱい。ほかは左に見出し・右に図で、同じ種類が続くときは左右を入れ替える"""
-    if c["kind"] in ("stack", "gantt") or c["kind"] == "line" and len(c["rows"]) > 6:
+    """置き方：横に長い図（内訳の帯・日程）は見出しの下に横いっぱい。ほかは左に見出し・右に図で、同じ種類が続くときは左右を入れ替える"""
+    if c["kind"] in ("stack", "gantt"):
         return " wchart--wide"
     return " wchart--flip" if prev and prev["kind"] == c["kind"] else ""
 
@@ -211,28 +189,18 @@ def chart_donut(c):
             f'<p class="wdonut__center{" wdonut__center--long" if v > 999 else ""}"><span>{e(name)}</span>{chart_val(v, c["unit"])}</p></div><ul class="wdonut__legend">{legend}</ul></div>')
 
 
-def _line_shown(vs):
-    """数字を書く点：7点以上なら、最初・山・谷・最後だけに絞る（全部の数字は aria-label にある）"""
-    n = len(vs)
-    if n < 7:
-        return set(range(n))
-    turns = {i for i in range(1, n - 1) if vs[i - 1] <= vs[i] > vs[i + 1] or vs[i - 1] >= vs[i] < vs[i + 1]}
-    return {0, n - 1} | turns
-
-
 def chart_line(c):
     """縦軸は0から。点と数字は HTML、線と下の淡い面だけを SVG で引く。前より下がった点の数字は、線の下に書く"""
     vs = [v for _, v in c["rows"]]
-    n, top, shown = len(vs), max(vs), _line_shown(vs)
+    n, top = len(vs), max(vs)
     pts = [((i + 0.5) / n * 100, v / top * 100) for i, v in enumerate(vs)]
     line = " ".join(f"{x:.2f},{100 - y:.2f}" for x, y in pts)
     dots = ""
     for i, ((x, y), (t, v)) in enumerate(zip(pts, c["rows"])):
-        cls = " ".join(k for k, on in (("is-minor", i not in shown), ("is-last", i == n - 1), ("is-low", i and v < vs[i - 1])) if on)
-        dots += f'<li class="{cls}" style="left: {x:.2f}%; bottom: {y:.2f}%" title="{e(t)} {chart_num(v)}{e(c["unit"])}">{chart_val(v) if i in shown else ""}</li>'
-    step = max(1, -(-(n - 1) // 5))  # スマホで残す目盛り：最後から数えて5〜6個
-    axis = "".join(f'<li{"" if (n - 1 - i) % step == 0 else " class=\"is-minor\""}>{e(t)}</li>' for i, (t, _) in enumerate(c["rows"]))
-    return (f'<div class="wline{" wline--long" if len(shown) < n else ""}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="{pts[0][0]:.2f},100 {line} {pts[-1][0]:.2f},100"/><polyline points="{line}"/></svg>'
+        cls = " ".join(k for k, on in (("is-last", i == n - 1), ("is-low", i and v < vs[i - 1])) if on)
+        dots += f'<li class="{cls}" style="left: {x:.2f}%; bottom: {y:.2f}%" title="{e(t)} {chart_num(v)}{e(c["unit"])}">{chart_val(v)}</li>'
+    axis = "".join(f"<li>{e(t)}</li>" for t, _ in c["rows"])
+    return (f'<div class="wline"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="{pts[0][0]:.2f},100 {line} {pts[-1][0]:.2f},100"/><polyline points="{line}"/></svg>'
             f'<ul class="wline__dots">{dots}</ul></div><ul class="wline__axis">{axis}</ul>')
 
 
