@@ -719,8 +719,7 @@ def media_service_page(sv):
       </div>
     </section>
 """
-    ld = [{"@context": "https://schema.org", "@type": "Service", "name": sv["name"], "provider": org_ref(),
-           "areaServed": "JP", "description": sv["lead"]},
+    ld = [service_ld(sv["name"], sv["lead"], f"{SITE}/media/{sv['slug']}.html", brand={"@id": brand_entity()["@id"]}),
           {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sv["faq"] + more["faq_more"]]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -824,8 +823,8 @@ def media_company_page():
     </section>
 
 {media_cta()}"""
-    ld = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "アキヤドの運営者情報", "isPartOf": {"@id": WEBSITE_ID},
-           "about": org_ref()},
+    ld = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "アキヤドの運営者情報", "url": f"{SITE}/media/company.html", "isPartOf": {"@id": WEBSITE_ID},
+           "about": brand_entity(), "mainEntity": org_ref()},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "アキヤド", "item": f"{SITE}/media.html"},
               {"@type": "ListItem", "position": 2, "name": "運営者情報"}]}]

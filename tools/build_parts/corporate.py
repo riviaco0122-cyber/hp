@@ -393,6 +393,25 @@ def founder_person(f):
     }
 
 
+# 会社とアキヤドが「何者か」の一文（構造化データの Organization・Brand と llms.txt で同じ文を使う。
+# 同じ読みの名前がほかにもあるため、名前だけでなく運営会社とドメインで見分けられるようにする。2026-12-24）
+ORG_KANA = "リビアアンドコー"  # 社名の読み（AI の回答で「リヴィア・アンド・カンパニー」などに割れていた）
+ORG_DESC = "空き家の再生、民泊・小さな宿の開業と運営、WEB集客・採用を支援する会社です。"
+BRAND_DESC = "合同会社RIVIA&CO.が rivia-co.com で運営する、空き家と民泊のメディアです。"
+
+
+def brand_entity():
+    """運営メディア「アキヤド」の Brand（会社の Organization と、アキヤドのトップ・運営者情報から参照する）"""
+    return {"@type": "Brand", "@id": f"{SITE}/media.html#brand", "name": "アキヤド",
+            "alternateName": "空き家と民泊のメディア アキヤド", "url": f"{SITE}/media.html", "description": BRAND_DESC}
+
+
+def service_ld(name, description, url, **extra):
+    """サービスのページの Service（会社の5事業・集客と採用のメニュー・アキヤドのプランで共通）"""
+    return {"@context": "https://schema.org", "@type": "Service", "name": name, "url": url, "description": description,
+            "provider": org_ref(), "areaServed": {"@type": "Country", "name": "日本"}, **extra}
+
+
 def org_entity(full_founders=False):
     """会社の Organization 本体。about.html では創業者の Person を中に入れ、トップでは @id で参照する"""
     return {
@@ -400,9 +419,14 @@ def org_entity(full_founders=False):
         "@type": "Organization",
         "@id": ORG_ID,
         "name": "合同会社RIVIA&CO.",
-        "alternateName": "RIVIA&CO. LLC",
+        "alternateName": ["RIVIA&CO.", "RIVIA&CO. LLC", ORG_KANA],
         "url": f"{SITE}/",
         "logo": f"{SITE}/images/logo/logo.png",
+        "description": ORG_DESC,
+        "knowsAbout": ["空き家の活用", "民泊", "旅館業（簡易宿所）", "宿泊施設の開業・運営", "WEB集客", "採用支援"],
+        "brand": brand_entity(),
+        "publishingPrinciples": f"{SITE}/media/company.html#how",
+        "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": f"{SITE}/contact.html", "availableLanguage": "ja"},
         "foundingDate": "2026-09-01",
         "founder": [founder_person(f) if full_founders else {"@type": "Person", "@id": person_id(f["key"]), "name": f["name"]}
                     for f in FOUNDERS],

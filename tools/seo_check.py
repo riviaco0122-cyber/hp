@@ -315,8 +315,9 @@ def check():
         noindex = "noindex" in robots
         english = p.lang.lower().startswith("en")
         expected_canonical = SITE + canonical_path(pp)
-        if redirect_target(pp) is not None:
-            add("error", pp, f"vercel.json の redirects で {redirect_target(pp)} へ転送されるため、このページは表示されない（不要なら消す。英語版は公開をやめた）")
+        served = canonical_path(pp)  # pages/index.html は / で表示される（/index.html から / への転送は、URL を1つにそろえるため）
+        if redirect_target(served) is not None:
+            add("error", pp, f"vercel.json の redirects で {redirect_target(served)} へ転送されるため、このページは表示されない（不要なら消す。英語版は公開をやめた）")
         if noindex:
             noindex_urls.add(expected_canonical)
         elif p.article_publish and p.article_publish > TODAY:
@@ -401,6 +402,21 @@ def check():
             ld_q = [norm(q.get("name")) for q in (faq_ld or {}).get("mainEntity", []) if isinstance(q, dict)]
             if faq_ld is not None and shown_q != ld_q:
                 add("error", pp, f"画面のよくある質問（{len(shown_q)}問）と構造化データ FAQPage（{len(ld_q)}問）の質問が一致しない")
+
+        # AI 検索に「だれが・何を・何を根拠に」を伝える構造化データ（2026-12-24 の点検で抜けていた所）
+        if not noindex:
+            if pp in ("/", "/index.html", "/about.html"):
+                org = ld_find(ld_objs, ("Organization",)) or {}
+                lack = [k for k in ("description", "address", "brand", "founder") if not org.get(k)]
+                if lack:
+                    add("warn", pp, f"構造化データ Organization に {'・'.join(lack)} がない")
+            if re.match(r"/(media/)?service-[a-z-]+\.html$", pp) and ld_find(ld_objs, ("Service",)) is None:
+                add("warn", pp, "サービスのページに構造化データ Service がない（service_ld を使う）")
+            if pp.startswith("/media/category-") and ld_find(ld_objs, ("CollectionPage",)) is None:
+                add("warn", pp, "テーマの一覧に構造化データ CollectionPage がない")
+            art = ld_find(ld_objs, ARTICLE_TYPES)
+            if art is not None and not art.get("citation"):
+                add("warn", pp, "Article に citation（URL つきの出典）がない")
 
         # サイトリンク・サイト名（playbook 4-1）
         site_items = [it for it in ld_objs if isinstance(it, dict) and it.get("@type") == "WebSite"]

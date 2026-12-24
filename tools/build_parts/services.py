@@ -411,4 +411,4 @@ def service_page(key, name):
     }
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "name": "事業内容", "item": f"{SITE}/services.html"}, {"@type": "ListItem", "name": name}]}
-    page(f"service-{key}.html", name, d["description"], body, current=key, jsonld=[faq_ld, crumbs])
+    page(f"service-{key}.html", name, d["description"], body, current=key, jsonld=[service_ld(name, d["description"], f"{SITE}/service-{key}.html"), faq_ld, crumbs])
