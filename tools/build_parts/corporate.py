@@ -312,7 +312,7 @@ def index_page():
       </div>
     </section>"""
     org_ld = org_entity()
-    page("index.html", "", "合同会社RIVIA&CO.の公式サイトです。「地域に眠る価値を、日本の活力に。」を掲げ、空き家の再生や民泊の開業・運営から、集客・採用、まちづくりまでを担っています。空き家と民泊のメディア「アキヤド」も運営しています。", body, jsonld=[org_ld, {"@context": "https://schema.org", "@type": "WebSite", "@id": WEBSITE_ID, "name": "RIVIA&CO.", "alternateName": ["合同会社RIVIA&CO.", "リビアアンドコー"], "url": f"{SITE}/", "inLanguage": "ja", "publisher": {"@id": ORG_ID}}, CORP_NAV_LD])
+    page("index.html", "", "合同会社RIVIA&CO.の公式サイトです。「地域に眠る価値を、日本の活力に。」を掲げ、空き家の再生や民泊の開業・運営から、集客・採用、まちづくりまでを担っています。空き家と民泊のメディア「アキヤド」も運営しています。", body, jsonld=[org_ld, {"@context": "https://schema.org", "@type": "WebSite", "@id": WEBSITE_ID, "name": "RIVIA&CO.", "alternateName": ["合同会社RIVIA&CO.", "リビアアンドカンパニー"], "url": f"{SITE}/", "inLanguage": "ja", "publisher": {"@id": ORG_ID}}, CORP_NAV_LD])
 
 
 # ---------------------------------------------------------------- about
@@ -395,7 +395,7 @@ def founder_person(f):
 
 # 会社とアキヤドが「何者か」の一文（構造化データの Organization・Brand と llms.txt で同じ文を使う。
 # 同じ読みの名前がほかにもあるため、名前だけでなく運営会社とドメインで見分けられるようにする。2026-12-24）
-ORG_KANA = "リビアアンドコー"  # 社名の読み（AI の回答で「リヴィア・アンド・カンパニー」などに割れていた）
+ORG_KANA = "リビアアンドカンパニー"  # 社名の読み（人の確認 2026-12-24。AI の回答で「リヴィア・アンド・カンパニー」「リビアアンドコー」などに割れていた）
 ORG_DESC = "空き家の再生、民泊・小さな宿の開業と運営、WEB集客・採用を支援する会社です。"
 BRAND_DESC = "合同会社RIVIA&CO.が rivia-co.com で運営する、空き家と民泊のメディアです。"
 
