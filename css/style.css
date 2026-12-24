@@ -1530,6 +1530,39 @@ body.is-media .header--media .mnav__list a[aria-current] { border-bottom-color: 
 .fig-bar.is-top .fig-bar__value { color: var(--fig-g); }
 .fig-bar__sub { grid-column: 2 / 4; margin-top: -2px; font-size: 11.5px; color: var(--c-muted); }
 
+/* 月ごとの変化：縦棒。軸は0から、基準（平均）は細い線 */
+.fig-vcols { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 170px; margin-top: 26px; border-bottom: 1px solid #b9c3ba; }
+.fig-vcol { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.fig-vcol__value { margin-bottom: 4px; font-family: var(--font-round); font-weight: 700; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.fig-vcol__fill { flex: none; width: min(100%, 30px); border-radius: 4px 4px 0 0; background: #a9c7b2; }
+.fig-vcol.is-top .fig-vcol__fill { background: var(--fig-g); }
+.fig-vcols__ref { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--fig-sub); }
+.article__section .fig .fig-vcols__key { font-size: 12.5px; color: var(--fig-sub); }
+.fig-vcols__key::before { content: ""; display: inline-block; width: 22px; margin-right: 8px; border-top: 1px dashed var(--fig-sub); vertical-align: middle; }
+.fig-vcols__x { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin-top: 8px; font-size: 12px; text-align: center; color: var(--fig-sub); }
+.article__section .fig .fig-vcols__unit { margin-top: 6px; font-size: 11.5px; text-align: right; color: var(--fig-sub); }
+/* 前と後の比較：指標ごとに2本の棒 */
+.fig-bas { display: grid; gap: 20px; }
+.article__section .fig .fig-ba { display: grid; gap: 8px; }
+.article__section .fig .fig-ba__metric { font-family: var(--font-round); font-weight: 700; font-size: 14px; }
+.fig-ba__row { display: grid; grid-template-columns: 6em minmax(0, 1fr) 5.5em; align-items: center; gap: 10px; font-size: 12.5px; }
+.fig-ba__value { font-family: var(--font-round); font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; }
+.fig-ba__track { height: 12px; border-radius: 0 4px 4px 0; background: var(--fig-card); overflow: hidden; }
+.fig-ba__fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #a9c7b2; }
+.fig-ba__row.is-top .fig-ba__fill { background: var(--fig-g); }
+.fig-ba__row.is-top .fig-ba__value { color: var(--fig-g); }
+/* 部屋割りの比較：部屋＝枠、人＝印 */
+.fig-rooms { display: grid; gap: 24px; }
+.article__section .fig .fig-rooms__case { margin-bottom: 10px; font-family: var(--font-round); font-weight: 700; font-size: 14.5px; }
+.fig-rooms__opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.article__section .fig .fig-rooms__name { font-size: 13px; }
+.fig-rooms__plan { display: flex; gap: 4px; height: 64px; margin: 8px 0; }
+.fig-room { flex: var(--p) 1 0; display: flex; justify-content: center; align-items: flex-end; gap: 2px; min-width: 0; padding: 0 3px 8px; border: 1.5px solid #8fa796; border-radius: 4px; background: var(--fig-card); }
+.fig-room svg { flex: 0 1 15px; min-width: 0; height: 19px; fill: #8fa796; }
+.fig-rooms__opt.is-top .fig-room { border-color: var(--fig-g); background: var(--fig-g3); }
+.fig-rooms__opt.is-top .fig-room svg { fill: var(--fig-g); }
+.article__section .fig .fig-rooms__sub { font-size: 12.5px; line-height: 1.6; color: var(--fig-sub); }
+
 /* 解説模型：Figma で作ったイラスト（文字なし）に番号の印を重ね、説明は下の一覧に HTML で書く */
 .fig-model__stage { position: relative; width: min(100%, 560px); margin: 0 auto 18px; border-radius: var(--m-r, 4px); overflow: hidden; background: #f4f5f0; }
 .fig-model__stage img { display: block; width: 100%; height: 100%; }
@@ -1881,8 +1914,8 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
 .article__cats { margin-bottom: 18px; font-size: 12.5px; letter-spacing: 0.06em; color: var(--m-label); }
 .article__cat { color: inherit; text-decoration: none; }
 .article__cat:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* 丸ゴシックのかなは字面が小さく、そのままでは字の間が空いて見えるので、見出しはかなを詰める（palt） */
-:is(.article__title, .article__section h2, .article__section h3, .keypoints__title, .inline-cta__text, .credit__name) { font-feature-settings: "palt", "lnum"; }
+/* 記事の見出しは明朝なので、かな・句読点を詰めない（palt は「、」「｜」の前後まで詰まる。人の指摘 2026-12-24） */
+:is(.article__title, .article__section h2, .article__section h3, .keypoints__title, .inline-cta__text, .credit__name) { font-feature-settings: "lnum"; }
 .article__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.5; letter-spacing: 0.04em; color: var(--m-ink); }
 .article__byline { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
 .article__face { flex: 0 0 40px; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--m-sand); }

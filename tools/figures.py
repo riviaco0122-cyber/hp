@@ -108,7 +108,7 @@ SHARE_COLORS = ["#24573a", "#3f7d56", "#6a9e7b", "#97bfa3", "#bfd8c6", "#dcebe0"
 SHARE_OTHER = "#c4c9c5"
 
 
-def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=None):
+def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=None, fmt="{}"):
     """割合・件数：items = [(項目, 値, 一言)]。上位 top 個を濃い色で強調する（mark に項目名の一覧を渡すと、その項目だけを強調する）。
     unit が % のときは「約◯%」、それ以外（件など）は「◯件」と値をそのまま出す（approx=False で、% でも「約」を付けない）。
     ひとつの全体の内訳（% の合計がほぼ100、または whole=True）は、1本の帯（内訳バー）＋色見本つきの一覧で見せる
@@ -118,7 +118,7 @@ def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=N
     total = sum(v for _, v, _ in items)
     if whole is None:
         whole = unit == "%" and 95 <= total <= 105 and len(items) >= 2
-    val = lambda v: f"{'約' if approx else ''}{v}{unit}"
+    val = lambda v: f"{'約' if approx else ''}{fmt.format(v)}{unit}"
     if whole:
         return _share(title, items, note, val, total, mark)
     biggest = max(v for _, v, _ in items)
@@ -151,6 +151,49 @@ def _share(title, items, note, val, total, mark):
     inner = (f'            <div class="fig-share" role="img" aria-label="{e(label)}">{segs}</div>\n'
              f'            <ul class="fig-share__list">\n{rows}\n            </ul>')
     return _figure("share", title, inner, note)
+
+
+def columns(title, items, note="", unit="%", mark=None, ref=None):
+    """月ごと・年ごとの変化：縦棒を時間の順に並べる（縦軸は0から）。items = [(時点, 値)]（4〜12本）。mark = 強調する時点の一覧。
+    ref = (名前, 値) を渡すと、平均などの基準の線を引く"""
+    top = max([v for _, v in items] + ([ref[1]] if ref else []))
+    cols = "".join(
+        f'<span class="fig-vcol{" is-top" if mark and l in mark else ""}"><span class="fig-vcol__value">{v}</span>'
+        f'<span class="fig-vcol__fill" style="height:{v / top * 100:.1f}%"></span></span>' for l, v in items)
+    labels = "".join(f"<span>{e(l)}</span>" for l, _ in items)
+    line = f'<span class="fig-vcols__ref" style="bottom:{ref[1] / top * 100:.1f}%"></span>' if ref else ""
+    key = f'            <p class="fig-vcols__key">{e(ref[0])} {ref[1]}{unit}</p>\n' if ref else ""
+    label = "、".join(f"{l} {v}{unit}" for l, v in items)
+    inner = (f'{key}            <div role="img" aria-label="{e(label)}"><div class="fig-vcols">{line}{cols}</div>'
+             f'<div class="fig-vcols__x" style="--n:{len(items)}">{labels}</div></div>\n            <p class="fig-vcols__unit">単位：{e(unit)}</p>')
+    return _figure("columns", title, inner, note)
+
+
+def before_after(title, names, rows, note=""):
+    """前と後の比較：単位の違う指標を、指標ごとに2本の棒で並べる（1つの軸に混ぜない）。
+    names = (前の名前, 後の名前)、rows = [(指標, (前の値, 表示), (後の値, 表示))]（例 ("月の清掃", (25, "25回以上"), (7, "7回前後"))）"""
+    def bar(name, v, big, shown, after):
+        return (f'<div class="fig-ba__row{" is-top" if after else ""}"><span class="fig-ba__name">{e(name)}</span><span class="fig-ba__track">'
+                f'<span class="fig-ba__fill" style="width:{v / big * 100:.0f}%"></span></span><span class="fig-ba__value">{e(shown)}</span></div>')
+    items = "\n".join(
+        f'              <li class="fig-ba"><p class="fig-ba__metric">{e(m)}</p>{bar(names[0], a[0], max(a[0], b[0]), a[1], False)}{bar(names[1], b[0], max(a[0], b[0]), b[1], True)}</li>'
+        for m, a, b in rows)
+    return _figure("ba", title, f'            <ul class="fig-bas">\n{items}\n            </ul>', note)
+
+
+PERSON = '<svg viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 20c0-6 3-9 7-9s7 3 7 9z"/></svg>'
+
+
+def rooms(title, cases, note=""):
+    """部屋割りの比較：何人が何室に分かれるかを、部屋の枠と人の印で見せる。
+    cases = [(見出し, [(宿の名前, [部屋ごとの人数], 金額などの一言, 強調するか)])]"""
+    def option(name, split, sub, accent):
+        boxes = "".join(f'<span class="fig-room" style="--p:{n}">{PERSON * n}</span>' for n in split)
+        return (f'<div class="fig-rooms__opt{" is-top" if accent else ""}"><p class="fig-rooms__name">{e(name)}</p>'
+                f'<div class="fig-rooms__plan" role="img" aria-label="{e("・".join(f"{n}人" for n in split))}で{len(split)}室">{boxes}</div><p class="fig-rooms__sub">{e(sub)}</p></div>')
+    body = "\n".join(f'              <li><p class="fig-rooms__case">{e(h)}</p><div class="fig-rooms__opts">{"".join(option(*o) for o in opts)}</div></li>'
+                     for h, opts in cases)
+    return _figure("rooms", title, f'            <ul class="fig-rooms">\n{body}\n            </ul>', note)
 
 
 def tax_premise(factors, ask="税理士か税務署"):
