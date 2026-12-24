@@ -2118,7 +2118,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 104px;
   .article-cta .mbtn { width: 100%; }
 }
 .article .guide-box { margin-top: 40px; }
-body.is-media .article__section > ul:not(.steps) li + li { margin-top: 10px; }
+body.is-media .article__section > ul:not(.steps):not([class*="fig"]) li + li { margin-top: 10px; }
 body.is-media .article__section > ul:not(.steps), body.is-media .article__section > ol.steps { margin: var(--a-para) 0; } /* 箇条書きは文の続きなので段落と同じ間 */
 body.is-media .article__section > ol.steps li { padding: 20px 0 20px 48px; }
 /* 引用・注意書き・結論ボックス */
@@ -2269,6 +2269,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .article__section .kv__row { flex-direction: column; gap: 4px; padding: 16px 20px; border-bottom: 0; border-right: 1px dashed var(--m-line, #e2e8e2); }
   .article__section .kv__row:nth-child(3n), .article__section .kv__row:last-child { border-right: 0; }
   .article__section .kv__row:nth-child(n+4) { border-top: 1px dashed var(--m-line, #e2e8e2); }
+  .article__section .kv:not(:has(> .kv__row:nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2項目なら半分ずつ（右を空けない） */
   .article__section .kv__k { flex: none; }
   .article__section .kv__v { flex: none; font-size: 16px; }
 }
