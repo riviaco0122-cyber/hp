@@ -2895,7 +2895,7 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 
 /* 集客・採用のメニューの一覧（tools/build_parts/web_menu.py）と、メニューごとの詳しいページ（web_detail.py）で共通の部品 */
 .svc-hero__link, .whero__note a { display: inline-block; margin-block: -10px; padding-block: 10px; text-decoration: underline; text-decoration-color: var(--c-shu); text-underline-offset: 6px; }
-:is(.wworry, .whero, #menu, #price) :is(.section-title, .whero__copy, .wtop__title, .wother__title, .wmenu__sub, dt, dd) .ml-s > span { display: inline-block; } /* 「|」の区切りで折る（lines_html） */
+:is(.wworry, .whero, #menu, #price, #data) :is(.section-title, .wchart__title, .wstack__name, .whero__copy, .wtop__title, .wother__title, .wmenu__sub, dt, dd) .ml-s > span { display: inline-block; } /* 「|」の区切りで折る（lines_html） */
 .wmore { display: inline-flex; align-items: center; gap: 14px; margin-top: 12px; padding: 10px 0; font-size: 13.5px; border-bottom: 1px solid var(--c-shu); }
 /* 左に見出し・右に中身 */
 .wworry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
@@ -2975,6 +2975,8 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .whero__btn { margin-top: 24px; }
 .whero__ph img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: var(--pos, 50% 50%); }
 
+@media (min-width: 900px) { .whero + .section:not(.section--soft) { padding-top: 0; } }
+
 /* 金額の並び（見出し・料金・プラン） */
 .wfee__price { display: flex; flex-wrap: wrap; gap: 12px 40px; }
 .wfee__price .wprice__label { font-size: 13px; }
@@ -3016,13 +3018,119 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
 .wrows > div:last-child { border-bottom: 1px solid var(--c-rule); }
 .wrows dd { color: var(--c-sub); }
 
-/* 広告費ごとの費用の例：合計だけを大きく */
-.wfee__table { width: 100%; margin-top: 32px; border-collapse: collapse; }
-.wfee__table caption { padding-bottom: 10px; font-size: 13.5px; text-align: left; }
-.wfee__table :is(th, td) { padding: 12px 0; border-block: 1px solid var(--c-rule); text-align: right; font-size: 13px; white-space: nowrap; }
-.wfee__table th { font-weight: 400; color: var(--c-sub); }
-.wfee__table b { margin-right: 3px; font-family: var(--font-serif); font-weight: 400; font-size: 20px; font-variant-numeric: lining-nums tabular-nums; }
-.wfee__table td:last-child b { font-size: 30px; }
+/* グラフ（tools/build_parts/web_charts.py）。--v＝棒の長さ（いちばん長い棒を1とする）、--at＝始まりの位置、--room＝棒の先に数字を置く幅。
+   色は dataviz スキルの validate_palette.js で確かめた並び（朱・--ch-2・--ch-3・--ch-4）。--ch-o2 は順番のある項目用。薄い色は、数字を直接書いて補う */
+:is(.wchart, .wfcols) { --ch-2: #70b783; --ch-3: #14683d; --ch-4: #c59b32; --ch-rest: #ddd5c3; --ch-o2: #4f9b6e; }
+.wchart, .wfcols { --bar: var(--ch-2); }
+.wchart .is-hot, .wfcols .is-hot { --bar: var(--c-shu); }
+.wchart .is-2, .wchart .is-o1, .wfcols .is-2 { --bar: var(--ch-2); }
+.wchart .is-3, .wchart .is-o3, .wfcols .is-3 { --bar: var(--ch-3); }
+.wchart .is-4 { --bar: var(--ch-4); }
+.wchart .is-o2 { --bar: var(--ch-o2); }
+.wchart .is-5, .wchart .is-rest { --bar: var(--ch-rest); }
+/* 左に見出し・右に図。横に長い図（内訳の帯・日程）は、見出しの下に横いっぱい */
+.wchart { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 72px; align-items: start; }
+.wchart--wide { grid-template-columns: minmax(0, 1fr); }
+.wchart--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.wchart--flip .wchart__title { grid-area: 1 / 2; }
+.wchart--flip .wchart__fig { grid-area: 1 / 1; }
+.wchart + .wchart { margin-top: 112px; }
+.wchart__title { font-family: var(--font-serif); font-weight: 300; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.55; letter-spacing: 0.04em; }
+.wchart__what { font-size: 13.5px; line-height: 1.8; }
+.wchart__plot { margin-top: 28px; }
+.wchart__foot { margin-top: 28px; font-size: 12.5px; line-height: 1.9; color: var(--c-sub); }
+.wchart__foot a { text-decoration: underline; text-decoration-color: var(--c-rule); text-underline-offset: 4px; }
+.wchart__val { font-size: 13px; line-height: 1; white-space: nowrap; }
+.wchart__val b { margin-right: 2px; font-family: var(--font-serif); font-weight: 400; font-size: 24px; font-variant-numeric: lining-nums; letter-spacing: 0; }
+.wchart .is-hot > .wchart__val b, .wbars__row.is-hot .wchart__val b { font-size: 40px; }
+.wchart__legend { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 28px; font-size: 13px; line-height: 1.7; }
+.wchart__legend li { display: flex; align-items: center; gap: 8px; }
+.wchart i { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--bar); }
+/* 横棒・2つの比べ棒 */
+.wbar { flex: none; width: calc((100% - var(--room)) * var(--v)); height: 22px; border-radius: 0 4px 4px 0; background: var(--bar); transform-origin: 0 50%; }
+.wbars { --room: 112px; display: grid; gap: 14px; }
+.wbars__row { display: grid; grid-template-columns: 12.6em minmax(0, 1fr); align-items: center; gap: 20px; }
+.wbars__name { font-size: 14px; line-height: 1.6; }
+.wbars__track { display: flex; align-items: center; gap: 12px; min-height: 40px; box-shadow: -1px 0 var(--c-rule); }
+.wbars--pair { gap: 32px; }
+.wbars--pair .wbars__row { grid-template-columns: 5.5em minmax(0, 1fr); }
+/* 縦棒：数字は棒の上、名前は線の下 */
+.wcols { display: flex; }
+.wcols__col { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; text-align: center; }
+.wcols__plot { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 10px; height: 340px; border-bottom: 1px solid var(--c-text); }
+.wcols .wbar { width: 24px; height: calc((100% - 40px) * var(--v)); border-radius: 4px 4px 0 0; background: var(--ch-3); transform-origin: 50% 100%; }
+.wcols__name { margin-top: 10px; font-size: 13px; line-height: 1.6; }
+/* 内訳の帯：1行＝全体。注目する項目だけ、数字を帯の外に大きく */
+.wstack { display: grid; gap: 20px; }
+.wstack__row { display: grid; grid-template-columns: 6em 112px minmax(0, 1fr); align-items: center; gap: 24px; }
+.wstack__name { font-size: 15px; line-height: 1.6; }
+.wstack .wchart__val b { font-size: 40px; }
+.wstack__bar { display: flex; gap: 2px; height: 24px; }
+.wstack__seg { display: flex; justify-content: center; align-items: center; flex: 0 1 0; min-width: 0; font-size: 13px; line-height: 1; background: var(--bar); }
+.wstack__seg:first-child { border-radius: 4px 0 0 4px; }
+.wstack__seg:last-child { border-radius: 0 4px 4px 0; }
+.wstack__seg:is(.is-3, .is-o3) { color: #fff; }
+/* 内訳の輪：真ん中に主な数字 */
+.wdonut { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: center; gap: 48px; }
+.wdonut__ring { position: relative; }
+.wdonut svg { display: block; width: 100%; transform: rotate(-90deg); }
+.wdonut circle { fill: none; stroke: var(--bar); stroke-width: 28; }
+.wdonut__center { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; font-size: 13px; line-height: 1.5; }
+.wdonut__center .wchart__val b { font-size: 64px; line-height: 1; }
+.wdonut__center--long .wchart__val b { font-size: 46px; }
+.wdonut__center > span:first-child { max-width: 11em; text-align: center; }
+.wdonut__legend { border-top: 1px solid var(--c-rule); }
+.wdonut__legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 14px 0; border-bottom: 1px solid var(--c-rule); font-size: 13.5px; line-height: 1.6; }
+.wdonut__legend .wchart__val { grid-column: 2; }
+/* 折れ線：縦軸は0から。上の72pxは数字の場所 */
+.wline { position: relative; height: 340px; padding-top: 72px; border-bottom: 1px solid var(--c-text); }
+.wline svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wline polyline { fill: none; stroke: var(--c-shu); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wline polygon { fill: var(--c-shu); opacity: 0.1; }
+.wline__dots { position: absolute; inset: 72px 0 0; }
+.wline__dots li { position: absolute; width: 0; }
+.wline__dots li::before { content: ""; position: absolute; left: -6px; bottom: -6px; width: 12px; height: 12px; border: 2px solid var(--c-bg); border-radius: 50%; background: var(--c-shu); }
+.wline__dots .wchart__val { position: absolute; bottom: 16px; left: 0; transform: translateX(-50%); }
+.wline__dots .is-last b { font-size: 40px; }
+.wline__dots .is-low .wchart__val { top: 16px; bottom: auto; }
+.wline__dots .is-minor::before { left: -5px; bottom: -5px; width: 10px; height: 10px; }
+.wline--long .is-last .wchart__val { left: 12px; transform: translateX(-100%); }
+.wline__axis { display: flex; margin-top: 10px; font-size: 13px; line-height: 1.6; }
+.wline__axis li { flex: 1 1 0; text-align: center; }
+/* 日程：10日ごとの細い線の上に、前の段階が終わった所から次の棒 */
+.wgantt, .wgantt__axis { --room: 104px; }
+.wgantt { display: grid; }
+.wgantt__row { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); align-items: center; gap: 20px; font-size: 14px; }
+.wgantt .wbars__track { min-height: 60px; box-shadow: none; background: repeating-linear-gradient(90deg, var(--c-rule) 0 1px, transparent 1px calc((100% - var(--room)) * var(--tick))); }
+.wgantt .wbar { margin-left: calc((100% - var(--room)) * var(--at, 0)); border-radius: 4px; }
+.wgantt__row--total { --bar: var(--ch-3); }
+.wgantt__row--total .wchart__val b { font-size: 40px; }
+.wgantt__axis { position: relative; height: 24px; margin-left: calc(11.5em + 20px); font-size: 14px; }
+.wgantt__axis span { position: absolute; left: calc((100% - var(--room)) * var(--at)); font-size: 12px; line-height: 24px; color: var(--c-sub); transform: translateX(-50%); }
+
+/* 料金の節の費用のグラフ：内訳を積み上げた縦の棒。合計は棒の上に大きく、内訳は棒の右に */
+.wfcols { margin-top: 40px; }
+.wfcols__cap { margin-bottom: 20px; font-size: 13.5px; line-height: 1.8; }
+.wfcols__cap b, .wfcols__cap span { display: block; }
+.wfcols__cap .wmenu__sub { margin: 0 0 2px; }
+.wfcols .wcols__col { text-align: left; }
+.wfcols .wcols__plot { align-items: flex-start; height: 300px; gap: 14px; }
+.wfcols .wchart__val b { font-size: 38px; }
+.wfcols__stack { display: flex; flex-direction: column; gap: 2px; width: 24px; height: calc((100% - 52px) * var(--v)); }
+.wfcols__seg { position: relative; flex: 0 1 0; background: var(--bar); }
+.wfcols__seg:first-child { border-radius: 4px 4px 0 0; }
+.wfcols__text { position: absolute; top: 50%; left: calc(100% + 10px); transform: translateY(-50%); font-size: 13px; line-height: 1.5; text-align: left; white-space: nowrap; }
+.wfcols--wide { margin-top: 72px; }
+@media (min-width: 900px) { .wfcols--wide :is(.wcols__plot, .wcols__name) { padding-left: 32px; } } /* 上のプランの表の文字とそろえる */
+
+@media (hover: hover) {
+  :is(.wbars, .wgantt, .wcols):hover li:not(:hover) :is(.wbar, .wfcols__stack) { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wbar, .wfcols__stack { transition: transform 1.2s var(--ease) .2s, opacity .3s; }
+  .js .reveal:not(.is-visible) .wbar { transform: scaleX(0); }
+  .js .reveal:not(.is-visible) .wcols .wbar { transform: scaleY(0); }
+}
 
 /* プランの比較：線で区切った3列。同じ軸を同じ高さにそろえる（おすすめは生成りの地） */
 .wplans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); border-block: 1px solid var(--c-rule); }
@@ -3124,8 +3232,66 @@ body.is-media .article__section .compare__col--c :is(h3, h4).compare__head { bor
   .wpages__text { grid-column: 2; font-size: 13px; line-height: 1.8; }
   .wspec__q { padding-block: 18px; font-size: 14.5px; }
   .wrows > div { grid-template-columns: 8.4em minmax(0, 1fr); gap: 12px; padding: 10px 0; font-size: 13px; line-height: 1.8; }
-  .wfee__table { margin-top: 24px; }
-  .wfee__table td:last-child b { font-size: 26px; }
+
+  .wchart, .wchart--flip { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .wchart--flip :is(.wchart__title, .wchart__fig) { grid-area: auto; }
+  .wchart + .wchart { margin-top: 64px; }
+  .wchart__title { font-size: clamp(21px, 6vw, 28px); line-height: 1.5; }
+  .wchart__what { font-size: 13px; }
+  .wchart__plot { margin-top: 20px; }
+  .wchart__foot { margin-top: 20px; font-size: 12px; }
+  .wchart__val { font-size: 12px; }
+  .wchart__val b { font-size: 22px; }
+  .wchart__legend { gap: 2px 16px; margin-bottom: 20px; font-size: 12.5px; }
+  .wbars, .wbars--pair { --room: 88px; gap: 12px; }
+  .wchart .is-hot > .wchart__val b, .wbars__row.is-hot .wchart__val b { font-size: 32px; }
+  .wbars--pair { gap: 20px; }
+  .wbars__row, .wbars--pair .wbars__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wbars__name { font-size: 13px; }
+  .wbars__track { gap: 8px; min-height: 28px; }
+  .wbars__row.is-hot .wbars__track, .wbars__track.is-hot { min-height: 38px; }
+  .wbar { height: 18px; }
+  .wcols__plot { height: 240px; gap: 6px; }
+  .wcols .wbar { width: 20px; height: calc((100% - 28px) * var(--v)); }
+  .wcols .wchart__val b { margin: 0; font-size: 17px; }
+  .wcols__name { font-size: 12px; letter-spacing: 0; }
+  .wstack { gap: 22px; }
+  .wstack__row { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 8px 14px; }
+  .wstack__name { font-size: 14px; }
+  .wstack__name .ml-s, .wstack__name .ml-s > span { display: inline; }
+  .wstack .wchart__val b { font-size: 32px; }
+  .wstack__bar { grid-column: 1 / -1; }
+  .wstack__seg { font-size: 12px; letter-spacing: 0; }
+  .wstack__seg.is-thin span { margin-top: -40px; white-space: nowrap; color: var(--c-text); } /* 帯より細い所の数字は、帯の上に出す */
+  .wdonut { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .wdonut__ring { width: min(270px, 100%); margin-inline: auto; }
+  .wdonut__center .wchart__val b { font-size: 56px; }
+  .wdonut__center--long .wchart__val b { font-size: 38px; }
+  .wdonut__legend li { grid-template-columns: 12px minmax(0, 1fr) auto; padding: 10px 0; font-size: 13px; }
+  .wdonut__legend .wchart__val { grid-column: 3; }
+  .wline { height: 250px; padding-top: 56px; }
+  .wline__dots { top: 56px; }
+  .wline__dots .wchart__val b { margin: 0; font-size: 20px; }
+  .wline__dots .wchart__val { bottom: 12px; }
+  .wline__dots .is-last b { font-size: 28px; }
+  .wline__dots .is-low .wchart__val { top: 12px; bottom: auto; }
+  .wline__dots .is-minor::before { left: -4px; bottom: -4px; width: 8px; height: 8px; }
+  .wline__axis { font-size: 12px; letter-spacing: 0; }
+  .wline__axis li { min-width: 0; display: flex; justify-content: center; white-space: nowrap; }
+  .wline__axis .is-minor { visibility: hidden; }
+  .wgantt, .wgantt__axis { --room: 72px; }
+  .wgantt__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wgantt .wbars__name { padding-top: 10px; }
+  .wgantt .wbars__track { min-height: 34px; }
+  .wgantt__row--total .wchart__val b { font-size: 28px; }
+  .wgantt__axis { margin-left: 0; }
+  .wgantt__axis span:first-child { transform: none; }
+  .wfcols { margin-top: 32px; }
+  .wfcols .wcols__plot { height: 270px; gap: 10px; }
+  .wfcols .wchart__val b { font-size: 30px; }
+  .wfcols__text { left: calc(100% + 7px); font-size: 12px; letter-spacing: 0; }
+  .wfcols--wide { margin-top: 48px; }
+  .wfcols--wide .wfcols__text > span { display: block; }
 
   .wplans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .wplan { display: block; padding: 24px 0 14px; }

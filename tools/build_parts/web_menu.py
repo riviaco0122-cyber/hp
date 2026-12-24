@@ -190,6 +190,8 @@ def web_menu_sections(key):
       </div>
     </section>
 
+{chart_section(key)}
+
     <section class="section section--soft" id="sets">
       <div class="container">
         <div class="section-head reveal">

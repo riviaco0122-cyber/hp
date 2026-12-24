@@ -220,18 +220,6 @@ def plan_cards(plans):
     return f'        <ol class="wplans reveal">\n{cols}\n        </ol>'
 
 
-def fee_examples(rows):
-    """広告費ごとの、手数料と毎月の合計の例（万円）"""
-    for ad, fee, total in rows:
-        assert fee == max(3, ad * 0.2) and total == ad + fee, (ad, fee, total)
-    body = "".join(f'<tr><td><b>{a}</b>万円</td><td><b>{f}</b>万円</td><td><b>{t}</b>万円</td></tr>' for a, f, t in rows)
-    return f"""          <table class="wfee__table">
-            <caption>毎月の費用の例</caption>
-            <thead><tr><th scope="col">広告費</th><th scope="col">手数料</th><th scope="col">合計</th></tr></thead>
-            <tbody>{body}</tbody>
-          </table>"""
-
-
 def detail_offers(d, url):
     """構造化データの Offer。「〜」の付く金額は最低価格として書く"""
     def offer(name, price, key="price", **extra):
@@ -264,12 +252,15 @@ def detail_page(key):
             else '金額は税別です。<a href="#price">料金を詳しく見る</a>')
     ph, alt, w, h, pos = d["photo"]
     secs = []
+    if "fit" not in d:
+        secs.append(chart_section(key))  # ホームページの2ページ：入るページの一覧の前に、必要な理由を見せる
     if "fit" in d:
         fit = "".join(f"<li>{e(x)}</li>" for x in d["fit"])
         secs.append(detail_section("fit", "For you", d["fit_title"].replace("こんなときに", "こんなときに|"), f"""        <div class="reveal">
           <ul class="wfit">{fit}</ul>
           <p class="wfit__note">{e(d["unfit"])}</p>
         </div>""", soft=True, split=True))
+        secs.append(chart_section(key))
     if "pages" in d:
         secs.append(detail_section("pages", "Pages", d["pages_title"], f"""        <div>
 {page_rows(d["pages"])}
@@ -284,6 +275,7 @@ def detail_page(key):
         ot, ok, oid = d["other"]
         o = next(m for m in WEB_MENU[ok]["menus"] if m["id"] == oid)
         secs.append(detail_section("price", "Plan & Price", d["plans_title"], f"""{plan_cards(d["plans"])}
+{first_year_cols(d["plans"])}
         <dl class="wcommon">{dl_rows(d["common"])}</dl>
         <p class="wmenu__foot">{e(WEB_PRICE_NOTE)}</p>
         <div class="wother">

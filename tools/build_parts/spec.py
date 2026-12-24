@@ -21,8 +21,19 @@ def price_text(price):
     return "・".join(f"{a} {n}{u}" for a, n, u in price)
 
 
-def spec_web_menu(w, d):
+def spec_charts(w, key):
+    """調査のグラフ（正本は web_charts.py）"""
+    w("**グラフ（調査のデータ。見出しは、グラフから言えること）**")
+    w("")
+    for c in WEB_CHARTS[key]:
+        src = f"出典: [{c['source'][0]}]({c['source'][1]})" if c["source"] else "出典は次のグラフと同じ"
+        w(f"* **{c['title'].replace('|', '')}**（{c['what']}） {chart_text(c)}。{c['note']}{src}")
+    w("")
+
+
+def spec_web_menu(w, key):
     """集客・採用のメニューの一覧（正本は web_menu.py）"""
+    d = WEB_MENU[key]
     names = {m["id"]: m["name"] for m in d["menus"]}
     w("**お困りごとから選ぶ**（押すと、一覧の該当するメニューへ移る）")
     w("")
@@ -36,6 +47,7 @@ def spec_web_menu(w, d):
     w("")
     w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
     w("")
+    spec_charts(w, key)
     w(f"**{d['sets_title']}**")
     w("")
     for s in d["sets"]:
@@ -61,8 +73,11 @@ def spec_detail(w, key):
     if "price" in d:
         w(f"* **料金:** {price_text(d['price'])}")
     w("")
+    if "fit" not in d:
+        spec_charts(w, key)
     if "fit" in d:
         rows(d["fit_title"], [("向いているとき", "／".join(d["fit"])), ("向いていないとき", d["unfit"])])
+        spec_charts(w, key)
     if "pages" in d:
         rows(d["pages_title"], d["pages"])
         rows(d["spec_title"] + "（折りたたみ）", [(t.replace("|", ""), x) for t, x in d["spec"]])
@@ -70,8 +85,11 @@ def spec_detail(w, key):
         rows(d["does_title"], d["does"])
     for p in d.get("plans", []):
         rows(f"{p['name']}（{price_text(p['price'])}{'・おすすめ' if p.get('rec') else ''}）{p['catch']}", [(t, x.replace("|", "")) for t, x in p["spec"]] + [("向いている会社", p["fit"])])
+    if "plans" in d:
+        rows("1年目にかかる費用（制作費と、保守・運用12か月分の合計。税別。積み上げの棒グラフ）",
+             [(p["name"], "制作費{0}万円{2}、保守・運用{1}万円{2}、合計{3}万円{2}".format(*first_year(p), sum(first_year(p)[:2]))) for p in d["plans"]])
     if "examples" in d:
-        rows("毎月の費用の例", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
+        rows("毎月の費用の例（積み上げの棒グラフ）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
     for k, title in (("included", "料金に含むもの"), ("common", "プランに共通"), ("points", "特徴"), ("steps", "流れ"), ("faq", "よくあるご質問")):
         if k in d:
             rows(title, d[k])
@@ -292,7 +310,7 @@ def spec_md():
         w(f"* **サービス概要:** {d['overview'].replace('|', '')}")
         w("")
         if k in WEB_MENU:
-            spec_web_menu(w, WEB_MENU[k])
+            spec_web_menu(w, k)
         else:
             spec_issues(w, d)
         w("**ご支援の流れ（一例）**")
