@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """アキヤドの記事に入れる図解（記号のアイコンは使わず、番号と文字と線で見せる）。文字だけの記事を、ひと目で分かるようにする。
 図はすべてHTMLとSVGで描く（画像生成と違い、日本語が崩れず、色と線の太さをサイトにそろえられる）。"""
+import re
 from html import escape as e
 
 # 線のアイコン（24×24、線の太さ1.6）。色はCSSの currentColor
@@ -108,11 +109,12 @@ SHARE_COLORS = ["#24573a", "#3f7d56", "#6a9e7b", "#97bfa3", "#bfd8c6", "#dcebe0"
 SHARE_OTHER = "#c4c9c5"
 
 
-def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=None):
+def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=None, texts=None):
     """割合・件数：items = [(項目, 値, 一言)]。上位 top 個を濃い色で強調する（mark に項目名の一覧を渡すと、その項目だけを強調する）。
     unit が % のときは「約◯%」、それ以外（件など）は「◯件」と値をそのまま出す（approx=False で、% でも「約」を付けない）。
     ひとつの全体の内訳（% の合計がほぼ100、または whole=True）は、1本の帯（内訳バー）＋色見本つきの一覧で見せる
-    （棒を項目ごとに並べるより、全体のうちどこが大きいかがひと目で分かり、スマホで縦に長くならない）"""
+    （棒を項目ごとに並べるより、全体のうちどこが大きいかがひと目で分かり、スマホで縦に長くならない）
+    texts = {項目名: 値の代わりに出す文字}（「6分の1」のように、数字のままでは伝わらない値のとき）"""
     if approx is None:
         approx = unit == "%"
     total = sum(v for _, v, _ in items)
@@ -126,7 +128,7 @@ def bars(title, items, note="", unit="%", top=1, mark=None, approx=None, whole=N
     rows = "\n".join(
         f"""              <li class="fig-bar{' is-top' if (l in mark if mark else v >= cut) else ''}"><span class="fig-bar__label">{e(l)}</span>"""
         f"""<span class="fig-bar__track"><span class="fig-bar__fill" style="width:{v / biggest * 100:.0f}%"></span></span>"""
-        f"""<span class="fig-bar__value">{val(v)}</span>{f'<span class="fig-bar__sub">{e(s)}</span>' if s else ''}</li>"""
+        f"""<span class="fig-bar__value">{e((texts or {}).get(l) or val(v))}</span>{f'<span class="fig-bar__sub">{e(s)}</span>' if s else ''}</li>"""
         for l, v, s in items)
     return _figure("bars", title, f'            <ul class="fig-bars">\n{rows}\n            </ul>', note)
 
@@ -151,6 +153,63 @@ def _share(title, items, note, val, total, mark):
     inner = (f'            <div class="fig-share" role="img" aria-label="{e(label)}">{segs}</div>\n'
              f'            <ul class="fig-share__list">\n{rows}\n            </ul>')
     return _figure("share", title, inner, note)
+
+
+def columns(title, items, note="", unit="%", mark=(), ref=None, legend=""):
+    """推移：時間の順に縦の棒を並べる（月ごとの稼働率など。順位や大小は bars を使う）。items = [(時期, 値, 値の文字 または "")]
+    mark = 濃い色にする時期。ref = (値, 名前) で、平均などの基準の点線を引く。legend = 濃い色が何かの説明"""
+    biggest = max(v for _, v, _ in items)
+    cols = "\n".join(
+        f"""              <li class="fig-cc__col{' is-top' if l in mark else ''}"><span class="fig-cc__plot"><span class="fig-cc__value" style="bottom:{v / biggest * 100:.1f}%">{e(t) if t else f"{v}{unit}"}</span>"""
+        f"""<span class="fig-cc__fill" style="height:{v / biggest * 100:.1f}%"></span></span><span class="fig-cc__label">{e(l)}</span></li>"""
+        for l, v, t in items)
+    keys = (f'<li><span class="fig-key__sw" style="background:{SHARE_COLORS[0]}"></span>{e(legend)}</li>' if legend else "") + (
+        f'<li><span class="fig-key__line"></span>{e(ref[1])}</li>' if ref else "")
+    line = f'<span class="fig-cc__ref" style="--ref:{ref[0] / biggest:.4f}" aria-hidden="true"></span>' if ref else ""
+    inner = (f'            <ul class="fig-key">{keys}</ul>\n' if keys else "") + (
+        f'            <div class="fig-cc">{line}<ul class="fig-cc__cols fig-cc__cols--{len(items)}">\n{cols}\n            </ul></div>')
+    return _figure("columns", title, inner, note)
+
+
+def stacks(title, series, rows, note="", unit="万円", colors=None):
+    """合計と中身を並べて比べる：横の積み上げ棒。series = [系列の名前]、rows = [(行の名前, [系列ごとの値], 右端の文字)]。
+    棒の長さは合計に比例する。系列が1つのときは、同じ色の区切りを並べる（泊数のまとまりなど）"""
+    one = len(series) == 1
+    colors = colors or {1: ["#97bfa3"], 2: ["#bfd8c6", "#24573a"]}.get(len(series), ["#24573a", "#6a9e7b", "#bfd8c6"])
+    biggest = max(sum(vs) for _, vs, _ in rows)
+    def seg(i, v):
+        c = colors[0 if one else i]
+        return (f'<span class="fig-stack__seg{" is-dark" if c in SHARE_COLORS[:2] else ""}" style="flex-grow:{v};background:{c}">'
+                f'{f"{v}{unit if one else str()}" if v / biggest >= 0.07 else ""}</span>')
+    body = "\n".join(
+        f"""              <li class="fig-stack__row"><span class="fig-stack__label">{e(l)}</span><span class="fig-stack__value">{e(t)}</span>"""
+        f"""<span class="fig-stack__track"><span class="fig-stack__bar" style="width:{sum(vs) / biggest * 100:.1f}%" role="img" aria-label="{e("、".join(f"{series[0 if one else i]}{v}{unit}" for i, v in enumerate(vs) if v))}">"""
+        f"""{"".join(seg(i, v) for i, v in enumerate(vs) if v)}</span></span></li>"""
+        for l, vs, t in rows)
+    keys = "" if one else '            <ul class="fig-key">' + "".join(
+        f'<li><span class="fig-key__sw" style="background:{c}"></span>{e(n)}</li>' for n, c in zip(series, colors)) + (
+        f'<li class="fig-key__unit">単位：{e(unit)}</li></ul>\n')
+    return _figure("stacks", title, f'{keys}            <ul class="fig-stack">\n{body}\n            </ul>', note)
+
+
+def gantt(title, total, rows, note="", unit="か月目"):
+    """工程表：どの作業に、いつからどれだけかかるか。rows = [(作業, 始まり（0から）, 長さ, 期間の文字, 一言)]"""
+    axis = "".join(f'<span>{i}<small>{e(unit)}</small></span>' for i in range(1, total + 1))
+    body = "\n".join(
+        f"""              <li class="fig-gantt__row"><p class="fig-gantt__name">{e(n)}</p>{f'<p class="fig-gantt__sub">{e(sub)}</p>' if sub else ''}"""
+        f"""<span class="fig-gantt__track"><span class="fig-gantt__bar" style="left:{st / total * 100:.2f}%;width:{ln / total * 100:.2f}%">{e(t)}</span></span></li>"""
+        for n, st, ln, t, sub in rows)
+    return _figure("gantt", title, f'            <div class="fig-gantt" style="--n:{total}"><div class="fig-gantt__axis" aria-hidden="true">{axis}</div>\n            <ol class="fig-gantt__rows">\n{body}\n            </ol></div>', note)
+
+
+def before_after(title, names, rows, note=""):
+    """前と後：単位の違う数字を、項目ごとに2本の棒で比べる（1つの軸に混ぜない）。names = (前, 後)、rows = [(項目, (前の値, 文字), (後の値, 文字))]"""
+    body = "\n".join(
+        f"""              <li class="fig-ba__item"><p class="fig-ba__name">{e(n)}</p>""" + "".join(
+            f"""<span class="fig-ba__row{' is-top' if k else ''}"><span class="fig-ba__track"><span class="fig-ba__fill" style="width:{v / max(a[0], b[0]) * 100:.0f}%"></span></span><span class="fig-ba__value"><span class="visually-hidden">{e(names[k])}：</span>{e(t)}</span></span>"""
+            for k, (v, t) in enumerate((a, b))) + "</li>" for n, a, b in rows)
+    keys = "".join(f'<li><span class="fig-key__sw" style="background:{c}"></span>{e(n)}</li>' for n, c in zip(names, ("#a9c7b2", "#2e6b47")))
+    return _figure("ba", title, f'            <ul class="fig-key">{keys}</ul>\n            <ul class="fig-ba">\n{body}\n            </ul>', note)
 
 
 def tax_premise(factors, ask="税理士か税務署"):
@@ -313,6 +372,101 @@ MORE_FIGURES = {
 }
 
 
+# 記事データの中の目印 <!--fig:名前--> の位置に入れる図（人の依頼 2026-12-23：文字ばかりの記事に、直感で分かるグラフを）。
+# 表と同じ数字を図にするときは、記事データの表を目印に置き換える（同じ中身を2回見せない）。数字は本文にあるものだけ
+def _funding(total, items, note=""):
+    """事例の初期費用のまかない方（自己資金・補助金・融資）"""
+    return bars(f"初期費用 約{total}万円のまかない方", items, note, unit="万円", approx=False, whole=True)
+
+
+_OCC_YEAR1 = [("8月", 58, ""), ("9月", 60, ""), ("10月", 52, ""), ("11月", 33, ""), ("12月", 71, ""), ("1月", 39, ""), ("2月", 57, ""), ("3月", 61, "")]
+_LOAN = "日本政策金融公庫の創業融資"
+MARKED_FIGURES = {
+    "occ-low": columns("月ごとの稼働率（下田の宿・1年目）", _OCC_YEAR1, mark=["11月", "1月"], ref=(53, "1年目の平均 約53%"), legend="大きく落ちた月"),
+    "occ-year1": columns("月ごとの稼働率（下田の宿・1年目）", _OCC_YEAR1, mark=["12月", "11月"], ref=(53, "1年目の平均 約53%"), legend="最も高い月と低い月"),
+    "occ-red": columns("月ごとの稼働率（下田の宿・1年目・開業月の7月を除く）", _OCC_YEAR1, "※ 1年目は単価が上がっていく時期で、試運転3か月とは期間がそろわないため、厳密には比べられません。",
+                       mark=["1月"], ref=(53, "1年目の平均 約53%"), legend="赤字になった月"),
+    "opcost": bars("下田の宿の運営費 月18万円の内訳", [
+        ("予約サイトの手数料など", 8, ""), ("家賃", 5, "予約がない月も変わらずかかる"), ("光熱水費・Wi-Fi・消耗品など", 3, ""), ("清掃の委託", 2, ""),
+    ], "※ 開業から3か月の試運転期間の、1か月あたりの額です。", unit="万円", approx=False, whole=True),
+    "licensed-cost": bars("初期費用 約400万円の内訳", [
+        ("建物の改修", 220, "水回り・内装"), ("家具・家電・備品", 70, "寝具・キッチン用品を含む"), ("消防設備", 60, "自動火災報知設備・誘導灯など"),
+        ("図面作成・許可申請", 25, "各種書類・手続き"), ("開業準備", 25, "写真撮影・掲載準備・運転資金"),
+    ], unit="万円", approx=True, whole=True),
+    "licensed-season": stacks("月商のうち、手元に残る額（季節の比較）", ["費用と返済", "純利益"], [
+        ("閑散期（冬）", [22, 8], "月商 約30万円"), ("平均", [30, 25], "月商 約55万円"), ("繁忙期（夏・連休）", [40, 40], "月商 約80万円"),
+    ]),
+    "licensed-gantt": gantt("相談から営業開始までの約6か月", 6, [
+        ("事前相談", 0, 1, "約1か月", "保健所・消防署・建築の窓口に、改修の前に相談する"),
+        ("図面作成と改修の設計", 1, 1, "約1か月", "相談で分かった基準に合わせて設計する"),
+        ("改修と消防設備の工事", 2, 3, "約3か月", ""),
+        ("消防署の検査、保健所への申請と施設検査", 5, 1, "約1か月", "許可が出て、営業を開始する"),
+    ]),
+    "diy-profit": bars("月商 約55万円の行き先（1か月）", [
+        ("純利益", 35, ""), ("ランニングコスト", 20, "光熱費・固定資産税・清掃の委託費・OTA（予約サイト）の手数料など"),
+    ], unit="万円", approx=True, whole=True),
+    "fund-subsidy": _funding(450, [(_LOAN, 200, "返済は月約3.5万円"), ("補助金（市の空き家活用・地域活性化補助金）", 150, "制度は「改修費の半額（上限200万円）」"), ("自己資金", 100, "貯金から出せる限界の額")]),
+    "fund-rental": _funding(200, [(_LOAN, 150, ""), ("自己資金", 50, "")]),
+    "fund-castle": _funding(450, [(_LOAN, 300, "返済は月約5.5万円"), ("自己資金", 150, "")]),
+    "fund-fishing": _funding(500, [("日本政策金融公庫の融資", 400, "返済は月約7万円"), ("自己資金", 100, "")], "※ 初期費用は工事費用の合計です。"),
+    "fund-setouchi": _funding(400, [(_LOAN, 300, "返済は月約5万円"), ("自己資金", 100, "")]),
+    "fund-satoyama": _funding(350, [(_LOAN, 250, "返済は月約4万円"), ("自己資金", 100, "")], "※ 大部分を、水回りの全面改修に使っています。"),
+    "fishing-plan": flow("一番人気の「漁港直結・ローカル体験プラン」", [
+        ("", "朝5時、漁港で競りを見学", "宿の目の前"), ("", "獲れたての刺身を買う", ""), ("", "宿の縁側で朝酒を楽しむ", ""),
+    ]),
+    "pricing-ba": before_after("立て直しの前と後の数字", ("値下げ直後", "開業3か月目"), [
+        ("稼働率", (92, "92%"), (58, "58%")), ("1泊の料金", (9800, "9,800円"), (18500, "18,500円")),
+        ("清掃の回数（月）", (25, "25回以上"), (7, "7回前後")), ("1日あたりの売上（RevPAR）", (9000, "約9,000円"), (10700, "約10,700円")),
+    ], "※ RevPAR は、1泊の料金と稼働率を掛けた編集部の計算です。"),
+    "inbound-spend": columns("訪日客が日本で使ったお金", [
+        ("2019年", 4.8, "4.8兆円"), ("2023年", 5.3, "5.3兆円"), ("2024年", 8.1, "8.1兆円"), ("2025年", 9.5, "9.5兆円"),
+    ], "※ 2020〜2022年は載せていません。", mark=["2025年"], legend="過去最高"),
+    "inbound-region": bars("訪日客が泊まった先（延べ宿泊・2025年）", [("三大都市圏", 66, ""), ("地方部", 34, "静岡県など、三大都市圏の8都府県以外")], approx=False, mark=["地方部"]),
+    "local-want-went": before_after("地方の観光地に「行きたい」と「行った」", ("行きたい", "行ったことがある"), [
+        ("日本に来たのが1回の人", (94, "94%"), (69, "69%")), ("2〜5回の人", (96, "96%"), (83, "83%")), ("6回以上の人", (99, "99%"), (92, "92%")),
+    ], "※ 韓国・中国・台湾・香港に住む人への2025年7月の調査です。「行った」は2015年以降の経験です。"),
+    "who-travels": bars("国内の宿泊旅行は、だれと？（2025年度・上位6つ）", [
+        ("夫婦2人", 26.0, ""), ("ひとり旅", 18.5, ""), ("友人", 12.2, ""), ("小学生以下の子ども連れ", 10.9, ""), ("成人した子どもとの旅行", 8.7, ""), ("恋人", 7.9, ""),
+    ], "※ 濃い色は、寝室が1つで足りる旅行です（合計で約52%）。ホテルや旅館に泊まる旅行も含みます。", approx=False, whole=False, mark=["夫婦2人", "ひとり旅", "恋人"]),
+    "summer-nights": bars("日本人の夏の国内旅行は、何泊？（2026年）", [("1泊2日", 39.0, ""), ("2泊3日", 32.7, ""), ("3泊4日", 15.6, ""), ("4泊以上", 12.7, "")],
+                          "※ 4泊以上は、100%からほかの3つを引いた編集部の計算です。", approx=False, whole=True, mark=["1泊2日", "2泊3日"]),
+    "offseason-age": bars("オフシーズンに旅行する計画がある人", [
+        ("ベビーブーム世代", 63, "61歳以上"), ("X世代", 48, "45〜60歳"), ("ミレニアル世代", 41, "29〜44歳"), ("Z世代", 36, "18〜28歳"),
+    ], "※ 世界の値です。35の国と地域の旅行者に、2026年1月に聞いた調査です。", approx=False, whole=False),
+    "fund-cases": stacks("取材した8つの事例の、初期費用とまかない方", ["自己資金", "補助金", "公庫の融資"], [
+        ("Bさんご夫婦（別荘をDIY）", [80, 0, 0], "約80万円"), ("Eさん（賃貸マンション）", [50, 0, 150], "約200万円"), ("Iさんご夫婦（農家住宅）", [100, 0, 250], "約350万円"),
+        ("Fさん（相続した家）", [150, 0, 250], "約400万円"), ("Gさんご夫婦（空き店舗）", [100, 0, 300], "約400万円"), ("Cさん（古民家）", [100, 150, 200], "約450万円"),
+        ("Hさんご夫婦（木造長屋）", [150, 0, 300], "約450万円"), ("Dさんご夫婦（元・仕出し屋）", [100, 0, 400], "約500万円"),
+    ]),
+    "land-tax": bars("土地の税を計算するもとの金額（土地の評価額を1としたとき）", [
+        ("200㎡以下の部分", 1 / 6, "家が建つ土地"), ("200㎡を超える部分", 1 / 3, "家が建つ土地"), ("更地", 1, ""),
+    ], "※ 固定資産税の課税標準の比較です。税額そのものの倍率ではありません。", unit="", approx=False, whole=False, mark=["更地"],
+        texts={"200㎡以下の部分": "1/6", "200㎡を超える部分": "1/3", "更地": "1"}),
+    "ota-price": bars("月の売上40万円の宿で、増える売上と浮く手数料", [
+        ("増える売上", 4, "客室単価が1割上がったとき"), ("浮く手数料", 1.2, "売上の2割が自社予約に替わったとき"),
+    ], "※ 手数料率15%で計算した仮の例です。自社予約にかかる決済の手数料などは引いていません。", unit="万円", approx=False, whole=False),
+    "hoken-days": bars("月に12泊の予約が入る宿の、30日", [("空いている日", 18, "日本ホスト保険は使えない"), ("ゲストが泊まる日", 12, "")], unit="日", approx=False, whole=True, mark=["空いている日"]),
+    "clean-find": flow("清掃を頼める人の見つけ方", [
+        ("", "地域の人と顔見知りになる", "人柄が分かる"), ("", "1回だけ頼んで一緒に働く", "スキマバイトを使う"), ("", "合う人に続けて頼む", "規約を確かめてから"),
+    ]),
+    "stay-9": stacks("同じ9泊でも、清掃とチェックインの回数が違う", ["予約"], [("3泊の予約が3件", [3, 3, 3], "清掃3回・チェックイン3回"), ("9泊の予約が1件", [9], "清掃1回・チェックイン1回")], unit="泊"),
+    "yield-300": bars("1年の売上300万円の行き先（仮の数字）", [("運営費", 180, "清掃・予約サイトの手数料・光熱費など"), ("手元に残る額", 100, ""), ("税・保険・修繕の積み立て", 20, "")], unit="万円", approx=False, whole=True),
+    "used-tax": points("改修費の額と、中古の税の扱い", [
+        ("", "買った値段の50%以下", "簡便法で年数を短くできる場合がある"), ("", "買った値段の50%を超える", "簡便法は使えない"), ("", "再取得価額の50%を超える", "新築と同じ法定耐用年数になる"),
+    ]),
+    "days-180": bars("届出の民泊で営業できる日数（1年）", [("営業できる日（上限）", 180, "1年の約49%"), ("営業できない日", 185, "")], unit="日", approx=False, whole=True, mark=["営業できる日（上限）"]),
+    "mujin-flow": flow("会わないチェックインの順番", [("", "名簿の内容を集める", "だれが泊まるかを記録する"), ("", "全員の本人確認をする", "宿に置いた機器で"), ("", "鍵を渡す", "確認が済んでから")]),
+    "remote-visit": compare("現地に行く仕事と、遠くからできる仕事", [
+        ("", "現地に行く", "要所だけ", ["物件の下見", "撤去の作業", "工事後の確認"]),
+        ("", "遠くから進める", "写真とビデオ通話で", ["補助金の確認", "見積もり依頼", "進み具合の確認"]),
+    ]),
+    "kominka-extra": flow("下田の宿で、改修費が膨らんだ流れ", [
+        ("", "3社から見積もりを取る", ""), ("", "いちばん低い会社に頼む", ""), ("", "支払い後に追加請求が届く", "想定外の費用"), ("", "一部だけ払う", "合計は他社の見積もりと大差なし"),
+    ]),
+}
+_MARK = re.compile(r"<!--fig:([a-z0-9-]+)-->")
+
+
 def insert_figure(slug, sid, html, own=None):
     """節の最初の段落のあとに図を入れる（段落がなければ見出しの直後）。own は記事データが持つ図。
     ARTICLE_FIGURES・MODELS（解説模型）・MORE_FIGURES（文字の多い記事に足した図）から、この節の図を入れる"""
@@ -320,7 +474,7 @@ def insert_figure(slug, sid, html, own=None):
     for fig in cands:
         if fig and fig[0] == sid:
             html = _insert_one(html, fig[1])
-    return html
+    return _MARK.sub(lambda m: MARKED_FIGURES[m.group(1)], html)
 
 
 def _insert_one(html, fig):
