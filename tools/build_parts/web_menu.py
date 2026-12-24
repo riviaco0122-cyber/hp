@@ -8,7 +8,7 @@
 # 金額を変えるときは、ここと web_detail.py・web_detail_menus.py を直す（組み合わせ例の合計も手で合わせる）。
 
 WEB_PRICE_NOTE = "金額は税別です。広告費・ドメイン代・撮影費などの実費は別にかかります。作業の前に見積もりをお出しします。ご了承なしに費用が増えることはありません。"
-WEB_CONTRACT_NOTE = "毎月の料金がかかるメニューは、1か月から契約できます。解約は、1週間前までにお知らせください。"  # 人の決定 2026-12-23・12-24。違約金は決まるまで書かない
+WEB_CONTRACT_NOTE = "毎月の料金がかかるメニューは、1か月から契約できます。解約は、やめたい日の1週間前までにお知らせください。"  # 人の決定 2026-12-23・12-24。違約金は決まるまで書かない
 
 # menus: 先頭は、何をするかを決める上流の相談（「どこから直すか分からない方へ」の答え。title・text・photo・does を持つ）。残りが個別のメニュー。
 #        price は (前置き, 数字, 単位) の並び。href は専用ページ。stages は、お客様・応募者の道（web_index.py の WEB_INDEX の road）のどの場面に効くか。
@@ -127,3 +127,23 @@ def link_rows(items):
     """線で区切ったリンクの行：(リンク先, 大きい言葉, 小さい言葉)"""
     rows = "\n".join(f'          <li><a href="{h}" class="wworry__item"><span class="wworry__text">{e(t)}</span><span class="wworry__to">{e(x)}</span>{ARROW}</a></li>' for h, t, x in items)
     return f'        <ul class="wworry__list reveal">\n{rows}\n        </ul>'
+
+
+def proof_bars(items, cls=""):
+    """主張を支える数字：名前・値・細い棒。items は (名前, 値, 単位[, "sub"])。sub は比べる相手（薄い棒・小さい数字）。
+    棒の長さは、％なら100%、それ以外は最大の値を満杯にする。朱は使わない（朱は相談だけ）"""
+    full = 100 if items[0][2] == "％" else max(x[1] for x in items)
+    sub = ' class="is-sub"'
+    rows = "".join(f'<li{sub if x[3:] else ""}><span class="wproof__name">{e(x[0])}</span><span class="wproof__val"><b>{x[1]}</b>{e(x[2])}</span><span class="wproof__bar" style="--v: {x[1] / full:.3f}"></span></li>' for x in items)
+    return f'<ul class="wproof{cls}">{rows}</ul>'
+
+
+def proof_src(note, src, attrs=""):
+    """数字のすぐ下に置く、だれに・いつ聞いた調査かと、出典。省かない"""
+    links = "、".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in src)
+    return f'<p class="wproof__src"{attrs}>{_keep_numbers(note, whole=True)}</p><details class="wproof__more"><summary>出典</summary><p>{links}</p></details>'
+
+
+def ask_row(category, text):
+    """読んで納得した所に置く相談の入口（一覧と詳しいページで共通）：左に一文、右にボタン"""
+    return f'<div class="wask whero__btn"><p>{lines_html(text)}</p><a href="contact.html?category={category}" class="btn">無料で相談する {ARROW}</a></div>'

@@ -21,13 +21,30 @@ def price_text(price):
     return "・".join(f"{a} {n}{u}" for a, n, u in price)
 
 
-def spec_charts(w, key):
-    """調査のグラフ（正本は web_charts.py）"""
-    w("**グラフ（調査のデータ。見出しは、グラフから言えること）**")
+def spec_claim(w, key):
+    """主張とその根拠（正本は web_detail.py の claim・WEB_VS と web_survey.py）"""
+    c = WEB_DETAIL[key]["claim"]
+    plain = lambda t: t.replace("|", "")
+    w(f"**主張：{plain(c['title'])}**")
     w("")
-    for c in WEB_CHARTS[key]:
-        src = f"出典: [{c['source'][0]}]({c['source'][1]})" if c["source"] else "出典は次のグラフと同じ"
-        w(f"* **{c['title'].replace('|', '')}**（{c['what']}） {chart_text(c)}。{c['note']}{src}")
+    w(f"* {c['text']}")
+    if c["kind"] == "vs":
+        v = WEB_VS[c["vs"]]
+        a, b = (WEB_DETAIL[k]["name"] for k in v["menus"])
+        for t, x, y in v["rows"]:
+            w(f"* {t}: {a}＝{plain(x)}／{b}＝{plain(y)}")
+    elif c["kind"] == "order":
+        for t, steps in WEB_INDEX[WEB_DETAIL[key]["parent"]]["order"]:
+            w(f"* {t}: {plain(' → '.join(steps))}")
+    elif c["kind"] == "span":
+        for (n, v), (who, x) in zip(WEB_SURVEY[key]["rows"], c["band"]):
+            w(f"* {n} {v}日（{who}：{x}）")
+        w(f"* {plain(c['sub']['title'])}: " + "、".join(f"{x[0]} {x[1]}{x[2]}" for x in c["sub"]["proof"]) + f"。{c['sub']['note']}")
+    else:
+        for t, items in c.get("groups") or [(c.get("cap", "根拠"), c["proof"])]:
+            w(f"* {t}: " + "、".join(f"{x[0]} {x[1]}{x[2]}" for x in items))
+    if "src" in c:
+        w(f"* {c['note']}出典: " + "、".join(f"[{n}]({u})" for n, u in c["src"]))
     w("")
 
 
@@ -93,26 +110,31 @@ def spec_detail(w, key):
     if "price" in d:
         w(f"* **料金:** {price_text(d['price'])}")
     w("")
-    if "fit" not in d:
-        spec_charts(w, key)
     if "fit" in d:
-        rows(d["fit_title"], [("向いているとき", "／".join(d["fit"])), ("向いていないとき", d["unfit"])])
-        spec_charts(w, key)
+        rows(d["fit_title"], [("向いているとき", "／".join(d["fit"])), ("向いていないとき", d["unfit"])] + ([d["fit_plus"]] if "fit_plus" in d else []))
+    if "claim" in d:
+        spec_claim(w, key)
+    if "points" in d:
+        rows(d["points_title"], d["points"])
     if "pages" in d:
         rows(d["pages_title"], d["pages"])
         rows(d["spec_title"] + "（折りたたみ）", [(t.replace("|", ""), x) for t, x in d["spec"]])
     if "does" in d:
-        rows(d["does_title"], d["does"])
+        k = d.get("does_survey")
+        rows(d["does_title"], [(t, x + (f"（{o[0]['proof']}を見る人 {survey_value(k, o[0]['proof'])}%）" if o and "proof" in o[0] else "")) for t, x, *o in d["does"]])
+        if k:
+            w(f"* {WEB_SURVEY[k]['note']}出典: [{survey_source(k)[0]}]({survey_source(k)[1]})")
+            w("")
     for p in d.get("plans", []):
         rows(f"{p['name']}（{price_text(p['price'])}{'・おすすめ' if p.get('rec') else ''}）{p['catch']}", [(t, x.replace("|", "")) for t, x in p["spec"]] + [("向いている会社", p["fit"])])
     if "plans" in d:
-        rows("1年目にかかる費用（制作費と、保守・運用12か月分の合計。税別。積み上げの棒グラフ）",
+        rows("1年目にかかる費用（制作費と、保守・運用12か月分の合計。税別。プランの表の中）",
              [(p["name"], "制作費{0}万円{2}、保守・運用{1}万円{2}、合計{3}万円{2}".format(*first_year(p), sum(first_year(p)[:2]))) for p in d["plans"]])
     if "examples" in d:
-        rows("毎月の費用の例（積み上げの棒グラフ）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
-    for k, title in (("included", "料金に含むもの"), ("common", "プランに共通"), ("points", "特徴"), ("steps", "流れ"), ("faq", "よくあるご質問")):
+        rows("毎月の費用の例（表）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
+    for k, title in (("included", "料金に含むもの"), ("common", "プランに共通"), ("steps", d.get("steps_title", d.get("does_title"))), ("faq", "よくあるご質問")):
         if k in d:
-            rows(title, d[k])
+            rows(title, [(t, x + "".join(f" {a}：{b}" for a, b in (s[0] if s else []))) for t, x, *s in d[k]])
 
 
 def spec_md():
@@ -303,7 +325,7 @@ def spec_md():
     w("")
     w("**構成:** ページ見出し → サービス概要 → こんなお悩みはありませんか？（経営課題と打ち手） → ご支援の流れ（一例） → 運営実績 → 相談CTA → よくあるご質問 → そのほかのサービス")
     w("")
-    w("**WEB集客支援・WEB採用支援の構成:** 冒頭（一文・相談・確かな事実3つ） → 道の図（場面ごとの悩み・根拠・合うメニュー） → 順番の比べ方と、どこから直すか分からない方への相談 → 信頼の材料（集客は自社でつくっている実物、採用は代表の2人の経歴と支援の範囲） → 採用だけ、応募1件あたりの広告費の目安（職種ごと。実績をもとにした目安と明記し、会社名と1社だけの数字は出さない） → メニューと料金（効く場面・お客様の言葉・やること） → 始め方の例 → ご相談からの流れ → 頼む前の不安への答え → 相談CTA → よくあるご質問 → 運営中の宿の伸びしろ診断（集客だけ） → そのほかのサービス。業種を問わないページなので、宿の記事は並べない")
+    w("**WEB集客支援・WEB採用支援の構成:** 冒頭（一文・相談・確かな事実3つ） → 道の図（場面ごとの悩み・根拠・合うメニュー） → 順番の比べ方と、どこから直すか分からない方への相談 → 支援した会社の例（業界だけ。集客はリフォーム会社、採用は旅館。関係する詳しいページにも載せる） → 信頼の材料（集客は自社でつくっている実物、採用は代表の2人の経歴と支援の範囲） → 採用だけ、応募1件あたりの広告費の目安（職種ごと。実績をもとにした目安と明記し、会社名と1社だけの数字は出さない） → メニューと料金（効く場面・お客様の言葉・やること） → 始め方の例 → ご相談からの流れ → 頼む前の不安への答え → 相談CTA → よくあるご質問 → 運営中の宿の伸びしろ診断（集客だけ） → そのほかのサービス。業種を問わないページなので、宿の記事は並べない")
     w("")
     w("**メニューごとの詳しいページの構成:** 見出しと料金 → 向いているとき、または入るページ → お任せいただけること・プラン・料金 → 流れ → ほかのメニュー → 相談CTA → よくあるご質問")
     w("")

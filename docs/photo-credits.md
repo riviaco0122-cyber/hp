@@ -28,7 +28,7 @@
 | `u-diy-tools.jpg` | case-owner-diy-cottage | benjamin lehman（@abject） | https://unsplash.com/photos/EJU7A__krX0 |
 | `u-lit-tatami.jpg` | minpaku-start-steps | Mmoka .（@pedarun） | https://unsplash.com/photos/mhBIl-xKUDE |
 | `u-signing-paper.jpg` | souzoku-touki-gimuka | Scott Graham（@amstram） | https://unsplash.com/photos/OQMZwNd3ThU |
-| `u-residential-alley.jpg` | minpaku-neighbor-rules | Ivan Yeo（@ivanyeors） | https://unsplash.com/photos/x9QnHBXJbuQ |
+| `u-residential-alley.jpg` | minpaku-neighbor-rules・Googleマップ対策の詳しいページ | Ivan Yeo（@ivanyeors） | https://unsplash.com/photos/x9QnHBXJbuQ |
 | `u-phone-travel.jpg` | minpaku-shukyaku-first-steps | Dominik Dancs（@dodancs） | https://unsplash.com/photos/YumiD4DmYBA |
 | `u-made-bed.jpg` | minpaku-staff-atsumekata | Dave Photoz（@mirapolis） | https://unsplash.com/photos/6MYm-cUJRB0 |
 | `u-phone-map.jpg` | minpaku-google-map | henry perks（@hjkp） | https://unsplash.com/photos/BJXAxQ1L7dI |
@@ -65,7 +65,7 @@
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
-| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援）・WEB採用支援（採用戦略・計画づくり） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
+| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援）・WEB採用支援（採用戦略・計画づくり）・求人広告の詳しいページ | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
 | `u-laptop-charts-woman.jpg` | airdna-revenue-simulation | Apex Virtual Education（@apexvirtualeducation） | https://unsplash.com/photos/KNQUEQwTCY4 |
 | `u-two-houses.jpg` | minpaku-vs-ryokan-law | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
 | `u-laptop-window-bed.jpg` | ota-vs-direct-booking | Dave Weatherall（@thattravelblog） | https://unsplash.com/photos/1gL8fn9eZcA |

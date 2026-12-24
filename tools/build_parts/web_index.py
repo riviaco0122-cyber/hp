@@ -6,17 +6,8 @@
 # メニューと料金・始め方の例のデータは web_menu.py。
 #
 # 数字は、その場面の主張（claim）を支えるものだけを、主張のすぐ下に置く。支える調査がない場面には置かない。
-#   proof: (名前, 値, 単位)。値は web_charts.py の確定データから chart_value() で取る（二重に書かない）。棒の長さは、％なら100%、それ以外は最大の値を満杯にする
+#   proof: (名前, 値, 単位)。値は web_survey.py の確定データから survey_value() で取る（二重に書かない）。棒の長さは、％なら100%、それ以外は最大の値を満杯にする
 #   src: 出典。調査の対象と時期は note に書く
-
-
-def chart_value(key, name, i=0):
-    """web_charts.py のグラフから、項目の値を1つ取り出す"""
-    return dict(WEB_CHARTS[key][i]["rows"])[name]
-
-
-def chart_source(key, i=0):
-    return WEB_CHARTS[key][i]["source"]
 
 
 WEB_INDEX = {
@@ -39,16 +30,16 @@ WEB_INDEX = {
             dict(name="探す", act="必要になった人が、検索や地図で探します。",
                  worry="検索しても地図でも、|ほかの会社が先に出てくる。",
                  claim="20代から50代の8割以上が、検索を使っています。検索で出てこない会社は、候補に入りにくくなります。",
-                 proof=[("検索を使う30代", chart_value("seo", "30代"), "％")],
+                 proof=[("検索を使う30代", survey_value("seo", "30代"), "％")],
                  note="20〜50代で、いちばん低い年代の割合。インターネットを使う人のうち。2025年8月末の調査。",
-                 src=[chart_source("seo")],
+                 src=[survey_source("seo")],
                  menus=["map", "seo", "search-ads"]),
             dict(name="確かめる", act="頼んでよい相手かどうかを、調べて比べます。", first="当社が最初に確かめるところ",
                  worry="見てはもらえるのに、|選ばれない。",
                  claim="ホームページや口コミを見てから店を選ぶ人が多くいます。",
-                 proof=[("店のホームページを見る人", chart_value("website", "店のホームページ"), "％"), ("地図で口コミの内容を読む人", chart_value("map", "口コミの内容"), "％")],
+                 proof=[("店のホームページを見る人", survey_value("website", "店のホームページ"), "％"), ("地図で口コミの内容を読む人", survey_value("map", "口コミの内容"), "％")],
                  note="上は気になる飲食店を調べるとき（2026年1月）、下は地図で店を選ぶとき（2026年5月）。どちらも複数回答で、最も多い答え。",
-                 src=[chart_source("website"), chart_source("map")],
+                 src=[survey_source("website"), survey_source("map")],
                  menus=["website", "map"]),
             dict(name="連絡する", act="電話やフォームで、問い合わせや予約をします。",
                  worry="問い合わせの|前で止まっている。",
@@ -76,30 +67,30 @@ WEB_INDEX = {
             dict(name="知る", act="仕事を探している人が、求人を目にします。",
                  worry="求人を出しても、|見られていない。",
                  claim="どこで仕事を見つけるかは、年代によって違います。採りたい人に合わせて、求人を出す場所を選びます。",
-                 proof=[("求人広告で見つけた20代", 29.4, "％"), ("求人広告で見つけた60代以上", 14.1, "％")],
+                 proof=[("求人広告で見つけた20代", survey_value("recruit-ads", "20代"), "％"), ("求人広告で見つけた60代以上", survey_value("recruit-ads", "60代以上"), "％")],
                  note="転職で中小企業に入った人が、仕事を見つけた方法。2023年の調査。",
-                 src=[chart_source("recruit-ads")],
+                 src=[survey_source("recruit-ads")],
                  menus=["jobads"]),
             dict(name="調べる", act="求人票を見たあとに、会社のことを調べます。",
                  worry="求人票だけで、|会社のことが|伝わっていない。",
                  claim="応募する前に、会社のホームページを見て確かめる人が多くいます。",
-                 proof=[("会社のホームページや採用サイトを見る人", chart_value("recruit-site", "見る"), "％")],
+                 proof=[("会社のホームページや採用サイトを見る人", survey_value("recruit-site", "見る"), "％")],
                  note="アルバイトを探す人のうち。2024年7〜8月の調査。",
-                 src=[chart_source("recruit-site", 1)],
+                 src=[survey_source("recruit-site")],
                  menus=["site"]),
             dict(name="決める", act="自分に合いそうかを考え、応募するかを決めます。", first="当社が最初に確かめるところ",
                  worry="見られているのに、|応募がない。",
                  claim="応募をためらう理由でいちばん多いのは、給与の低さです。ただ、職場の雰囲気や仕事の中身が分からないために、ためらう人もいます。",
-                 proof=[("給与が低い", chart_value("recruit-copy", "給与が低い"), "％"), ("雰囲気が分かりにくい", chart_value("recruit-copy", "雰囲気が分かりにくい"), "％"), ("仕事内容が分かりにくい", chart_value("recruit-copy", "仕事内容が分かりにくい"), "％")],
+                 proof=[("給与が低い", survey_value("recruit-copy", "給与が低い"), "％"), ("雰囲気が分かりにくい", survey_value("recruit-copy", "雰囲気が分かりにくい"), "％"), ("仕事内容が分かりにくい", survey_value("recruit-copy", "仕事内容が分かりにくい"), "％")],
                  note="応募をためらう理由（複数回答）。2025年に転職した20〜50代の正社員に聞いた調査。",
-                 src=[chart_source("recruit-copy")],
+                 src=[survey_source("recruit-copy")],
                  menus=["copy"]),
             dict(name="面接・入社", act="会社と連絡を取り、面接を受けて入社します。",
                  worry="応募が来ても、|途中で辞退される。",
                  claim="応募した人は、ほかの会社とも比べています。返事が遅いために、辞退する人もいます。",
-                 proof=[("選考の途中で辞退した会社がある人", chart_value("recruit-rpo", "辞退した会社がある", 1), "％")],
+                 proof=[("選考の途中で辞退した会社がある人", survey_value("decline", "辞退した会社がある"), "％")],
                  note="辞退した人の14.4%は、返事がない・遅いことを理由に挙げています。2025年に転職した20〜50代の正社員に聞いた調査。",
-                 src=[chart_source("recruit-rpo", 1)],
+                 src=[survey_source("decline")],
                  menus=["rpo"]),
         ],
         order_title="広告を増やす前に、|見直す所があります",
@@ -115,7 +106,7 @@ WEB_INDEX = {
 
 # 頼む前の不安に答える3つ（集客・採用で共通。条件は web_menu.py・web_detail.py に書いた範囲を超えない）
 WEB_EASE = [
-    ("まずは1か月から|頼めます", "毎月の料金がかかるメニューは、1か月から契約できます。続けるかどうかは、様子を見て決めてください。解約は、1週間前までにお知らせいただければ大丈夫です。"),
+    ("まずは1か月から|頼めます", "毎月の料金がかかるメニューは、1か月から契約できます。続けるかどうかは、様子を見て決めてください。解約は、やめたい日の1週間前までにお知らせください。"),
     ("知らないうちに|費用が増えることは|ありません", "作業の前に見積もりをお出しします。金額が変わるときは、先にご相談します。"),
     ("やめるときは、|データをお渡しします", "ホームページの管理を解約するときは、ページのデータをお渡しします。当社での公開と更新は、そこで終わります。"),
 ]
@@ -163,10 +154,7 @@ def price_short(m):
 def road_stage(i, st, menus):
     proof = ""
     if "proof" in st:
-        full = 100 if st["proof"][0][2] == "％" else max(v for _, v, _ in st["proof"])
-        bars = "".join(f'<li><span class="wproof__name">{e(n)}</span><span class="wproof__val"><b>{v}</b>{e(u)}</span><span class="wproof__bar" style="--v: {v / full:.3f}"></span></li>' for n, v, u in st["proof"])
-        src = "、".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in st["src"])
-        proof = f'\n              <ul class="wproof">{bars}</ul>\n              <p class="wproof__src">{e(st["note"])}</p>\n              <details class="wproof__more"><summary>出典</summary><p>{src}</p></details>'
+        proof = f'\n              {proof_bars(st["proof"])}\n              {proof_src(st["note"], st["src"])}'
     links = "".join(f'<li><a href="#menu-{k}"><b>{e(menus[k]["name"])}</b><span>{e(price_short(menus[k]))}</span></a></li>' for k in st["menus"])
     first = f'<span class="wroad__first">{e(st["first"])}</span>' if "first" in st else ""
     return f"""          <li class="wroad__stage{" wroad__stage--first" if first else ""}" style="--h: {_ROAD_H[i]}px; --w: {32 - i * 7}px">
@@ -199,24 +187,29 @@ def web_hero(key, name):
     </section>"""
 
 
-def web_order(key):
-    d, m = WEB_INDEX[key], WEB_MENU[key]["menus"][0]
-    ph, alt, w, h = m["photo"]
+def order_grid(key, title, text):
+    """順番の比べ方：左に言いたいこと、右に2通りの順番。濃い緑の地に置く（戦略・ブランドづくりの詳しいページでも使う）"""
     rows = "\n".join(f"""          <li class="worder__row{"" if i else " worder__row--ng"}">
             <h3 class="worder__label">{e(t)}</h3>
             <ol class="worder__steps">{"".join(f"<li>{lines_html(x)}</li>" for x in steps)}</ol>
-          </li>""" for i, (t, steps) in enumerate(d["order"]))
-    return f"""    <section class="section section--dark worder" id="order">
-      <div class="container">
-        <div class="worder__grid">
+          </li>""" for i, (t, steps) in enumerate(WEB_INDEX[key]["order"]))
+    return f"""        <div class="worder__grid">
           <div class="reveal">
-            <h2 class="worder__title">{lines_html(d["order_title"])}</h2>
-            <p class="worder__text">{e(d["order_text"])}</p>
+            <h2 class="worder__title">{lines_html(title)}</h2>
+            <p class="worder__text">{e(text)}</p>
           </div>
           <ul class="worder__list reveal">
 {rows}
           </ul>
-        </div>
+        </div>"""
+
+
+def web_order(key):
+    d, m = WEB_INDEX[key], WEB_MENU[key]["menus"][0]
+    ph, alt, w, h = m["photo"]
+    return f"""    <section class="section section--dark worder" id="order">
+      <div class="container">
+{order_grid(key, d["order_title"], d["order_text"])}
         <a href="{m["href"]}" class="wtop reveal">
           <span class="wtop__ph">{photo(ph, alt=alt, width=w, height=h, sizes="(max-width: 899px) 100vw, 480px")}</span>
           <span class="wtop__body">
@@ -231,11 +224,15 @@ def web_order(key):
     </section>"""
 
 
+def track_html(stages, road):
+    """道の図を小さくした4つの帯（効く場面だけ濃く塗る）"""
+    return '<span class="wtrack" aria-hidden="true">' + "".join(f'<i class="{"is-on" if st["name"] in stages else ""}"></i>' for st in road) + "</span>"
+
+
 def stage_track(stages, road):
-    """道のどの場面に効くか：上の図を小さくした4つの帯（効く場面だけ濃く塗る）と、場面の名前"""
-    segs = "".join(f'<i class="{"is-on" if st["name"] in stages else ""}"></i>' for st in road)
+    """道のどの場面に効くか：小さな帯と、場面の名前"""
     names = "すべての場面" if len(stages) == len(road) else "・<br>".join(e(x) for x in stages)
-    return f'<span class="wmenu__stage"><span class="wtrack" aria-hidden="true">{segs}</span><span>{names}</span></span>'
+    return f'<span class="wmenu__stage">{track_html(stages, road)}<span>{names}</span></span>'
 
 
 def web_menu_row(m, road):
@@ -333,6 +330,39 @@ def web_own(key):
 
 
 
+# お客様の支援事例（人の確認 2026-12-24。業界だけを出し、会社名は出さない。中身は docs/brand/experience.md の範囲）
+WEB_CASES = {
+    "reform": dict(
+        who="リフォーム会社", title="毎月数件だった問い合わせが、|10数件に増えました",
+        rows=[("依頼の前", "15年ほど前につくったホームページを、少しずつ直しながら使っていました。"),
+              ("当社がしたこと", "ホームページをすべてつくり直し、検索から見つけてもらうための計画も一緒に考えました。"),
+              ("そのあと", "ホームページを見た方からの直接の問い合わせが、毎月10数件ほど来るようになりました。")]),
+    "ryokan": dict(
+        who="旅館", title="ゼロだった直接の応募が、|毎月来るようになりました",
+        rows=[("依頼の前", "会社のホームページに、採用情報を簡単に載せているだけでした。直接の応募はありませんでした。"),
+              ("当社がしたこと", "採用専用のホームページを、会社のホームページとは別につくりました。"),
+              ("そのあと", "求人サイトなどを通さない直接の応募が、毎月来るようになりました。"),
+              ("応募した方の声", "会社の雰囲気や、どんな人が働いているのかが分かる。選考の準備がしやすく、入社後の食い違いも防げる。こうした声をいただき、応募したあとの意欲も高まりました。")]),
+}
+
+
+def web_case(cid, dark=False):
+    c = WEB_CASES[cid]
+    rows = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c["rows"])
+    return f"""    <section class="section {"section--dark wcase--dark" if dark else "section--soft"} wcase" id="case">
+      <div class="container wcase__grid reveal">
+        <div>
+          <p class="wcase__who">支援した会社の例：{e(c["who"])}</p>
+          <h2 class="wcase__title">{lines_html(c["title"])}</h2>
+        </div>
+        <div>
+          <dl class="wcase__rows">{rows}</dl>
+          <p class="wcase__note">1社の例です。結果は、業種や地域、時期によって変わります。</p>
+        </div>
+      </div>
+    </section>"""
+
+
 # SNS採用広告の、応募1件あたりの広告費（万円）。当社が支援した配信の数字を、職種ごとに会社単位の真ん中の値（中央値）にしたもの。
 # 4社以上ある職種だけ。会社名・1社だけの数字は出さない（人の確認 2026-12-24）。出どころの記録は docs/brand/experience.md
 WEB_AD_COST = [
@@ -377,11 +407,13 @@ def web_index_sections(key, name, flow):
 {stages}
           </ol>
         </div>
-        <div class="wroad__ask whero__btn"><p>{lines_html("どの場面か分からなくても、|ご相談いただけます。")}</p><a href="contact.html?category={key}" class="btn">無料で相談する {ARROW}</a></div>
+        {ask_row(key, "どの場面か分からなくても、|ご相談いただけます。")}
       </div>
     </section>
 
 {web_order(key)}
+
+{web_case("ryokan" if key == "recruit" else "reform")}
 
 {web_own(key)}{cost}
 
