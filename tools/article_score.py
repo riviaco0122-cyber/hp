@@ -313,6 +313,9 @@ def ja_style(text):
             hits.append((name, text_[max(0, m.start() - 6):m.end() + 4].replace("\n", " ")))
     sents = [x.strip() for x in re.split(r"(?<=[。！？])|\n", text) if len(x.strip()) >= 5]
     for x in sents:
+        # 「一方で」は2つを並べて比べる言葉。注意点や意外な結果を足す所には合わない（voice.md 1章・人の指摘 2026-12-24）
+        if re.match(r"一方で?、.*(?:とは限|限りがあ|危うさ|赤字|届か|制約)", x):
+            hits.append(("「一方で」で注意点や意外な結果を足している（「ただ、」「それなのに、」に）", x[:30] + "…"))
         if x.count("、") >= 5:  # 並べ挙げ（「A、B、C」）もあるので、5つ以上のときだけ
             hits.append(("読点が多い（1文に5つ以上。並べ挙げは「・」か箇条書きに、それ以外は文を分ける）", x[:30] + "…"))
         if x.endswith("。") and len(re.findall(r"[0-9.]+(?:[%％倍]|ポイント)", x)) >= 3:  # 頭の中で比べさせない（playbook 15-3・人の指摘 2026-12-24）
