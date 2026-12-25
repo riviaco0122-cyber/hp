@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- 見本：架空の町の地図と、地図に出る店の情報（service-map.html ほか）。町・道・店はすべて架空で、実在の地図は使わない。shoot.js で撮る。
+     ?p=town（町の地図）／wide・clinic（車で行ける範囲）／before・after（店の情報）／reply（口コミと返信文） -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：地図（架空の町）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}img{display:block;width:100%;height:100%;object-fit:cover}
+body{overflow:hidden;font:400 14px/1.6 Roboto,"Noto Sans JP",sans-serif;color:#202124;background:#fff;word-break:auto-phrase}canvas{display:block}
+.star{color:#fbbc04;letter-spacing:1px}.star i{font-style:normal;color:#dadce0}
+.pl .ph{position:relative;height:172px;display:grid;grid-template-columns:1.9fr 1fr;grid-template-rows:1fr 1fr;gap:2px}.pl .ph img:first-child{grid-row:span 2}.pl .ph span{position:absolute;left:12px;bottom:10px;padding:3px 11px;border-radius:14px;font-size:12px;color:#fff;background:rgba(0,0,0,.62)}
+.pl .none{display:grid;place-content:center;justify-items:center;gap:6px;height:124px;font-size:13px;color:#80868b;background:#e8eaed}
+.pl .b{padding:14px 18px 6px}.pl h1{font:500 23px/1.35 "Noto Sans JP"}.pl .m{font-size:13.5px;color:#5f6368}.pl .open{font-size:13.5px}.pl .open b{color:#188038;font-weight:500}
+.pl .act{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 8px;border-block:1px solid #e8eaed;text-align:center;font-size:12px;color:#00677d}.pl .act svg{display:block;width:40px;height:40px;margin:0 auto 5px;padding:10px;border-radius:50%;border:1px solid #b9d7dd}.pl .act span:first-child svg{color:#fff;background:#00677d}
+.pl li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:9px 18px;list-style:none;font-size:13.5px;line-height:1.55;border-bottom:1px solid #f1f3f4}.pl li svg{width:20px;height:20px;color:#00677d}.pl li.no{color:#1a73e8}.pl table{font-size:13px}.pl td{padding-right:16px}
+.rp{padding:22px 24px}.rp .w{display:flex;gap:12px;align-items:center;line-height:1.4}.rp .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;background:#8e44ad;font-weight:500;font-size:17px}.rp small{display:block;font-size:12.5px;color:#5f6368}.rp .t{margin:9px 0 5px;font-size:13px;color:#5f6368}.rp .x{font-size:15.5px;line-height:1.75}
+.rp .a{margin-top:18px;border:1px solid #dadce0;border-radius:10px;overflow:hidden}.rp .a h2{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:500 14px/1.6 "Noto Sans JP";background:#f3f7f4;border-bottom:1px solid #dadce0}.rp .a h2 i{padding:1px 10px;border-radius:10px;font-style:normal;font-size:12px;color:#8a4b00;background:#fdecc8}.rp .a p{padding:14px 16px;font-size:15.5px;line-height:1.75}.rp .a div{display:flex;justify-content:flex-end;gap:10px;padding:0 16px 14px;font-size:13.5px;font-weight:500;line-height:36px}.rp .a div span{padding:0 18px;border-radius:18px;border:1px solid #c4c9ce;color:#00677d}.rp .a div b{padding:0 20px;border-radius:18px;font-weight:500;color:#fff;background:#00677d}
+</style></head><body><script>
+const p=new URLSearchParams(location.search).get('p'),P='../../images/photos/w/',W=innerWidth,H=innerHeight;
+const F='"Noto Sans JP"';
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a);
+function board(){const c=document.createElement('canvas'),d=devicePixelRatio;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';document.body.append(c);const g=c.getContext('2d');g.scale(d,d);g.lineCap=g.lineJoin='round';return g}
+const poly=(g,a,close)=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));if(close)g.closePath()};
+const curve=(g,a)=>{g.beginPath();g.moveTo(...a[0]);for(let i=1;i<a.length-1;i++){const m=[(a[i][0]+a[i+1][0])/2,(a[i][1]+a[i+1][1])/2];g.quadraticCurveTo(...a[i],...m)}g.lineTo(...a.at(-1))};
+const text=(g,t,x,y,s,c,w=500,al='center',halo='#fff')=>{g.font=`${w} ${s}px ${F}`;g.textAlign=al;g.lineWidth=s/3.6;g.strokeStyle=halo;g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
+const pin=(g,x,y,k,c='#ea4335',dot='#8c1d13')=>{g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(0,0,9*k,3*k,0,0,7);g.fill();g.scale(k,k);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-2,-11,-13,-15,-13,-27);g.arc(0,-27,13,Math.PI,0);g.bezierCurveTo(13,-15,2,-11,0,0);g.fillStyle=c;g.fill();g.strokeStyle='rgba(120,20,10,.55)';g.lineWidth=.8;g.stroke();g.beginPath();g.arc(0,-27,4.8,0,7);g.fillStyle=dot;g.fill();g.restore()};
+const ICON={food:'#e8710a',shop:'#1a73e8',civic:'#5f7d95',park:'#188038',hotel:'#c2185b',med:'#d93025'};
+const poi=(g,x,y,k,t,al='left')=>{g.beginPath();g.arc(x,y,9,0,7);g.fillStyle=ICON[k];g.fill();g.strokeStyle='#fff';g.lineWidth=1.6;g.stroke();g.strokeStyle=g.fillStyle='#fff';g.lineWidth=1.5;g.beginPath();
+ if(k=='food'){g.moveTo(-2.5+x,y-4);g.lineTo(x-2.5,y+4.5);g.moveTo(x+2.5,y-4);g.lineTo(x+2.5,y+4.5);g.stroke()}else if(k=='shop'){g.rect(x-4,y-1.5,8,5.5);g.stroke();g.beginPath();g.arc(x,y-1.5,2.4,Math.PI,0);g.stroke()}else if(k=='med'){g.moveTo(x,y-4);g.lineTo(x,y+4);g.moveTo(x-4,y);g.lineTo(x+4,y);g.stroke()}else if(k=='hotel'){g.moveTo(x-4.5,y-3);g.lineTo(x-4.5,y+4);g.moveTo(x-4.5,y+1.5);g.lineTo(x+4.5,y+1.5);g.lineTo(x+4.5,y+4);g.stroke()}else if(k=='park'){g.moveTo(x,y-5);g.lineTo(x+4,y+2);g.lineTo(x-4,y+2);g.fill();g.fillRect(x-.8,y+1,1.6,4)}else{g.moveTo(x-4.5,y-1.5);g.lineTo(x,y-4.5);g.lineTo(x+4.5,y-1.5);g.fill();g.fillRect(x-3.6,y-.5,1.6,4);g.fillRect(x-.8,y-.5,1.6,4);g.fillRect(x+2,y-.5,1.6,4)}
+ text(g,t,al=='left'?x+14:x-14,y+4.5,12.5,ICON[k],500,al)};
+/* 町の地図 */
+function town(){const g=board(),A=-.2,cx=W*.5,cy=H*.5;
+ const warp=(u,v)=>{const a=u+26*Math.sin(v/210+1)+9*Math.sin(v/70),b=v+30*Math.sin(u/260)+8*Math.sin(u/83+2);return[cx+a*Math.cos(A)-b*Math.sin(A),cy+a*Math.sin(A)+b*Math.cos(A)]};
+ g.fillStyle='#f5f3ee';g.fillRect(0,0,W,H);
+ const U=[],Vv=[];for(let u=-1100;u<1100;u+=rr(62,118))U.push(u);for(let v=-1000;v<1000;v+=rr(50,86))Vv.push(v);
+ const coast=[[W*1.05,H*.42],[W*.9,H*.52],[W*.83,H*.62],[W*.86,H*.7],[W*.74,H*.8],[W*.6,H*.86],[W*.55,H*.94],[W*.4,H*1.06]],river=[[-20,H*.16],[W*.14,H*.24],[W*.22,H*.4],[W*.36,H*.5],[W*.42,H*.66],[W*.52,H*.76],[W*.6,H*.9]];
+ const cells=[];for(let i=0;i<U.length-1;i++)for(let j=0;j<Vv.length-1;j++)cells.push([i,j]);
+ const park=new Set(),special={};
+ for(const [i,j] of cells){const m=warp((U[i]+U[i+1])/2,(Vv[j]+Vv[j+1])/2),q=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>warp(U[i+a]+(a?-5:5),Vv[j+b]+(b?-5:5)));
+  if(m[0]<-80||m[0]>W+80||m[1]<-80||m[1]>H+80)continue;const k=R();
+  if(k<.045){poly(g,q,1);g.fillStyle='#cfe8c6';g.fill();for(let n=0;n<14;n++){const t=[rr(U[i]+12,U[i+1]-12),rr(Vv[j]+12,Vv[j+1]-12)];g.beginPath();g.arc(...warp(...t),rr(3,6),0,7);g.fillStyle='rgba(120,178,110,.45)';g.fill()}continue}
+  if(k<.075){poly(g,q,1);g.fillStyle='#ece7dc';g.fill()}
+  if(k<.13&&k>.11){poly(g,q,1);g.fillStyle='#e6efd9';g.fill();continue}
+  const w=U[i+1]-U[i]-14,h=Vv[j+1]-Vv[j]-14,big=k<.2,nx=big?rr(1,2)|0||1:Math.max(2,Math.round(w/rr(15,21))),ny=big?1:2;
+  for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){if(!big&&R()<.13)continue;const lw=w/nx,lh=h/ny,x0=U[i]+7+a*lw+rr(1.5,3.5),y0=Vv[j]+7+b*lh+rr(1.5,4),bw=lw-rr(4,7),bh=lh-rr(5,11);if(bw<4||bh<4)continue;
+   const s=big||R()<.6?[[0,0],[1,0],[1,1],[0,1]]:[[0,0],[1,0],[1,.6],[.55,.6],[.55,1],[0,1]];poly(g,s.map(([m,n])=>warp(x0+m*bw,y0+n*bh)),1);g.fillStyle=big?'#e4ddd3':'#e8e4dc';g.fill();g.strokeStyle='#d3cdc2';g.lineWidth=.9;g.stroke()}}
+ // 川と海
+ const sea=()=>{curve(g,coast);g.lineTo(W*.4,H*1.2);g.lineTo(W*1.2,H*1.2);g.lineTo(W*1.2,H*.3);g.closePath()};
+ // 細い道
+ const lines=[];U.forEach((u,i)=>lines.push([Array.from({length:60},(_,k)=>warp(u,-1000+k*34)),i%4==1?1:0]));Vv.forEach((v,i)=>lines.push([Array.from({length:60},(_,k)=>warp(-1100+k*38,v)),i%5==2?1:0]));
+ for(const pass of [0,1])for(const [l,m] of lines){curve(g,l);g.lineWidth=(m?11:6.5)+(pass?0:2);g.strokeStyle=pass?'#fff':'#d8d6d0';g.stroke()}
+ curve(g,river);g.lineWidth=34;g.strokeStyle='#8fd3e6';g.stroke();sea();g.fillStyle='#8fd3e6';g.fill();curve(g,coast);g.lineWidth=5;g.strokeStyle='#efe6c9';g.stroke();
+ // 大きな道（川を渡る）
+ const main=[[[-20,H*.62],[W*.2,H*.57],[W*.46,H*.55],[W*.64,H*.44],[W*.82,H*.28],[W*1.02,H*.2]],[[W*.3,-20],[W*.32,H*.2],[W*.4,H*.42],[W*.47,H*.56],[W*.45,H*.74],[W*.3,H*.9],[W*.26,H*1.05]],[[W*.62,-20],[W*.61,H*.2],[W*.66,H*.42],[W*.72,H*.56],[W*.7,H*.72]]];
+ for(const pass of [0,1])main.forEach((l,i)=>{curve(g,l);g.lineWidth=(i?14:19)+(pass?0:2.5);g.strokeStyle=pass?(i?'#fff':'#fbdc8b'):(i?'#c9c6be':'#e2b04a');g.stroke()});
+ // 線路と駅
+ const rail=[[-20,H*.34],[W*.2,H*.29],[W*.5,H*.24],[W*.8,H*.1],[W*1.02,H*.03]];curve(g,rail);g.lineWidth=5.5;g.strokeStyle='#a4a8ad';g.stroke();g.setLineDash([11,11]);g.lineCap='butt';g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.setLineDash([]);g.lineCap='round';
+ const sx=W*.47,sy=H*.247;g.save();g.translate(sx,sy);g.rotate(-.13);g.fillStyle='#fff';g.strokeStyle='#5f6368';g.lineWidth=2;g.beginPath();g.rect(-34,-7,68,14);g.fill();g.stroke();g.restore();text(g,'みどり浜駅',sx,sy-15,16,'#3c4043',700);
+ text(g,'みどり浜湾',W*.86,H*.86,19,'#2a7f98',500,'center','rgba(143,211,230,.9)');g.save();g.translate(W*.165,H*.32);g.rotate(1.02);text(g,'月見川',0,5,14,'#2a7f98',500,'center','rgba(143,211,230,.9)');g.restore();
+ [['港町1丁目',.56,.67],['港町2丁目',.75,.47],['本町',.2,.7],['駅前通り',.4,.33],['松原',.78,.2],['月見台',.1,.46]].forEach(([t,x,y])=>text(g,t,W*x,H*y,15,'#80868b',500));
+ g.save();g.translate(W*.25,H*.565);g.rotate(-.03);g.fillStyle='#2f6db5';g.beginPath();g.roundRect(-15,-10,30,20,5);g.fill();g.fillStyle='#fff';g.font='700 12px Roboto';g.textAlign='center';g.fillText('136',0,4.5);g.restore();
+ [[.12,.2,'civic','みどり浜小学校'],[.54,.37,'shop','スーパーまるや'],[.17,.84,'med','本町クリニック'],[.7,.66,'hotel','民宿 はまかぜ'],[.29,.45,'food','そば処 つきみ'],[.68,.31,'food','ベーカリー麦'],[.36,.8,'park','港公園'],[.86,.36,'shop','道の駅 みどり浜'],[.5,.15,'civic','市立図書館'],[.08,.57,'shop','ホームセンター']].forEach(([x,y,k,t])=>poi(g,W*x,H*y,k,t));
+ pin(g,W*.6,H*.58,2.1);text(g,'ひるね舟',W*.6+34,H*.58-44,19,'#c5221f',700,'left');text(g,'喫茶店',W*.6+34,H*.58-24,13,'#5f6368',400,'left')}
+/* 車で行ける範囲：広い範囲の地図 */
+function wide(lab,name){const g=board(),cx=W*.5,cy=H*.5,k=Math.min(W,H)/500;seed=lab=='30'?77:23;
+ g.fillStyle='#eef0e6';g.fillRect(0,0,W,H);
+ for(let n=0;n<90;n++){const x=rr(0,W),y=rr(0,H*.62);const r=rr(26,80)*k;const e=g.createRadialGradient(x,y,0,x,y,r);e.addColorStop(0,`rgba(150,190,135,${rr(.16,.36)})`);e.addColorStop(1,'rgba(150,190,135,0)');g.fillStyle=e;g.fillRect(x-r,y-r,2*r,2*r)}
+ for(let n=0;n<26;n++){const x=rr(0,W),y=rr(0,H*.5),l=rr(20,60)*k;g.strokeStyle='rgba(95,130,85,.16)';g.lineWidth=2;curve(g,[[x,y],[x+l*.4,y-l*.18],[x+l*.7,y+l*.08],[x+l,y-l*.1]]);g.stroke()}
+ const T=[['みどり浜市',.5,.52,1],['高瀬市',.2,.4,0],['南原町',.78,.36,0],['松ヶ崎市',.84,.66,0],['白川村',.36,.16,0],['大沢市',.12,.72,0],['東山町',.66,.13,0]];
+ T.forEach(([t,x,y,m])=>{for(let n=0;n<(m?90:46);n++){const a=rr(0,6.3),d=Math.sqrt(R())*(m?74:46)*k;g.fillStyle=`rgba(${m?'214,205,190':'220,213,200'},.8)`;g.fillRect(W*x+Math.cos(a)*d,H*y+Math.sin(a)*d*.75,rr(5,13)*k,rr(4,10)*k)}});
+ const coast=[[-20,H*.9],[W*.14,H*.86],[W*.3,H*.8],[W*.45,H*.77],[W*.58,H*.8],[W*.68,H*.88],[W*.8,H*.86],[W*1.03,H*.8]];
+ [[[W*.3,-20],[W*.34,H*.2],[W*.43,H*.4],[W*.45,H*.62],[W*.46,H*.8]],[[W*.9,-20],[W*.82,H*.24],[W*.72,H*.5],[W*.73,H*.7],[W*.7,H*.9]]].forEach(l=>{curve(g,l);g.strokeStyle='#8fd3e6';g.lineWidth=5*k;g.stroke()});
+ curve(g,coast);g.lineTo(W*1.1,H*1.1);g.lineTo(-40,H*1.1);g.closePath();g.fillStyle='#8fd3e6';g.fill();curve(g,coast);g.strokeStyle='#e9e0c2';g.lineWidth=3;g.stroke();
+ const L=T.map(t=>[W*t[1],H*t[2]]),roads=[[0,1],[0,2],[0,3],[0,4],[1,5],[2,6],[2,3],[4,6],[1,4],[0,5]];
+ for(let n=0;n<34;n++){const a=L[R()*7|0],b=[a[0]+rr(-150,150)*k,a[1]+rr(-110,90)*k];if(b[1]>H*.76)continue;curve(g,[a,[(a[0]+b[0])/2+rr(-26,26),(a[1]+b[1])/2+rr(-26,26)],b]);g.strokeStyle='#fff';g.lineWidth=2.4*k;g.stroke()}
+ const rs=roads.map(([a,b])=>[L[a],[L[a][0]*.66+L[b][0]*.34+rr(-20,20)*k,L[a][1]*.66+L[b][1]*.34+rr(-16,16)*k],[L[a][0]*.33+L[b][0]*.67+rr(-20,20)*k,L[a][1]*.33+L[b][1]*.67+rr(-16,16)*k],L[b]]);
+ for(const q of [0,1])rs.forEach(l=>{curve(g,l);g.lineWidth=(q?4.4:6.4)*k;g.strokeStyle=q?'#fbdc8b':'#dcae4e';g.stroke()});
+ const hw=[[-20,H*.6],[W*.2,H*.56],[W*.42,H*.61],[W*.62,H*.6],[W*.84,H*.52],[W*1.03,H*.5]];for(const q of [0,1]){curve(g,hw);g.lineWidth=(q?6:8.6)*k;g.strokeStyle=q?'#8fb0dd':'#5d84ba';g.stroke()}
+ // 範囲：道に沿って伸びる形
+ const n=64,pts=[],base=lab=='30'?150:172;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let d=base*k*(.8+.1*Math.sin(3*a+1)+.07*Math.sin(7*a)+.05*Math.sin(11*a+2));L.slice(1).forEach(q=>{const t=Math.atan2(q[1]-L[0][1],q[0]-L[0][0]);const z=Math.cos(a-t);if(z>.94)d*=1+(z-.94)*3.2});let x=L[0][0]+Math.cos(a)*d*1.08,y=L[0][1]+Math.sin(a)*d*.82;pts.push([x,y])}
+ g.save();g.beginPath();g.rect(0,0,W,H);pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle='rgba(40,52,44,.24)';g.fill('evenodd');g.restore();
+ poly(g,pts,1);g.fillStyle='rgba(201,80,44,.2)';g.fill();g.strokeStyle='#c9502c';g.lineWidth=3*k;g.stroke();
+ T.forEach(([t,x,y,m])=>{if(m)return;const s=g.isPointInPath(W*x*devicePixelRatio,H*y*devicePixelRatio);g.beginPath();g.arc(W*x,H*y,4*k,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#5f6368';g.lineWidth=1.6;g.stroke();text(g,t,W*x,H*y-10*k,15*k,'#3c4043',500)});
+ pin(g,L[0][0],L[0][1],1.7*k);text(g,name,L[0][0]+30*k,L[0][1]-34*k,18*k,'#a52714',700,'left');
+ const bx=L[0][0]-2*k,by=L[0][1]+34*k;g.font=`700 ${21*k}px ${F}`;const tw=g.measureText(`車で${lab}分以内`).width;g.fillStyle='#c9502c';g.beginPath();g.roundRect(bx-tw/2-15*k,by-19*k,tw+30*k,38*k,19*k);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(`車で${lab}分以内`,bx,by+7.5*k)}
+const I={go:'M12 2l10 10-10 10L2 12zM9 14v-3h5M12 9l2 2-2 2',save:'M6 3h12v18l-6-5-6 5z',near:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8',share:'M6 12l12-7v14z',at:'M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 11a2 2 0 100-4 2 2 0 000 4z',time:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l4 2',tel:'M6 3l4 1 1 5-3 2c1 3 3 5 6 6l2-3 5 1 1 4c-9 3-19-7-16-16z',web:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',txt:'M4 6h16M4 11h16M4 16h10'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="${I[k]}"/></svg>`,act=`<div class="act"><span>${ic('go')}ルート</span><span>${ic('save')}保存</span><span>${ic('near')}付近</span><span>${ic('share')}共有</span></div>`,li=(k,t,c='')=>`<li class="${c}">${ic(k)}<div>${t}</div></li>`;
+const html={
+before:`<div class="pl"><div class="none">${ic('txt').replace('<svg','<svg width="30" style="display:none"')}写真がありません</div><div class="b"><h1>ひるね舟</h1><p class="m">3.9 <span class="star">★★★★<i>★</i></span>（27）</p><p class="m">喫茶店</p></div>${act}<ul>${li('at','みどり浜市港町1丁目')}${li('time','営業時間を追加','no')}${li('tel','電話番号を追加','no')}${li('web','ウェブサイトを追加','no')}</ul></div>`,
+after:`<div class="pl"><div class="ph"><img src="${P}b-breakfast-table-forest-800.webp" alt=""><img src="${P}b-woman-tea-sea-800.webp" alt="" style="object-position:40% 50%"><img src="${P}u-cafe-counter-800.webp" alt=""><span>写真 10枚</span></div><div class="b"><h1>ひるね舟</h1><p class="m">3.9 <span class="star">★★★★<i>★</i></span>（27）</p><p class="m">喫茶店・朝ごはん</p><p class="open"><b>営業中</b>・17:00 に閉店</p></div>${act}<ul>${li('txt','海の見える喫茶店です。朝7時半から、焼きたてのパンと卵の朝ごはんを出しています。')}${li('at','みどり浜市港町1丁目4-2<br>駐車場 5台（店の裏）')}${li('time','<table><tr><td>月〜水・金</td><td>7:30〜17:00</td></tr><tr><td>土・日</td><td>7:30〜17:00</td></tr><tr><td>木曜日</td><td>定休日</td></tr></table>')}${li('tel','000-000-0000')}${li('web','hirunebune.example')}</ul></div>`,
+reply:`<div class="rp"><div class="w"><span class="av">M</span><p>M.K<small>6 件のクチコミ</small></p></div><p class="t"><span class="star">★★★<i>★★</i></span>　2 か月前</p><p class="x">朝ごはんがおいしかったです。ただ、日曜の9時は混んでいて、席に着くまで30分ほど待ちました。</p><div class="a"><h2>オーナーからの返信<i>下書き</i></h2><p>朝ごはんを召し上がっていただき、ありがとうございます。日曜の朝は、長くお待たせして申し訳ありませんでした。8時ごろまでにお越しいただくと、比較的すぐにご案内できます。またお待ちしております。</p><div><span>書き直す</span><b>返信する</b></div></div></div>`};
+Promise.all([400,500,700].map(w=>document.fonts.load(`${w} 14px ${F}`,document.scripts[0].textContent))).then(()=>{p=='town'?town():p=='wide'?wide('40','会社'):p=='clinic'?wide('30','整体院'):document.body.insertAdjacentHTML('beforeend',html[p]);document.body.dataset.ok=1});
+</script></body></html>

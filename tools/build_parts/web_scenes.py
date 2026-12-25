@@ -14,8 +14,23 @@ def pic(name, alt="", pos="50% 50%"):
     return f'<img src="images/photos/w/{name}-800.webp" alt="{e(alt)}" style="object-position: {pos}" loading="lazy" decoding="async">'
 
 
-def shot(name, alt, w=1440, h=900, eager=False, cls=""):
+@functools.lru_cache(None)
+def sample_size(name):
+    from PIL import Image
+    return Image.open(os.path.join(OUT, "images/samples", name + ".webp")).size
+
+
+def shot(name, alt, w=0, h=0, eager=False, cls=""):
+    """見本の画像。大きさは画像から読む"""
+    if not w:
+        w, h = sample_size(name)
     return f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="images/samples/{name}.webp" alt="{e(alt)}" width="{w}" height="{h}" {"fetchpriority" if eager else "loading"}="{"high" if eager else "lazy"}" decoding="async">'
+
+
+def shot2(name, alt, eager=False):
+    """横長の書類・画面。狭い画面では、同じ中身を縦に組んだ「名前-sp」に替える（縮めて読めなくしない）"""
+    w, h = sample_size(name + "-sp")
+    return f'<picture><source media="(max-width: 899px)" srcset="images/samples/{name}-sp.webp" width="{w}" height="{h}">{shot(name, alt, eager=eager)}</picture>'
 
 
 def fig(cls, body, what="架空の会社", label=""):
@@ -48,12 +63,6 @@ def br(text):
     return "<br>".join(e(x) for x in text.split("|"))
 
 
-def gantt(heads, rows):
-    """順番の表。rows は (すること, 始まりの列, 終わりの列, 添え書き)"""
-    body = "".join(f'<li style="--a: {a}; --b: {b}"><b>{e(t)}</b><span>{e(x)}</span></li>' for t, a, b, x in rows)
-    return f'<div class="sc-gantt" style="--n: {len(heads)}"><p>{"".join(f"<i>{e(h)}</i>" for h in heads)}</p><ol>{body}</ol></div>'
-
-
 # ---------------------------------------------------------------- ホームページ制作
 def website_hero():
     return fig("sc-sites", shot("nokiba-top-pc", "工務店のトップページ。縁側の写真に「古い家を、これからも住める家に。」の見出し", eager=True)
@@ -63,7 +72,7 @@ def website_hero():
 
 def rebuild_fig():
     """古いページ（奥）と、つくり直したページ（手前）"""
-    return f"""<figure class="sc-redo"><div class="sc-redo__old"><p class="tr-bar"><i></i><i></i><i></i></p><p class="tr-old">ようこそ！<small>最終更新 2009年</small></p><p class="tr-cols"><span class="tr-img"></span><span class="tr-img"></span></p></div>
+    return f"""<figure class="sc-redo">{shot("t-website", "2009年で更新が止まった、古いホームページの見本", cls="sc-redo__old")}
           {shot("nokiba-top-pc", "つくり直したあとのページの見本")}<figcaption>画面は見本です（架空の会社）</figcaption></figure>"""
 
 
@@ -110,12 +119,9 @@ def website_own(d):
 
 # ---------------------------------------------------------------- Googleマップ対策
 def map_hero():
-    blank = "".join(f"<div><dt>{t}</dt><dd>登録なし</dd></div>" for t in ("営業時間", "定休日", "説明文"))
-    full = "".join(f"<div><dt>{t}</dt><dd>{x}</dd></div>" for t, x in (("営業時間", "7:30〜17:00"), ("定休日", "木曜")))
-    streets = f'<svg viewBox="0 0 640 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="sv-pic">{_streets(640, 720)}{_pin(150, 250, 1.6, "mm")}{_pin(560, 420, 1.6, "mm")}{_pin(440, 150, 2.2, "s")}</svg>'
-    return fig("sc-map", f"""{streets}
-            <div class="sc-map__card"><p>整える前</p><i>写真なし</i><b>ひるね舟</b><dl>{blank}</dl></div>
-            <div class="sc-map__card is-after"><p>整えたあと</p><div>{pic("b-breakfast-table-forest", "朝ごはんの並んだ机")}{pic("b-woman-tea-sea", "窓ぎわの席でお茶を飲む人", "40% 50%")}</div><b>ひるね舟</b><dl>{full}</dl></div>""", "架空の喫茶店", "地図に出る店の情報の、整える前とあと")
+    return fig("sc-map", f"""{shot("m-town", "架空の港町の地図。海の近くに、喫茶店の印がある", eager=True, cls="sc-map__bg")}
+            <div class="sc-map__card"><p>整える前</p>{shot("m-before", "写真も営業時間もない、店の情報")}</div>
+            <div class="sc-map__card is-after"><p>整えたあと</p>{shot("m-after", "写真・説明・営業時間・定休日・駐車場までそろった、店の情報", eager=True)}</div>""", "架空の喫茶店", "地図に出る店の情報の、整える前とあと")
 
 
 def map_look(d):
@@ -129,16 +135,14 @@ def map_reply(d):
     return f"""    <section class="sc-reply" id="does">
       {pic("u-cafe-counter", "木のカウンターに置いた、泡で葉の模様を描いたコーヒー", "20% 50%")}
       <div class="reveal"><h2 class="sv-h">{lines_html("口コミの返事を、|一緒に考えます。")}</h2>
-        {fig("sc-talk", '<blockquote><b>お客様の口コミ</b>朝ごはんがおいしかったです。日曜の9時は混んでいて、少し待ちました。</blockquote><blockquote class="is-us"><b>返信文の下書き</b>お待たせしてしまい、申し訳ありませんでした。8時ごろまでは、比較的すぐにご案内できます。</blockquote>', "架空の喫茶店")}
+        {fig("sc-paper", shot("m-reply", "待ち時間が長かったという口コミと、お店からの返信文の下書き"), "架空の喫茶店")}
         <p>内容を確かめてから、お店が返信します。口コミを買うことはしません。</p></div>
     </section>"""
 
 
 # ---------------------------------------------------------------- SEO対策・記事づくり
 def seo_hero():
-    heads = ["窓とすきまから、熱が逃げる", "最初に直すのは、居間の窓", "工事の前に、床下を見る"]
-    return fig("sc-article", f"""<p class="sv-find__q">古い家 寒い 対策</p>
-            <div class="sc-article__page"><p class="sc-article__t">古い家の冬は、<br>なぜ寒い？</p>{pic("b-forest-sofa-tea", "窓辺でお茶を飲む人", "70% 50%")}<ol>{"".join(f"<li>{e(t)}<i></i><i></i></li>" for t in heads)}</ol></div>""", "架空の工務店", "検索された言葉と、その答えになる記事")
+    return fig("sc-article", shot("d-article", "「古い家の冬は、なぜ寒い？」という記事のページ。写真、分かること、本文が並ぶ", eager=True) + shot("d-serp-seo", "「古い家 寒い 対策」と検索して、その記事が出たところ", eager=True), "架空の工務店", "検索された言葉と、その答えになる記事")
 
 
 def seo_own(d):
@@ -154,18 +158,13 @@ def seo_own(d):
 
 # ---------------------------------------------------------------- SNS広告
 def sns_ads_hero():
-    return fig("sc-ad", f"""<div class="sc-ad__phone"><p><b>のき葉工務店</b>広告</p>{pic("b-rain-garden-living", "庭の見える居間", "30% 50%")}<span class="sc-ad__say">雨の日も、<br>庭を眺めて<br>過ごせる平屋。</span><p class="sc-ad__go">見学を予約する</p></div>
+    return fig("sc-ad", f"""{shot("d-ad", "庭の見える居間の写真に「雨の日も、庭を眺めて過ごせる平屋。」と書いた、完成見学会の広告", eager=True, cls="is-phone")}
             <ul class="sc-ad__who"><li>みどり浜市と、隣の2市</li><li>30〜49歳</li><li>見学会の3週間前から</li></ul>""", "架空の工務店", "完成見学会の広告と、見せる相手")
 
 
 def ages_fig():
     """整体院：車で30分以内・35〜65歳に絞った"""
-    x = lambda a: 60 + (a - 10) * 7.4
-    marks = "".join(f'<path class="tk" d="M{x(a):.0f},440 v12"/><text x="{x(a):.0f}" y="486" class="c">{a}</text>' for a in range(10, 81, 10))
-    return f"""<figure class="sc-ages"><svg viewBox="0 0 640 520" role="img" aria-label="広告を見せる相手の図。車で30分以内に住む、35歳から65歳の人">
-          <circle cx="320" cy="180" r="178" class="r1"/><circle cx="320" cy="180" r="146" class="r2"/>{_pin(320, 164, 1.8, "w", "s")}
-          <text x="320" y="232" class="is-big c">車で30分以内</text>
-          <path class="ax" d="M{x(10):.0f},440 H{x(80):.0f}"/><path class="on" d="M{x(35):.0f},440 H{x(65):.0f}"/><text x="{x(50):.0f}" y="416" class="is-big c">35〜65歳</text>{marks}</svg></figure>"""
+    return range_fig("m-clinic", "広告を見せる範囲を、整体院から車で30分以内に絞った地図", [("場所", "車で30分以内"), ("年齢", "35〜65歳")])
 
 
 def reel_fig():
@@ -200,10 +199,7 @@ def vs_two(items, key):
 
 # ---------------------------------------------------------------- SNS運用
 def sns_hero():
-    tiles = [pic("b-woman-tea-garden", "庭の見える席", "45% 50%"), '<p class="t is-g"><span>十一月の<br>お休み</span></p>', pic("autumn-garden", "紅葉した庭と池"),
-             pic("b-dusk-engawa-house", "夕方の縁側"), pic("b-rain-window-dining", "窓辺の席"), '<p class="t"><span>寒い日は、<br>ほうじ茶を<br>濃いめに。</span></p>',
-             '<p class="t is-s"><span>もみじは、<br>今が<br>見ごろです</span></p>', pic("u-hearth-window", "囲炉裏と障子"), pic("b-ginkgo-leaves", "いちょうの落ち葉")]
-    return fig("sc-feed", f'<ul>{"".join(f"<li>{x}</li>" for x in tiles)}</ul>', "架空の茶房", "投稿9枚")
+    return fig("sc-feed", shot("d-feed", "茶房のアカウント。庭や縁側の写真と、お休みや見ごろを知らせる言葉の投稿が9枚並ぶ", eager=True, cls="is-phone"), "架空の茶房", "投稿9枚")
 
 
 def sns_relay(d, foot):
@@ -221,19 +217,12 @@ def sns_phone_photo(d):
 
 def sns_calendar(d):
     """2027年11月（1日は月曜）の、週2回の投稿"""
-    ph = {2: "autumn-garden", 9: "b-rain-window-dining", 13: "u-hearth-window", 16: "b-ginkgo-leaves", 24: "b-woman-tea-garden", 28: "b-dusk-engawa-house"}
-    word = {5: "お休み", 20: "見ごろ"}
-    cells = "".join(f'<li class="{"is-ph" if n in ph else "is-w" if n in word else ""}">{pic(ph[n]) if n in ph else f"<b>{word[n]}</b>" if n in word else ""}<i>{n}</i></li>' for n in range(1, 31))
-    return sec("calendar", "週に2回、|投稿が続きます。", fig("sc-cal", f'<ul aria-hidden="true">{"".join(f"<li>{w}</li>" for w in "月火水木金土日")}</ul><ol>{cells}</ol>', "架空の茶房の11月", "1か月の投稿の予定"), "sv-sec--soft", "季節や行事に合わせて、年間の予定を先につくります。")
+    return sec("calendar", "週に2回、|投稿が続きます。", fig("sc-board", shot2("d-cal", "11月の投稿の予定表。8回分の写真、題、時刻と、予約ずみ・確認中・写真待ちの状態が並ぶ"), "架空の茶房の11月"), "sv-sec--soft", "季節や行事に合わせて、年間の予定を先につくります。")
 
 
 # ---------------------------------------------------------------- 戦略・ブランドづくり
 def strategy_hero():
-    return fig("sc-plan", f"""<p class="sc-plan__t">のき葉工務店　集客の計画</p>
-            <dl class="sc-plan__two"><div><dt>来てほしいお客様</dt><dd>築30年を超えた木の家に住む、50〜60代のご夫婦</dd></div><div><dt>選ばれている理由</dt><dd>見積もりの前に、床下まで見る</dd></div></dl>
-            {gantt(["1月", "2月", "3月", "4月", "5月", "6月"], [("ホームページ", 1, 2, "つくり直す"), ("地図の情報", 2, 6, "整えて、続ける"), ("検索広告", 4, 6, "雨の季節の前に")])}
-            <dl class="sc-plan__fee"><div><dt>はじめに</dt><dd>{money("13万円")}<small>ホームページ10万＋地図3万</small></dd></div><div><dt>4月から毎月</dt><dd>{money("14万5,000円")}<small>広告と手数料13万＋地図1万＋<wbr>保守5,000円</small></dd></div><div class="is-no"><dt>今はしない</dt><dd>SNSの投稿</dd></div></dl>""",
-               "架空の工務店。計画と打ち合わせの料金は別です", "集客の計画書")
+    return fig("sc-board is-hero", shot2("p-sum", "計画書の1枚目。来てほしいお客様、選ばれている理由、1月から6月までにすること、かかる金額をまとめている", True), "架空の工務店。計画と打ち合わせの料金は別です")
 
 
 def strategy_meet(d):
@@ -247,9 +236,7 @@ def strategy_keep(d):
 
 # ---------------------------------------------------------------- 採用戦略・計画づくり
 def recruit_plan_hero():
-    return fig("sc-back", f"""<p class="sc-back__goal"><b>4月</b>入社</p>
-            {gantt(["11月", "12月", "1月", "2月", "3月"], [("募集と面接", 4, 5, "広告を出す"), ("採用ホームページ", 2, 3, "つくる・公開"), ("求人原稿と写真", 2, 2, ""), ("採りたい人を決める", 1, 1, "")])}
-            <p class="sc-back__say">入社の日から、さかのぼって決める</p>""", "架空の旅館", "入社の日から逆に数えた、募集の予定")
+    return fig("sc-board is-hero", shot2("d-back", "4月1日の入社から逆に数えた工程表。11月に採りたい人を決め、12月に求人原稿と写真、1月までにホームページ、2月から広告と面接", True), "架空の旅館")
 
 
 def recruit_plan_sort(d):
@@ -278,7 +265,7 @@ def recruit_site_hero():
 
 def divide_fig():
     """会社のページの中の小さな採用欄（奥）と、採用専用のホームページ（手前）"""
-    return f"""<figure class="sc-redo"><div class="sc-redo__old"><p class="tr-bar"><i></i><i></i><i></i></p><p class="sc-redo__co">会社のホームページ</p><p class="tr-cols"><span class="tr-img"></span><span class="tr-img"></span></p><p class="tr-no">採用情報</p></div>
+    return f"""<figure class="sc-redo">{shot("d-company", "会社のホームページの見本。採用情報は、一番下の小さなリンクだけ", cls="sc-redo__old")}
           {shot("minamo-top-pc", "採用専用のホームページの見本")}<figcaption>画面は見本です（架空の旅館）</figcaption></figure>"""
 
 
@@ -301,12 +288,8 @@ def recruit_site_pages(d):
 
 
 # ---------------------------------------------------------------- 求人原稿
-COPY_BEFORE = "介護スタッフ募集！アットホームな職場です"
-COPY_AFTER = "デイサービスの介護職｜|日勤のみ・|16時半に終わります"
-
-
 def recruit_copy_hero():
-    return fig("sc-sheets", f'<div><p>直す前</p><b>{e(COPY_BEFORE)}</b><i></i><i></i><i></i><i></i></div><div class="is-after"><p>直したあと</p><b>{lines_html(COPY_AFTER)}</b><span>時給1,250円〜（変えていません）</span></div>', "架空の介護施設", "求人の題の、直す前とあと")
+    return fig("sc-sheets", shot("d-job-before", "直す前の求人票。題は「介護スタッフ募集！アットホームな職場です」", eager=True) + shot("d-job-after", "直したあとの求人票。題は「デイサービスの介護職、日勤のみ・16時半に終わります」。時給は同じ", eager=True), "架空の介護施設", "求人票の、直す前とあと")
 
 
 def recruit_copy_diff(d):
@@ -335,8 +318,7 @@ def recruit_copy_why(d):
 
 # ---------------------------------------------------------------- 求人広告・SNS採用広告
 def recruit_ads_hero():
-    return fig("sc-job", f"""<div class="sc-ad__phone"><p><b>旅館 みなも坂</b>広告</p>{pic("u-futon-room", "布団と椅子のある客室", "50% 50%")}<span class="sc-ad__say">昼から、夜まで。<br>客室係を募集。</span><p class="sc-ad__go">仕事を見る</p></div>
-            <div class="sc-job__site"><p>求人サイト</p><b>旅館の客室係｜<br>昼から夜の勤務</b><dl><div><dt>時給</dt><dd>1,250円〜</dd></div><div><dt>経験</dt><dd>なくても応募できます</dd></div></dl></div>""", "架空の旅館", "同じ募集を、SNSと求人サイトに出したところ")
+    return fig("sc-job", shot("d-ad-job", "客室の写真に「昼から、夜まで。客室係を募集。」と書いた、SNSの広告", eager=True, cls="is-phone") + shot("d-jobsite", "求人サイトに載せた、旅館の客室係の求人", eager=True), "架空の旅館", "同じ募集を、SNSと求人サイトに出したところ")
 
 
 def ad_cost_bars(rows):
@@ -360,12 +342,7 @@ def recruit_ads_age(d):
 
 # ---------------------------------------------------------------- 採用代行
 def recruit_rpo_hero():
-    """1週間の予定表：当社と御社の受け持ちを、色の面で分ける"""
-    we = [(1, 1, 1, "応募の|お礼"), (1, 2, 1, "日程の|調整"), (2, 1, 2, "声かけ"), (3, 1, 1, "質問に|返事"), (3, 2, 1, "求人の|見直し"), (4, 1, 1, "面接の|案内"), (4, 2, 1, "応募の|お礼"), (5, 1, 2, "日程の|調整")]
-    you = [(3, "14時に|面接"), (5, "採用を|決める")]
-    cells = "".join(f'<li class="is-we" style="grid-column: {a + 1}; grid-row: {b + 1} / span {n}"><span>{br(t)}</span></li>' for a, b, n, t in we) + "".join(f'<li class="is-you" style="grid-column: {a + 1}; grid-row: 4"><span>{br(t)}</span></li>' for a, t in you)
-    days = "".join(f'<li class="is-day" style="grid-column: {i + 2}; grid-row: 1">{w}</li>' for i, w in enumerate("月火水木金"))
-    return fig("sc-week", f'<ol>{days}<li class="is-who is-we" style="grid-area: 2 / 1 / span 2">当社</li><li class="is-who is-you" style="grid-area: 4 / 1">御社</li>{cells}</ol>', "架空の旅館の、ある1週間", "1週間の予定表。当社と御社の受け持ち")
+    return fig("sc-board is-hero", shot2("d-week", "1週間の予定表。当社が応募のお礼、日程の調整、声かけ、質問への返事、求人の見直しをし、御社は面接と採用の判断だけをする", True), "架空の旅館の、ある1週間")
 
 
 def recruit_rpo_days(d):
@@ -383,5 +360,5 @@ def recruit_rpo_reply(d):
     return f"""    <section class="sv-sec sv-case sc-dark" id="does">
       <div class="container reveal sc-letter"><div><h2 class="sv-h">{lines_html("返事が遅くて、|辞退する人もいます。")}</h2>
         <p class="sc-letter__n"><b>{v}</b>％</p><p class="sc-cap">選考の途中で辞退した人のうち、会社の返事がない・遅いことを理由に挙げた人</p><p class="sc-letter__do">最初のお礼と日程の連絡を、当社が代わりに送ります。</p>{src_line("decline")}</div>
-        {fig("sc-letter__fig", "<p>ご応募ありがとうございます</p><span>Aさま</span><span>一度お会いして、仕事の様子をお話ししたいと思っています。来週のご都合のよい日を、2つほど教えていただけますか。</span><span>面接は30分ほどです。</span>", "架空の旅館の、最初の返事")}</div>
+        {fig("sc-paper", shot("d-mail", "応募へのお礼と、面接の候補の日を2つ書いたメール"), "架空の旅館の、最初の返事")}</div>
     </section>"""

@@ -1,5 +1,5 @@
 /* 集客・採用：戦略のページの、分析の進め方（web_strategy.py）。罫線と余白で整え、色は図の要点だけに使う */
-.sc-flow .ml-s > span, .sc-p4 .ml-s > span, .sa-lack .ml-s > span, .sa-doc .ml-s > span { display: inline-block; }
+.sc-flow .ml-s > span, .sc-p4 .ml-s > span, .sa-lack .ml-s > span { display: inline-block; }
 /* 全体の流れ：4つの段階を1つの枠に収め、下の線で前の段階へ戻る */
 .sc-flow { position: relative; margin-top: 12px; }
 .sc-flow > .svc-p { width: auto; height: 220px; margin: -92px 40px 0 auto; }
@@ -28,21 +28,6 @@
 .sa-ms dt { font-size: 17px; font-weight: 700; line-height: 1.8; color: var(--c-forest); }
 .sa-ms dd { font-size: 16px; line-height: 1.9; }
 /* 計画書のページ：紙を少しずつ重ねて並べる */
-.sa-doc { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 28px; align-items: center; margin-top: 48px; }
-.sa-doc > h3 { font-family: var(--font-serif); font-weight: 500; font-size: 23px; line-height: 1.6; }
-.sa-doc ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
-.sa-doc li { padding: 20px 22px 24px; background: #fff; border-top: 3px solid var(--c-forest); box-shadow: var(--sh-2); }
-.sa-doc li:last-child { border-top-color: #b5431f; }
-.sa-doc h4 { font-size: 16px; font-weight: 700; line-height: 1.6; }
-.sa-doc svg { display: block; width: 100%; height: auto; margin-top: 14px; }
-.sa-doc .g { fill: var(--c-forest); }
-.sa-doc .s { fill: #a9bfaa; }
-.sa-doc .c { fill: #b5431f; }
-.sa-doc .b { fill: #e6e3d8; }
-.sa-doc .w { fill: rgba(255, 255, 255, 0.8); }
-.sa-doc .l { fill: none; stroke: #a9ab9f; }
-.sa-doc .ln-s, .sa-doc .ln-c { fill: none; stroke: #8fa58f; stroke-width: 4; }
-.sa-doc .ln-c { stroke: #b5431f; }
 /* 選ばれる理由の条件が1つ欠けたとき */
 .sa-lack { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 0 40px; align-items: center; margin-top: 64px; padding: 36px 40px; background: #fff; }
 .sa-lack > h3 { font-family: var(--font-serif); font-weight: 500; font-size: 23px; line-height: 1.7; }
@@ -144,7 +129,19 @@
 .sc-p4 li + li { border-top: 1px solid var(--c-rule); }
 .sc-p4 h3 small { display: block; margin: 0; }
 .sc-p4 h3:last-child { text-align: right; }
+.sa-doc { margin-top: 56px; }
+.sa-doc > h3 { font-family: var(--font-serif); font-weight: 500; font-size: 26px; }
+.sa-doc ul { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px 24px; margin-top: 20px; }
+.sa-doc li:first-child { grid-row: span 2; }
+.sa-doc li a { display: block; }
+.sa-doc img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: var(--sh-2); }
+.sa-doc b { display: block; margin-top: 10px; font-size: 16px; }
+.sa-doc > p { margin-top: 14px; font-size: 14px; }
+
 @media (max-width: 899px) {
+  .sa-doc { margin-top: 40px; }
+  .sa-doc > h3 { font-size: 22px; }
+  .sa-doc ul { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .sc-flow > .svc-p { height: 190px; margin: 0 auto; }
   .sc-flow > ol { grid-template-columns: minmax(0, 1fr); }
   .sc-flow > ol > li + li { border-left: 0; border-top: 1px solid var(--c-rule); }
@@ -160,12 +157,6 @@
   .sa-head { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 36px; }
   .sa-why p { font-size: 16px; }
   .sa-ms { margin-top: 44px; }
-  .sa-doc { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
-  .sa-doc > h3 { font-size: 20px; }
-  .sa-doc h3 .ml-s > span { display: inline; }
-  .sa-doc ul { gap: 0 8px; }
-  .sa-doc li { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 10px 14px; }
-  .sa-doc h4 { font-size: 14px; letter-spacing: 0; line-height: 1.5; }
   .sa-ms > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 0 20px; }
   .sa-lack { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 40px; padding: 26px 22px 28px; }
   .sa-lack > h3 { font-size: 20px; }

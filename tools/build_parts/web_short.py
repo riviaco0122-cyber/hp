@@ -390,13 +390,9 @@ def sv_next(links, more=""):
 
 # ---------------------------------------------------------------- 絵（見本）
 def sv_find():
-    """検索した言葉・広告・開いたページを、1枚の絵にする"""
-    return f"""<figure class="sv-find" role="group" aria-label="見本：検索した人が、修理会社のページを開くまで">
-            <p class="sv-find__q">給湯器 お湯が出ない</p>
-            <div class="sv-find__ad"><p><b>広告</b>ほしみず設備</p><p class="sv-find__t">お湯が出ないときの修理</p><i></i><i></i></div>
-            <img src="images/samples/hoshimizu-top-sp.webp" alt="広告から開くページ。「お湯が出ない。それ、直せます。」の見出しと電話番号" width="780" height="1240" fetchpriority="high" decoding="async">
-            <figcaption>見本（架空の修理会社）</figcaption>
-          </figure>"""
+    """検索した言葉・広告・開いたページ"""
+    return fig("sv-find", shot("d-serp", "「給湯器 お湯が出ない」と検索して、修理会社の広告が一番上に出たところ", eager=True, cls="is-phone")
+               + shot("hoshimizu-top-sp", "広告から開くページ。「お湯が出ない。それ、直せます。」の見出しと電話番号", eager=True, cls="is-phone"), "架空の修理会社", "検索した人が、修理会社のページを開くまで")
 
 
 def sv_words():
@@ -549,7 +545,7 @@ def short_index_sections(key, name, steps, faq, extra):
     xs = WEB_INDEX_CASES[key]
     cases = "".join(sv_case_big(c, href) for c, href in xs)
     rows = "".join(f"""<li id="menu-{m["id"]}"><a href="{m["href"]}">{sv_pic(m["id"])}<b>{e(m["name"]).replace("・", "・<wbr>")}</b><span class="sv-menu__what">{e(s["menu"][m["id"]])}</span><span class="wfee__price">{"".join(price_num(*p) for p in m["price"])}</span>{ARROW}</a></li>""" for m in WEB_MENU[key]["menus"])
-    sets = "".join(f"""<li><h3>{e(x["name"])}</h3><ul>{"".join(f"<li>{sv_pic(by_name[re.sub('（.*', '', b)])}{lines_html(re.sub('（.*|・.*', '', b).replace('採用ホームページ', '採用|ホームページ').replace('ホームページ制作', 'ホームページ|制作').replace('Google', 'Google|').replace('原稿の', '原稿の|'))}</li>" for _, b in x["items"])}</ul><dl><div><dt>はじめに</dt><dd>{money(x["first"])}</dd></div><div><dt>毎月</dt><dd>{money(x["monthly"])}</dd></div></dl>{f'<small>{e(x["note"])}</small>' if x["note"] else ""}</li>""" for x in WEB_MENU[key]["sets"])
+    sets = "".join(f"""<li><h3>{e(x["name"])}</h3><ul>{"".join(f"<li>{sv_pic(by_name[re.sub('（.*', '', b)])}{lines_html(re.sub('（.*|・.*', '', b).replace('採用ホームページ', '採用|ホーム|ページ').replace('ホームページ制作', 'ホームページ|制作').replace('Google', 'Google|').replace('原稿の', '原稿の|'))}</li>" for _, b in x["items"])}</ul><dl><div><dt>はじめに</dt><dd>{money(x["first"])}</dd></div><div><dt>毎月</dt><dd>{money(x["monthly"])}</dd></div></dl>{f'<small>{e(x["note"])}</small>' if x["note"] else ""}</li>""" for x in WEB_MENU[key]["sets"])
     own = _own_works(d) if key == "marketing" else _own_people(d)
     ease = "".join(f"<li><b>{e(t)}</b><p>{e(x)}</p></li>" for t, x in s["ease"])
     other = "recruit" if key == "marketing" else "marketing"

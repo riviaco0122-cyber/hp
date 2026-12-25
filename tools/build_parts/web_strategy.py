@@ -8,41 +8,22 @@
 #   使う手法は、戦略を練るときに基本すべて行うもの（人の確認 2026-12-25）
 
 
-# 計画書のページの絵。中身の文は入れず、何が描かれたページかだけを伝える（色は CSS のクラスで付ける：g 緑・s くすんだ緑・c 朱・l 線・b 地）
-def _sheet_art():
-    def bar(x, y, w, h, c): return f'<rect class="{c}" x="{x}" y="{y}" width="{w}" height="{h}"/>'
-    def rows(y0, n, x, w, c, step=18, h=6): return "".join(bar(x, y0 + i * step, w - (i % 2) * 24, h, c) for i in range(n))
-    grid = lambda hit: "".join(bar(12 + c * 60, 12 + r_ * 25, 56, 21, "c" if (r_, c) == hit else "g" if r_ == 0 else "s" if c == 0 else "b") for r_ in range(4) for c in range(3))
-    return {
-        "市場の見通し": '<path class="l" d="M16,12V100H190"/><path class="ln-s" d="M22,40L70,48L118,66L184,84"/><path class="ln-c" d="M22,86L70,76L118,50L184,24"/>',
-        "競合の比較": grid((2, 2)),
-        "選ばれる理由の仮説": '<circle class="s" cx="76" cy="56" r="42"/><circle class="b" cx="124" cy="56" r="42"/><path class="c" d="M100,21.5A42,42 0 0 1 100,90.5A42,42 0 0 1 100,21.5Z"/>',
-        "伸ばす強み": bar(16, 16, 164, 16, "c") + bar(16, 42, 118, 16, "g") + bar(16, 68, 84, 16, "s") + bar(16, 94, 50, 8, "b"),
-        "直す課題": "".join(f'<circle class="{c}" cx="24" cy="{22 + i * 23}" r="7"/>' for i, c in enumerate("cgss")) + rows(19, 4, 42, 140, "b", 23),
-        "やめること": rows(20, 4, 20, 156, "b", 23) + '<path class="ln-c" d="M14,46H172M14,92H172"/>',
-        "来てほしいお客様": '<circle class="g" cx="46" cy="36" r="18"/><path class="g" d="M16,98C16,70 76,70 76,98Z"/>' + rows(24, 4, 96, 88, "s"),
-        "お客様への約束": '<path class="g" d="M16,14H184V78H112L100,94L88,78H16Z"/><path class="w" d="M34,34H166V41H34ZM34,53H128V60H34Z"/>',
-        "後回しにする相手": bar(16, 14, 78, 84, "g") + bar(106, 14, 78, 24, "b") + bar(106, 44, 78, 24, "b") + bar(106, 74, 78, 24, "b"),
-        "施策の順番": '<path class="l" d="M58,8V104M100,8V104M142,8V104"/>' + bar(16, 16, 58, 15, "c") + bar(58, 40, 70, 15, "g") + bar(100, 64, 84, 15, "s") + bar(142, 88, 42, 12, "b"),
-        "予算の配分": bar(16, 30, 84, 48, "c") + bar(102, 30, 50, 48, "g") + bar(154, 30, 30, 48, "s") + rows(90, 1, 16, 168, "b"),
-        "毎月見る数字": "".join(bar(22 + i * 28, 98 - h, 18, h, "c" if i == 5 else "s") for i, h in enumerate((24, 34, 30, 46, 58, 76))) + '<path class="l" d="M14,99H190"/>',
-    }
-
-
-SHEET_ART = _sheet_art()
+# 計画書に残るページ → 見本の画像（tools/samples/plan.html）
+SHEETS = {"市場の見通し": "market", "競合の比較": "rivals", "選ばれる理由の仮説": "reason", "伸ばす強み": "strong", "直す課題": "fix", "やめること": "stop",
+          "来てほしいお客様": "who", "お客様への約束": "promise", "後回しにする相手": "later", "施策の順番": "order", "予算の配分": "budget", "毎月見る数字": "watch"}
 
 
 def chapter(sid, no, title, why, body, methods, doc, cls=""):
-    """段階1つ分。why＝なぜやるか（段落の列）、methods＝[(手法, 何をして何を決めるか)]、doc＝計画書に残るページ（SHEET_ART の名前）"""
+    """段階1つ分。why＝なぜやるか（段落の列）、methods＝[(手法, 何をして何を決めるか)]、doc＝計画書に残るページ（SHEETS の名前。先頭の1枚を大きく見せる）"""
     ps = "".join(f"<p>{e(p)}</p>" for p in why)
     ms = "".join(f"<div><dt>{e(n)}</dt><dd>{e(x)}</dd></div>" for n, x in methods)
-    dd = "".join(f'<li><h4>{lines_html(x)}</h4><svg viewBox="0 0 200 112" aria-hidden="true">{SHEET_ART[x.replace("|", "")]}</svg></li>' for x in doc)
+    dd = "".join(f'<li><a href="images/samples/p-{SHEETS[x]}.webp" target="_blank" rel="noopener">{shot("p-" + SHEETS[x], f"計画書の「{x}」のページの見本")}<b>{e(x)}</b></a></li>' for x in doc)
     return f"""    <section class="sv-sec sa-ch{" " + cls if cls else ""}" id="{sid}">
       <div class="container reveal">
         <div class="sa-head"><div><p class="sa-no">段階<b>{no}</b></p><h2 class="sv-h">{lines_html(title)}</h2></div><div class="sa-why">{ps}</div></div>
         {body}
         <dl class="sa-ms">{ms}</dl>
-        <div class="sa-doc"><h3>{lines_html("計画書に|残るページ")}</h3><ul>{dd}</ul></div>
+        <div class="sa-doc"><h3>計画書に残るページ</h3><ul>{dd}</ul><p>見本（架空の工務店）。押すと、大きく見られます。</p></div>
       </div>
     </section>"""
 
@@ -74,8 +55,8 @@ def strategy_env(d):
                     ("c-other", "競合", "Competitor", ["代わりに、誰が選ばれているか", "お客様を、どこから集めているか", "口コミの不満は、何か"])])
     body += lacks("条件が1つ欠けると、|選ばれる理由に|なりません。", [("競合にもできる", "違いが伝わらず、価格で比べられます"), ("お客様が望んでいない", "良さを説明しても、買う理由になりません"), ("自社では続けられない", "約束を守れず、評判を落とします")])
     return chapter("env", 1, "環境を|調べる", ["問い合わせが減った理由は、社内だけを見ても分かりません。需要が減ったのか、競合が増えたのか、お客様の選び方が変わったのか。原因が違えば、打つ手も変わります。", "世の中、業界、お客様と競合の順に、外側から調べます。"], body,
-                   [("PEST分析", "法律・景気・人口・技術の変化から、これから先の売上を左右するものを選びます。"), ("5フォース分析", "同業者、新しく入る会社、代わりの商品、買い手、仕入先を見て、利益が残りにくい理由を探します。"),
-                    ("3C分析", "お客様が望み、競合にはできないことを、選ばれる理由の仮説にします。")], ["市場の見通し", "競合の比較", "選ばれる|理由の仮説"], "sv-sec--soft")
+                   [("PEST分析", "法律・景気・人口・技術の変化から、これから先の売上を左右するものを選びます。"), ("5フォース分析", "同業・新規・代わりの商品・買い手・仕入先から、利益が残りにくい理由を探します。"),
+                    ("3C分析", "お客様が望み、競合にはできないことを、選ばれる理由の仮説にします。")], ["市場の見通し", "競合の比較", "選ばれる理由の仮説"], "sv-sec--soft")
 
 
 def strategy_strong(d):
@@ -93,7 +74,7 @@ def strategy_aim(d):
     crit = [("人数", "続けていけるだけの人がいるか"), ("強み", "その人の決め手に、強みが合うか"), ("届く方法", "検索・地図・広告・紹介で届くか"), ("利益", "かけた費用より、多く残るか")]
     body = f'<div class="sa-aim"><figure class="sa-map">{svg}<figcaption>図は、考え方の見本です</figcaption></figure><div><h3>相手を選ぶ、4つの基準</h3><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in crit)}</dl></div></div>'
     return chapter("aim", 3, "狙いを|定める", ["「どなたでもどうぞ」では、自分に向けた話だと思ってもらえません。人も予算も限られる会社ほど、誰に来てほしいかを先に絞ります。", "絞っても、ほかのお客様を断るわけではありません。最初に伝える相手を決める、ということです。"], body,
-                   [("市場を分ける（S）", "年齢や地域だけで分けず、困りごとと、探し始めるきっかけで分けます。"), ("相手を選ぶ（T）", "分けた相手を、上の4つの基準で比べて選びます。"), ("立ち位置を決める（P）", "お客様が比べるときの軸を2つ選び、競合のいない所を探します。")], ["来てほしい|お客様", "お客様への|約束", "後回しに|する相手"], "sv-sec--soft")
+                   [("市場を分ける（S）", "年齢や地域だけで分けず、困りごとと、探し始めるきっかけで分けます。"), ("相手を選ぶ（T）", "分けた相手を、上の4つの基準で比べて選びます。"), ("立ち位置を決める（P）", "お客様が比べるときの軸を2つ選び、競合のいない所を探します。")], ["来てほしいお客様", "お客様への約束", "後回しにする相手"], "sv-sec--soft")
 
 
 def strategy_act(d):
@@ -105,7 +86,7 @@ def strategy_act(d):
     pl = "".join(f'<li><div><h4>{n}</h4><p>{e(w)}</p></div><ol>{"".join(f"<li>{e(s)}</li>" for s in ss)}</ol></li>' for n, w, ss in paths)
     body = f'<div class="sc-p4">{head}<h3 class="p4-gap">よくある、ずれ</h3><ol>{li}</ol></div><div class="sa-path"><h3>買うまでの動きは、商品で変わります</h3><ul>{pl}</ul></div>'
     return chapter("act", 4, "施策に|落とす", ["ここで初めて、ホームページや広告の話をします。会社の側から見た4つと、お客様の側から見た4つを並べ、ずれている所から直します。", "次に、知ってから買うまでをたどります。途中で離れる人が多い所へ、先に予算を使います。"], body,
-                   [("4P・4C分析", "商品・価格・売る場所・伝え方が、同じお客様に向いているかを確かめます。"), ("AIDMA・AISAS・SIPS", "商品に合う型を選び、段階ごとに、毎月見る数字を1つ決めます。")], ["施策の順番", "予算の配分", "毎月見る|数字"])
+                   [("4P・4C分析", "商品・価格・売る場所・伝え方が、同じお客様に向いているかを確かめます。"), ("AIDMA・AISAS・SIPS", "商品に合う型を選び、段階ごとに、毎月見る数字を1つ決めます。")], ["施策の順番", "予算の配分", "毎月見る数字"])
 
 
 def strategy_tree(d):

@@ -16,18 +16,7 @@
 .sv-hero .whero__btn { margin-top: 28px; }
 
 /* 見本の絵：検索した言葉から、開いたページまで */
-.sv-find { --x: max(0px, (100% - 650px) / 2); position: relative; min-height: 680px; margin: 0 calc(-1 * max(0px, (100vw - var(--container)) / 2 - 24px)) 0 0; }
-.sv-find__q { position: absolute; z-index: 3; top: 72px; left: calc(var(--x) - 48px); width: 340px; padding: 20px 28px 20px 62px; border-radius: 40px; background: #fff; box-shadow: var(--sh-2); font-size: 20px; font-weight: 700; }
-.sv-find__q::before { content: ""; position: absolute; left: 28px; top: 50%; width: 13px; height: 13px; margin-top: -10px; border: 2px solid var(--c-forest); border-radius: 50%; }
-.sv-find__q::after { content: ""; position: absolute; left: 42px; top: calc(50% + 5px); width: 9px; height: 2px; background: var(--c-forest); rotate: 45deg; }
-.sv-find__ad { position: absolute; z-index: 2; top: 176px; left: calc(var(--x) - 16px); width: 292px; padding: 26px 26px 30px; background: #fff; box-shadow: var(--sh-2); font-size: 14px; }
-.sv-find__ad b { margin-right: 10px; }
-.sv-find__t { margin-top: 10px; font-size: 21px; font-weight: 700; line-height: 1.6; color: #1a3d8f; }
-.sv-find__ad i { display: block; height: 8px; margin-top: 14px; background: #e6e6e2; }
-.sv-find__ad i + i { width: 62%; margin-top: 10px; }
-.sv-find img { position: absolute; top: 72px; right: calc(var(--x) + 32px); width: clamp(210px, 23.5vw, 340px); height: auto; box-shadow: var(--sh-2); }
-.sv-find figcaption, .sv-words figcaption { font-size: 14px; }
-.sv-find figcaption { position: absolute; left: calc(var(--x) - 16px); bottom: 28px; }
+.sv-words figcaption { font-size: 14px; }
 
 /* 支援した会社の例 */
 .sv-case { background: var(--face-deep); color: #fff; }
@@ -49,14 +38,12 @@
 .sv-case .sv-case__plate { align-self: end; margin-top: 36px; }
 .sv-case .sv-case__plate .wcase__nums { margin: 0; }
 .sv-area { position: relative; margin: 0 calc(-1 * max(0px, (100vw - var(--container)) / 2 - 24px)) 0 0; }
-.sv-area svg { display: block; width: 100%; height: 440px; }
-.sv-area__out path { fill: #1b3a29; stroke: #0f2618; stroke-width: 3; }
-.sv-area__hot path { fill: var(--c-shu); stroke: #0f2618; stroke-width: 3; }
-.sv-area text { font-size: 19px; fill: #fff; }
-.sv-area text.is-big { font-family: var(--font-serif); font-size: 36px; }
-.sv-area .w { fill: #fff; } .sv-area .s { fill: var(--c-shu); }
-.sv-area p { position: absolute; left: 20px; top: 16px; font-size: 16px; font-weight: 700; }
-.sv-area figcaption { position: absolute; left: 20px; bottom: 14px; font-size: 14px; }
+.sv-area > img { display: block; width: 100%; height: 480px; object-fit: cover; border-radius: 8px 0 0 8px; box-shadow: var(--sh-3); }
+.sv-area__set { position: absolute; left: -28px; bottom: 52px; padding: 18px 24px; border-radius: 8px; color: var(--c-text); background: #fff; box-shadow: var(--sh-3); }
+.sv-area__set p { font-size: 14px; font-weight: 700; color: #a83f20; }
+.sv-area__set dl > div { display: grid; grid-template-columns: 3em auto; gap: 12px; padding-top: 6px; font-size: 16px; line-height: 1.6; }
+.sv-area__set dt { font-weight: 700; }
+.sv-area figcaption { margin-top: 14px; font-size: 14px; }
 .sv-case__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; margin-top: 48px; }
 .sv-case__grid .wcase__voice { margin: 0; padding: 0; border: 0; }
 .sv-case__grid .wcase__voice p { font-size: 22px; line-height: 1.8; }
@@ -64,17 +51,13 @@
 /* 件数の丸（1つ＝1件） */
 
 /* 絵（tools/build_parts/web_pics.py） */
-.sv-pic { display: block; width: 100%; height: auto; }
-.sv-pic .k { fill: #f0ebdd; } .sv-pic .g { fill: var(--c-forest); } .sv-pic .l, .sv-pic .lg { fill: #b9cbb9; } .sv-pic .w { fill: #fff; } .sv-pic .i { fill: #1c211e; }
-.sv-pic .s { fill: var(--c-shu); } .sv-pic .m { fill: #d5d6d0; } .sv-pic .mm { fill: #7d857f; } .sv-pic .bl { fill: #1a3d8f; } .sv-pic .of { fill: #e3ddcd; }
-.sv-pic .map { fill: #e2e8dc; } .sv-pic .rv { fill: none; stroke: #bcd3da; stroke-width: 22; } .sv-pic .rd { fill: none; stroke: #fff; stroke-width: 9; }
-.sv-pic .rg { fill: rgba(201, 80, 44, 0.24); stroke: var(--c-shu); stroke-width: 2; }
-.sv-pic .ln { fill: none; stroke: var(--c-forest); stroke-width: 2.4; }
-.sv-pic .ck, .sv-pic .xx, .sv-pic .ul { fill: none; stroke: #fff; stroke-width: 2.6; } .sv-pic .xx { stroke: #8b877a; } .sv-pic .ul { stroke: var(--c-shu); stroke-width: 3; }
-.sv-pic .tel, .sv-pic .pen { fill: #fff; } .sv-pic .pen { fill: var(--c-shu); }
-.sv-pic .t { font-size: 11px; font-weight: 700; fill: #1c211e; } .sv-pic .t.tw { fill: #fff; } .sv-pic .t.ts { font-size: 12px; } .sv-pic .t.tb { font-size: 18px; } .sv-pic .t.tl { font-size: 23px; fill: #1a3d8f; } .sv-pic .t.to { fill: #8b877a; text-decoration: line-through; } .sv-pic .t.c { text-anchor: middle; }
-.sv-pic .wv { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
-.sv-pic .fr { fill: none; stroke: var(--c-shu); stroke-width: 5; }
+.sv-pic { position: relative; display: block; width: 100%; aspect-ratio: 320 / 260; overflow: hidden; background: #cfdccd; }
+.sv-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.sv-pic.is-s > img { left: 21%; top: 9%; width: 58%; border-radius: 6px 6px 0 0; box-shadow: 0 6px 16px rgba(15, 38, 24, 0.3); }
+.sv-pic.is-d > img { left: 7%; top: 14%; width: 86%; height: auto; border-radius: 3px; box-shadow: 0 6px 16px rgba(15, 38, 24, 0.3); }
+svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
+.sv-pic .k { fill: #f0ebdd; } .sv-pic .g { fill: var(--c-forest); } .sv-pic .l { fill: #b9cbb9; } .sv-pic .s { fill: var(--c-shu); }
+.sv-pic .t { font-size: 11px; font-weight: 700; fill: #1c211e; } .sv-pic .t.tw { fill: #fff; } .sv-pic .t.ts { font-size: 15px; } .sv-pic .t.tb { font-size: 18px; } .sv-pic .t.c { text-anchor: middle; }
 .sv-pic .dim { stroke: var(--c-forest); stroke-width: 2; }
 
 /* 担当者の声の横：依頼の前にかかっていた費用 */
@@ -326,9 +309,6 @@
 /* 小さめのパソコン・タブレットの横 */
 @media (min-width: 900px) and (max-width: 1279px) {
   .sv-hero__grid { gap: 72px; }
-  .sv-find__q { top: 48px; width: 320px; }
-  .sv-find__ad { top: 148px; }
-  .sv-find img { top: 284px; }
   .sv-case .wcase__nums dt { font-size: 14px; }
   .sv-case__top { gap: 0 56px; }
   .sv-menu a { grid-template-columns: 120px minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr) 40px; gap: 24px; }
@@ -352,11 +332,6 @@
   .sv-hero__copy, .sv-top .sv-hero__copy { margin-top: 8px; font-size: min(33px, 8.5vw); }
   .sv-hero__whom { margin-top: 18px; font-size: 16px; }
   .sv-hero__lead { line-height: 1.85; }
-  .sv-find { min-height: 0; margin: 0 calc(-1 * var(--gutter)); padding: 128px var(--gutter) 24px; background: var(--c-kinari); }
-  .sv-find__q { top: 32px; left: var(--gutter); right: var(--gutter); width: auto; padding-block: 16px; font-size: 18px; }
-  .sv-find__ad { position: relative; top: auto; left: auto; width: 82%; padding: 20px; }
-  .sv-find img { position: static; display: block; width: 76%; margin: -36px 0 0 auto; }
-  .sv-find figcaption { position: static; margin-top: 16px; }
   .sv-case .wcase__nums { grid-template-columns: auto auto; gap: 0 56px; margin-top: 36px; }
   .sv-case .wcase__nums dt { font-size: 14px; }
   .sv-case .wcase__nums dd { font-size: 14px; }
@@ -453,10 +428,9 @@
   .sv-sets small { display: block; }
   .sv-sets dl { margin-top: 12px; }
   .sv-case__top { display: block; }
-  .sv-area { margin: 32px calc(-1 * var(--gutter)) 0; }
-  .sv-area svg { height: 300px; }
-  .sv-area text { font-size: 23px; }
-  .sv-area text.is-big { font-size: 40px; }
+  .sv-area { margin: 32px 0 0; }
+  .sv-area > img { height: auto; border-radius: 8px; }
+  .sv-area__set { position: relative; left: auto; bottom: auto; width: max-content; max-width: 100%; margin: -36px 0 0 14px; }
   .sv-case__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
   .sv-case__grid .wcase__voice p { font-size: 19px; }
   .sv-words { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 36px; }
