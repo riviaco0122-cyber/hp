@@ -1,14 +1,9 @@
 /* アキヤドのトップ（media.html）だけで読む見た目。骨組みの共通部品（.media-card・.msec__head・.mstart・.mcta・.mbtn）は css/style.css。
-   質感の決まりは docs/design-guide.md 9章：地は生成り・白・深い緑の3色のベタ。奥行きは「写真と、それに重ねる面」で作り、影は広く薄く。記事のカードは箱に入れず、写真と文字だけにする */
+   質感の決まりは docs/design-guide.md 9章：奥行きは「1つの光」（右上の窓から差す光と、左下へ落ちる影。css/media-depth.css）で作る。記事のカードは箱に入れず、写真と文字だけにする */
 body.is-media {
-  --e1: 0 1px 2px rgba(28, 32, 24, 0.06);
-  --e2: 0 12px 32px -12px rgba(28, 32, 24, 0.16);
-  --e3: 0 30px 70px -24px rgba(28, 32, 24, 0.3);
-  --t-bleed: calc((min(100vw - 2 * var(--gutter), var(--container)) - 100vw) / 2); /* 写真を画面の端まで出す分（負の値） */
+    --t-bleed: calc((min(100vw - 2 * var(--gutter), var(--container)) - 100vw) / 2); /* 写真を画面の端まで出す分（負の値） */
   --t-r: 8px; --t-rp: 6px; /* 面・写真の角 */
-  --t-pale: #f4f1e9; /* 生成りの地 */
   --t-line: #dcd6c8; /* 細い線 */
-  --t-sand: #ebe5d8; /* 一段濃い生成り */
   --t-field: #fff;
   --t-green: #1c3f2c;
   --t-deep: #16291e; /* 深い緑の地 */
@@ -37,6 +32,17 @@ body.is-media main :is(.mbtn, .mstart__btn, .msearch__btn, .media-more__btn):foc
 body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { min-height: 42px; padding: 6px 10px 6px 20px; gap: 9px; font-size: 14px; }
 body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub))::after { width: 20px; height: 20px; }
 
+/* 窓から差す光（共通は css/media-depth.css）の当たる場所 */
+.mcompare { --lx: 50%; --lw: 1700px; }
+.mfeat::before { opacity: 0.09; }
+
+/* 横に並ぶカードは、左ほど手前に置く。影は左へ落ちるので、隣のカードの面を汚さない */
+:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > * { position: relative; }
+:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(1) { z-index: 4; }
+:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(2) { z-index: 3; }
+:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(3) { z-index: 2; }
+:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(4) { z-index: 1; }
+
 /* 節の見出しとカード：記事のカードは箱に入れない。写真を大きく見せ、文字は地に直接置く。乗せると写真がゆっくり寄る */
 main .msec__title { font-size: 36px; font-weight: 500; letter-spacing: 0.04em; }
 main .msec__head { margin-bottom: 44px; }
@@ -46,7 +52,7 @@ main .media-card:hover .media-card__title { text-decoration: none; color: var(--
 main .media-card .thumb { border-radius: var(--t-rp); overflow: hidden; }
 main .media-card .thumb img { transition: transform 1.2s var(--ease); }
 main .media-card:hover .thumb img { transform: scale(1.05); }
-main .media-card__body { padding: 18px 2px 0; }
+main .media-card__body { padding: 22px 2px 0; }
 main .media-card__title { font-weight: 500; line-height: 1.7; }
 /* 日付と読む時間は新着の節だけ。種別も1つに絞る：ニュースの一覧に見せない */
 :is(.mread, .mfeat, .msit) :is(.media-card__meta, .ctag + .ctag) { display: none; }
@@ -54,11 +60,13 @@ main .media-card__title { font-weight: 500; line-height: 1.7; }
 /* 1. 最初の画面：生成りの地に、右の端まで届く大きな写真。写真の下端に、検索の白い帯を半分だけ重ねる */
 .mfv { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(640px, 100svh, 1100px); margin-top: calc(-1 * var(--header-h)); overflow: hidden; background: #10160f; color: #fff; }
 .mfv__photo { position: absolute; inset: 0; z-index: -1; margin: 0; }
-/* 写真は拡大しない（粗く見せない）。暗くするのは文字の下だけ */
+/* 写真は拡大しない（粗く見せない）。文字の後ろは、暗くするだけでなくピントもぼかす（::before）：明るい障子の細かい格子が、文字の線とぶつからないように */
 .mfv__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.mfv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 14, 10, 0.62) 0, rgba(9, 14, 10, 0) 170px), linear-gradient(0deg, rgba(9, 14, 10, 0.9) 0, rgba(9, 14, 10, 0.72) 22%, rgba(9, 14, 10, 0.5) 42%, rgba(9, 14, 10, 0) 66%), linear-gradient(90deg, rgba(9, 14, 10, 0.55) 0, rgba(9, 14, 10, 0) 62%); }
+.mfv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 14, 10, 0.62) 0, rgba(9, 14, 10, 0) 170px), linear-gradient(0deg, rgba(9, 14, 10, 0.9) 0, rgba(9, 14, 10, 0.72) 22%, rgba(9, 14, 10, 0.3) 44%, rgba(9, 14, 10, 0) 62%), linear-gradient(90deg, rgba(9, 14, 10, 0.62) 0, rgba(9, 14, 10, 0.5) 46%, rgba(9, 14, 10, 0) 76%); }
+.mfv__photo::before { content: ""; position: absolute; inset: 0; z-index: 1; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); -webkit-mask: radial-gradient(ellipse 78% 76% at 22% 84%, #000 34%, transparent 92%); mask: radial-gradient(ellipse 78% 76% at 22% 84%, #000 34%, transparent 92%); }
+.mfv__photo::after { z-index: 2; }
 .mfv__body { width: 100%; padding-top: calc(var(--header-h) + 40px); padding-bottom: 32px; }
-.mfv__title { color: #fff; font-size: clamp(48px, 5vw, 76px); font-weight: 500; line-height: 1.32; letter-spacing: 0.03em; }
+.mfv__title { color: #fff; text-shadow: 0 2px 24px rgba(9, 14, 10, 0.45); font-size: clamp(48px, 5vw, 76px); font-weight: 500; line-height: 1.32; letter-spacing: 0.03em; }
 .mfv__title span { display: block; }
 .mfv__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 28px; }
 .mfv__lead { color: #fff; font-size: 16px; line-height: 2; }
@@ -78,6 +86,13 @@ body:has(.mfv) .header--media:not(.is-scrolled, .is-mnav-open) .mmenu-btn span {
 @media (prefers-reduced-motion: no-preference) {
   .mfv__photo img { animation: t-settle 2.4s var(--ease) backwards; }
   @keyframes t-settle { from { opacity: 0.6; } }
+  /* 大きい写真は、文字や面より少しゆっくり動く（奥にあるように見える）。対応していないブラウザでは止まったまま */
+  @supports (animation-timeline: view()) {
+    .mfv__photo { animation: t-deep linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+    @keyframes t-deep { to { transform: translateY(16%); } }
+    :is(.mrecord__photo, .mfeat .media-card--lead .thumb img) { animation: t-pan linear both; animation-timeline: view(); }
+    @keyframes t-pan { from { object-position: 50% 20%; } to { object-position: 50% 92%; } }
+  }
 }
 
 /* 2. まず読む */
@@ -109,7 +124,7 @@ main .msit-sec { padding-block: 112px 104px; background: var(--t-pale); }
 .msit__tabs { display: none; }
 .js .msit__tabs { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 0; padding: 0; }
 .js .msit__panel:not(.is-on) { display: none; }
-.msit__panel { padding: 40px 48px 48px; border-radius: 0 0 var(--t-r) var(--t-r); background: #fff; box-shadow: var(--e2); }
+.msit__panel { padding: 40px 48px 48px; border-radius: 0 0 var(--t-r) var(--t-r); background: #fff; box-shadow: var(--e3); }
 .msit__panel + .msit__panel { margin-top: 32px; }
 .js .msit__panel { margin-top: 0; }
 .msit__tab { min-height: 68px; padding: 8px 12px; border-radius: var(--t-r) var(--t-r) 0 0; background: none; color: #5b625a; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; transition: color .3s, background .3s; }
@@ -122,7 +137,7 @@ main .msit-sec { padding-block: 112px 104px; background: var(--t-pale); }
 .msit__reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .msit__reads .media-card__title { margin-top: 0; font-size: 18px; }
 .msit__next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
-.msit__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 18px 20px 18px 24px; border-radius: var(--t-rp); background: var(--t-pale); color: var(--m-ink); transition: background .3s, color .3s; }
+.msit__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 18px 20px 18px 24px; border-radius: var(--t-rp); background: #f4f0e7; color: var(--m-ink); transition: background .3s, color .3s; }
 .msit__link:hover { background: var(--t-green); color: #fff; }
 .msit__link:hover small { color: inherit; }
 .msit__link small { font-size: 12px; line-height: 1.6; color: var(--m-sub); }
@@ -133,10 +148,11 @@ main .msit-sec { padding-block: 112px 104px; background: var(--t-pale); }
 main .msvc { padding-block: 112px; background: #fff; }
 .msvc__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .msvc__card { display: flex; flex-direction: column; height: 100%; color: var(--m-ink); }
-.msvc__photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--t-r); }
+.msvc__photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--t-r); box-shadow: var(--e-photo); }
 .msvc__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .msvc__card:hover .msvc__photo img { transform: scale(1.04); }
-.msvc__body { position: relative; z-index: 1; flex: 1; display: grid; gap: 6px; margin: -56px 20px 0; padding: 24px 60px 24px 24px; border-radius: var(--t-r); background: #fff; box-shadow: var(--e2); }
+.msvc__body { position: relative; z-index: 1; flex: 1; display: grid; gap: 6px; margin: -56px 20px 0; padding: 24px 60px 24px 24px; border-radius: var(--t-r); background: #fff; box-shadow: var(--e2); transition: transform .5s var(--ease); }
+.msvc__card:hover .msvc__body { transform: translateY(-6px); }
 .msvc__body small { font-size: 13px; line-height: 1.6; color: var(--m-green); }
 .msvc__body b { font-size: 20px; font-weight: 500; line-height: 1.45; }
 .msvc__line { font-size: 14px; line-height: 1.7; color: var(--m-sub); }
@@ -144,8 +160,9 @@ main .msvc { padding-block: 112px; background: #fff; }
 
 /* 5. 基礎から学ぶ：4枚の上下の端をそろえた白いカード */
 main .mlearn { padding-block: 0 120px; background: var(--t-pale); }
+.mcourse__ill { position: absolute; right: 22px; bottom: 0; width: auto; height: 138px; filter: var(--e-ill); }
 .mcourses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.mcourse { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 190px; padding: 28px 26px 24px; border-radius: var(--t-rp); background: #fff; color: var(--m-ink); transition: transform .3s var(--ease); box-shadow: var(--e2); }
+.mcourse { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 236px; padding: 28px 26px 24px; overflow: hidden; border-radius: var(--t-rp); background: #fff; color: var(--m-ink); transition: transform .3s var(--ease); box-shadow: var(--e2); }
 .mcourse:hover { transform: translateY(-6px); }
 .mcourse__title { font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: 0.02em; }
 .mcourse__title .ml-s > span { display: inline-block; }
@@ -170,7 +187,7 @@ main .mcompare { padding-block: 104px 96px; background: var(--t-pale); text-alig
 :is(.mcompare, .mrecord) .msec__head { justify-content: center; }
 .mways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 280px; }
 .mway { display: flex; flex-direction: column; align-items: center; padding: 0 24px 36px; border-radius: var(--t-r); background: #fff; box-shadow: var(--e2); }
-.mway__ill { width: auto; height: 250px; margin-top: -250px; }
+.mway__ill { width: auto; height: 250px; margin-top: -250px; filter: var(--e-ill); }
 .mway__name { margin-top: 30px; font-size: 25px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.4; color: var(--m-green); }
 .mway dl { display: grid; gap: 16px; margin: 18px 0 26px; }
 .mway dt { font-size: 13px; line-height: 1.6; color: var(--m-sub); }
@@ -202,10 +219,10 @@ main .mrecord { padding-block: 112px; background: #fff; overflow-x: clip; }
 .mrecord__links { display: flex; gap: 14px; }
 
 /* 9. 相談：文字は左、右は白い面の奥に人たちが立つ */
-main .mcta { padding: 112px 0; background: var(--t-sand); }
+main .mcta { padding: 112px 0; }
 body.is-media main .mcta__title { font-size: 31px; font-weight: 500; }
-main .mcta__flow { position: relative; margin-top: 236px; padding: 32px 40px 34px; border-radius: var(--t-r); box-shadow: var(--e2); }
-.mcta__ill { position: absolute; left: 50%; bottom: 100%; width: 94%; height: auto; transform: translateX(-50%); }
+main .mcta__flow { position: relative; margin-top: 236px; padding: 32px 40px 34px; border-radius: var(--t-r); box-shadow: var(--e3); }
+.mcta__ill { filter: var(--e-ill); position: absolute; left: 50%; bottom: 100%; width: 94%; height: auto; transform: translateX(-50%); }
 main .mcta__flow li { font-size: 16px; font-weight: 500; }
 main .mcta__flow li::before { background: var(--t-green); color: #fff; }
 main .mcta__plans { margin-top: 22px; }
@@ -243,10 +260,13 @@ main .mcta__plans { margin-top: 22px; }
   body.is-media main :is(.mbtn, .mstart__btn, .media-more__btn) { min-height: 50px; padding: 6px 13px 6px 20px; font-size: 15px; gap: 10px; }
   body.is-media main :is(.mbtn, .mstart__btn)::after { width: 21px; height: 21px; }
   :is(.mread__list, .mfeat__more, .msit__reads) { grid-template-columns: none; grid-auto-flow: column; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  :is(.mread__list, .mfeat__more, .msit__reads) { padding-block: 4px 40px; margin-block: -4px -40px; } /* 横に送る列の中で、写真の影が切れないように */
   :is(.mread__list, .mfeat__more, .msit__reads)::-webkit-scrollbar { display: none; }
 
   .mfv { min-height: max(600px, calc(100svh - 57px - env(safe-area-inset-bottom))); }
   .mfv__photo img { object-position: 50% 50%; }
+  .mfv__photo::before { -webkit-mask: linear-gradient(0deg, #000 46%, transparent 72%); mask: linear-gradient(0deg, #000 46%, transparent 72%); }
+  .mcompare { --lw: 900px; }
   .mfv__photo::after { background: linear-gradient(180deg, rgba(9, 14, 10, 0.6) 0, rgba(9, 14, 10, 0) 120px), linear-gradient(0deg, rgba(9, 14, 10, 0.95) 0, rgba(9, 14, 10, 0.86) 34%, rgba(9, 14, 10, 0.5) 48%, rgba(9, 14, 10, 0) 62%); }
   .mfv__body { padding-bottom: 22px; }
   .mfv__title { font-size: clamp(24px, 7.4vw, 52px); line-height: 1.5; }
@@ -282,7 +302,7 @@ main .mcta__plans { margin-top: 22px; }
   .js .msit__panel { margin-top: 14px; }
   .msit__panel { padding: 16px 14px 14px; border-radius: var(--t-r); overflow: hidden; }
   .msit__who { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* 選んだボタンの言葉で足りる */
-  .msit__reads { grid-auto-columns: 63%; gap: 12px; margin: 0 -14px; padding: 0 14px; }
+  .msit__reads { grid-auto-columns: 63%; gap: 12px; margin-inline: -14px; padding-inline: 14px; }
   .msit__reads .media-card__title { font-size: 14.5px; letter-spacing: 0; }
   .msit__next { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 24px; }
   .msit__link { padding: 12px 14px 12px 16px; }
@@ -298,11 +318,16 @@ main .mcta__plans { margin-top: 22px; }
   .msvc__line { font-size: 12px; line-height: 1.6; }
   .msvc__body .arrow { top: 46px; right: 14px; bottom: auto; }
   .mcourses { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-  .mcourse { min-height: 116px; padding: 14px 14px 12px; }
+  .mcourse { min-height: 152px; padding: 14px 14px 12px; }
+  .mcourse__ill { right: 12px; height: 88px; }
+  /* 縦に積む並びでは、下の段ほど手前に置く（上の段の影を、下のカードにかけない） */
+  :is(.mcourses, .msvc__list) > :nth-child(2) { z-index: 5; }
+  :is(.mcourses, .msvc__list) > :nth-child(3) { z-index: 7; }
+  .mcourses > :nth-child(4) { z-index: 6; }
   .mcourse__title { font-size: clamp(13px, 3.7vw, 15px); letter-spacing: 0; }
   .mcourse__count { margin-top: 6px; font-size: 12px; }
   .mcourse__count b { font-size: 28px; }
-  .mcourse__count span { margin-left: 8px; }
+  .mcourse__count span { display: block; margin-left: 0; }
 
   main .mnew-sec { padding-block: 64px; }
   #themes { margin: -6px calc(-1 * var(--gutter)) 10px; }

@@ -281,6 +281,15 @@ def mfv_picture():
             f'width="{pc[0][1]}" height="{pc[0][2]}" fetchpriority="high" decoding="async"></picture>')
 
 
+# 基礎から学ぶの4枚のカードの右下に立つ人（絵の名前・幅・高さ）
+MCOURSE_ILLS = {"why-akiya": ("family", 208, 355), "why-minpaku": ("travel", 268, 397), "challenges": ("think", 110, 389), "akiyado": ("plan", 238, 409)}
+
+
+def mcourse_ill(key):
+    name, w, h = MCOURSE_ILLS[key]
+    return f'<img class="mcourse__ill" src="images/illust/top-{name}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+
+
 def media_index_page():
     ordered = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
     picks = [ARTICLE_BY_SLUG[s] for s in MTOP_PICKS]
@@ -292,6 +301,7 @@ def media_index_page():
     course_items = "\n".join(f"""            <li><a href="media/learn.html#{c["key"]}" class="mcourse">
               <h3 class="mcourse__title">{lines_html(re.sub(r"(、|・|アキヤドが)", r"\1|", c["title"]))}</h3>
               <p class="mcourse__count"><b>{len(live([x for _, _, xs in c["chapters"] for x in xs]))}</b>本<span>全{len(c["chapters"])}章</span></p>
+              {mcourse_ill(c["key"])}
             </a></li>""" for c in MEDIA_COURSES)
     # 4. 新着：日付を出すのはこの節だけ。先頭の4本だけを写真のカードで出し、続きはボタンで開く
     cards = [article_card(a) for a in ordered]
