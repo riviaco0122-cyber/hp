@@ -125,18 +125,10 @@ main .msit-sec { padding-block: 112px 104px; background: var(--t-pale); }
 .msit__link span:not(.arrow) { grid-column: 1; font-size: 15px; font-weight: 500; line-height: 1.5; }
 .msit__link .arrow { grid-column: 2; grid-row: 1 / span 2; }
 
-/* 5. 基礎から学ぶ：コースが進むほど、下に重ねた紙が1枚ずつ増える */
+/* 5. 基礎から学ぶ：4枚の上下の端をそろえた白いカード */
 main .mlearn { padding-block: 0 120px; background: var(--t-pale); }
-.mcourses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 20px; }
-.mcourses li { --n: 1; --t: 7px; padding-bottom: calc(var(--n) * var(--t)); }
-.mcourses li:nth-child(2) { --n: 2; }
-.mcourses li:nth-child(3) { --n: 3; }
-.mcourses li:nth-child(4) { --n: 4; }
-/* 紙は1枚＝--t の厚み。カードと紙は1つの影（box-shadow）で描き、乗せると束ごと浮く */
-.mcourse { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; padding: 28px 26px 24px; border-radius: var(--t-rp); background: #fff; color: var(--m-ink); transition: transform .3s var(--ease); box-shadow: 0 calc(var(--t) * 1 - 1px) 0 calc(-1px - 0 * 5px) #fbf9f4, 0 calc(var(--t) * 1) 0 calc(0 * -5px) #cfc6b1, 0 calc(var(--t) * 1 + 22px) 32px -18px rgba(28, 32, 24, 0.22); }
-.mcourses li:nth-child(2) .mcourse { box-shadow: 0 calc(var(--t) * 1 - 1px) 0 calc(-1px - 0 * 5px) #fbf9f4, 0 calc(var(--t) * 1) 0 calc(0 * -5px) #cfc6b1, 0 calc(var(--t) * 2 - 1px) 0 calc(-1px - 1 * 5px) #fff, 0 calc(var(--t) * 2) 0 calc(1 * -5px) #cfc6b1, 0 calc(var(--t) * 2 + 22px) 32px -18px rgba(28, 32, 24, 0.22); }
-.mcourses li:nth-child(3) .mcourse { box-shadow: 0 calc(var(--t) * 1 - 1px) 0 calc(-1px - 0 * 5px) #fbf9f4, 0 calc(var(--t) * 1) 0 calc(0 * -5px) #cfc6b1, 0 calc(var(--t) * 2 - 1px) 0 calc(-1px - 1 * 5px) #fff, 0 calc(var(--t) * 2) 0 calc(1 * -5px) #cfc6b1, 0 calc(var(--t) * 3 - 1px) 0 calc(-1px - 2 * 5px) #fbf9f4, 0 calc(var(--t) * 3) 0 calc(2 * -5px) #cfc6b1, 0 calc(var(--t) * 3 + 22px) 32px -18px rgba(28, 32, 24, 0.22); }
-.mcourses li:nth-child(4) .mcourse { box-shadow: 0 calc(var(--t) * 1 - 1px) 0 calc(-1px - 0 * 5px) #fbf9f4, 0 calc(var(--t) * 1) 0 calc(0 * -5px) #cfc6b1, 0 calc(var(--t) * 2 - 1px) 0 calc(-1px - 1 * 5px) #fff, 0 calc(var(--t) * 2) 0 calc(1 * -5px) #cfc6b1, 0 calc(var(--t) * 3 - 1px) 0 calc(-1px - 2 * 5px) #fbf9f4, 0 calc(var(--t) * 3) 0 calc(2 * -5px) #cfc6b1, 0 calc(var(--t) * 4 - 1px) 0 calc(-1px - 3 * 5px) #fff, 0 calc(var(--t) * 4) 0 calc(3 * -5px) #cfc6b1, 0 calc(var(--t) * 4 + 22px) 32px -18px rgba(28, 32, 24, 0.22); }
+.mcourses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.mcourse { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 190px; padding: 28px 26px 24px; border-radius: var(--t-rp); background: #fff; color: var(--m-ink); transition: transform .3s var(--ease); box-shadow: var(--e2); }
 .mcourse:hover { transform: translateY(-6px); }
 .mcourse__title { font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: 0.02em; }
 .mcourse__title .ml-s > span { display: inline-block; }
@@ -283,9 +275,8 @@ main .mcta__plans { margin-top: 22px; }
 
   main .mlearn { padding-block: 0 68px; }
   .mcourses { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-  .mcourses li { --t: 6px; }
   .mcourse { min-height: 116px; padding: 14px 14px 12px; }
-  .mcourse__title { font-size: 15px; letter-spacing: 0; }
+  .mcourse__title { font-size: clamp(13px, 3.7vw, 15px); letter-spacing: 0; }
   .mcourse__count { margin-top: 6px; font-size: 12px; }
   .mcourse__count b { font-size: 28px; }
   .mcourse__count span { margin-left: 8px; }
@@ -304,13 +295,13 @@ main .mcta__plans { margin-top: 22px; }
 
   main .mcompare { padding-block: 60px 56px; }
   .mways { gap: 9px; margin-top: 140px; }
-  .mway { padding: 0 4px 12px; }
+  .mway { padding: 0 4px 16px; }
   .mway__ill { height: 124px; margin-top: -124px; }
   .mway__name { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; min-height: 2.7em; margin-top: 10px; font-size: 15px; line-height: 1.35; }
-  .mway dl { gap: 9px; margin: 6px 0 12px; }
-  .mway dt { font-size: 11px; }
-  .mway dd { font-size: 14px; letter-spacing: 0; font-feature-settings: "palt"; }
-  body.is-media .mway .mbtn { min-height: 44px; padding: 4px 12px; font-size: 12.5px; letter-spacing: 0; }
+  .mway dl { gap: 14px; margin: 8px 0 18px; }
+  .mway dt { font-size: 11px; letter-spacing: 0; }
+  .mway dd { margin-top: 1px; font-size: clamp(12.5px, 3.35vw, 14px); letter-spacing: 0; font-feature-settings: "palt"; }
+  body.is-media .mway .mbtn { min-height: 44px; padding: 4px 11px; font-size: 12px; letter-spacing: 0; }
   body.is-media .mway .mbtn::after { content: none; }
   .mways__note { margin-top: 12px; }
   .mcompare .container > .mstart__btn { margin-top: 12px; }
