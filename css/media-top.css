@@ -161,8 +161,6 @@ main .mcompare { padding-block: 104px 96px; background: var(--t-pale); text-alig
 .mway dt { font-size: 13px; line-height: 1.6; color: var(--m-sub); }
 .mway dd { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.5; }
 body.is-media .mway .mbtn { min-height: 48px; margin-top: auto; padding-left: 24px; font-size: 15px; }
-.mway__plan { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; color: var(--m-green); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.mway__plan:hover { text-decoration-thickness: 2px; }
 .mways__note { margin-top: 20px; font-size: 12px; line-height: 1.8; color: var(--m-sub); }
 .mcompare .container > .mstart__btn { margin-top: 24px; }
 
@@ -220,10 +218,11 @@ main .mcta__plans { margin-top: 22px; }
   body.is-media main :is(.mbtn, .mstart__btn, .media-more__btn) { min-height: 50px; padding: 6px 13px 6px 20px; font-size: 15px; gap: 10px; }
   body.is-media main :is(.mbtn, .mstart__btn)::after { width: 21px; height: 21px; }
   .mfv { min-height: max(600px, calc(100svh - 57px - env(safe-area-inset-bottom))); }
-  .mfv__photo img { object-position: 50% 50%; }
-  .mfv__photo::before { -webkit-mask: linear-gradient(0deg, #000 46%, transparent 72%); mask: linear-gradient(0deg, #000 46%, transparent 72%); }
+  /* 写真は幅いっぱいで上に置き、下は地の色に溶かす（画面の縦横比が変わっても、窓と両側の障子が左右で切れない） */
+  .mfv__photo img { height: auto; -webkit-mask: linear-gradient(180deg, #000 60%, transparent); mask: linear-gradient(180deg, #000 60%, transparent); }
+  .mfv__photo::before { -webkit-mask: linear-gradient(0deg, #000 270px, transparent 390px); mask: linear-gradient(0deg, #000 270px, transparent 390px); }
   .mcompare { --lw: 900px; }
-  .mfv__photo::after { background: linear-gradient(180deg, rgba(9, 14, 10, 0.6) 0, rgba(9, 14, 10, 0) 120px), linear-gradient(0deg, rgba(9, 14, 10, 0.95) 0, rgba(9, 14, 10, 0.86) 34%, rgba(9, 14, 10, 0.5) 48%, rgba(9, 14, 10, 0) 62%); }
+  .mfv__photo::after { background: linear-gradient(180deg, rgba(9, 14, 10, 0.6) 0, rgba(9, 14, 10, 0) 120px), linear-gradient(0deg, rgba(9, 14, 10, 0.9) 0, rgba(9, 14, 10, 0.76) 230px, rgba(9, 14, 10, 0.6) 330px, rgba(9, 14, 10, 0) 430px); }
   .mfv__body { padding-bottom: 22px; }
   .mfv__title { font-size: clamp(24px, 7.4vw, 52px); line-height: 1.5; }
   .mfv__row { display: block; margin-top: 14px; }
@@ -289,7 +288,7 @@ main .mcta__plans { margin-top: 22px; }
 
   main .mcompare { padding-block: 60px 56px; }
   .mways { gap: 9px; margin-top: 140px; }
-  .mway { padding: 0 4px 16px; }
+  .mway { padding: 0 4px 18px; }
   .mway__ill { height: 124px; margin-top: -124px; }
   .mway__name { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; min-height: 2.7em; margin-top: 10px; font-size: 15px; line-height: 1.35; }
   .mway dl { gap: 14px; margin: 8px 0 18px; }
@@ -297,7 +296,6 @@ main .mcta__plans { margin-top: 22px; }
   .mway dd { margin-top: 1px; font-size: clamp(12.5px, 3.35vw, 14px); letter-spacing: 0; font-feature-settings: "palt"; }
   body.is-media .mway .mbtn { min-height: 44px; padding: 4px 11px; font-size: 12px; letter-spacing: 0; }
   body.is-media .mway .mbtn::after { content: none; }
-  .mway__plan { margin-top: 4px; font-size: 12px; }
   .mways__note { margin-top: 12px; }
   .mcompare .container > .mstart__btn { margin-top: 12px; }
 

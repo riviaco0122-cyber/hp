@@ -510,11 +510,11 @@ def media_footer():
     # 会社のフッターと同じ形（brand_footer）。列はヘッダー・メニューと同じ用事（media_menu）に、テーマを足したもの
     menu = {label: [(h, e(n), "") for h, n, _ in links] for label, links in media_menu()}
     cols = [("状況から選ぶ", menu["状況から選ぶ"]),
-            ("テーマからさがす", [(f"media/category-{k}.html", e(n), "") for k, n in MEDIA_CATEGORIES]),
-            ("調べる・確かめる", menu["調べる"] + menu["確かめる"]),
-            ("頼む", menu["頼む"] + [
+            ("テーマから選ぶ", [(f"media/category-{k}.html", e(n), "") for k, n in MEDIA_CATEGORIES]),
+            ("記事と診断", menu["調べる"] + menu["確かめる"]),
+            ("プランと運営会社", menu["頼む"] + [
                 ("contact.html", "ご相談・お問い合わせ", ""),
-                (NOTE_STORY_URL, "代表・片井の体験記（note）", ' target="_blank" rel="noopener" data-cta="note-story-footer"')])]
+                (NOTE_STORY_URL, "代表の体験記（note）", ' target="_blank" rel="noopener" data-cta="note-story-footer"')])]
     return brand_footer(
         brand=f'<a href="media.html" class="footer__mlogo">{media_logo()}</a>',
         copy="空き家を売る。活かす。民泊をはじめる。",
