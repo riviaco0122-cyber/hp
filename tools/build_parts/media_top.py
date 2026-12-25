@@ -1,6 +1,6 @@
 # アキヤドのトップ（基本設計と経緯は docs/design-refs/akiyado-redesign-2026-12-24.md、決まりは docs/design-guide.md 9章）。
 # 並び：最初の画面（言葉とボタン・写真に重ねた1分診断・またがる検索の帯）→ まず読む5本 → 注目の事例 → 状況から選ぶ → 基礎から学ぶ → 新着 → 比べて読む → 当事者 → 相談。
-# トップだけは立体で見せる（2026-12-25 の指摘「立体感が無くなりすぎ」）：薄い地に白い面を浮かせ、写真に面を重ね、節の境に面をまたがせる。影は3段だけ。日付を出すのは新着の節だけ
+# 見た目の質感の決まりは docs/design-guide.md 9章（生成り・白・深い緑の地、大きな写真、写真に重ねる白い面）。CSS は css/media-top.css
 # トップだけの見た目は css/media-top.css。ヘッダー・下の帯・カードの骨組みなどの共通の部品は css/style.css
 
 # 当事者の記録：数字は全部、私たちが運営する下田の宿のもの。どの宿の・いつの数字かを、数字の下に必ず書く
@@ -11,8 +11,9 @@ MRECORD_FACTS = [
     ("約", "53", "%", "1年目の稼働率"),
     ("約", "14", "か月", "初期投資をほぼ回収"),
     ("数か月に", "1", "回ほど", "現地に行く頻度"),
+    ("★", "4.88", "", "Airbnb の評価（51件）"),
 ]
-MRECORD_SRC = "※ 2026年9月時点。回収期間は改修工事を除く。収益を保証するものではありません。"
+MRECORD_SRC = "※ 2026年9月時点（評価は当社サイトの掲載時点）。回収期間は改修工事を除く。収益を保証するものではありません。"
 
 
 def msec_head(title, more=""):
@@ -225,18 +226,20 @@ def msit_panel(g, on):
 
 
 # 「比べて読む」：3つの道 ×（手間・はじめの費用・収入）だけを、短い一言で。中身は診断の結果の表（media_check.py の CHECK_WAYS）と同じ意味にし、あちらを変えたらここも見直す。
-# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 上に載せるイラスト)
+# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 面の上に立つ人の絵)
 MWAYS = [
     ("売る", "書類の用意", "査定は無料", "代金を一括で", "akiya-demolish-or-renovate", "key"),
     ("任せる", "ほぼなし", "ほぼなし", "毎月の家賃", "akiya-lease-types", "rest"),
-    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "futon"),
+    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "linen"),
 ]
+
+MWAY_ILL_W = {"key": 418, "rest": 391, "linen": 300}  # 絵の幅（高さは全部 686。人の大きさをそろえる）
 
 
 def media_ways():
     """3つの道を、白い列3つで並べる。スマホでも横に送らず、3列のまま見比べる"""
     return "\n".join(f"""          <li class="mway">
-            <img class="mway__ill" src="images/illust/top-{ill}.webp" alt="" width="600" height="480" loading="lazy" decoding="async">
+            <img class="mway__ill" src="images/illust/top-{ill}.webp" alt="" width="{MWAY_ILL_W[ill]}" height="686" loading="lazy" decoding="async">
             <h3 class="mway__name">{name.replace("自分で", '自分で<wbr>')}</h3>
             <dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in zip(("手間", "はじめの費用", "収入"), vals))}</dl>
             <a href="media/{slug}.html" class="mbtn mbtn--sub" title="{e(ARTICLE_BY_SLUG[slug]["title"])}">記事を読む<span class="visually-hidden">（{name}）</span></a>
@@ -258,7 +261,7 @@ def media_index_page():
     # 4. 新着：日付を出すのはこの節だけ。先頭の4本だけを写真のカードで出し、続きはボタンで開く
     cards = [article_card(a) for a in ordered]
     # 当事者：この宿の実物の写真に、数字3つ（どの宿の・いつの数字かの1行つき）の面を重ねる。監修者は1行だけ
-    facts = "\n".join(f"""              <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small>{e(pre)}</small>{num}<small>{e(unit)}</small></dd></div>"""
+    facts = "\n".join(f"""              <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small>{e(pre)}</small>{num}{f"<small>{e(unit)}</small>" if unit else ""}</dd></div>"""
                       for pre, num, unit, label in MRECORD_FACTS)
     # 注目の事例（閲覧数の順ではないので、人気・順位の言葉と番号は付けない）：編集部が選んだ大きい1本と小さい4本。最初の画面の記事とは重ねない。
     # 全部の事例は「基礎から学ぶ」の事例の章にある
@@ -274,7 +277,7 @@ def media_index_page():
           <p class="mfv__lead">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
           <div class="mfv__btns">
             <a href="contact.html?category=operation&amp;from=akiyado-fv" class="mbtn" data-cta="media-fv">無料で相談する</a>
-            <a href="contact.html?category=document&amp;from=akiyado-fv" class="mbtn mbtn--sub" data-cta="media-fv-doc">資料をダウンロード</a>
+            <a href="media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="media-fv-check">無料診断する</a>
           </div>
         </div>
         <div class="mfv__stage">

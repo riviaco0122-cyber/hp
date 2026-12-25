@@ -547,9 +547,9 @@ def media_cta_title(category=""):
 def media_cta(category="operation", plans=False):
     """アキヤドの相談の節（トップと、記事以外のページの最後）。左に言葉とボタン、右に「ご相談のあとの流れ」（PLAN_FLOW の手順の名前だけ）。
     宿の集客・採用の相談（MEDIA_CTA_TEXT にある分野）は手順が違うので、流れを出さない。
-    plans はトップだけの形：説明の文を省き、相談の場面のイラストと、プランの条件と流れの記事へのリンクを足す（3つのプランへは「状況から選ぶ」から行ける）"""
+    plans はトップだけの形：説明の文を省き、流れの面の奥に立つ人たちのイラストと、プランの条件と流れの記事へのリンクを足す（3つのプランへは「状況から選ぶ」から行ける）"""
     title, lead = media_cta_title(category), MEDIA_CTA_TEXT.get(category, MEDIA_CTA_TEXT[""])[1]
-    pic = '<img class="mcta__ill" src="images/illust/top-talk.webp" alt="" width="880" height="660" loading="lazy" decoding="async">' if plans else ""
+    pic = '<img class="mcta__ill" src="images/illust/top-people.webp" alt="" width="1240" height="647" loading="lazy" decoding="async">' if plans else ""
     flow = "" if category in MEDIA_CTA_TEXT else f"""
         <div class="mcta__flow">{pic}<p class="mcta__label">ご相談のあとの流れ</p>
           <ol>{"".join(f"<li>{e(n)}</li>" for n, _ in PLAN_FLOW)}</ol></div>"""
