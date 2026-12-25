@@ -7,13 +7,13 @@
 
 | ファイル | 使っている記事 | 撮影者 | 元のページ |
 |---|---|---|---|
-| `u-washitsu-shoji.jpg` | kani-shukusho-kyoka-guide | Viviana Nysaether（@viviana_nysaether） | https://unsplash.com/photos/_bpLpkLWVxU |
-| `u-ryokan-room.jpg` | case-owner-licensed-akiya | Filiz Elaerts（@filizelaerts） | https://unsplash.com/photos/58ApUELd3Ec |
-| `u-futon-room.jpg` | cleaning-linen-operations | Lucas Calloch（@dreiimos） | https://unsplash.com/photos/MrXbVczGSGc |
+| `u-washitsu-shoji.jpg` | kani-shukusho-kyoka-guide・集客支援の一覧（事例） | Viviana Nysaether（@viviana_nysaether） | https://unsplash.com/photos/_bpLpkLWVxU |
+| `u-ryokan-room.jpg` | case-owner-licensed-akiya・採用支援の一覧（事例） | Filiz Elaerts（@filizelaerts） | https://unsplash.com/photos/58ApUELd3Ec |
+| `u-futon-room.jpg` | cleaning-linen-operations・採用広告の詳しいページの見本（架空の旅館の求人広告） | Lucas Calloch（@dreiimos） | https://unsplash.com/photos/MrXbVczGSGc |
 | `u-old-living-room.jpg` | inherited-house-family-talk | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/c6NOIRunSbI |
 | `u-canal-apartments.jpg` | minpaku-chintai-start | Risto Kokkonen（@risto_kokkonen） | https://unsplash.com/photos/SB7euC5AAGI |
 | `u-tokyo-city.jpg` | kaishain-minpaku-fukugyo | Mykyta Voloshyn（@mykytavv） | https://unsplash.com/photos/_-P-C9l3r0Q |
-| `u-calendar-pins.jpg` | minpaku-180days-rule | Towfiqu barbhuiya（@towfiqu999999） | https://unsplash.com/photos/bwOAixLG0uc |
+| `u-calendar-pins.jpg` | minpaku-180days-rule・採用戦略のページ | Towfiqu barbhuiya（@towfiqu999999） | https://unsplash.com/photos/bwOAixLG0uc |
 | `u-calc-notebook.jpg` | minpaku-ryokin-kimekata | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/LNnmSumlwO4 |
 | `u-calculator-red.jpg` | minpaku-kotei-shisanzei | Recha Oktaviani（@rechaoktaviani） | https://unsplash.com/photos/h2aDKwigQeA |
 | `u-satoyama-farmhouse.jpg` | case-owner-satoyama-airdna | Sebastian S（@izeberg） | https://unsplash.com/photos/ZKOc8X7R_EA |
@@ -22,14 +22,14 @@
 | `u-old-wooden-row.jpg` | case-owner-castle-town-nagaya | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/DRr9Dlhxqwk |
 | `u-fire-extinguisher.jpg` | minpaku-fire-safety | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/GCmVg5lztwI |
 | `u-smart-lock.jpg` | minpaku-remote-operation | Sebastian Scholz (Nuki)（@sebastian_s） | https://unsplash.com/photos/IJkSskfEqrM |
-| `u-folded-towels.jpg` | minpaku-bihin-priority | Sven Mieke（@sxoxm） | https://unsplash.com/photos/BB3dR-N5Npg |
+| `u-folded-towels.jpg` | minpaku-bihin-priority・集客支援の一覧（事例） | Sven Mieke（@sxoxm） | https://unsplash.com/photos/BB3dR-N5Npg |
 | `u-cleaning-gloves.jpg` | minpaku-seisou-kojin-kakunin | Towfiqu barbhuiya（@towfiqu999999） | https://unsplash.com/photos/-9gPKrsbGmc |
 | `u-camera-tripod.jpg` | listing-photo-tips | Seyed Amir Mohammad Tabatabaee（@itsseyed） | https://unsplash.com/photos/CWh9mMFirlc |
-| `u-diy-tools.jpg` | case-owner-diy-cottage | benjamin lehman（@abject） | https://unsplash.com/photos/EJU7A__krX0 |
+| `u-diy-tools.jpg` | case-owner-diy-cottage・集客支援の一覧（事例） | benjamin lehman（@abject） | https://unsplash.com/photos/EJU7A__krX0 |
 | `u-lit-tatami.jpg` | minpaku-start-steps | Mmoka .（@pedarun） | https://unsplash.com/photos/mhBIl-xKUDE |
 | `u-signing-paper.jpg` | souzoku-touki-gimuka | Scott Graham（@amstram） | https://unsplash.com/photos/OQMZwNd3ThU |
-| `u-residential-alley.jpg` | minpaku-neighbor-rules・Googleマップ対策の詳しいページ | Ivan Yeo（@ivanyeors） | https://unsplash.com/photos/x9QnHBXJbuQ |
-| `u-phone-travel.jpg` | minpaku-shukyaku-first-steps | Dominik Dancs（@dodancs） | https://unsplash.com/photos/YumiD4DmYBA |
+| `u-residential-alley.jpg` | minpaku-neighbor-rules | Ivan Yeo（@ivanyeors） | https://unsplash.com/photos/x9QnHBXJbuQ |
+| `u-phone-travel.jpg` | minpaku-shukyaku-first-steps・SNS運用のページ | Dominik Dancs（@dodancs） | https://unsplash.com/photos/YumiD4DmYBA |
 | `u-made-bed.jpg` | minpaku-staff-atsumekata | Dave Photoz（@mirapolis） | https://unsplash.com/photos/6MYm-cUJRB0 |
 | `u-phone-map.jpg` | minpaku-google-map | henry perks（@hjkp） | https://unsplash.com/photos/BJXAxQ1L7dI |
 | `u-filling-forms.jpg` | small-inn-subsidies | Romain Dancre（@romaindancre） | https://unsplash.com/photos/doplSDELX7E |
@@ -44,7 +44,7 @@
 | `u-irori-hearth.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
 | `u-slope-to-sea.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
-| `u-ryokan-table.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
+| `u-ryokan-table.jpg` | SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
@@ -53,19 +53,19 @@
 | `u-woods-path.jpg` | 未使用（2026-12-18 清掃費の記事に一時使い、人が選んだ u-feather-duster に差し替え） | Gaku Suyama（@gakusuyama） | https://unsplash.com/photos/PreinKqCiOg |
 | `u-feather-duster.jpg` | 記事「民泊の清掃費は、業者選びより連泊で下げる」（minpaku-seisou-daikou-souba。2026-12-18 人が選んで提供） | Katie Pearse | Unsplash（人が Unsplash のアプリで選んで保存。アプリでは写真のページの URL が出ないため未記入） |
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
-| `u-hearth-window.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
+| `u-hearth-window.jpg` | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（2026-12-18 清掃代行の記事に使う案を外した。京都の寺院の丸窓に見え、場所が特定できるため） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | minpaku-setsuzei（2026-12-07。それまで未使用） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
-| `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling・WEB集客支援の表紙・SNS運用の詳しいページ（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
+| `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling・WEB集客支援の一覧の冒頭（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
 | `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
 | `u-guest-room-beds.jpg` | minpaku-ai-katsuyou（2026-12-07） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
-| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援）・WEB採用支援（採用戦略・計画づくり）・求人広告の詳しいページ | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
+| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
 | `u-laptop-charts-woman.jpg` | airdna-revenue-simulation | Apex Virtual Education（@apexvirtualeducation） | https://unsplash.com/photos/KNQUEQwTCY4 |
 | `u-two-houses.jpg` | minpaku-vs-ryokan-law | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
 | `u-laptop-window-bed.jpg` | ota-vs-direct-booking | Dave Weatherall（@thattravelblog） | https://unsplash.com/photos/1gL8fn9eZcA |
@@ -87,18 +87,29 @@
 | `u-open-entrance.jpg` | akiyado-what-we-do | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/CqndW-gBY6U |
 | `u-fishing-port-town.jpg` | case-owner-fishing-port | ibuki shuto（@ivkky） | https://unsplash.com/photos/c7_FpZwEucM |
 
+### 社長がアプリから取得した写真（2026-12-25。集客・採用のページ）
+Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元のページは不明。日本の会社や当社の支援先の写真に見える置き方・説明はしない。
+
+| ファイル | 使う場所 | 内容 |
+|---|---|---|
+| `u-metal-grinding.jpg` | WEB採用支援の一覧の冒頭 | 火花を散らして金属を削る人 |
+| `u-two-papers.jpg` | 採用代行の詳しいページ | 書類を見ながら話す二人の手元 |
+| `u-notebook-writing.jpg` | 求人原稿の詳しいページ | ノートに書く手元（ペンの商品名を塗りつぶした） |
+| `u-cafe-counter.jpg` | Googleマップ対策の詳しいページ | カフェのカウンター |
+| `u-cafe-terrace.jpg` | SNS運用の詳しいページ | 丸い卓に置いたパンとコーヒー |
+
 ## ブランドの写真（社長の提供 2026-12-04）
 社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。使い方の決まりは `docs/brand/design-system.md` 2章。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。
 
 | ファイル | 内容 | 使う場所（2026-12-04） |
 |---|---|---|
-| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
-| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
-| `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
-| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
+| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） | SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | SNS広告の詳しいページ（動画の見本）（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
 | `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） | 会社のページの最後の相談（`cta()`。ホームページ・事業ごと・私たちについての共通の部品。一言「観光地でなくても、収益物件になり得ます。」の隣で、ふつうの古い家が人の過ごす場所になる姿を見せる） |
 | `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | SEO対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
 | `b-forest-window-rest.jpg` | 森の窓辺の椅子でくつろぐ人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-forest-living-friends.jpg` | 森に面した居間で語り合う人たち | ホームページの採用の入り口・記事「民泊経営の戦略」の表紙 |
 
@@ -108,15 +119,15 @@
 | ファイル | 内容 | 使う場所 |
 |---|---|---|
 | `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
 | `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | WEB集客支援（戦略・ブランドづくり）と、その詳しいページ（ホームページからは 2026-12-06 に外した） |
+| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | 戦略・ブランドづくりの詳しいページ（写真の帯） |
+| `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | WEB集客支援の一覧（相談の節） |
 | `b-chair-sunlit-forest.jpg` | 木漏れ日の入る部屋の椅子と、森の窓 | アキヤド：ガイド「空き家を任せたい方へ」の表紙 |
-| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙 |
-| `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙・WEB採用支援の表紙・採用戦略の詳しいページ |
+| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙・SNS広告の詳しいページ（動画の見本） |
+| `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙・WEB採用支援の一覧（相談の節） |
 | `b-night-talk-table.jpg` | 夜の食卓で話す二人 | 未使用（予備） |
 
 ## ブランドの写真・第3弾（社長の提供 2026-12-05）
@@ -126,7 +137,7 @@
 |---|---|---|
 | `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 会社のホームページの表紙（春・PC） |
 | `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 会社のホームページの表紙（冬・PC）。スマホは集落が文字に重なるので使わない（2026-12-06） |
-| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` も、2026-12-06 から未使用 |
+| `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` を、SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版）に使う |
 | `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 会社のホームページの表紙（秋・PC） |
 | `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | アキヤドのトップの表紙（スマホ） |
 | `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |

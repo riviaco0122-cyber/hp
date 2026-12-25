@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- 見本：架空の工務店のホームページ（service-website.html に載せる画面）。shoot.js で撮り、images/samples/ に置く。会社・人・場所は架空。
+     body の data-show で6つのページを切り替える。基本プランに入るものだけで組む（お知らせの更新・予約・販売は入れない） -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
+<title>見本：のき葉工務店（架空の会社）</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24262a;--paper:#f3f1ec;--line:#cfcac0;--key:#e2b13c;--sub:#5d5f63}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.9;font-feature-settings:"palt";letter-spacing:.04em;word-break:auto-phrase;text-wrap:pretty;font-weight:500}
+img{display:block;width:100%;height:100%;object-fit:cover}ul{list-style:none}a{color:inherit;text-decoration:none}
+main{display:none}
+body[data-show=top] .p-top,body[data-show=service] .p-service,body[data-show=company] .p-company,body[data-show=contact] .p-contact,body[data-show=faq] .p-faq,body[data-show=privacy] .p-privacy{display:block}
+.hd{position:relative;z-index:3;display:flex;align-items:center;gap:44px;height:92px;padding:0 48px;background:#fff}
+.logo{display:flex;align-items:center;gap:14px;font-weight:900;font-size:23px;letter-spacing:.1em}
+.logo svg{width:40px;height:40px}
+.hd nav{display:flex;gap:34px;margin-left:auto;font-size:15.5px;font-weight:700}
+.hd .on{box-shadow:0 5px 0 -1px var(--key)}
+.hd .tel{padding:10px 22px;background:var(--ink);color:#fff;font-size:15px;font-weight:700}
+.burger{display:none}
+.hero{position:relative;height:808px}
+.hero .ph{position:absolute;inset:0 0 0 30%}
+.hero .ph img{object-position:50% 62%}
+.hero .box{position:absolute;left:0;bottom:0;width:56%;padding:64px 60px 58px 72px;background:var(--paper)}
+.hero h1{font-weight:900;font-size:72px;line-height:1.32;letter-spacing:.05em}
+.hero h1 i{font-style:normal;background:linear-gradient(transparent 68%,var(--key) 68% 92%,transparent 92%)}
+.hero p{margin-top:26px;font-size:19px;line-height:2}
+.en{font-family:"Barlow Condensed";font-weight:600;font-size:18px;letter-spacing:.16em;color:#8a6410}
+.sec{padding:120px 72px}
+.h2{font-weight:900;font-size:44px;line-height:1.45;letter-spacing:.05em}
+.trouble{display:grid;grid-template-columns:5fr 8fr;gap:80px}
+.trouble li{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:23px}
+.trouble li:first-child{border-top:3px solid var(--ink)}
+.trouble li b{font-family:"Barlow Condensed";font-size:30px;color:#8a6410}
+.trouble li span{font-size:16px;font-weight:500;color:var(--sub)}
+.works{background:var(--ink);color:#fff}
+.works .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:52px}
+.works .top p{max-width:22em}
+.works .en{color:var(--key)}
+.wk{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:300px 300px;gap:16px}
+.wk figure{position:relative;overflow:hidden}.wk figure:first-child{grid-row:span 2}
+.wk figcaption{position:absolute;left:0;bottom:0;padding:12px 22px;background:var(--ink);font-weight:700;font-size:17px}
+.boss{display:grid;grid-template-columns:6fr 7fr;gap:80px;align-items:center}
+.boss .im{height:520px}.boss p{margin-top:24px}
+.ask{display:grid;grid-template-columns:1fr auto;align-items:center;padding:76px 72px;background:var(--key)}
+.ask .h2{font-size:40px}.btn{display:inline-block;padding:22px 46px;background:var(--ink);color:#fff;font-weight:700;font-size:19px}
+.ft{display:flex;justify-content:space-between;padding:40px 72px;background:var(--paper);font-size:15px}
+/* 下のページ */
+.ttl{display:flex;justify-content:space-between;align-items:end;padding:66px 72px 50px;background:var(--paper)}
+.ttl h1{font-weight:900;font-size:58px;letter-spacing:.06em;line-height:1.3}
+.svc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;padding:64px 72px}
+.svc .im{height:260px;margin-bottom:22px}.svc h2{font-weight:900;font-size:27px}.svc p{margin-top:8px;font-size:17px}
+.cp{display:grid;grid-template-columns:6fr 7fr;gap:64px;padding:64px 72px}
+.cp .im{height:470px}.cp dl div{display:grid;grid-template-columns:8em 1fr;padding:17px 0;border-bottom:1px solid var(--line);font-size:18px}
+.cp dl div:first-child{border-top:3px solid var(--ink)}.cp dt{font-weight:700}
+.fm{display:grid;grid-template-columns:5fr 8fr;gap:72px;padding:60px 72px}
+.fm .h2{font-size:32px}.fm label{display:block;margin-bottom:20px;font-weight:700}
+.fm i{display:inline-block;margin-left:10px;padding:0 9px;background:var(--key);font-style:normal;font-size:13px}
+.fm span{display:block;height:54px;margin-top:6px;border:2px solid #bdb8ae;background:#fff}.fm .ta span{height:104px}
+.fq{padding:56px 72px}.fq li{padding:24px 0;border-bottom:1px solid var(--line)}
+.fq b{display:block;font-size:23px;font-weight:900}.fq b::before{content:"Q";margin-right:18px;font-family:"Barlow Condensed";font-size:30px;color:#8a6410}.fq p{margin:4px 0 0 36px}
+.pv{max-width:960px;padding:56px 72px}.pv h2{margin:26px 0 4px;font-size:23px;font-weight:900}
+@media(max-width:700px){
+body{font-size:15.5px;line-height:1.85}
+.hd{height:60px;padding:0 18px}.hd nav,.hd .tel{display:none}.logo{font-size:18px;gap:9px}.logo svg{width:30px;height:30px}
+.burger{display:grid;gap:7px;margin-left:auto}.burger s{display:block;width:26px;height:3px;background:var(--ink)}
+.hero{height:auto}.hero .ph{position:static;height:270px}.hero .box{position:relative;width:auto;margin:-44px 34px 0 0;padding:26px 0 26px 20px}
+.hero h1{font-size:39px}.hero p{margin-top:14px;font-size:15.5px;line-height:1.85}
+.en{font-size:15px}.sec{padding:52px 20px}.h2{font-size:28px}
+.trouble{grid-template-columns:1fr;gap:22px}.trouble li{grid-template-columns:42px 1fr;padding:15px 0;font-size:18px}.trouble li span{grid-column:2;font-size:14px}.trouble li b{font-size:24px}
+.works .top{display:block;margin-bottom:22px}.wk{grid-template-columns:1fr 1fr;grid-template-rows:220px 140px;gap:8px}.wk figure:first-child{grid-row:auto;grid-column:span 2}.wk figcaption{padding:6px 12px;font-size:14px}
+.boss{grid-template-columns:1fr;gap:24px}.boss .im{height:230px}.ask{display:block;padding:40px 20px}.ask .h2{font-size:26px;margin-bottom:18px}
+.ft{padding:26px 20px;flex-direction:column}
+.ttl{display:block;padding:30px 20px 24px}.ttl h1{font-size:33px}.ttl p{margin-top:6px}
+.svc{grid-template-columns:1fr;gap:26px;padding:26px 20px}.svc .im{height:190px;margin-bottom:12px}.svc h2{font-size:22px}.svc p{font-size:15.5px;margin-top:2px}
+.cp{grid-template-columns:1fr;gap:20px;padding:26px 20px}.cp .im{height:200px}.cp dl div{grid-template-columns:6.4em 1fr;padding:12px 0;font-size:15.5px}
+.fm{grid-template-columns:1fr;gap:20px;padding:26px 20px}.fm .h2{font-size:23px}.fm span{height:46px}
+.fq{padding:18px 20px}.fq li{padding:16px 0}.fq b{font-size:18px}.fq b::before{font-size:23px;margin-right:10px}.fq p{margin-left:24px}
+.pv{padding:20px}.pv h2{font-size:19px;margin-top:18px}
+}
+</style></head><body data-show="top">
+<header class="hd"><div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#24262a"/><path d="M6 21 20 9l14 12" fill="none" stroke="#e2b13c" stroke-width="4"/><path d="M12 24v8M20 20v12M28 24v8" stroke="#fff" stroke-width="3"/></svg>のき葉工務店</div>
+<nav><span data-n="top">ホーム</span><span data-n="service">仕事の内容</span><span data-n="company">会社のこと</span><span data-n="faq">よくある質問</span></nav><span class="tel">相談する</span><div class="burger"><s></s><s></s><s></s></div></header>
+
+<main class="p-top">
+<section class="hero"><div class="ph"><img src="../../images/photos/u-old-house-hall.jpg"></div><div class="box"><h1>古い家を、<br>これからも<br><i>住める家</i>に。</h1><p>雨漏りの修理から、家をまるごと直す工事まで。<br>みどり浜市で、木の家を直している工務店です。</p></div></section>
+<section class="sec trouble"><div><p class="en">SOUDAN</p><h2 class="h2">こんな困りごとを<br>聞いています</h2></div><ul><li><b>1</b>雨の日に、天井からしみてくる<span>屋根・雨どい</span></li><li><b>2</b>冬の廊下と風呂場が寒い<span>窓・床・壁</span></li><li><b>3</b>段差が多く、親が歩きにくい<span>段差・手すり</span></li><li><b>4</b>実家を継いだが、傷みが心配<span>家の点検</span></li></ul></section>
+<section class="sec works"><div class="top"><div><p class="en">SHIGOTO</p><h2 class="h2">直した家</h2></div><p>柱や建具は、使えるものを残します。どこを直し、どこを残すかを、家を見ながら一緒に決めます。</p></div><div class="wk"><figure><img src="../../images/photos/b-rain-garden-living.jpg"><figcaption>居間と台所をつなげた家</figcaption></figure><figure><img src="../../images/photos/u-round-window.jpg"><figcaption>丸窓を残した和室</figcaption></figure><figure><img src="../../images/photos/u-open-entrance.jpg"><figcaption>玄関の建具の修理</figcaption></figure></div></section>
+<section class="sec boss"><div class="im"><img src="../../images/photos/u-diy-tools.jpg"></div><div><p class="en">DAIKU</p><h2 class="h2">見積もりの前に、<br>床下と天井裏を見ます</h2><p>古い家は、開けてみないと分からない所があります。先に傷みを確かめて、いま直す所と、まだ待てる所に分けてお伝えします。</p></div></section>
+<section class="ask"><h2 class="h2">気になる所を、写真で<br>送ってください</h2><span class="btn">相談フォームへ</span></section>
+<footer class="ft"><b>のき葉工務店</b><span>みどり浜市 川上町 ／ 平日 8:00〜17:30</span></footer>
+</main>
+<main class="p-service"><div class="ttl"><h1>仕事の内容</h1><p>みどり浜市と、車で40分ほどの地域に伺います</p></div><section class="svc"><div><div class="im"><img src="../../images/photos/u-old-wooden-house.jpg"></div><h2>屋根と外まわり</h2><p>雨漏りの修理、雨どいの交換、外壁の張り替え。</p></div><div><div class="im"><img src="../../images/photos/u-washitsu-shoji.jpg"></div><h2>部屋の中</h2><p>寒さの対策、床の張り替え、段差をなくす工事。</p></div><div><div class="im"><img src="../../images/photos/u-floorplan-drawing.jpg"></div><h2>家をまるごと</h2><p>間取りの変更から、耐震の補強まで。設計も行います。</p></div></section></main>
+<main class="p-company"><div class="ttl"><h1>会社のこと</h1><p>大工4人の、小さな工務店です</p></div><section class="cp"><div class="im"><img src="../../images/photos/u-wooden-house-garden.jpg"></div><dl><div><dt>会社名</dt><dd>のき葉工務店</dd></div><div><dt>代表</dt><dd>野木 春夫（大工）</dd></div><div><dt>所在地</dt><dd>みどり浜市 川上町 1-2</dd></div><div><dt>仕事</dt><dd>木造の家の修理と改修</dd></div><div><dt>伺える地域</dt><dd>みどり浜市と、その周り</dd></div><div><dt>営業時間</dt><dd>平日 8:00〜17:30</dd></div></dl></section></main>
+<main class="p-contact"><div class="ttl"><h1>お問い合わせ</h1><p>2日以内に、大工からお電話します</p></div><section class="fm"><div><h2 class="h2">困っている所が<br>分かれば十分です</h2><p style="margin-top:14px">工事の名前や、家の図面がなくても構いません。</p></div><div><label>お名前<i>必須</i><span></span></label><label>電話番号<i>必須</i><span></span></label><label class="ta">困っていること<span></span></label><b class="btn">入力内容を確かめる</b></div></section></main>
+<main class="p-faq"><div class="ttl"><h1>よくある質問</h1><p>工事の前によく聞かれること</p></div><ul class="fq"><li><b>見に来てもらうのに、お金はかかりますか？</b><p>かかりません。見積もりも無料です。</p></li><li><b>住みながら直せますか？</b><p>はい。部屋を順番に分けて工事します。</p></li><li><b>小さな修理だけでも頼めますか？</b><p>雨どい1本、手すり1か所から伺います。</p></li><li><b>工事の間、立ち会いは要りますか？</b><p>始まりと終わりだけ、お願いしています。</p></li></ul></main>
+<main class="p-privacy"><div class="ttl"><h1>プライバシーポリシー</h1><p>個人情報の取り扱いについて</p></div><section class="pv"><p>のき葉工務店（以下「当社」）は、お預かりした個人情報を次のとおり取り扱います。</p><h2>1. 集める情報</h2><p>お名前、電話番号、メールアドレス、ご相談の内容。</p><h2>2. 使いみち</h2><p>ご相談への返事、見積もり、工事の連絡のために使います。</p><h2>3. ほかの会社への提供</h2><p>法令で求められた場合を除き、ご本人の同意なしに渡しません。</p></section></main>
+<script>const p=new URLSearchParams(location.search).get('p')||'top';document.body.dataset.show=p;document.querySelectorAll('[data-n="'+p+'"]').forEach(x=>x.className='on')</script>
+</body></html>

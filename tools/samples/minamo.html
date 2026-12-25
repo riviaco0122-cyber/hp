@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 見本：架空の旅館の採用ホームページ（service-recruit-site.html に載せる画面）。shoot.js で撮り、images/samples/ に置く。宿・人・場所は架空。
+     トップページ・仕事紹介・働く人・募集要項・よくある質問・応募フォームの6つを data-show で切り替える -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
+<title>見本：旅館 みなも坂 採用ホームページ（架空の宿）</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ai:#1d3a4f;--mizu:#e6eef0;--line:#b9c9ce;--ki:#f0c75e;--sub:#4a5f69}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--ai);background:#fff;font-size:17px;line-height:1.95;letter-spacing:.04em;word-break:auto-phrase;text-wrap:pretty;font-feature-settings:"palt"}
+img{display:block;width:100%;height:100%;object-fit:cover}ul,ol{list-style:none}
+main{display:none}body[data-show=top] .p-top,body[data-show=work] .p-work,body[data-show=people] .p-people,body[data-show=terms] .p-terms,body[data-show=faq] .p-faq,body[data-show=form] .p-form{display:block}
+.m{font-family:"Shippori Mincho",serif;font-weight:500}
+.hd{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:36px;height:96px;padding:0 0 0 48px;font-size:15.5px}
+.logo{font-family:"Shippori Mincho",serif;font-size:25px;font-weight:700;letter-spacing:.14em}.logo small{margin-left:14px;font:500 14px "Zen Kaku Gothic New";letter-spacing:.1em}
+.hd nav{display:flex;gap:32px;margin-left:auto}.apply{display:grid;place-items:center;width:172px;height:96px;background:var(--ki);font-weight:700;font-size:17px}
+.burger{display:none}
+.hero{position:relative;height:900px;padding-top:96px;background:var(--mizu)}
+.hero .a{position:absolute;left:48px;top:128px;width:760px;height:700px}
+.hero .b{position:absolute;right:0;bottom:0;width:470px;height:270px}
+.hero h1{position:absolute;right:140px;top:132px;writing-mode:vertical-rl;font-size:53px;line-height:1.7;letter-spacing:.12em;height:640px;white-space:nowrap}
+.hero h1 span{padding:14px 0;background:#fff}
+.hero .s{position:absolute;left:840px;bottom:72px;writing-mode:vertical-rl;height:380px;font-size:17px;line-height:2.1}
+.sec{padding:120px 48px}
+.h2{font-size:44px;line-height:1.55;letter-spacing:.08em}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}.jobs .im{height:300px}.jobs h3{margin-top:18px;font-size:26px}.jobs p{font-size:16.5px}
+.day{display:grid;grid-template-columns:5fr 7fr;gap:72px;background:var(--ai);color:#fff}
+.day .im{height:100%;min-height:560px}
+.day li{display:grid;grid-template-columns:104px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.day li b{font-family:"Shippori Mincho",serif;font-size:29px;line-height:1.4;color:var(--ki);font-weight:500}.day li span{font-size:19px}.day li small{display:block;font-size:15.5px;line-height:1.7;opacity:.86}
+.ask{display:flex;justify-content:space-between;align-items:center;padding:72px 48px;background:var(--ki)}.btn{display:inline-block;padding:22px 50px;background:var(--ai);color:#fff;font-weight:700;font-size:18px}
+/* 仕事紹介 */
+.wt{position:relative;padding:168px 48px 60px;background:var(--mizu)}.wt h1{font-size:54px;letter-spacing:.1em;line-height:1.5}.wt p{margin-top:10px;font-size:19px}
+.wt+.day{padding:88px 48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:56px 48px}.two .im{height:330px}.two h3{margin-top:18px;font-size:27px}.two p{font-size:18px}
+.rows{padding:44px 48px}.rows>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:21px}.rows b{font-weight:700}
+.q{padding:44px 48px}.q li{margin-bottom:18px;padding:24px 30px;background:var(--mizu);font-size:22px}.q b{margin-right:16px;font-family:"Shippori Mincho",serif;font-size:26px;color:#a0700c}.q p{margin-top:8px;font-size:18px}
+.f{padding:40px 48px}.f label{display:grid;grid-template-columns:220px 1fr;align-items:center;margin-bottom:18px;font-size:20px;font-weight:700}.f i{height:58px;border:1px solid var(--line);background:#f7fafb}.f span{display:block;width:360px;margin:30px auto 0;padding:20px;text-align:center;font-size:21px;font-weight:700;background:var(--ki)}
+@media(max-width:700px){
+body{font-size:15.5px;line-height:1.85}
+.hd{height:60px;padding-left:18px}.hd nav{display:none}.logo{font-size:20px}.logo small{font-size:12.5px;margin-left:8px}.apply{width:88px;height:60px;margin-left:auto;font-size:15px}
+.hero{height:596px;padding-top:60px}.hero .a{left:0;top:60px;width:286px;height:380px}.hero .b{width:210px;height:128px;bottom:24px}
+.hero h1{right:16px;top:86px;font-size:33px;height:410px;letter-spacing:.06em}.hero h1 span{padding:8px 0}
+.hero .s{writing-mode:horizontal-tb;left:18px;right:18px;bottom:26px;height:auto;width:160px;line-height:1.75;font-size:14px}
+.sec{padding:52px 18px}.h2{font-size:28px}.jobs{grid-template-columns:1fr;gap:26px;margin-top:22px}.jobs .im{height:200px}.jobs h3{font-size:22px;margin-top:10px}.jobs p{font-size:15.5px}
+.day{grid-template-columns:1fr;gap:20px}.day .im{min-height:0;height:180px;order:-1}.day li{grid-template-columns:70px 1fr;gap:12px;padding:12px 0}.day li b{font-size:23px}.day li span{font-size:17px}.day li small{font-size:14px}
+.ask{display:block;padding:36px 18px}.ask .h2{margin-bottom:16px}
+.wt{padding:88px 18px 24px}.wt h1{font-size:33px}.wt p{font-size:15.5px;margin-top:4px}.wt+.day{padding:28px 18px}
+}
+</style></head><body data-show="top">
+<header class="hd"><div class="logo">みなも坂<small>採用情報</small></div><nav><span>仕事紹介</span><span>働く人と職場</span><span>募集要項</span><span>よくある質問</span></nav><span class="apply">応募する</span></header>
+<main class="p-top">
+<section class="hero"><div class="a"><img src="../../images/photos/u-ryokan-corridor.jpg" style="object-position:40% 50%"></div><div class="b"><img src="../../images/photos/u-ryokan-table.jpg"></div><h1 class="m"><span>また来たよ、と</span><br><span>言われる宿で働く。</span></h1><p class="s">客室は十二室。<br class="pc">顔を覚えて迎えられる<br class="pc">小さな旅館です。</p></section>
+<section class="sec"><h2 class="h2 m">三つの仕事から選べます</h2><div class="jobs"><div><div class="im"><img src="../../images/photos/u-ryokan-room.jpg"></div><h3 class="m">客室係</h3><p>お出迎え、夕食の配膳、お見送りまで。</p></div><div><div class="im"><img src="../../images/photos/b-kitchen-breakfast.jpg"></div><h3 class="m">調理の補助</h3><p>野菜の下ごしらえと盛り付けから始めます。</p></div><div><div class="im"><img src="../../images/photos/u-folded-towels.jpg"></div><h3 class="m">清掃</h3><p>午前だけの勤務です。二人一組で回ります。</p></div></div></section>
+<section class="ask"><h2 class="h2 m">まず、宿を見に来ませんか</h2><span class="btn">見学を申し込む</span></section>
+</main>
+<main class="p-work"><section class="wt"><h1 class="m">客室係の一日</h1><p>昼から夜までの勤務です。朝の仕事は、別の人が受け持ちます。</p></section>
+<section class="sec day"><div class="im"><img src="../../images/photos/u-futon-room.jpg"></div><ol><li><b>13:00</b><span>その日のお客様を確かめる<small>食べられないものや、記念日を全員で共有します。</small></span></li><li><b>15:00</b><span>お出迎え<small>お茶をお出しして、お部屋へご案内します。</small></span></li><li><b>16:30</b><span>まかないと休憩<small>調理場がつくる夕食を、みんなで食べます。</small></span></li><li><b>18:00</b><span>夕食の配膳<small>一人が、三部屋を受け持ちます。</small></span></li><li><b>20:30</b><span>布団の用意と片づけ<small>二人一組で回ります。</small></span></li><li><b>21:30</b><span>終わり<small>次の日の係に、気づいたことを書いて帰ります。</small></span></li></ol></section></main>
+<main class="p-people"><section class="wt"><h1 class="m">働く人と、職場</h1><p>休憩の時間も、仕事の時間も、近くにいる人たちです。</p></section><section class="two"><div><div class="im"><img src="../../images/photos/b-three-talk-sea.jpg" style="object-position:50% 50%"></div><h3 class="m">午後の打ち合わせ</h3><p>その日のお客様のことを、全員で話します。</p></div><div><div class="im"><img src="../../images/photos/b-kitchen-breakfast.jpg" style="object-position:30% 40%"></div><h3 class="m">調理場</h3><p>まかないも、ここでつくります。</p></div></section></main>
+<main class="p-terms"><section class="wt"><h1 class="m">募集要項</h1><p>客室係・調理の補助・清掃を募集しています。</p></section><section class="rows"><div><b>仕事</b><span>客室係</span></div><div><b>時給</b><span>1,250円〜</span></div><div><b>時間</b><span>13時〜21時30分（休憩あり）</span></div><div><b>休み</b><span>週2日から相談できます</span></div><div><b>経験</b><span>なくても応募できます</span></div></section></main>
+<main class="p-faq"><section class="wt"><h1 class="m">よくある質問</h1><p>応募の前に、よく聞かれることです。</p></section><section class="q"><ul><li><b>問</b>着物を着たことがなくても、働けますか。<p>はい。着付けは、はじめの1週間で一緒に覚えます。</p></li><li><b>問</b>車がないと、通えませんか。<p>駅から歩いて12分です。</p></li><li><b>問</b>見学だけでも、いいですか。<p>はい。客室と調理場をご案内します。</p></li></ul></section></main>
+<main class="p-form"><section class="wt"><h1 class="m">応募する</h1><p>3分ほどで送れます。履歴書は、面接の日で構いません。</p></section><section class="f"><label>お名前<i></i></label><label>電話番号<i></i></label><label>希望の仕事<i></i></label><label>聞きたいこと<i style="height:96px"></i></label><span>この内容で送る</span></section></main>
+<script>document.body.dataset.show=new URLSearchParams(location.search).get('p')||'top'</script>
+</body></html>

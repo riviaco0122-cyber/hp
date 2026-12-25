@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- 見本：架空の喫茶店と、架空の水まわりの修理会社のトップページ（service-website.html に載せる画面）。shoot.js で撮る。?p=cafe / ?p=mizu -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
+<title>見本：喫茶 ひるね舟・ほしみず設備（どちらも架空）</title>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&family=M+PLUS+1p:wght@500;800;900&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}img{display:block;width:100%;height:100%;object-fit:cover}
+body{word-break:auto-phrase;font-feature-settings:"palt";letter-spacing:.04em}
+main{display:none;position:relative;height:100vh;overflow:hidden}body[data-show=cafe] .cafe,body[data-show=mizu] .mizu{display:block}
+/* 喫茶店：写真の余韻を主役に、メニュー表のような細い罫 */
+.cafe{background:#f7efe0;color:#4b2f22;font:500 17px/2 "Zen Maru Gothic"}
+.cafe .ph{position:absolute;inset:44px 44px 250px}
+.cafe .logo{position:absolute;z-index:2;left:50%;top:44px;transform:translateX(-50%);padding:26px 54px 24px;background:#f7efe0;text-align:center;font:700 34px/1.4 "Kaisei Tokumin";letter-spacing:.16em;border-radius:0 0 120px 120px}
+.cafe .logo small{display:block;font:500 14px/1.6 "Zen Maru Gothic";letter-spacing:.2em}
+.cafe h1{position:absolute;right:190px;top:88px;writing-mode:vertical-rl;color:#fff;font:400 54px/1.6 "Kaisei Tokumin";letter-spacing:.1em;text-shadow:0 0 30px rgba(30,15,5,.55)}
+.cafe .ft{position:absolute;inset:auto 44px 0;height:250px;display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:center}
+.cafe .ft div+div{border-left:1px solid #cbb497;padding-left:44px}
+.cafe .ft b{display:block;font:700 24px/1.6 "Kaisei Tokumin"}
+/* 水まわりの修理：困った人が、すぐ電話できる画面。写真を使わない */
+.mizu{background:#0b57a4;color:#fff;font:500 18px/1.8 "M PLUS 1p"}
+.mizu .hd{display:flex;align-items:center;justify-content:space-between;height:92px;padding:0 56px;background:#fff;color:#0b2f57;font-weight:900;font-size:25px}
+.mizu .hd span{font-size:16px;font-weight:500}
+.mizu h1{padding:92px 56px 0;font-weight:900;font-size:112px;line-height:1.22;letter-spacing:.02em}
+.mizu h1 i{font-style:normal;color:#ffe14d}
+.mizu .sub{padding:26px 56px 0;font-size:21px;font-weight:800}
+.mizu ul{position:absolute;right:56px;top:190px;width:400px;list-style:none}
+.mizu li{display:flex;justify-content:space-between;padding:17px 24px;margin-bottom:10px;background:#094785;font-weight:800;font-size:21px}.mizu li::after{content:"→";color:#ffe14d}
+.mizu .call{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:36px;padding:34px 56px;background:#ffe14d;color:#0b2f57}
+.mizu .call b{font:500 78px/1 Oswald;letter-spacing:.02em}.mizu .call p{font-weight:800;font-size:20px;line-height:1.6}
+.mizu .call a{justify-self:end;padding:22px 40px;background:#0b2f57;color:#fff;font-weight:800;font-size:19px}
+@media(max-width:700px){
+.cafe{font-size:15px;line-height:1.85}.cafe .ph{inset:14px 14px 190px}.cafe .logo{top:14px;padding:16px 30px 18px;font-size:23px;white-space:nowrap}.cafe .logo small{font-size:12px}
+.cafe .ph::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(30,18,10,.8))}.cafe h1{writing-mode:horizontal-tb;right:auto;top:auto;left:32px;bottom:206px;font-size:32px}.cafe .ft{inset:auto 20px 0;height:190px;grid-template-columns:1fr 1fr;gap:0}.cafe .ft div+div{padding-left:18px}.cafe .ft div:last-child{display:none}.cafe .ft b{font-size:19px}
+.mizu .hd{height:60px;padding:0 18px;font-size:19px}.mizu .hd span{display:none}.mizu h1{padding:32px 18px 0;font-size:56px}.mizu .sub{padding:12px 18px 0;font-size:16px;line-height:1.7}
+.mizu ul{display:none}
+.mizu .call{display:block;padding:18px}.mizu .call b{font-size:49px}.mizu .call p{font-size:15px;margin-top:4px}.mizu .call a{display:none}}
+</style></head><body>
+<main class="cafe"><div class="ph"><img src="../../images/photos/b-breakfast-table-forest.jpg"></div><div class="logo">ひるね舟<small>喫茶と朝ごはん</small></div><h1>窓ぎわは、<br>早い者勝ちです。</h1><div class="ft"><div><b>朝ごはん</b>7:30〜10:30</div><div><b>喫茶</b>10:30〜17:00</div><div><b>木曜と、月の最後の水曜は休みです</b>みどり浜市 港町 3-8 ／ 駐車場 4台</div></div></main>
+<main class="mizu"><div class="hd">ほしみず設備<span>みどり浜市の、水まわりの修理</span></div><h1>お湯が出ない。<br><i>それ、直せます。</i></h1><p class="sub">水漏れ・つまり・給湯器の故障。<br>電話で様子を伺い、伺える時間をお伝えします。</p><ul><li>お湯が出ない</li><li>トイレが流れない</li><li>蛇口から水が漏れる</li><li>台所の排水が遅い</li></ul><div class="call"><b>0000-00-0000</b><p>平日・土曜 8:00〜18:00<br>受け付けは電話だけでも大丈夫です</p><a>フォームから相談する</a></div></main>
+<script>document.body.dataset.show=new URLSearchParams(location.search).get('p')</script>
+</body></html>

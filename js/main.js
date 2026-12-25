@@ -173,9 +173,22 @@
   var corpFill = function (key) {
     if (!corpMsg) return;
     var tpl = CORP_TEMPLATES[key] || '';
+    if (askName && key === askCat) tpl = tpl.replace(/^【.*】/, '【' + askName + 'について】');
     if (corpMsg.value && corpMsg.value !== corpLast) return;
     corpMsg.value = corpLast = tpl;
   };
+  // 集客・採用のページから来た場合は、見出しと書き出しを、押したボタン（「検索広告を無料で相談する」など）に合わせる
+  var askTitle = document.getElementById('contact-title'), askName = '', askCat = '';
+  if (askTitle && window.URLSearchParams) {
+    var askQuery = new URLSearchParams(location.search), asks = JSON.parse(askTitle.getAttribute('data-asks'));
+    askCat = askQuery.get('category') || '';
+    var askKey = askQuery.get('menu') || askCat;
+    if (Object.prototype.hasOwnProperty.call(asks, askKey)) {
+      askName = asks[askKey];
+      askTitle.textContent = askName + 'のご相談';
+      askTitle.nextElementSibling.textContent = '分かる範囲で、いまの様子をお聞かせください。';
+    }
+  }
   if (picker) {
     var tabs = picker.querySelectorAll('.catpick__tab'), panels = picker.querySelectorAll('.catpick__panel');
     var showWho = function (who) {
@@ -427,8 +440,8 @@
     toToc.addEventListener('click', function () { if (tocDetails) tocDetails.open = true; toToc.hidden = true; });
   }
   var fixedMedia = document.querySelector('.fixed-cta');
-  // 冒頭の入口・フォーム・相談ブロックが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
-  var hideTargets = document.querySelectorAll('.qform, .mcta__box, .msv-band, .inline-cta, .article-cta');
+  // 冒頭の入口・フォーム・相談ブロック・本文の相談ボタンが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
+  var hideTargets = document.querySelectorAll('.qform, .mcta__box, .msv-band, .inline-cta, .article-cta, .whero__btn, .cta__btn');
   if (hideTargets.length && fixedMedia && 'IntersectionObserver' in window) {
     var visible = new Set();
     // 記事では、「この記事のポイント」を読み終えるまで出さない（何の記事か分かる前に相談を出さない。デザイン部の講評 2026-12-06）
@@ -787,7 +800,7 @@
   var NUM = /アキヤド|RIVIA&CO\.|RIVIA|NODE Shimoda|約?\d[\d,.]*(?:万|億|兆)?(?:人泊|営業日|時間|か月|円|人|泊|年|月|日|倍|件|戸|棟|回|歳|㎡|室|%|％)?/g;
   var keepNums = function (b) { // b の中の数字と単位を、改行しないまとまり（n-b.nu）で包む
     var tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, nodes = [];
-    while ((t = tw.nextNode())) if (!(t.parentElement && t.parentElement.closest('n-b.nu'))) nodes.push(t);
+    while ((t = tw.nextNode())) if (!(t.parentElement && t.parentElement.closest('n-b.nu, svg'))) nodes.push(t);
     nodes.forEach(function (node) {
       var m, hits = [];
       NUM.lastIndex = 0;

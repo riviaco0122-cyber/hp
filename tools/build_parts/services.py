@@ -329,21 +329,22 @@ def service_hero(key, name):
 """
 
 
-def service_extra(key, web):
-    """FAQ の後ろに置く補助の案内。集客・採用は業種を問わないページなので、宿の記事は並べない（宿の方には診断だけを案内する）"""
-    if web:
-        return corp_tool_band("yado", "service-marketing") if key == "marketing" else ""
+# 集客のよくあるご質問のあとに置く、宿の方への案内（業種を問わないページなので、宿の記事は並べない）
+def web_yado():
+    return f'<div class="container wyado"><p>宿を運営している方には、<a href="{TOOL_URL["yado"]}" data-cta="check-service-marketing">運営中の宿の伸びしろ診断</a>もあります。</p></div>'
+
+
+def service_extra(key):
+    """よくあるご質問の後ろに置く、関連する記事"""
     articles = [a for a in ARTICLES if key in a["services"]]
     if not articles:
         return ""
     return media_section(articles, eyebrow="Media", title="関連する記事", lead="このサービスに関連するテーマを、「アキヤド」で詳しく解説しています。")
 
 
-def service_page(key, name):
+def service_body(key, name):
+    """宿・投資・提携のサービスのページの中身（集客・採用は web_short.py）"""
     d = SERVICE_DATA[key]
-
-    web = key in WEB_MENU  # 集客・採用は、見出しから自社の宿までが別の組み立て（web_index.py）
-    d_flow = "ご相談からの流れ" if web else "ご支援の流れ（一例）"
 
     steps = "\n".join(
         f"""          <li class="timeline__step reveal" data-delay="{i - 1}">
@@ -363,7 +364,7 @@ def service_page(key, name):
               <span class="related__worry">{e(PERSONAS[k])}</span>
               <span class="related__name">{e(names[k])}</span>{ARROW}
             </a>"""
-            for k in g["services"] if k != key and (not web or k in WEB_MENU)  # 集客・採用からは、もう片方だけを案内する（宿の事業はフッターから）
+            for k in g["services"] if k != key
         )
         if not cards:
             continue
@@ -379,22 +380,24 @@ def service_page(key, name):
     related_groups.sort(key=lambda t: t[0])
     related = "\n".join(h for _, h in related_groups)
 
-    flow = f"""    <section class="section{" section--soft" if web else ""}" id="flow">
+    flow = f"""    <section class="section" id="flow">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Process</span>
-          <h2 class="section-title">{d_flow}</h2>
-          <p class="section-lead">{lines_html("見積もりを確かめていただいてから、作業に入ります。内容や期間は、メニューや状況によって変わります。" if web else "内容や期間は、プランや状況によって変わります。")}</p>
+          <h2 class="section-title">ご支援の流れ（一例）</h2>
+          <p class="section-lead">内容や期間は、プランや状況によって変わります。</p>
         </div>
         <ol class="timeline">
 {steps}
         </ol>
       </div>
     </section>"""
-    body = f"""{web_index_sections(key, name, flow) if web else service_hero(key, name) + issues_section(key)}{"" if web else chr(10) * 2 + flow}
+    return f"""{service_hero(key, name)}{issues_section(key)}
 
-{plans_section(key)}{triangle_section(key)}{"" if web else project_section()}
-{property_send_section() if key == "partnership" else cta(key, title=WEB_INDEX[key]["cta"], text=WEB_ASK_TEXT, btn="無料で相談する") if web else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
+{flow}
+
+{plans_section(key)}{triangle_section(key)}{project_section()}
+{property_send_section() if key == "partnership" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
 
     <section class="section" id="faq">
       <div class="container container--narrow">
@@ -408,7 +411,7 @@ def service_page(key, name):
       </div>
     </section>
 
-{service_extra(key, web)}
+{service_extra(key)}
 
     <section class="section section--soft">
       <div class="container">
@@ -420,6 +423,10 @@ def service_page(key, name):
       </div>
     </section>"""
 
+
+def service_page(key, name):
+    d = SERVICE_DATA[key]
+    body = short_index_sections(key, name, d["steps"], d["faq"], web_yado() if key == "marketing" else "") if key in WEB_MENU else service_body(key, name)
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",

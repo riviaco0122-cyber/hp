@@ -22,8 +22,12 @@ BUILD_PARTS = [
     "web_menu.py",  # WEB集客・採用支援のメニューと料金のデータ・共通の部品
     "web_survey.py",  # 集客・採用のページで、主張の根拠に使う調査の数字と、料金から計算する費用
     "web_index.py",  # WEB集客・採用支援の一覧のページ：お客様がたどる道の図・順番・料金・始め方の例
-    "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）
+    "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）と描画
     "web_detail_menus.py",  # 同じく、残り9つのメニューの中身
+    "web_pics.py",  # 集客・採用の、文字を減らした型の絵（web_short.py が使う）
+    "web_scenes.py",  # 集客・採用の詳しいページの、ページごとの場面（見本・図・調査の見せ方）
+    "web_troubles.py",  # 集客・採用の「悩みと答え」の節の、お客様の目の前にある画面と紙
+    "web_short.py",  # 集客・採用の、文字を減らした型（WEB_SHORT にキーがあるページだけ）
     "services.py",  # コーポレート：しくみの図・対応エリア・かんたんフォームと、サービス一覧・サービスごとのページ
     "corporate.py",  # コーポレート：トップ・会社概要・採用・お問い合わせ・プライバシー・送信完了のページ
     "spec.py",  # 仕様書 docs/site-spec.md の生成

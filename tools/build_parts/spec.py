@@ -22,27 +22,19 @@ def price_text(price):
 
 
 def spec_claim(w, key):
-    """主張とその根拠（正本は web_detail.py の claim・WEB_VS と web_survey.py）"""
+    """主張とその根拠（正本は web_detail.py の claim と web_survey.py）"""
     c = WEB_DETAIL[key]["claim"]
     plain = lambda t: t.replace("|", "")
     w(f"**主張：{plain(c['title'])}**")
     w("")
-    w(f"* {c['text']}")
-    if c["kind"] == "vs":
-        v = WEB_VS[c["vs"]]
-        a, b = (WEB_DETAIL[k]["name"] for k in v["menus"])
-        for t, x, y in v["rows"]:
-            w(f"* {t}: {a}＝{plain(x)}／{b}＝{plain(y)}")
-    elif c["kind"] == "order":
-        for t, steps in WEB_INDEX[WEB_DETAIL[key]["parent"]]["order"]:
-            w(f"* {t}: {plain(' → '.join(steps))}")
-    elif c["kind"] == "span":
+    if "band" in c:
         for (n, v), (who, x) in zip(WEB_SURVEY[key]["rows"], c["band"]):
             w(f"* {n} {v}日（{who}：{x}）")
         w(f"* {plain(c['sub']['title'])}: " + "、".join(f"{x[0]} {x[1]}{x[2]}" for x in c["sub"]["proof"]) + f"。{c['sub']['note']}")
     else:
-        for t, items in c.get("groups") or [(c.get("cap", "根拠"), c["proof"])]:
-            w(f"* {t}: " + "、".join(f"{x[0]} {x[1]}{x[2]}" for x in items))
+        for t, items in c.get("groups") or [(c.get("cap", "根拠"), c.get("proof", []))]:
+            if items:
+                w(f"* {t}: " + "、".join(f"{x[0]} {x[1]}{x[2]}" for x in items))
     if "src" in c:
         w(f"* {c['note']}出典: " + "、".join(f"[{n}]({u})" for n, u in c["src"]))
     w("")
@@ -55,40 +47,34 @@ def spec_web_index(w, key):
     plain = lambda t: t.replace("|", "")
     w(f"* **冒頭の一文:** {plain(x['message'])}")
     w(f"* **冒頭の文:** {x['lead']}")
-    w(f"* **冒頭の事実:** {'／'.join(n + u + '、' + plain(t) for n, u, t in x['facts'])}")
     w("")
-    w(f"**{plain(x['road_title'])}**（道の図。{x['road_lead']}数字は、その場面の主張を支えるものだけを主張のすぐ下に置く）")
+    w(f"**{plain(x['road_title'])}**（道の図。場面ごとに、離れる人の一言と、効くメニューへのリンクを置く）")
     w("")
     for st in x["road"]:
-        proof = "、".join(f"{n} {v}{u}" for n, v, u in st.get("proof", []))
-        src = "、".join(f"[{n}]({u})" for n, u in st.get("src", []))
-        w(f"* **{st['name']}:** {st['act']} 悩み「{plain(st['worry'])}」 {st['claim']}" + (f" 根拠: {proof}（{st['note']}出典: {src}）" if proof else "") + f" → {'・'.join(names[m] for m in st['menus'])}")
-    w("")
-    w(f"**{plain(x['order_title'])}**")
-    w("")
-    w(x["order_text"])
-    w("")
-    for t, steps in x["order"]:
-        w(f"* {t}: {plain(' → '.join(steps))}")
+        w(f"* **{st['name']}:** 「{plain(st['worry'])}」 → {'・'.join(names[m] for m in st['menus'])}")
     w("")
     w("**メニューと料金**（1メニュー＝1つのリンク。それぞれの詳しいページへ）")
     w("")
     for m in d["menus"]:
-        w(f"* **{m['name']}**（{'・'.join(m['stages'])}。{price_text(m['price'])}） 「{m['voice']}」 {m['scope']} → {m['href']}")
+        w(f"* **{m['name']}**（{price_text(m['price'])}） {WEB_SHORT[key]['menu'][m['id']]} → {m['href']}")
     w("")
     w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
     w("")
     w("**始め方の例**")
     w("")
     for s in d["sets"]:
-        w(f"* **{s['name']}**（{s['for_']}） {s['why']} {' ＋ '.join(b for _, b in s['items'])} — はじめに {s['first']}・毎月 {s['monthly']}" + (f"（{s['note']}）" if s["note"] else ""))
+        w(f"* **{s['name']}** {' ＋ '.join(b for _, b in s['items'])} — はじめに {s['first']}・毎月 {s['monthly']}" + (f"（{s['note']}）" if s["note"] else ""))
+    w("")
+    w(f"**{plain(x['why_title'])}**（事業を始めた理由。始め方の例のあと、ご相談からの流れの前）")
+    w("")
+    w(" ".join("".join(p) for p in x["why"]))
     w("")
     w("**小さく始めて、合わなければやめられます**")
     w("")
     for t, a in WEB_EASE:
         w(f"* {plain(t)}: {a}")
     w("")
-    w(f"**{plain(x['own_title'])}** {x['own_text']}")
+    w(f"**{plain(x['own_title'])}**")
     w("")
 
 
@@ -105,26 +91,26 @@ def spec_detail(w, key):
     w("")
     w(f"### {d['name']}（`service-{key}.html`。{dict(SERVICES)[d['parent']]}の下のページ）")
     w("")
-    w(f"* **メッセージ:** {d['message'].replace('|', '')} {d['lead']}")
+    w(f"* **メッセージ:** {d['message'].replace('|', '')} {d['whom']}。{d['lead']}")
+    w(f"* **相談のボタン:** {WEB_ASK_NAMES[key]}を無料で相談する")
+    names = re.findall(r'<h2 class="sv-h[^"]*">(.*?)</h2>', short_detail_sections(key), re.S)
+    w("* **節の並び:** " + " → ".join(re.sub(r"<[^>]+>", "", n).strip() for n in names))
     w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
     if "price" in d:
         w(f"* **料金:** {price_text(d['price'])}")
     w("")
-    if "fit" in d:
-        rows(d["fit_title"], [("向いているとき", "／".join(d["fit"])), ("向いていないとき", d["unfit"])] + ([d["fit_plus"]] if "fit_plus" in d else []))
+    w("* **並び:** 冒頭（一言・だれに向けたものか・料金・相談・お渡しするものの見本） → ページごとの場面（見本・図・調査・支援した会社の例。順番は web_short.py の WEB_SHORT） → 料金 → 相談と進み方 → よくあるご質問 → 近いメニュー")
+    w("* 見本の会社・店はすべて架空（正本は web_scenes.py と tools/samples/）")
+    w("")
     if "claim" in d:
         spec_claim(w, key)
-    if "points" in d:
-        rows(d["points_title"], d["points"])
+    if "unfit" in d:
+        rows("ほかの方法が合うとき", [("案内", d["unfit"])])
     if "pages" in d:
-        rows(d["pages_title"], d["pages"])
+        rows(d["pages_title"], [(t, x) for t, x, *_ in d["pages"]])
         rows(d["spec_title"] + "（折りたたみ）", [(t.replace("|", ""), x) for t, x in d["spec"]])
     if "does" in d:
-        k = d.get("does_survey")
-        rows(d["does_title"], [(t, x + (f"（{o[0]['proof']}を見る人 {survey_value(k, o[0]['proof'])}%）" if o and "proof" in o[0] else "")) for t, x, *o in d["does"]])
-        if k:
-            w(f"* {WEB_SURVEY[k]['note']}出典: [{survey_source(k)[0]}]({survey_source(k)[1]})")
-            w("")
+        rows(d["does_title"], [(t, x) for t, x, *_ in d["does"]])
     for p in d.get("plans", []):
         rows(f"{p['name']}（{price_text(p['price'])}{'・おすすめ' if p.get('rec') else ''}）{p['catch']}", [(t, x.replace("|", "")) for t, x in p["spec"]] + [("向いている会社", p["fit"])])
     if "plans" in d:
@@ -132,9 +118,19 @@ def spec_detail(w, key):
              [(p["name"], "制作費{0}万円{2}、保守・運用{1}万円{2}、合計{3}万円{2}".format(*first_year(p), sum(first_year(p)[:2]))) for p in d["plans"]])
     if "examples" in d:
         rows("毎月の費用の例（表）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
-    for k, title in (("included", "料金に含むもの"), ("common", "プランに共通"), ("steps", d.get("steps_title", d.get("does_title"))), ("faq", "よくあるご質問")):
+    if "scope" in d:
+        heads = [f"{t}（{x}）" for t, x in d["scope"]["heads"]]
+        rows("作業と料金（表）", [(r[0], "、".join(h if v is True else f"{h} {v.replace('|', '')}" for h, v in zip(heads, r[1:]) if v)) for r in d["scope"]["rows"]] + [("含まないもの", d["without"])])
+    if "please" in d:
+        rows("お願いすること", [("内容", d["please"])])
+    if "people" in d:
+        rows("代表社員の経験", d["people"])
+    if "term" in d:
+        w(f"* {d['term']}、内容を伺って、お見積もりのときにお伝えします。")
+        w("")
+    for k, title in (("included", "料金に含むもの"), ("common", "プランに共通"), ("steps", "相談のあとの進み方"), ("faq", "よくあるご質問")):
         if k in d:
-            rows(title, [(t, x + "".join(f" {a}：{b}" for a, b in (s[0] if s else []))) for t, x, *s in d[k]])
+            rows(title, [(t, x) for t, x, *_ in d[k]])
 
 
 def spec_md():
@@ -326,7 +322,7 @@ def spec_md():
     w("")
     w("**構成:** ページ見出し → サービス概要 → こんなお悩みはありませんか？（経営課題と打ち手） → ご支援の流れ（一例） → 運営実績 → 相談CTA → よくあるご質問 → そのほかのサービス")
     w("")
-    w("**WEB集客支援・WEB採用支援の構成:** 冒頭（一文・相談・確かな事実3つ） → 道の図（場面ごとの悩み・根拠・合うメニュー） → 順番の比べ方と、どこから直すか分からない方への相談 → 支援した会社の例（業界だけ。集客はリフォーム会社を詳しく、工務店2社と整体院は題だけ。採用は旅館。関係する詳しいページに詳しく載せる） → 信頼の材料（集客は自社でつくっている実物、採用は代表の2人の経歴と支援の範囲） → 採用だけ、応募1件あたりの広告費の目安（職種ごと。実績をもとにした目安と明記し、会社名と1社だけの数字は出さない） → メニューと料金（効く場面・お客様の言葉・やること） → 始め方の例 → ご相談からの流れ → 頼む前の不安への答え → 相談CTA → よくあるご質問 → 運営中の宿の伸びしろ診断（集客だけ） → そのほかのサービス。業種を問わないページなので、宿の記事は並べない")
+    w("**WEB集客支援・WEB採用支援の構成:** 冒頭（一文・相談・確かな事実3つ） → 道の図（場面ごとの悩み・根拠・合うメニュー） → 順番の比べ方と、どこから直すか分からない方への相談 → 支援した会社の例（業界だけ。集客はリフォーム会社を詳しく、工務店2社と整体院は題だけ。採用は旅館。関係する詳しいページに詳しく載せる） → 信頼の材料（集客は自社でつくっている実物、採用は代表の2人の経歴と支援の範囲） → 採用だけ、応募1件あたりの広告費の目安（職種ごと。実績をもとにした目安と明記し、会社名と1社だけの数字は出さない） → メニューと料金（効く場面・お客様の言葉・やること） → 始め方の例 → 事業を始めた理由（深い緑の地に大きな見出し。集客だけ下田の宿の写真） → ご相談からの流れ → 頼む前の不安への答え → 相談CTA → よくあるご質問 → 運営中の宿の伸びしろ診断（集客だけ） → そのほかのサービス。業種を問わないページなので、宿の記事は並べない")
     w("")
     w("**メニューごとの詳しいページの構成:** 見出しと料金 → 向いているとき、または入るページ → お任せいただけること・プラン・料金 → 流れ → ほかのメニュー → 相談CTA → よくあるご質問")
     w("")

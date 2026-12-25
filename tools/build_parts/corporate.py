@@ -689,7 +689,7 @@ def contact_page():
       <div class="container cpage__grid">
         <div class="cpage__head">
           <p class="eyebrow page-hero__en reveal">Contact</p>
-          <h1 class="page-hero__ja reveal" data-delay="1">お問い合わせ</h1>
+          <h1 class="page-hero__ja reveal" data-delay="1" id="contact-title" data-asks="{e(json.dumps(WEB_ASK_NAMES, ensure_ascii=False))}">お問い合わせ</h1>
           <p class="page-hero__lead reveal" data-delay="2">観光地でなくても、収益物件になり得ます。<br>お気軽にお問い合わせください。</p>
           <ul class="assure reveal" data-delay="2">
             <li>ご相談・お見積りは無料</li>
