@@ -232,13 +232,16 @@ def cover_picture(pc, sp, alt="", pos="50% 50%", sp_box=None, cls="hero__bg", pc
             f'<img class="{cls}" src="{pc_url}" alt="{e(alt)}" width="{pw}" height="{ph}" style="--pos:{pos}{zoom}" fetchpriority="high" decoding="async"></picture>')
 
 
-def photo(name, cls="", alt="", width=1600, height=1000, sizes="100vw", lazy=True, priority=False):
+def photo(name, cls="", alt="", width=1600, height=1000, sizes="100vw", lazy=True, priority=False, big_webp=False):
     """写真を表示する。スマホなど小さい表示では軽量版（WebP・幅800）、大きい表示では元の写真を、ブラウザが自動で選ぶ"""
     ow = webp_variants(name)
     attrs = ' loading="lazy"' if lazy else ""
     attrs += ' fetchpriority="high"' if priority else ""
     c = f' class="{cls}"' if cls else ""
-    return (f'<img{c} src="images/photos/{name}.jpg" srcset="images/photos/w/{name}-800.webp 800w, images/photos/{name}.jpg {ow}w" '
+    big = f"images/photos/{name}.jpg {ow}w"
+    if big_webp:  # 最初の画面の大きい写真：細かい画面のスマホでも、重い元の写真を読ませない
+        big = ", ".join(f"{u} {w}w" for u, w, _ in (webp_cover(name, 1200), webp_cover(name, ow)))
+    return (f'<img{c} src="images/photos/{name}.jpg" srcset="images/photos/w/{name}-800.webp 800w, {big}" '
             f'sizes="{sizes}" alt="{e(alt)}" width="{width}" height="{height}"{attrs} decoding="async">')
 
 
@@ -260,7 +263,7 @@ def thumb(a, size="", pic=None):
         # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
         img = photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)
     elif size == "lead":  # トップの最初の画面の大きいカード（最初に出る写真なので、遅延読み込みにしない）
-        img = photo(name, alt=alt, width=1200, height=800, sizes="(max-width: 899px) 100vw, 780px", lazy=False, priority=True)
+        img = photo(name, alt=alt, width=1200, height=800, sizes="(max-width: 899px) 100vw, 780px", lazy=False, priority=True, big_webp=True)
     else:
         img = photo(name, width=720, height=480, sizes="(max-width: 899px) 40vw, 400px")
     if a.get("photo_pos") and not pic:  # 横長に切り取っても写真の主役が切れない位置（例 "50% 35%"。縦長の写真で、主役が真ん中にないとき。media_hero の photo_pos と同じ）
