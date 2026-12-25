@@ -111,7 +111,7 @@ WEB_SHORT = {
     "strategy": dict(
         fee_at="rt",
         pain_title="何から始めるか、|迷っているとき",
-        pains=[("広告もSNSも勧められて、|順番が分からない", "先にする1つが決まり、ほかの勧めに迷わなくなります"),
+        pains=[("広告もSNSも勧められて、|順番が分からない", "先にする1つと、今はしないことを決めます"),
                ("いくらかければよいか|見当がつかない", "はじめの費用と毎月の費用を、計画書に書きます"),
                ("決めたことが、|続くか不安", "月1回、結果を見て、次にすることを決め直します")],
         lead="勧められたものを、全部やる必要はありません。先にすることと、今はしないことを、予算と一緒に決めます。", hero="wide",
@@ -127,10 +127,10 @@ WEB_SHORT = {
     "recruit-plan": dict(
         fee_at="rt",
         pain_title="辞める人が出てから、|慌てないために",
-        pains=[("求人を出すほかに、|何をすればよいか", "入社の日からさかのぼって、今することを決めます"),
+        pains=[("求人を出すほかに、|何をすればよいか", "求人の前にすることを、順番に並べます"),
                ("どんな人を採るか|決めきれない", "譲れない条件が決まり、面接で迷いにくくなります"),
                ("いくらかかるか|分からない", "求人や広告にかかる額まで、計画に入れます")],
-        lead="欠員が出てから慌てないように。採りたい人と、募集の時期・方法・予算を、先に決めておきます。", hero="wide",
+        lead="欠員が出てから求人を急いで出すと、選ぶ時間がありません。採りたい人と、募集の時期・方法・予算を、先に決めておきます。", hero="wide",
         ask_after=("sort", ""),
         secs=["sort", "start", "budget"],
         price_title="計画と、|月1回の|打ち合わせ",
@@ -174,7 +174,7 @@ WEB_SHORT = {
     "recruit-ads": dict(
         fee_at="rt",
         pain_title="求人が、|見られていないとき",
-        pains=[("載せたのに、|誰も見ていない", "求人サイトを見ていない人の目にも、求人が入ります"),
+        pains=[("載せたのに、|誰も見ていない", "求人サイトを見ていない人にも、SNSの広告で知らせます"),
                ("広告の画像を|つくれない", "広告文と画像は、当社でつくります"),
                ("効いているか|分からない", "応募の数を毎月見て、続けるかを決められます")],
         lead="よい求人票も、見られなければ応募は来ません。求人サイトやInstagramの広告を、毎月の見直しまで引き受けます。",
@@ -190,7 +190,7 @@ WEB_SHORT = {
         fee_at="rt",
         pain_title="応募への返事が、|遅れるとき",
         pains=[("連絡する|時間がない", "応募のお礼も、質問への返事も引き受けます"),
-               ("面接の日が|決まらない", "空いている時間を伝えるだけで、当社が日を決めます"),
+               ("面接の日が|決まらない", "空いている時間を伺い、応募した方との日程調整を引き受けます"),
                ("応募を|待つだけに|なっている", "合いそうな人に、当社から声をかけます")],
         lead="応募のお礼から面接の日程調整まで、当社の担当者が引き受けます。御社は、面接と採用の判断に集中できます。", hero="wide",
         ask_after=("letter", ""),
@@ -248,23 +248,24 @@ def sv_split(items):
 
 # 一覧の例に添える写真（支援先の写真ではないので「写真はイメージです」と添える）と、当社がしたこと
 CASE_BIG = {
-    "koumuten": ("u-diy-tools", "木の板と電動の工具", "50% 50%", "広告を、|車で40分以内に|絞りました。"),
-    "seitai": ("u-folded-towels", "窓辺に重ねたタオル", "50% 60%", "35〜65歳の|地域の人に、|広告を見せました。"),
-    "kengakukai": ("b-kitchen-breakfast", "台所で朝食を用意する二人", "60% 50%", "子育て世代に、|動画で|知らせました。"),
-    "reform": ("u-washitsu-shoji", "障子から日が入る和室", "50% 60%", "古いページを、|すべて|つくり直しました。"),
-    "ryokan": ("u-ryokan-room", "座卓に茶器を置いた旅館の客室", "50% 60%", "採用のページを、|会社のものと|分けました。"),
+    "koumuten": ("u-diy-tools", "木の板と電動の工具", "50% 50%", "6か月後、|見積もり依頼が|月平均9件に。", "広告を、車で40分以内の人に絞りました。"),
+    "seitai": ("u-folded-towels", "窓辺に重ねたタオル", "50% 60%", "初めての予約が、|約4倍に。", "35〜65歳の地域の人に、広告を見せました。"),
+    "kengakukai": ("b-kitchen-breakfast", "台所で朝食を用意する二人", "60% 50%", "見学会の予約が、|月平均15組に。", "子育て世代に、動画で知らせました。"),
+    "reform": ("u-washitsu-shoji", "障子から日が入る和室", "50% 60%", "直接の問い合わせが、|毎月10数件に。", "古いページを、すべてつくり直しました。"),
+    "ryokan": ("u-ryokan-room", "座卓に茶器を置いた旅館の客室", "50% 60%", "0件だった|直接の応募が、|毎月来るように。", "採用のページを、会社のものと分けました。"),
 }
 
 
-def sv_case_big(cid, href, i):
-    """一覧の例：画面の端まで届く写真に、結果の札を重ねる。奥に番号を敷く。前と後で数えたものが違う会社は、前の広告の件数と費用を、矢印で比べずに添える"""
+def sv_case_big(cid, href):
+    """一覧の例：画面の端まで届く写真に、結果の札を重ねる。見出しは結果、したことは1行。前と後で数えたものが違う会社は、前の広告の件数と費用を、矢印で比べずに添える"""
     c = WEB_CASES[cid]
-    name, alt, pos, did = CASE_BIG[cid]
+    name, alt, pos, title, did = CASE_BIG[cid]
     cost = "" if len(c["num"]) > 1 else f'<p class="sv-cards__cost">{"".join(f"<span>{e(t)}　{e(x)}</span>" for t, x in c["cost"])}</p>'
     said = next((v for k, v in c["rows"] if "声" in k), "")
-    voice = f'<p class="sv-big__voice">「{e(said.strip("「」").split("」「")[-1])}」<small>担当者の声</small></p>' if said else ""
+    said_html = e(said.strip("「」").split("」「")[-1]).replace("40代〜60代", "<n-b>40代〜60代</n-b>")
+    voice = f'<p class="sv-big__voice">「{said_html}」<small>担当者の声</small></p>' if said else ""
     return f"""<li><div class="sv-big__ph" style="--pos: {pos}">{photo(name, alt=alt, width=1920, height=1280, sizes="(max-width: 899px) 100vw, 64vw")}</div>
-          <a href="{href}#case"><i aria-hidden="true">{i:02d}</i><p class="wcase__who">{e(c["who"])}</p><h3>{lines_html(did)}</h3>{sv_nums(c)}{cost}{voice}<span class="wmore">詳しく見る {ARROW}</span></a></li>"""
+          <a href="{href}#case"><p class="wcase__who">{e(c["who"])}</p><h3>{lines_html(title)}</h3>{sv_nums(c)}<p class="sv-big__did">{e(did)}</p>{cost}{voice}<span class="wmore">詳しく見る {ARROW}</span></a></li>"""
 
 
 def sv_case(cid, title, ask="", fig="", say="", sid="case", cls=""):
@@ -436,7 +437,7 @@ def _case(key):
 SV_SECS = {
     "case": _case, "vs": _vs, "words": lambda k: sv_words(),
     "seitai": lambda k: sv_case("seitai", "3か月後、|初めての予約が|約4倍に|なりました。", ask_row(k, WEB_DETAIL[k]["ask"]), ages_fig()),
-    "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組から|平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
+    "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組ほどから|月平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
     **{n: (lambda k, f=f: f(WEB_DETAIL[k])) for n, f in dict(
         pages=website_pages, own=website_own, look=map_look, reply=map_reply, wall=seo_own, make=sns_ads_make, calendar=sns_calendar,
         fork=strategy_fork, meet=strategy_meet, keep=strategy_keep, sort=recruit_plan_sort, start=recruit_plan_start, budget=recruit_plan_budget,
@@ -459,7 +460,7 @@ def sv_price(key):
     if "year" in d:
         make, care, _ = first_year(d)
         body += f'<p class="sv-year">1年目の合計<b>{make + care}</b>万円{"から" if "〜" in d["price"][1][2] else ""}<small>{e(d["year"])}</small></p>'
-    rows = d.get("included", []) + [(t, d[k]) for k, t in (("please", "お願いすること"), ("budget", "広告費の目安"), ("extra", "別にかかるもの"), ("without", "含まないもの"), ("unfit", "ほかの方法が合うとき")) if k in d]
+    rows = d.get("included", []) + [(t, d[k]) for k, t in (("please", "お願いすること"), ("without", "含まないもの"), ("unfit", "ほかの方法が合うとき")) if k in d]
     return f"""    <section class="sv-sec sv-sec--soft" id="price">
       <div class="container reveal">
         <div class="sv-price__top"><div><h2 class="sv-h">{lines_html(s.get("price_title", d["fee_title"]))}</h2>{sv_terms() if monthly else sv_terms("税別｜1回ごとの料金")}</div>
@@ -545,7 +546,7 @@ def short_index_sections(key, name, steps, faq, extra):
     by_name = {m["name"]: m["id"] for m in WEB_MENU[key]["menus"]}
     road = "".join(f"""<li style="--w: {30 - i * 7}px"><h3>{e(st["name"])}</h3>{sv_pic(ROAD_PICS[key][i])}<p>{lines_html(st["worry"].rstrip("。"))}</p><ul>{"".join(f'<li><a href="#menu-{m}"><span>{lines_html(sv_name(menus[m]["name"]))}</span>{ARROW}</a></li>' for m in st["menus"])}</ul></li>""" for i, st in enumerate(d["road"]))
     xs = WEB_INDEX_CASES[key]
-    cases = "".join(sv_case_big(c, href, i + 1) for i, (c, href) in enumerate(xs))
+    cases = "".join(sv_case_big(c, href) for c, href in xs)
     rows = "".join(f"""<li id="menu-{m["id"]}"><a href="{m["href"]}">{sv_pic(m["id"])}<b>{e(m["name"]).replace("・", "・<wbr>")}</b><span class="sv-menu__what">{e(s["menu"][m["id"]])}</span><span class="wfee__price">{"".join(price_num(*p) for p in m["price"])}</span>{ARROW}</a></li>""" for m in WEB_MENU[key]["menus"])
     sets = "".join(f"""<li><h3>{e(x["name"])}</h3><ul>{"".join(f"<li>{sv_pic(by_name[re.sub('（.*', '', b)])}{lines_html(re.sub('（.*|・.*', '', b).replace('採用ホームページ', '採用|ホームページ').replace('ホームページ制作', 'ホームページ|制作').replace('Google', 'Google|').replace('原稿の', '原稿の|'))}</li>" for _, b in x["items"])}</ul><dl><div><dt>はじめに</dt><dd>{money(x["first"])}</dd></div><div><dt>毎月</dt><dd>{money(x["monthly"])}</dd></div></dl>{f'<small>{e(x["note"])}</small>' if x["note"] else ""}</li>""" for x in WEB_MENU[key]["sets"])
     own = _own_works(d) if key == "marketing" else _own_people(d)

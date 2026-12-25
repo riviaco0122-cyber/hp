@@ -24,7 +24,7 @@
 /* ホームページ：3つの会社の画面 */
 .sc-sites img { position: absolute; height: auto; box-shadow: var(--sh-2); }
 .sc-sites img:nth-of-type(1) { top: 60px; right: 0; width: 88%; }
-.sc-sites img:nth-of-type(2) { left: 0; bottom: 24px; width: 29%; }
+.sc-sites img:nth-of-type(2) { left: 0; bottom: -20px; width: 26%; }
 .sc-sites img:nth-of-type(3) { left: 37%; bottom: 0; width: 30%; }
 .sc-sites figcaption { position: absolute; right: 24px; bottom: 28px; }
 
@@ -101,6 +101,13 @@
 /* 地図 */
 .sc-map { align-self: stretch; margin: -28px calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2)) 0 calc(2vw - 48px); }
 .sc-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 36px 0 20px; }
+.sc-look li { padding: 32px 30px 28px; border-radius: 6px; background: #fff; }
+.sc-look h3 { font-family: var(--font-serif); font-weight: 500; font-size: 32px; line-height: 1.5; }
+.sc-look li > p { margin-top: 10px; font-size: 17px; line-height: 1.8; }
+.sc-look li > .sc-look__n { display: flex; align-items: baseline; margin-top: 28px; padding-top: 14px; font-size: 15px; background: linear-gradient(90deg, var(--c-forest) var(--v), #dfe5dc 0) 0 0 / 100% 6px no-repeat; }
+.sc-look__n span { flex: 1; }
+.sc-look__n b { font-family: var(--font-serif); font-weight: 400; font-size: 30px; }
 .sc-map__card { position: absolute; left: 40px; top: 60px; width: 236px; padding: 18px; font-size: 14px; color: var(--c-muted); background: #f4f4f2; box-shadow: var(--sh-2); }
 .sc-map__card > p { font-weight: 700; }
 .sc-map__card > i { display: grid; place-items: center; height: 88px; margin-top: 10px; font-style: normal; background: #dcdcd8; }
@@ -112,15 +119,6 @@
 .sc-map__card.is-after > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
 .sc-map__card.is-after img { width: 100%; height: 112px; object-fit: cover; }
 .sc-map figcaption { position: absolute; left: 24px; bottom: 20px; }
-.sc-look { --h: 310px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 36px 0 20px; }
-.sc-look li { position: relative; display: grid; grid-template-rows: var(--h) auto auto; align-content: start; }
-.sc-look i { position: absolute; left: 0; right: 0; top: calc(var(--h) * (1 - var(--v))); height: calc(var(--h) * var(--v)); background: #b9cbb9; }
-.sc-look li:first-child i { background: var(--c-forest); }
-.sc-look li:first-child .sc-look__n { color: #fff; }
-.sc-look__n { position: relative; z-index: 1; align-self: end; padding: 0 0 12px 24px; font-size: 24px; }
-.sc-look__n b { font-family: var(--font-serif); font-weight: 400; font-size: clamp(72px, 8vw, 116px); line-height: 1; }
-.sc-look h3 { margin-top: 20px; font-family: var(--font-serif); font-weight: 500; font-size: 28px; }
-.sc-look li > p:last-child { margin-top: 6px; font-size: 17px; line-height: 1.8; }
 
 /* 写真を半分に、やりとりを半分に */
 .sc-reply, .sc-hear { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; background: #dfe7dc; }
@@ -248,7 +246,7 @@
 .sc-fork > div::before { content: ""; position: absolute; top: 0; left: 50%; right: -17px; height: 40px; border: solid var(--c-shu-light); border-width: 2px 0 0 2px; }
 .sc-fork > div:last-child::before { left: -17px; right: 50%; border-width: 2px 2px 0 0; }
 .sc-fork > div > b { position: absolute; z-index: 1; left: 50%; top: 40px; translate: -50% -50%; padding: 8px 26px; border-radius: 30px; font-size: 18px; white-space: nowrap; background: #b5431f; }
-.sc-fork .sv-pic { aspect-ratio: 2.3; }
+.sc-fork .sv-pic { aspect-ratio: 1.8; }
 .sc-fork h3 { margin-top: 14px; font-family: var(--font-serif); font-weight: 500; font-size: 26px; }
 .sc-fork > div > span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.9; }
 .sc-memo { width: min(560px, 100%); margin: 0; padding: 28px 32px 22px; color: var(--c-text); background: #fff; }
@@ -379,9 +377,10 @@
 .sc-week .is-who.is-you { background: #f3cdbd; }
 .sc-week figcaption { margin-top: 18px; }
 .sc-days { display: flex; gap: 6px; margin: 36px 0 20px; }
-.sc-days li { display: flex; flex-direction: column; min-height: 230px; padding: 28px; color: #fff; background: var(--c-forest); }
+.sc-days li { flex: 1; padding: 30px 28px 34px; color: #fff; background: var(--c-forest); }
 .sc-days .is-you { background: #b5431f; }
-.sc-days span { margin-top: auto; padding-top: 16px; font-size: 15px; }
+.sc-days li:nth-child(2) { flex: 0.8; }
+.sc-days span { font-size: 16px; }
 .sc-days p { font-family: var(--font-serif); font-size: 30px; }
 .sc-days em { display: block; margin-top: 4px; font-style: normal; font-size: 18px; line-height: 1.8; }
 .sc-letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 96px; align-items: center; }
@@ -404,10 +403,15 @@
   .sv-hero--wide .sv-hero__text { grid-template-columns: minmax(0, 1fr); }
   .sv-hero--wide .sv-hero__whom { margin-top: 18px; }
   .sc-memo { margin-top: 24px; padding: 20px; background: var(--c-kinari); }
-  .sc-sites { min-height: 470px; }
+  .sc-sites { min-height: 510px; }
+  .sc-look { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sc-look li { padding: 22px 20px; }
+  .sc-look h3 { font-size: 25px; }
+  .sc-look h3 .ml-s > span { display: inline; }
+  .sc-look li > .sc-look__n { margin-top: 18px; }
   .sc-sites img:nth-of-type(1) { top: 28px; width: 92%; }
   .sc-sites img:nth-of-type(2) { left: var(--gutter); bottom: 48px; width: 36%; }
-  .sc-sites img:nth-of-type(3) { left: 50%; bottom: 60px; width: 36%; }
+  .sc-sites img:nth-of-type(3) { left: 50%; bottom: 44px; width: 36%; }
   .sc-sites figcaption { right: auto; left: var(--gutter); bottom: 12px; }
   .sc-ages text { font-size: 25px; }
   .sv-case svg text.is-big { font-size: 38px; }
@@ -437,11 +441,6 @@
   .sc-map__card.is-after { right: var(--gutter); bottom: 48px; width: 300px; padding: 18px; }
   .sc-map__card.is-after img { height: 112px; }
   .sc-map figcaption { left: var(--gutter); bottom: 14px; }
-  .sc-look { --h: 240px; gap: 0 12px; margin-top: 32px; }
-  .sc-look__n { padding: 0 0 8px 10px; font-size: 14px; }
-  .sc-look__n b { font-size: 40px; }
-  .sc-look h3 { margin-top: 12px; font-size: min(19px, 4.3vw); letter-spacing: 0; }
-  .sc-look li > p:last-child { font-size: 15px; line-height: 1.7; }
   .sc-reply, .sc-hear { grid-template-columns: minmax(0, 1fr); }
   :is(.sc-reply, .sc-hear) > img { height: 280px; min-height: 0; }
   :is(.sc-reply, .sc-hear) > div { padding: 40px var(--gutter) 56px; }

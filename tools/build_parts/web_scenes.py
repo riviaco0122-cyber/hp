@@ -119,10 +119,10 @@ def map_hero():
 
 
 def map_look(d):
-    does = {"口コミの内容": "返信文の下書きを、月1回まとめて", "写真": "お持ちの写真から、10枚ほど", "営業時間": "住所・電話・説明文も、正しく"}
-    cols = "".join(f'<li style="--v: {survey_value("map", k) / 70:.3f}"><p class="sc-look__n"><b>{survey_value("map", k):g}</b>％</p><i></i><h3>{e(k)}</h3><p>{e(x)}</p></li>' for k, x in does.items())
-    rest = "ほかに、" + "、".join(f"{n} {survey_value('map', n)}%" for n in d["does_others"]) + "。"
-    return sec("data", "お客様が地図で見る所を、|代わりに整えます。", f'<ol class="sc-look">{cols}</ol>{src_line("map", WEB_SURVEY["map"]["note"] + rest)}', "sv-sec--soft")
+    """主役は当社がすること。お客様が確かめる割合は、選んだ理由として小さく添える"""
+    does = [("口コミの内容", "返信文の|下書き", "月1回、まとめてお届け"), ("写真", "写真を|選ぶ", "お持ちの写真から、10枚ほど"), ("営業時間", "営業時間を|直す", "住所・電話・説明文も一緒に")]
+    cols = "".join(f'<li><h3>{lines_html(t)}</h3><p>{e(x)}</p><p class="sc-look__n" style="--v: {survey_value("map", k)}%"><span>{e(k)}を見る人</span><b>{survey_value("map", k):g}</b>%</p></li>' for k, t, x in does)
+    return sec("data", "お客様が地図で見る所を、|代わりに整えます。", f'<ol class="sc-look">{cols}</ol>{src_line("map")}', "sv-sec--soft")
 
 
 def map_reply(d):
@@ -213,13 +213,13 @@ def sns_relay(d, foot):
     steps = [("お店", "写真を送る", f'<div class="sc-relay__ph">{pic("autumn-garden", "紅葉した庭と池")}</div><p class="sc-relay__say">もみじが赤くなりました。2時ごろがきれいです。</p>'),
              ("当社", "画像と文章をつくる", '<p class="sc-relay__doc">一番よく見えるのは、午後2時ごろです。<br>23日は祝日ですが、開けています。</p>'),
              ("お店", "内容を確かめる", '<p class="sc-relay__say">23日だけ、16時に閉めます。</p>'),
-             ("当社", "投稿する", '<p class="sc-relay__doc">23日は祝日ですが、開けています。<mark>この日は16時に閉めます。</mark></p>')]
+             ("当社", "投稿する", '<p class="sc-relay__doc">一番よく見えるのは、午後2時ごろです。<br>23日は祝日ですが、開けています。<mark>この日は16時に閉めます。</mark></p>')]
     items = "".join(f'<li class="{"is-we" if w == "当社" else ""}"><p>{w}</p><h3>{e(t)}</h3>{x}</li>' for w, t, x in steps)
     return sec("flow", d["does_title"], fig("sc-relay", f"<ol>{items}</ol>", "架空の茶房", "投稿1本ができるまで") + foot)
 
 
 def sns_phone_photo(d):
-    return sv_plate("photo", "撮るのは、|スマホで足ります。", "<p>送っていただいた写真に、当社が文章を付けて仕上げます。</p>", "u-phone-travel", "スマホで海辺の町の写真を撮る人の手", 1920, 1281, "50% 45%")
+    return sv_plate("photo", "撮るのは、|スマホで足ります。", "<p>特別な機材は必要ありません。お店で撮った写真を、そのまま送ってください。</p>", "u-phone-travel", "スマホで海辺の町の写真を撮る人の手", 1920, 1281, "50% 45%")
 
 
 def sns_calendar(d):
@@ -267,7 +267,7 @@ def recruit_plan_sort(d):
 
 
 def recruit_plan_start(d):
-    return sv_plate("start", "入社の日から、|さかのぼって|決めます。", "<p>いつまでに何をするかが先に見えるので、人が足りなくなってから慌てずに済みます。</p>", "u-calendar-pins", "日付に赤い画びょうを留めたカレンダー", 1920, 1281, "50% 60%")
+    return sv_plate("start", "4月の入社なら、|11月に始めます。", "<p>求人を出す前に、採りたい人を決め、原稿とホームページを用意します。</p><p class=\"sc-cap\">上の見本に合わせた場合</p>", "u-calendar-pins", "日付に赤い画びょうを留めたカレンダー", 1920, 1281, "50% 60%")
 
 
 def recruit_plan_budget(d):
@@ -378,9 +378,8 @@ def recruit_rpo_hero():
 
 
 def recruit_rpo_days(d):
-    c, s = d["claim"], WEB_SURVEY["recruit-rpo"]
-    items = "".join(f'<li class="{"is-we" if who == "当社" else "is-you"}" style="flex: {v}"><p>{who}</p><em>{e(x)}</em><span>{e(n)}　{v:g}日</span></li>' for (n, v), (who, x) in zip(s["rows"], c["band"]))
-    return sec("data", "面接と判断のほかは、|当社が連絡します。", f'<ol class="sc-days">{items}</ol>{src_line("recruit-rpo")}')
+    items = "".join(f'<li class="{"is-we" if who == "当社" else "is-you"}"><span>{e(when)}</span><p>{who}</p><em>{e(x)}</em></li>' for when, who, x in d["claim"]["band"])
+    return sec("data", "面接と判断のほかは、|当社が連絡します。", f'<ol class="sc-days">{items}</ol>')
 
 
 def recruit_rpo_rule(d):

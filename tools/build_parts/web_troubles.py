@@ -36,7 +36,7 @@ def _troubles():
         "recruit-copy": (f'<b class="tr-t">仕事の内容</b><p class="tr-area"><i></i></p><p class="tr-s">0 / 1,000文字</p>',
                          f'<b class="tr-t">求人の下書き</b>{_ln(100, 76, 0)}', "架空の会社の入力画面", "何も書けていない、仕事の内容の入力欄"),
         "recruit-ads": (f'<b class="tr-t">今週の応募</b><p class="tr-zero"><b>0</b>件</p><svg viewBox="0 0 300 60" aria-hidden="true"><path d="M0,58 H300 M0,30 H300 M0,2 H300"/><path class="v" d="M4,56 H296"/></svg>',
-                        f'<p class="tr-s">掲載中</p><b class="tr-t">客室係</b>{_ln(100, 82, 100, 40)}', "架空の会社の求人の管理画面", "掲載中の求人と、応募が0件の管理画面"),
+                        f'<p class="tr-s">掲載中</p><b class="tr-t">客室係</b>{_ln(100, 82, 100, 40)}', "架空の会社の、求人管理の画面", "掲載中の求人と、応募が0件の管理画面"),
         "recruit-rpo": (talk("9月2日", "面接の日は、いつになりますか？") + talk("9月5日", "ご連絡をお待ちしています。") + '<p class="tr-no">返信していません</p>',
                         f'<p class="tr-v">あとで<br>返信</p>', "架空の応募者とのやり取り", "応募者への返信が、3日止まったやり取り"),
     }

@@ -28,8 +28,8 @@ def spec_claim(w, key):
     w(f"**主張：{plain(c['title'])}**")
     w("")
     if "band" in c:
-        for (n, v), (who, x) in zip(WEB_SURVEY[key]["rows"], c["band"]):
-            w(f"* {n} {v}日（{who}：{x}）")
+        for when, who, x in c["band"]:
+            w(f"* {when}（{who}：{x}）")
         w(f"* {plain(c['sub']['title'])}: " + "、".join(f"{x[0]} {x[1]}{x[2]}" for x in c["sub"]["proof"]) + f"。{c['sub']['note']}")
     else:
         for t, items in c.get("groups") or [(c.get("cap", "根拠"), c.get("proof", []))]:
@@ -117,7 +117,7 @@ def spec_detail(w, key):
         rows("1年目にかかる費用（制作費と、保守・運用12か月分の合計。税別。プランの表の中）",
              [(p["name"], "制作費{0}万円{2}、保守・運用{1}万円{2}、合計{3}万円{2}".format(*first_year(p), sum(first_year(p)[:2]))) for p in d["plans"]])
     if "examples" in d:
-        rows("毎月の費用の例（表）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]] + [("実費", d["extra"])])
+        rows("毎月の費用の例（表）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]])
     if "scope" in d:
         heads = [f"{t}（{x}）" for t, x in d["scope"]["heads"]]
         rows("作業と料金（表）", [(r[0], "、".join(h if v is True else f"{h} {v.replace('|', '')}" for h, v in zip(heads, r[1:]) if v)) for r in d["scope"]["rows"]] + [("含まないもの", d["without"])])
