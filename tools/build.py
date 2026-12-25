@@ -36,7 +36,6 @@ BUILD_PARTS = [
     "media_check.py",  # アキヤド：民泊できる？1分診断（minpaku-check.html。動きは js/check.js、見た目は css/check.css）
     "media_tools.py",  # アキヤド：宿の伸びしろ診断（yado-check.html）・物件の宿向き診断（property-check.html）と、診断への案内の部品
     "article_ills.py",  # アキヤド：記事に立つ人の絵（場面と、記事ごとの割り当て）
-    "thumbs.py",  # アキヤド：一覧の記事のサムネイル（色の面・大きな言葉・写真か人の絵）
     "article_page.py",  # アキヤド：記事ページの組み立て（出典の欄を含む）
     "seo_files.py",  # 404 ページ・llms.txt・sitemap.xml・robots.txt
 ]

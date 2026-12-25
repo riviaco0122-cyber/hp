@@ -308,10 +308,9 @@ def list_name_html(a):
     return "".join(f'<span class="nobr">{e(x)}</span>' for x in segs)
 
 
-def article_card(a, kind="", title="", pic=None, tone=None):
+def article_card(a, kind="", title="", pic=None):
     """記事のカード。種類は3つだけで、全ページで同じものを使う：ふつう（写真つきの小）・"lead"（写真つきの大）・"text"（文字だけ）。
-    行の形（写真を左に置く）は、置き場所の側（スマホの .media-grid）で決める。title は題名の代わりに出す読者の言葉、pic は差し替える写真（thumb と同じ）、
-    tone はサムネイルの面の色の番号（並びを決めて置く所で、隣と同じ色にしない）"""
+    行の形（写真を左に置く）は、置き場所の側（スマホの .media-grid）で決める。title は題名の代わりに出す読者の言葉、pic は差し替える写真（thumb と同じ）"""
     # 題名は、短い名前の行（short の1行）ごとの折れないかたまりにして、語の途中で折らない。読者の言葉は「、」で折ってよい
     lines = [x for x in (re.split(r"(?<=、)", title) if title else [l.strip() for l in a["short"].split("\n")]) if x]
     if len(lines) > 1 and len(lines[-1]) <= 2:  # 最後の行が1〜2文字だけになる区切りは、前の行につなぐ
@@ -319,7 +318,7 @@ def article_card(a, kind="", title="", pic=None, tone=None):
     name = "".join(f'<span class="media-card__ln">{e(x)}</span>' for x in lines)
     go = f'\n              <p class="media-card__go">記事を読む {ARROW}</p>' if kind == "lead" else ""
     return f"""          <a href="media/{a["slug"]}.html" class="media-card{f" media-card--{kind}" if kind else ""}" data-category="{a["category"]}" data-date="{a["date"]}">
-            {"" if kind == "text" else thumb(a, kind, pic) if kind == "lead" else cover(a, pic, tone)}
+            {"" if kind == "text" else thumb(a, kind, pic)}
             <div class="media-card__body">
               {card_tags(a)}
               <h3 class="media-card__title">{name}</h3>
