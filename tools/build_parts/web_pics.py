@@ -113,21 +113,16 @@ def sv_pic(name):
 SV_PIC = _pics()
 
 
-def sv_dots(text):
-    """件数を、丸の数で見せる（1つ＝1件・1組）。「数件」「10数件」の「数」は、数が決まっていないので、消えていく丸にする"""
-    n = int(re.sub(r"\D", "", text) or 0)
-    if not n:
-        return ""
-    fade = '<i class="is-some"></i>' if "数" in text else ""
-    return f'<dd class="sv-dots" aria-hidden="true">{"<i></i>" * n}{fade}</dd>'
-
-
 def sv_nums(c):
-    """支援の前と後：言葉・丸の数・大きな数字"""
+    """支援の前と後：言葉と大きな数字。前と後の両方が決まった数のときだけ、差が見える2本の棒を添える（数を点や印の個数で見せない。design-guide.md 2章）"""
     num = lambda t: re.sub(r"[^0-9]+", lambda m: f"<small>{m.group(0)}</small>", e(t))
-    one = lambda x, cls: f'<div class="{cls}"><dt>{lines_html(x[0])}</dt>{sv_dots(x[2])}<dd>{e(x[1])}<b>{num(x[2])}</b>{e(x[3])}</dd></div>'
-    word = "" if re.search(r"\d", c["num"][-1][2]) else " is-word"
-    return f'<dl class="wcase__nums{word}">{"".join(one(x, k) for x, k in zip(c["num"], ("is-before", "is-after") if len(c["num"]) > 1 else ("is-after is-only",)))}</dl>'
+    one = lambda x, cls: f'<div class="{cls}"><dt>{lines_html(x[0])}</dt><dd>{e(x[1])}<b>{num(x[2])}</b>{e(x[3])}</dd></div>'
+    vals = [x[2] for x in c["num"]]
+    cls = ("" if re.search(r"\d", vals[-1]) else " is-word") + (" is-some" if "数" in vals[-1] else "")
+    out = f'<dl class="wcase__nums{cls}">{"".join(one(x, k) for x, k in zip(c["num"], ("is-before", "is-after") if len(vals) > 1 else ("is-after is-only",)))}</dl>'
+    if len(vals) > 1 and all(v.isdigit() and int(v) for v in vals):
+        out += f'<p class="sv-gain" aria-hidden="true"><span>前</span><i style="--w: {int(vals[0]) / int(vals[1]) * 100:.1f}%"></i><span>後</span><i style="--w: 100%"></i></p>'
+    return out
 
 
 def sv_area():

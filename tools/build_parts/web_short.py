@@ -116,7 +116,7 @@ WEB_SHORT = {
                ("決めたことが、|続くか不安", "月1回、結果を見て、次にすることを決め直します")],
         lead="勧められたものを、全部やる必要はありません。先にすることと、今はしないことを、予算と一緒に決めます。", hero="wide",
         ask_after=("fork", ""),
-        secs=["fork", "meet", "keep"],
+        secs=["stages", "three", "four", "fork", "meet", "keep"],
         price_title="計画と、|月1回の|打ち合わせ",
         works=[("お客様を|決める", "o-lens"), ("強みを|言葉にする", "o-note"), ("順番と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
         note="別にかかるもの：ホームページの制作や、広告の運用などの作業。",
@@ -132,7 +132,7 @@ WEB_SHORT = {
                ("いくらかかるか|分からない", "求人や広告にかかる額まで、計画に入れます")],
         lead="欠員が出てから求人を急いで出すと、選ぶ時間がありません。採りたい人と、募集の時期・方法・予算を、先に決めておきます。", hero="wide",
         ask_after=("sort", ""),
-        secs=["sort", "start", "budget"],
+        secs=["three_r", "sort", "start", "budget"],
         price_title="計画と、|月1回の|打ち合わせ",
         works=[("採りたい人を|決める", "o-badge"), ("働く魅力を|言葉にする", "o-note"), ("時期と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
         note="別にかかるもの：求人原稿やホームページの制作、広告の運用。",
@@ -339,9 +339,10 @@ def sv_flow(key):
     </section>"""
 
 
-def sv_band(key, title, ph=""):
-    """相談の帯。一覧は写真を半分に置く。返事の目安は人の確認 2026-12-25（「必ず」とは書かない）"""
-    return f"""    <section class="sv-band{" sv-band--ph" if ph else ""}" id="ask">{ph}
+def sv_band(key, title):
+    """相談の帯。上の縁に、うまくいった場面の人物を立たせる。返事の目安は人の確認 2026-12-25（「必ず」とは書かない）"""
+    return f"""    <section class="sv-band" id="ask">
+      <div class="container sv-band__who">{person("g-" + key)}</div>
       <div class="container reveal"><div><h2 class="sv-h">{lines_html(title)}</h2><p class="sv-band__next">{e(WEB_SHORT[key]["next"])}</p></div>
         <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談とお見積りは無料です。</span><span>基本は24時間以内にお返事します。</span></p></div></div>
     </section>"""
@@ -440,7 +441,7 @@ SV_SECS = {
     "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組ほどから|月平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
     **{n: (lambda k, f=f: f(WEB_DETAIL[k])) for n, f in dict(
         pages=website_pages, own=website_own, look=map_look, reply=map_reply, wall=seo_own, make=sns_ads_make, calendar=sns_calendar,
-        fork=strategy_fork, meet=strategy_meet, keep=strategy_keep, sort=recruit_plan_sort, start=recruit_plan_start, budget=recruit_plan_budget,
+        stages=strategy_flow, three=strategy_three, four=strategy_four, fork=strategy_fork, meet=strategy_meet, keep=strategy_keep, sort=recruit_plan_sort, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
         day=recruit_site_day, when=recruit_site_when, six=recruit_site_pages, diff=recruit_copy_diff, hear=recruit_copy_hear, why=recruit_copy_why,
         cost=recruit_ads_cost, age=recruit_ads_age, days=recruit_rpo_days, rule=recruit_rpo_rule, phone=sns_phone_photo, letter=recruit_rpo_reply).items()},
 }
@@ -551,7 +552,6 @@ def short_index_sections(key, name, steps, faq, extra):
     sets = "".join(f"""<li><h3>{e(x["name"])}</h3><ul>{"".join(f"<li>{sv_pic(by_name[re.sub('（.*', '', b)])}{lines_html(re.sub('（.*|・.*', '', b).replace('採用ホームページ', '採用|ホームページ').replace('ホームページ制作', 'ホームページ|制作').replace('Google', 'Google|').replace('原稿の', '原稿の|'))}</li>" for _, b in x["items"])}</ul><dl><div><dt>はじめに</dt><dd>{money(x["first"])}</dd></div><div><dt>毎月</dt><dd>{money(x["monthly"])}</dd></div></dl>{f'<small>{e(x["note"])}</small>' if x["note"] else ""}</li>""" for x in WEB_MENU[key]["sets"])
     own = _own_works(d) if key == "marketing" else _own_people(d)
     ease = "".join(f"<li><b>{e(t)}</b><p>{e(x)}</p></li>" for t, x in s["ease"])
-    cp, ca, cw, ch = d["cta_photo"]
     other = "recruit" if key == "marketing" else "marketing"
     return f"""{sv_css()}
     <section class="sv-top">
@@ -600,7 +600,7 @@ def short_index_sections(key, name, steps, faq, extra):
         <div class="sv-ease">{sv_month()}<ul>{ease}</ul></div></div>
     </section>
 
-{sv_band(key, s["cta"], f'<div class="sv-band__ph">{photo(cp, alt=ca, width=cw, height=ch)}</div>')}
+{sv_band(key, s["cta"])}
 
 {sv_faq(faq, extra)}
 

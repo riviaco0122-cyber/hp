@@ -161,11 +161,11 @@ def sns_ads_hero():
 def ages_fig():
     """整体院：車で30分以内・35〜65歳に絞った"""
     x = lambda a: 60 + (a - 10) * 7.4
-    marks = "".join(f'<path class="tk" d="M{x(a):.0f},402 v12"/><text x="{x(a):.0f}" y="444" class="c">{a}</text>' for a in range(10, 81, 10))
-    return f"""<figure class="sc-ages"><svg viewBox="0 0 640 480" role="img" aria-label="広告を見せる相手の図。車で30分以内に住む、35歳から65歳の人">
-          <circle cx="320" cy="180" r="172" class="r1"/><circle cx="320" cy="180" r="116" class="r2"/>{_pin(320, 196, 1.8, "w", "s")}
-          <text x="320" y="246" class="is-big c">車で30分以内</text>
-          <path class="ax" d="M{x(10):.0f},402 H{x(80):.0f}"/><path class="on" d="M{x(35):.0f},402 H{x(65):.0f}"/><text x="{x(50):.0f}" y="384" class="is-big c">35〜65歳</text>{marks}</svg></figure>"""
+    marks = "".join(f'<path class="tk" d="M{x(a):.0f},440 v12"/><text x="{x(a):.0f}" y="486" class="c">{a}</text>' for a in range(10, 81, 10))
+    return f"""<figure class="sc-ages"><svg viewBox="0 0 640 520" role="img" aria-label="広告を見せる相手の図。車で30分以内に住む、35歳から65歳の人">
+          <circle cx="320" cy="180" r="178" class="r1"/><circle cx="320" cy="180" r="146" class="r2"/>{_pin(320, 164, 1.8, "w", "s")}
+          <text x="320" y="232" class="is-big c">車で30分以内</text>
+          <path class="ax" d="M{x(10):.0f},440 H{x(80):.0f}"/><path class="on" d="M{x(35):.0f},440 H{x(65):.0f}"/><text x="{x(50):.0f}" y="416" class="is-big c">35〜65歳</text>{marks}</svg></figure>"""
 
 
 def reel_fig():
@@ -181,13 +181,10 @@ def sns_ads_make(d):
 
 
 def reach_svg(kind):
-    """SNS広告は、つながりのない人へ。SNS運用は、アカウントを見てくれる人へ"""
-    import math
-    dot = lambda n, r, c, off=0: "".join(f'<circle cx="{240 + r * math.cos(k * 6.283 / n + off):.0f}" cy="{130 + r * .72 * math.sin(k * 6.283 / n + off):.0f}" r="9" class="{c}"/>' for k in range(n))
-    line = "".join(f'<path d="M240,130 L{240 + 74 * math.cos(k * 6.283 / 7 + .3):.0f},{130 + 53 * math.sin(k * 6.283 / 7 + .3):.0f}"/>' for k in range(7))
-    out, near = ("on", "off") if kind == "sns-ads" else ("off", "on")
-    ring = '<ellipse cx="240" cy="130" rx="206" ry="122" class="rg"/>' if kind == "sns-ads" else '<ellipse cx="240" cy="130" rx="98" ry="74" class="rg"/>'
-    return f'<svg class="sc-reach" viewBox="0 -18 480 296" aria-hidden="true">{ring}<g class="ln">{line if near == "on" else ""}</g>{dot(7, 74, near, .3)}{dot(13, 138, out)}{dot(17, 188, out, .2)}<rect x="222" y="112" width="36" height="36" class="me"/></svg>'
+    """届ける相手の範囲：SNS広告は、まだ知らない人へ。SNS運用は、アカウントを見てくれる人へ"""
+    a, b = ("on", "off") if kind == "sns-ads" else ("off", "on")
+    return f"""<svg class="sc-reach" viewBox="0 0 480 264" aria-hidden="true"><ellipse cx="240" cy="132" rx="236" ry="128" class="{a}"/><ellipse cx="240" cy="164" rx="138" ry="82" class="{b}"/>
+          <text x="240" y="60" class="t-{a}">まだ知らない人</text><text x="240" y="142" class="t-on">見てくれる人</text><rect x="194" y="166" width="92" height="46" rx="23" class="me"/><text x="240" y="198" class="t-me">御社</text></svg>"""
 
 
 def sns_vs(key):
@@ -239,10 +236,51 @@ def strategy_hero():
                "架空の工務店。計画と打ち合わせの料金は別です", "集客の計画書")
 
 
+# 戦略を練るときに使う分析（人の確認 2026-12-25「この記事の一覧にあることは基本全部やる」）。
+# 架空の会社の中身は入れず、戦略を組み立てる手順として見せる（人の指摘 2026-12-25「事例ベースではチープに見える。専門家的に見せよう」）
+def strategy_flow(d):
+    phases = [("環境を|調べる", [("PEST分析", "世の中の変化"), ("5フォース分析", "業界の競争"), ("3C分析", "顧客・自社・競合")], "追い風と、向かい風"),
+              ("強みを|見極める", [("SWOT分析", "強みと弱み、機会と脅威"), ("バリューチェーン分析", "価値を生む仕事")], "伸ばす強みと、直す課題"),
+              ("狙いを|定める", [("STP分析", "市場の分け方と、立ち位置")], "来てほしいお客様"),
+              ("施策に|落とす", [("4P・4C分析", "商品・価格・場所・伝え方"), ("AIDMA・AISAS・SIPS", "買うまでの動き")], "順番と、予算")]
+    li = "".join(f'<li><h3><b>{i}</b><span>{lines_html(t)}</span></h3><dl>{"".join(f"<div><dt>{e(n)}</dt><dd>{e(x)}</dd></div>" for n, x in ms)}</dl><p><span>決まること</span>{e(out)}</p></li>' for i, (t, ms, out) in enumerate(phases, 1))
+    return sec("flow4", "戦略は、|4つの段階で|組み立てます。", f'<div class="sc-flow">{person("c-strategists")}<ol>{li}</ol><p class="sc-flow__base"><b>ロジックツリー・MECE</b>どの段階でも、漏れと重なりを確かめます。</p></div>', "sv-case")
+
+
+def three_c(lead, title, sides):
+    """3C：人物の立つ3つの円。お客様（働く人）と自社の円が重なる所が、選ばれる理由。sides は (絵, 名前, 英語, 調べること) を、相手・自社・競合の順で"""
+    lens = '<svg class="c3-win" viewBox="0 0 110 291" aria-hidden="true"><path d="M55,0 A220,220 0 0 1 55,291 A220,220 0 0 1 55,0 Z"/></svg><b class="c3-word">選ばれる理由</b>'
+    li = "".join(f'<li class="is-{c}"><div class="c3-disc">{person(p)}{lens if c == "you" else ""}</div><div><h3>{e(t)}<small>{en}</small></h3><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div></li>' for c, (p, t, en, xs) in zip(("you", "own", "other"), sides))
+    return sec("three", title, f'<ol class="sc-c3">{li}</ol>', "sv-sec--soft", lead)
+
+
+def strategy_three(d):
+    return three_c("3C分析：お客様が望み、競合にはなく、御社にできること。3つを調べて探します。", "選ばれる理由を、|見つけます。",
+                   [("c-customers", "市場・顧客", "Customer", ["市場の大きさと伸び", "困りごとと、望むこと", "比べ方と、決め手"]),
+                    ("c-carpenter", "自社", "Company", ["強みと弱み", "選ばれてきた理由", "使える人手と予算"]),
+                    ("c-other", "競合", "Competitor", ["商品と価格", "集客の方法", "お客様からの評判"])])
+
+
+def recruit_plan_three(d):
+    return three_c("3C分析：働く人が望み、ほかの求人にはなく、御社にあること。3つを調べて探します。", "選ばれる理由を、|見つけます。",
+                   [("r-seeker", "働く人", "Candidate", ["仕事を選ぶ決め手", "今の仕事への不満", "求人の探し方"]),
+                    ("r-pair", "自社", "Company", ["仕事と職場の魅力", "給与・休み・制度", "長く働く人の理由"]),
+                    ("r-other", "ほかの求人", "Competitor", ["給与と休み", "仕事の見せ方", "働いた人の評判"])])
+
+
+def strategy_four(d):
+    """4P×4C：会社の側とお客様の側に人物を向かい合わせ、4つの組をあいだの問いで結ぶ"""
+    rows = [("製品", "Product", "何を、|どんな価値として届けるか", "得られる価値", "Customer Value"), ("価格", "Price", "いくらなら、|納得して選ばれるか", "かかる負担", "Cost"),
+            ("流通", "Place", "どこでなら、|手に取りやすいか", "買いやすさ", "Convenience"), ("販促", "Promotion", "何を使って、|どう伝えるか", "対話", "Communication")]
+    li = "".join(f'<li><h3>{e(a)}<small>{en}</small></h3><p>{lines_html(q)}</p><h3>{e(b)}<small>{en2}</small></h3></li>' for a, en, q, b, en2 in rows)
+    head = f'<div class="p4-head"><p><span><b>4P</b>会社から見る</span>{person("c-planners")}</p><p><span><b>4C</b>お客様から見る</span>{person("c-couple")}</p></div>'
+    return sec("four", "売り方を、|両側から決めます。", f'<div class="sc-p4">{head}<ol>{li}</ol></div>', "", "4P・4C分析：会社の都合だけで決めず、お客様の側からも同じことを確かめます。")
+
+
 def strategy_fork(d):
-    return sec("data", d["claim"]["title"] + "。", f"""<div class="sc-fork"><p>御社のホームページを初めて見た人に、<br>何の会社か伝わりますか？</p>
-          <div><b>はい</b>{sv_pic("search-ads")}<h3>広告から始める</h3><span>ページで伝わるなら、見る人を増やすのが先です。</span></div>
-          <div><b>いいえ</b>{sv_pic("website")}<h3>先に、ページを整える</h3><span>伝わらないまま広告を出すと、集めた人が帰ってしまいます。</span></div></div>""", "sv-case sc-dark")
+    return sec("data", d["claim"]["title"] + "。", f"""<div class="sc-fork"><p>御社のホームページで、<br>何の会社か伝わりますか？</p>
+          <div><b>はい</b>{sv_pic("search-ads")}<h3>広告から始める</h3><span>伝わるなら、見る人を増やします。</span></div>
+          <div><b>いいえ</b>{sv_pic("website")}<h3>先に、ページを整える</h3><span>広告は、そのあとに出します。</span></div></div>""", "sv-case sc-dark")
 
 
 def strategy_meet(d):
@@ -370,7 +408,7 @@ def recruit_ads_age(d):
 # ---------------------------------------------------------------- 採用代行
 def recruit_rpo_hero():
     """1週間の予定表：当社と御社の受け持ちを、色の面で分ける"""
-    we = [(1, 1, 1, "応募の|お礼"), (1, 2, 1, "日程の|調整"), (2, 1, 2, "スカウト"), (3, 1, 1, "質問への|返事"), (3, 2, 1, "求人の|見直し"), (4, 1, 1, "面接の|案内"), (4, 2, 1, "応募の|お礼"), (5, 1, 2, "日程の|調整")]
+    we = [(1, 1, 1, "応募の|お礼"), (1, 2, 1, "日程の|調整"), (2, 1, 2, "声かけ"), (3, 1, 1, "質問に|返事"), (3, 2, 1, "求人の|見直し"), (4, 1, 1, "面接の|案内"), (4, 2, 1, "応募の|お礼"), (5, 1, 2, "日程の|調整")]
     you = [(3, "14時に|面接"), (5, "採用を|決める")]
     cells = "".join(f'<li class="is-we" style="grid-column: {a + 1}; grid-row: {b + 1} / span {n}"><span>{br(t)}</span></li>' for a, b, n, t in we) + "".join(f'<li class="is-you" style="grid-column: {a + 1}; grid-row: 4"><span>{br(t)}</span></li>' for a, t in you)
     days = "".join(f'<li class="is-day" style="grid-column: {i + 2}; grid-row: 1">{w}</li>' for i, w in enumerate("月火水木金"))
