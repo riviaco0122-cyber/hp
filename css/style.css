@@ -1968,6 +1968,21 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 112px;
 .article__lead + .article__lead { margin-top: var(--a-para, 1.5em); } /* リードは約100字ごとに段落を分ける。段落の間は本文と同じ（design-guide 3章・5章） */
 
 /* この記事のポイント：生成りの面に、要点の一文だけを並べる。文が答えの節へのリンク（右の下向きの印で示す） */
+/* 記事の共通の部品に立つ人の絵：枠に入れず、面や太い線の上の縁に立たせる */
+.article__body :is(.keypoints, .inline-cta, .article__section--faq) { position: relative; }
+.aill { position: absolute; bottom: 100%; width: auto; max-width: none; pointer-events: none; }
+.aill--points { right: 28px; height: 148px; }
+.aill--faq { right: 12px; height: 112px; }
+.aill--talk { left: 50%; width: 340px; height: auto; transform: translateX(-50%); }
+.article__body .keypoints { margin-top: 172px; }
+.article__body .inline-cta { margin-top: calc(var(--a-sec) + 150px); }
+@media (max-width: 899px) {
+  .aill--points { right: 18px; height: 116px; }
+  .aill--faq { right: 6px; height: 76px; }
+  .aill--talk { width: 270px; }
+  .article__body .keypoints { margin-top: 134px; }
+  .article__body .inline-cta { margin-top: calc(var(--a-sec) + 116px); }
+}
 .keypoints { margin-top: 40px; padding: 26px 32px 16px; border-radius: var(--m-r); background: var(--m-sand); }
 .keypoints__title { font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: 18px; line-height: 1.5; color: var(--m-ink); }
 .keypoints ol { margin-top: 8px; }
@@ -2136,6 +2151,9 @@ body.is-media .article__section .table td:first-child { background: var(--m-pane
 body.is-media .article__section .table td.num { font-variant-numeric: tabular-nums; }
 body.is-media .article__section .table--c2 tr > :first-child { width: 32%; }
 body.is-media .article__section .table--c3 tr > :first-child { width: 26%; }
+body.is-media .article__section .table--c2.table--long tr > :first-child { width: 46%; }
+body.is-media .article__section .table--c2.table--lead tr > :first-child { width: 64%; }
+body.is-media .article__section .table--c3.table--long tr > :first-child { width: 36%; }
 /* スマホの下の帯（media_bar）：ホーム・状況・さがす・診断・相談。いつも同じ場所に出す（朱は相談だけ、緑はいまのページ） */
 .mbar { display: none; }
 @media (max-width: 899px) {
@@ -2211,6 +2229,7 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
   body.is-media .article__section .table--wide { width: max-content; min-width: 100%; }
   body.is-media .article__section .table--wide :is(th, td) { min-width: 9.5em; max-width: 14em; }
   body.is-media .article__section .table--wide :is(th, td):first-child { position: sticky; left: 0; z-index: 1; min-width: 7em; max-width: 8em; box-shadow: 1px 0 0 var(--m-line); }
+  body.is-media .article__section .table--wide.table--long :is(th, td):first-child { min-width: 9.5em; max-width: 10.5em; }
 }
 
 .article__section .compare__row--n > span:first-child { flex-basis: 1.4em; }

@@ -114,6 +114,7 @@ def article_page(a):
         - table--fit：2列の表と、マスの文が短い（34字まで）3列の表。画面の幅に収める
         - table--wide：4列以上の表と、文の長い3列の表。1列目を止めて左右にスライドする（右の列が少し見える幅にして、続きがあると分かるようにする。
           画面に収まるときは js/main.js がスライドの案内を隠す）
+        1列目に17字以上の項目がある表は table--long を付けて1列目を広くする（狭い列で何行にも折れるのを防ぐ）。
         記事データで手書きした種類（table--stack など）と data-label は外し、ここで1つの決まりにそろえる"""
         def conv(m):
             t = re.sub(r' data-label="[^"]*"', "", m.group(0))
@@ -121,10 +122,14 @@ def article_page(a):
             rows = [[re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)] for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S)]
             cols = max(map(len, rows), default=0)
             longest = max((len(c) for r in rows for c in r[1:]), default=0)
+            first = max((len(r[0]) for r in rows if r), default=0)
+            long_1st = " table--long" if first > 16 else ""  # 1列目が長い表は、1列目を広くする
+            if cols == 2 and first > 16 and first > longest * 2:
+                long_1st += " table--lead"  # 1列目が本文で2列目が短い添え書きの表（口コミの原文など）
             if cols >= 4 or (cols == 3 and longest > 34):
                 return ('<p class="table-hint" aria-hidden="true">表は左右にスライドできます →</p>'
-                        f'<div class="table-scroll table-scroll--wide"><table class="table table--wide">{t}</div>')
-            return f'<div class="table-scroll"><table class="table table--fit table--c{cols}">{t}</div>'
+                        f'<div class="table-scroll table-scroll--wide"><table class="table table--wide{long_1st}">{t}</div>')
+            return f'<div class="table-scroll"><table class="table table--fit table--c{cols}{long_1st}">{t}</div>'
         return re.sub(r'<table class="table[^"]*">.*?</table>', conv, html, flags=re.S)
     def label_cards(html):
         """「<strong>見出し</strong>：説明」だけが2〜6個並ぶ箇条書きを、カード型の図（fig-cards）にする（人の指摘 2026-11-27：
@@ -328,6 +333,7 @@ def article_page(a):
         {"".join(f'<p class="article__lead">{lines_html(x)}</p>' for x in lead_paras(a.get("lead") or a["description"]))}
 
         <section class="keypoints" aria-labelledby="keypoints-title">
+          {ill(ill_names(a)[0], "points")}
           <h2 id="keypoints-title" class="keypoints__title">この記事のポイント</h2>
           <ol>{keypoints}</ol>
         </section>
@@ -343,6 +349,7 @@ def article_page(a):
 {sections}
 
         <aside class="inline-cta">
+          {ill("people", "talk")}
           <div class="inline-cta__talk">
             <p class="inline-cta__text">{e(cv_text)}</p>
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
@@ -352,7 +359,8 @@ def article_page(a):
 
 {sections_after}
 
-        <section class="article__section" id="faq">
+        <section class="article__section article__section--faq" id="faq">
+          {ill(ill_names(a)[1], "faq")}
           <h2>よくある質問</h2>
           <div class="faq">
 {faq_html(a["faq"])}

@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=c6a88297">
+  <link rel="stylesheet" href="../../css/style.css?v=b45ff7a4">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -109,6 +109,7 @@
         <p class="article__lead"><span class="ml-s"><span class="ml-l"><n-w class="h">予約サイトで<wbr>気に<wbr>なる宿を<wbr>見つ<n-b>けても、</n-b></n-w></span><span><n-w class="h">すぐには<wbr><n-b>予約せず、</n-b></n-w></span><span><n-w class="h">宿の<wbr>名前で<wbr>検索し直す<wbr>人が<wbr><n-b>い<n-b>ます。</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">その<wbr>とき<wbr>何も<wbr>出て<wbr>こな<n-b>い宿と、</n-b></n-w></span><span class="ml-l"><n-w class="h">誰に<wbr>向けた<wbr>宿かが<wbr>書かれた<wbr>ページが<wbr>出てくる<wbr><n-b>宿では、</n-b></n-w></span><span><n-w class="h">予約する<wbr>側の<wbr>安心感が<wbr>違<n-b>い<n-b>ます。</n-b></n-b></n-w></span></span></p><p class="article__lead"><span class="ml-s"><span><n-w class="h">その<wbr><n-b>ページを、</n-b></n-w></span><span><n-w class="h">制作会社に<wbr>頼まず<wbr> AI <n-b>で作り、</n-b></n-w></span><span class="ml-l"><n-w class="h">自分で<wbr>直し続ける<wbr>ための<wbr>考え方と<wbr>手順を<wbr>まとめ<n-b>ま<n-b>した。</n-b></n-b></n-w></span></span></p>
 
         <section class="keypoints" aria-labelledby="keypoints-title">
+          <img class="aill aill--points" src="../../images/illust/top-laptop.webp" alt="" width="155" height="387" loading="lazy" decoding="async">
           <h2 id="keypoints-title" class="keypoints__title"><n-w class="h">この<wbr>記事の<wbr><n-b>ポイント</n-b></n-w></h2>
           <ol><li><a class="kp__link" href="#kadai"><span class="kp__main"><n-w class="h">民泊の<wbr>ホームページは、<wbr>宿の<wbr>名前で<wbr>調べ直した<wbr>人が<wbr><n-b>「自</n-b>分に合う宿か」<wbr>を<wbr>確かめる<wbr><n-b>場所<n-b>です。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#senryaku"><span class="kp__main"><n-w class="h">作る<wbr>前に、<wbr>来てほしい<wbr>人と<wbr>宿の<wbr>売り、<wbr>見つけて<wbr>もらう<wbr>場所、<wbr>読んだ<wbr>後の<wbr>一歩を<wbr>決<n-b>め<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#ai-merit"><span class="kp__main"><n-w class="h">AIで<wbr>作れば、<wbr>ゲストの<wbr>層や<wbr>言語ごとの<wbr>ページを<wbr>自分で<wbr>作り直<n-b>せ<n-b>ます。</n-b></n-b></n-w></span></a></li><li><a class="kp__link" href="#tejun"><span class="kp__main"><n-w class="h">ページの<wbr>ファイルを<wbr>GitHubに<wbr>置き、<wbr>Vercelで<wbr>公開すれば、<wbr>直すのも<wbr>自分で<wbr>で<n-b>き<n-b>ます。</n-b></n-b></n-w></span></a><span class="kp__sub"><n-w class="h">GitHub は<wbr>ファイルの<wbr>置き場、<wbr>Vercel は<wbr>公開の<wbr><n-b>サービス<n-b>です。</n-b></n-b></n-w></span></li><li><a class="kp__link" href="#sodateru"><span class="kp__main"><n-w class="h">公開後は、<wbr>読まれた<wbr>数と、<wbr>予約や<wbr>相談に<wbr>進んだ数を<wbr>見て、<wbr>進む<wbr>人が<wbr>少ない<wbr>ページから<wbr>直<n-b>し<n-b>ます。</n-b></n-b></n-w></span></a></li></ol>
         </section>
@@ -215,6 +216,7 @@
         </section>
 
         <aside class="inline-cta">
+          <img class="aill aill--talk" src="../../images/illust/top-people.webp" alt="" width="1240" height="647" loading="lazy" decoding="async">
           <div class="inline-cta__talk">
             <p class="inline-cta__text"><n-w class="h">予約サイト、<wbr>掲載ページ、<wbr><n-b>自社予約。</n-b><br class="sb">アキヤドの<wbr>運営会社RIVIA&amp;CO.が、<wbr>宿の<wbr>集客の<wbr>見直しに<wbr>無料で<wbr>お答え<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
             <a href="../media/contact.html?category=marketing&amp;from=akiyado" class="mbtn" data-cta="media-inline"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
@@ -316,7 +318,8 @@
 <p><strong>ページの出来を決めるのは、どのツールで作るかより、AI に渡<n-b>す「誰</n-b><n-b>に・何</n-b>を」のメモと、公開した後に数字を見て直す習慣<n-b>です。</n-b></strong><n-w>手を<wbr>付けるなら、<wbr>AI を<wbr>開く<wbr>前に、<wbr>決めた<wbr><n-b>4つ</n-b><wbr>を<wbr><n-b>1〜</n-b><wbr><n-b>2行</n-b><wbr>ずつ<wbr>書き出す<wbr>ところか<n-b>ら<n-b>です。</n-b></n-b></n-w></p>
         </section>
 
-        <section class="article__section" id="faq">
+        <section class="article__section article__section--faq" id="faq">
+          <img class="aill aill--faq" src="../../images/illust/top-camera.webp" alt="" width="89" height="344" loading="lazy" decoding="async">
           <h2><n-w class="h">よくある質問</n-w></h2>
           <div class="faq">
           <details class="faq__item">
