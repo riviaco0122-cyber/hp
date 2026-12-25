@@ -54,9 +54,9 @@ main .media-card__title { font-weight: 500; line-height: 1.7; }
 /* 1. 最初の画面：生成りの地に、右の端まで届く大きな写真。写真の下端に、検索の白い帯を半分だけ重ねる */
 .mfv { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(640px, 100svh, 1100px); margin-top: calc(-1 * var(--header-h)); overflow: hidden; background: #10160f; color: #fff; }
 .mfv__photo { position: absolute; inset: 0; z-index: -1; margin: 0; }
-/* 写真を少し大きく取り、灯りのともる部屋が文字の上と右に出るように寄せる。暗くするのは文字の下だけ */
-.mfv__photo img { position: absolute; left: -5%; top: -16%; width: 117%; max-width: none; height: 118%; object-fit: cover; object-position: 50% 50%; }
-.mfv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 14, 10, 0.62) 0, rgba(9, 14, 10, 0) 170px), linear-gradient(0deg, rgba(9, 14, 10, 0.9) 0, rgba(9, 14, 10, 0.72) 22%, rgba(9, 14, 10, 0) 58%), linear-gradient(90deg, rgba(9, 14, 10, 0.55) 0, rgba(9, 14, 10, 0) 62%); }
+/* 写真は拡大しない（粗く見せない）。暗くするのは文字の下だけ */
+.mfv__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.mfv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 14, 10, 0.62) 0, rgba(9, 14, 10, 0) 170px), linear-gradient(0deg, rgba(9, 14, 10, 0.9) 0, rgba(9, 14, 10, 0.72) 22%, rgba(9, 14, 10, 0.5) 42%, rgba(9, 14, 10, 0) 66%), linear-gradient(90deg, rgba(9, 14, 10, 0.55) 0, rgba(9, 14, 10, 0) 62%); }
 .mfv__body { width: 100%; padding-top: calc(var(--header-h) + 40px); padding-bottom: 32px; }
 .mfv__title { color: #fff; font-size: clamp(48px, 5vw, 76px); font-weight: 500; line-height: 1.32; letter-spacing: 0.03em; }
 .mfv__title span { display: block; }
@@ -77,7 +77,7 @@ body:has(.mfv) .header--media:not(.is-scrolled, .is-mnav-open) :is(.mlogo__ja, .
 body:has(.mfv) .header--media:not(.is-scrolled, .is-mnav-open) .mmenu-btn span { background: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .mfv__photo img { animation: t-settle 2.4s var(--ease) backwards; }
-  @keyframes t-settle { from { transform: scale(1.05); } }
+  @keyframes t-settle { from { opacity: 0.6; } }
 }
 
 /* 2. まず読む */
@@ -246,7 +246,7 @@ main .mcta__plans { margin-top: 22px; }
   :is(.mread__list, .mfeat__more, .msit__reads)::-webkit-scrollbar { display: none; }
 
   .mfv { min-height: max(600px, calc(100svh - 57px - env(safe-area-inset-bottom))); }
-  .mfv__photo img { left: 0; top: -20%; width: 100%; height: 118%; object-position: 67% 50%; }
+  .mfv__photo img { object-position: 50% 50%; }
   .mfv__photo::after { background: linear-gradient(180deg, rgba(9, 14, 10, 0.6) 0, rgba(9, 14, 10, 0) 120px), linear-gradient(0deg, rgba(9, 14, 10, 0.95) 0, rgba(9, 14, 10, 0.86) 34%, rgba(9, 14, 10, 0.5) 48%, rgba(9, 14, 10, 0) 62%); }
   .mfv__body { padding-bottom: 22px; }
   .mfv__title { font-size: clamp(24px, 7.4vw, 52px); line-height: 1.5; }

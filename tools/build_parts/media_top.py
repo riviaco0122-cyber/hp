@@ -268,6 +268,19 @@ def media_service_cards():
     return "\n".join(out)
 
 
+MFV_PHOTO, MFV_SP_BOX = "u-washitsu-shoji-2x", (0.22, 0.0, 0.62, 1.0)  # 最初の画面の写真と、スマホで見せる縦長の範囲（左・上・右・下の割合）
+
+
+def mfv_picture():
+    """最初の画面いっぱいの写真。高精細な画面でも粗くならないよう、PC は幅3200、スマホは縦長に切り取って幅1300まで用意する"""
+    pc = [webp_cover(MFV_PHOTO, w, fine=True) for w in (1600, 2400, 3200)]
+    sp = [webp_cover(MFV_PHOTO, w, box=MFV_SP_BOX, tag=f"sp-{w}", fine=True) for w in (900, 1300)]
+    srcset = lambda xs: ", ".join(f"{u} {w}w" for u, w, _ in xs)
+    return (f'<picture><source media="(max-width: 899px)" srcset="{srcset(sp)}" sizes="max(100vw, 70vh)">'
+            f'<img src="{pc[0][0]}" srcset="{srcset(pc)}" sizes="max(100vw, 150vh)" alt="障子から朝の光が差す、畳の部屋" '
+            f'width="{pc[0][1]}" height="{pc[0][2]}" fetchpriority="high" decoding="async"></picture>')
+
+
 def media_index_page():
     ordered = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
     picks = [ARTICLE_BY_SLUG[s] for s in MTOP_PICKS]
@@ -293,7 +306,7 @@ def media_index_page():
     photo_founder = f'<img src="images/{SUPERVISOR["photo"]}" alt="" width="144" height="144" loading="lazy" decoding="async">'
     body = f"""    <link rel="stylesheet" href="css/media-top.css?v={asset_version("css/media-top.css")}">
     <section class="mfv">
-      <figure class="mfv__photo">{photo("b-dusk-engawa-house", alt="夕暮れ、灯りのともる縁側のある古い家（イメージ）", width=1672, height=941, sizes="(max-width: 899px) 180vw, 100vw", lazy=False, priority=True, big_webp=True)}</figure>
+      <figure class="mfv__photo">{mfv_picture()}</figure>
       <div class="container mfv__body">
         <h1 class="mfv__title"><span>空き家を<wbr>売る。<wbr>活かす。</span><span>民泊をはじめる。</span></h1>
         <div class="mfv__row">

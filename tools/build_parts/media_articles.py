@@ -190,10 +190,11 @@ def webp_variants(name):
     return ow
 
 
-def webp_cover(name, width, box=None, tag=""):
+def webp_cover(name, width, box=None, tag="", fine=False):
     """表紙（画面いっぱいの写真）用の WebP を images/photos/w/ に作り、(URL, 幅, 高さ) を返す。
     box=(左, 上, 右, 下) は元の写真に対する割合での切り取り（縦長のスマホ画面に、横長の写真の一部を原寸のまま出すとき。
     文字の読める札・ラベルを外すときにも使う）。width より小さい写真は拡大しない（スマホで粗くしない。人の指摘 2026-12-04）。
+    fine=True：写真が主役の最初の画面用。ならさずに高い品質で書き出す（人の指摘 2026-12-25「画質が超粗い」）。
     元の写真はそのまま残す（再圧縮しない）"""
     from PIL import Image
     src = os.path.join(OUT, "images", "photos", f"{name}.jpg")
@@ -209,7 +210,10 @@ def webp_cover(name, width, box=None, tag=""):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         # 粒子（ノイズ）をごく弱くならしてから書き出す（画面での見た目はほぼ同じで、2〜3割軽くなる。最初の画面の表示を遅くしない）
         from PIL import ImageFilter
-        im.convert("RGB").resize((tw, th), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.4)).save(dst, "WEBP", quality=66, method=6)
+        rgb = im.convert("RGB").resize((tw, th), Image.LANCZOS)
+        if not fine:
+            rgb = rgb.filter(ImageFilter.GaussianBlur(0.4))
+        rgb.save(dst, "WEBP", quality=80 if fine else 66, method=6)
     return rel, tw, th
 
 

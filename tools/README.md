@@ -28,6 +28,7 @@ python3 tools/build.py
 | `check/enchk.js` | 英語版のリンク切れ・はみ出し・訳し漏れの確認 |
 | `gen_diff.py`・`page_text.py` | 生成物の変化の要約（生成物は `git diff` に本文が出ない設定）と、HTML を本文だけのテキストにする（AI が読む量を減らす） |
 | `css_prune.py`・`code_health.py` | 使われていない CSS の一覧・削除と、コードの健康診断（月1回の点検） |
+| `media_preview.js` | ホームページの「私たちのメディア」に載せるアキヤドの画面見本を、今のトップから撮り直す。**アキヤドのトップの見た目を変えたら必ず実行する**（人の指摘 2026-12-25：刷新後も古い画面が載っていた）。`node tools/media_preview.js` のあと `build.py` |
 | `check/site_check.js` | サイト全体の点検（全ページ×スマホ・PC幅で、JSエラー・読み込み失敗・リンク切れ・はみ出し・本番との見た目の差分。例：`node tools/check/site_check.js --no-visual`） |
 | `forms/Code.gs` | お問い合わせフォームの受け口（Google Apps Script。自動返信・添付ファイル保存） |
 | `check/lazyshot.js` | ページ全体のスクリーンショット（例：`node tools/check/lazyshot.js media.html 390 shot.png`） |

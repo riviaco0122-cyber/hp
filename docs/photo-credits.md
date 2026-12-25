@@ -8,6 +8,7 @@
 | ファイル | 使っている記事 | 撮影者 | 元のページ |
 |---|---|---|---|
 | `u-washitsu-shoji.jpg` | kani-shukusho-kyoka-guide | Viviana Nysaether（@viviana_nysaether） | https://unsplash.com/photos/_bpLpkLWVxU |
+| `u-washitsu-shoji-2x.jpg` | アキヤドのトップの最初の画面（上の写真を、Real-ESRGAN で縦横2倍に高精細化したもの。2026-12-25） | Viviana Nysaether（@viviana_nysaether） | https://unsplash.com/photos/_bpLpkLWVxU |
 | `u-ryokan-room.jpg` | case-owner-licensed-akiya | Filiz Elaerts（@filizelaerts） | https://unsplash.com/photos/58ApUELd3Ec |
 | `u-futon-room.jpg` | cleaning-linen-operations | Lucas Calloch（@dreiimos） | https://unsplash.com/photos/MrXbVczGSGc |
 | `u-old-living-room.jpg` | inherited-house-family-talk | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/c6NOIRunSbI |
@@ -93,7 +94,6 @@
 | ファイル | 内容 | 使う場所（2026-12-04） |
 |---|---|---|
 | `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） | アキヤドのトップの「まず読む」のカード（`MTOP_PHOTOS`。小さく使う） |
-| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | アキヤドのトップの最初の画面の大きい写真（イメージ。2026-12-25） |
 | `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
 | `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | アキヤドのトップの「まず読む」のカード（イメージ。2026-12-25、`MTOP_PHOTOS`） |
 | `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） | 会社のページの最後の相談（`cta()`。ホームページ・事業ごと・私たちについての共通の部品。一言「観光地でなくても、収益物件になり得ます。」の隣で、ふつうの古い家が人の過ごす場所になる姿を見せる） |
@@ -110,6 +110,7 @@
 | `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | 未使用。**幅1672pxしかなく、画面いっぱいに敷くと粗い**（同じ指摘が2度：2026-12-04 ホームページの表紙、2026-12-25 アキヤドのトップ）。大きく使わない |
 | `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | アキヤドのトップの「まず読む」のカード（イメージ。2026-12-25、`MTOP_PHOTOS`） |
 | `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
