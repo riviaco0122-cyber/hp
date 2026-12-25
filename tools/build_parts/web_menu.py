@@ -73,7 +73,7 @@ WEB_MENU = {
 
 
 def price_num(pre, num, unit):
-    """金額：数字だけを大きく、前置き（月・広告費の）と単位は小さく。縦に並べたとき数字の右端がそろうよう、3つの列に分ける"""
+    """金額：数字だけを大きく、前置き（月・広告費の）と単位は小さく。縦に並べたとき数字の右端が揃うよう、3つの列に分ける"""
     head, digits = re.match(r"(\D*)(.*)", num).groups()
     return (f'<span class="wprice"><span class="wprice__label">{e(pre)}</span><span class="wprice__val"><span class="wprice__pre">{e(head)}</span>'
             f'<b class="wprice__num">{e(digits)}</b><span class="wprice__unit">{e(unit)}</span></span></span>')
@@ -85,7 +85,7 @@ def money(text):
 
 
 def proof_src(note, src, attrs=""):
-    """数字のすぐ下に置く、だれに・いつ聞いた調査かと、出典。省かない"""
+    """数字のすぐ下に置く、誰に・いつ聞いた調査かと、出典。省かない"""
     links = "、".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in src)
     return f'<p class="wproof__src"{attrs}>{_keep_numbers(note, whole=True)}</p><details class="wproof__more"><summary>出典</summary><p>{links}</p></details>'
 

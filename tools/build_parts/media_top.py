@@ -314,13 +314,13 @@ def theme_tags(current=None, all_href="media.html#all"):
 
 
 def media_category_page(k, n):
-    """テーマ別の一覧。読み手は、テーマで記事を探す人。表紙（テーマ名と検索）→ ほかのテーマ → はじめての方へのガイド（1行）→ 記事の格子"""
+    """テーマ別の一覧。読み手は、テーマで記事を探す人。表紙（テーマ名と検索）→ ほかのテーマ → 初めての方へのガイド（1行）→ 記事の格子"""
     ordered = sorted((a for a in ARTICLES if k in a["topics"]), key=lambda a: a["date"], reverse=True)
     cards = "\n".join(article_card(a) for a in ordered)
     g = next((x for x in MEDIA_GUIDES if x["key"] == MEDIA_GUIDE_FOR_CAT.get(k)), None)
     guide_html = f"""
         <a href="media/guide-{g["key"]}.html" class="mguide-row reveal">
-          <span class="mguide-row__label">はじめての方は、ガイドから</span>
+          <span class="mguide-row__label">初めての方は、ガイドから</span>
           <span class="mguide-row__title">{e(g["title"])}</span><span class="mguide-row__go">{ARROW}</span>
         </a>""" if g else ""
     crumbs = media_crumbs([("アキヤド", "media.html"), (n, "")])

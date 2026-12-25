@@ -293,7 +293,7 @@
       out('paySrc').textContent = 'はじめにかかる費用 約' + D.cost[0] + '万〜' + D.cost[1] + '万円（オーナーの事例。下田の宿は、改修 約410万円＋家具・家電・備品 約240万円）に、手元に残る目安 年 約' + m.keep + '万円を毎年足した累計です。';
     }
     var peak = o.monthly.indexOf(Math.max.apply(null, o.monthly));
-    out('occTitle').textContent = o.pref + 'の宿は、' + (peak + 1) + '月がいちばん埋まります';
+    out('occTitle').textContent = o.pref + 'の宿は、' + (peak + 1) + '月が一番埋まります';
     var gap = (D.occ[o.pref].kaniMonthly || []).some(function (v) { return v == null; });
     out('occSrc').textContent = '簡易宿所の客室稼働率（' + D.year + '年・観光庁の統計）。横の線は全国の値。' + (gap ? '公表のない月は、年の値で描いています。' : '');
   }

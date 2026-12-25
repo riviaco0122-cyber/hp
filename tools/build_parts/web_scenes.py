@@ -205,13 +205,13 @@ def vs_two(items, key):
 def sns_hero():
     tiles = [pic("b-woman-tea-garden", "庭の見える席", "45% 50%"), '<p class="t is-g"><span>十一月の<br>お休み</span></p>', pic("autumn-garden", "紅葉した庭と池"),
              pic("b-dusk-engawa-house", "夕方の縁側"), pic("b-rain-window-dining", "窓辺の席"), '<p class="t"><span>寒い日は、<br>ほうじ茶を<br>濃いめに。</span></p>',
-             '<p class="t is-s"><span>もみじは、<br>いまが<br>見ごろです</span></p>', pic("u-hearth-window", "囲炉裏と障子"), pic("b-ginkgo-leaves", "いちょうの落ち葉")]
+             '<p class="t is-s"><span>もみじは、<br>今が<br>見ごろです</span></p>', pic("u-hearth-window", "囲炉裏と障子"), pic("b-ginkgo-leaves", "いちょうの落ち葉")]
     return fig("sc-feed", f'<ul>{"".join(f"<li>{x}</li>" for x in tiles)}</ul>', "架空の茶房", "投稿9枚")
 
 
 def sns_relay(d, foot):
     steps = [("お店", "写真を送る", f'<div class="sc-relay__ph">{pic("autumn-garden", "紅葉した庭と池")}</div><p class="sc-relay__say">もみじが赤くなりました。2時ごろがきれいです。</p>'),
-             ("当社", "画像と文章をつくる", '<p class="sc-relay__doc">いちばんよく見えるのは、午後2時ごろです。<br>23日は祝日ですが、開けています。</p>'),
+             ("当社", "画像と文章をつくる", '<p class="sc-relay__doc">一番よく見えるのは、午後2時ごろです。<br>23日は祝日ですが、開けています。</p>'),
              ("お店", "内容を確かめる", '<p class="sc-relay__say">23日だけ、16時に閉めます。</p>'),
              ("当社", "投稿する", '<p class="sc-relay__doc">23日は祝日ですが、開けています。<mark>この日は16時に閉めます。</mark></p>')]
     items = "".join(f'<li class="{"is-we" if w == "当社" else ""}"><p>{w}</p><h3>{e(t)}</h3>{x}</li>' for w, t, x in steps)
@@ -235,7 +235,7 @@ def strategy_hero():
     return fig("sc-plan", f"""<p class="sc-plan__t">のき葉工務店　集客の計画</p>
             <dl class="sc-plan__two"><div><dt>来てほしいお客様</dt><dd>築30年を超えた木の家に住む、50〜60代のご夫婦</dd></div><div><dt>選ばれている理由</dt><dd>見積もりの前に、床下まで見る</dd></div></dl>
             {gantt(["1月", "2月", "3月", "4月", "5月", "6月"], [("ホームページ", 1, 2, "つくり直す"), ("地図の情報", 2, 6, "整えて、続ける"), ("検索広告", 4, 6, "雨の季節の前に")])}
-            <dl class="sc-plan__fee"><div><dt>はじめに</dt><dd>{money("13万円")}<small>ホームページ10万＋地図3万</small></dd></div><div><dt>4月から毎月</dt><dd>{money("14万5,000円")}<small>広告と手数料13万＋地図1万＋<wbr>保守5,000円</small></dd></div><div class="is-no"><dt>いまはしない</dt><dd>SNSの投稿</dd></div></dl>""",
+            <dl class="sc-plan__fee"><div><dt>はじめに</dt><dd>{money("13万円")}<small>ホームページ10万＋地図3万</small></dd></div><div><dt>4月から毎月</dt><dd>{money("14万5,000円")}<small>広告と手数料13万＋地図1万＋<wbr>保守5,000円</small></dd></div><div class="is-no"><dt>今はしない</dt><dd>SNSの投稿</dd></div></dl>""",
                "架空の工務店。計画と打ち合わせの料金は別です", "集客の計画書")
 
 
@@ -246,12 +246,12 @@ def strategy_fork(d):
 
 
 def strategy_meet(d):
-    memo = fig("sc-memo", '<dl><div><dt>分かったこと</dt><dd>電話の多くが、床下の写真の話だった</dd></div><div><dt>変えること</dt><dd>その写真を、いちばん上へ移す</dd></div></dl>', "架空の工務店の、4月の打ち合わせ")
+    memo = fig("sc-memo", '<dl><div><dt>分かったこと</dt><dd>電話の多くが、床下の写真の話だった</dd></div><div><dt>変えること</dt><dd>その写真を、一番上へ移す</dd></div></dl>', "架空の工務店の、4月の打ち合わせ")
     return sv_plate("does", "月に1回、|見直します。", memo, "b-three-talk-sea", "窓の明るい部屋で、机を囲んで話す3人", 1536, 1024, "50% 40%", "is-r")
 
 
 def strategy_keep(d):
-    return sec("keep", "計画書は、|手元に残ります。", f"""<div class="sc-keep">{sv_pic("strategy")}<ul><li>自社で進める</li><li>いまの会社に頼む</li><li>当社に頼む</li></ul></div>""", text="いま頼んでいる会社を、替える必要はありません。")
+    return sec("keep", "計画書は、|手元に残ります。", f"""<div class="sc-keep">{sv_pic("strategy")}<ul><li>自社で進める</li><li>今の会社に頼む</li><li>当社に頼む</li></ul></div>""", text="今頼んでいる会社を、替える必要はありません。")
 
 
 # ---------------------------------------------------------------- 採用戦略・計画づくり
@@ -263,7 +263,7 @@ def recruit_plan_hero():
 
 def recruit_plan_sort(d):
     trays = [("必要なこと", ["土日のどちらかに出られる", "車で30分以内に住んでいる"], ""), ("なくてもよいこと", ["接客の経験", "着物の着付け"], "is-off"), ("働く魅力", ["受け持ちは3部屋まで", "いつも2人1組で回る"], "is-on")]
-    return sec("does", "だれに来てほしいかを、|先に決めます。", fig("sc-sort", "".join(f'<div class="{c}"><p>{e(t)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>' for t, xs, c in trays), "架空の旅館の、客室係の募集"), "sv-sec--soft")
+    return sec("does", "誰に来てほしいかを、|先に決めます。", fig("sc-sort", "".join(f'<div class="{c}"><p>{e(t)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>' for t, xs, c in trays), "架空の旅館の、客室係の募集"), "sv-sec--soft")
 
 
 def recruit_plan_start(d):
@@ -359,11 +359,11 @@ AD_COST_NOTE = "職種ごとに4社以上の実績を集め、真ん中の値を
 
 def recruit_ads_cost(d):
     return sec("cost", "応募1件に、|広告費はいくらかかるか。", f"""{ad_cost_bars(WEB_AD_COST)}
-        <div class="sc-cost__foot"><div class="sc-calc"><p>たとえば、介護職</p><p>広告費<b>20</b>万円</p><p>応募<b>4</b>件ほど</p></div><p class="sc-cap">{e(AD_COST_NOTE)}</p></div>""", "sv-case sc-dark", AD_COST_LEAD)
+        <div class="sc-cost__foot"><div class="sc-calc"><p>例えば、介護職</p><p>広告費<b>20</b>万円</p><p>応募<b>4</b>件ほど</p></div><p class="sc-cap">{e(AD_COST_NOTE)}</p></div>""", "sv-case sc-dark", AD_COST_LEAD)
 
 
 def recruit_ads_age(d):
-    body = "<dl><div><dt>求人サイト</dt><dd>いま、仕事を探している人へ</dd></div><div><dt>Instagram・Facebook</dt><dd>まだ、探していない人へ</dd></div></dl><p>どちらに出すかは、職種と時期を伺って決めます。</p>"
+    body = "<dl><div><dt>求人サイト</dt><dd>今、仕事を探している人へ</dd></div><div><dt>Instagram・Facebook</dt><dd>まだ、探していない人へ</dd></div></dl><p>どちらに出すかは、職種と時期を伺って決めます。</p>"
     return sv_plate("data", "採りたい人に合わせて、|出す場所を選びます。", body, "b-forest-living-friends", "日の入る部屋で、思い思いに話す4人", 1536, 1024, "50% 45%")
 
 

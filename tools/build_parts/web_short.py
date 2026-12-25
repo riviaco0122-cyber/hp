@@ -46,7 +46,7 @@ WEB_SHORT = {
     "map": dict(
         fee_at="lb",
         pain_title="地図の情報が、|古いままのとき",
-        pains=[("営業時間が|前のまま", "登録と更新を引き受け、いまの時間が出るようにします"),
+        pains=[("営業時間が|前のまま", "登録と更新を引き受け、今の時間が出るようにします"),
                ("載せる写真を|選べない", "写真を送るだけで、載せる10枚ほどを当社が選びます"),
                ("口コミの返事に|迷う", "月1回、下書きをまとめて届けます。確かめて返すだけです")],
         lead="今日は開いているか、どんな店か。地図を見た人が知りたいことを整え、更新と口コミの返信文づくりも続けます。",
@@ -85,7 +85,7 @@ WEB_SHORT = {
         lead="来てほしい地域と年代に絞って、InstagramやFacebookで知らせます。つくるところから毎月の見直しまで引き受けます。",
         ask_after=("make", "写真の撮影も、|承ります。"),
         secs=["seitai", "kengakukai", "make", "vs"],
-        vs_title="はじめて知ってもらうか、|つながりを続けるか。",
+        vs_title="初めて知ってもらうか、|つながりを続けるか。",
         note="広告費は、SNSの運営会社に支払う実費です。撮影が必要な場合は、別に見積もりをお出しします。",
         steps=[("you", "相談"), ("we", "計画と|見積もり"), ("you", "広告の|確認"), ("we", "配信・|見直し")],
         term="最初の広告を出すまでの期間は、お見積もりのときにお伝えします。",
@@ -114,7 +114,7 @@ WEB_SHORT = {
         pains=[("広告もSNSも勧められて、|順番が分からない", "先にする1つが決まり、ほかの勧めに迷わなくなります"),
                ("いくらかければよいか|見当がつかない", "はじめの費用と毎月の費用を、計画書に書きます"),
                ("決めたことが、|続くか不安", "月1回、結果を見て、次にすることを決め直します")],
-        lead="勧められたものを、全部やる必要はありません。先にすることと、いまはしないことを、予算と一緒に決めます。", hero="wide",
+        lead="勧められたものを、全部やる必要はありません。先にすることと、今はしないことを、予算と一緒に決めます。", hero="wide",
         ask_after=("fork", ""),
         secs=["fork", "meet", "keep"],
         price_title="計画と、|月1回の|打ち合わせ",
@@ -174,7 +174,7 @@ WEB_SHORT = {
     "recruit-ads": dict(
         fee_at="rt",
         pain_title="求人が、|見られていないとき",
-        pains=[("載せたのに、|だれも見ていない", "求人サイトを見ていない人の目にも、求人が入ります"),
+        pains=[("載せたのに、|誰も見ていない", "求人サイトを見ていない人の目にも、求人が入ります"),
                ("広告の画像を|つくれない", "広告文と画像は、当社でつくります"),
                ("効いているか|分からない", "応募の数を毎月見て、続けるかを決められます")],
         lead="よい求人票も、見られなければ応募は来ません。求人サイトやInstagramの広告を、毎月の見直しまで引き受けます。",
@@ -205,7 +205,7 @@ WEB_SHORT = {
     "marketing": dict(
         lead="よい仕事をしていても、知られていなければ選ばれません。ホームページ、地図、検索、広告、SNSの中から、必要なところを直します。",
         menu={"strategy": "何から始めるかを決める", "website": "会社の顔になる、6つのページ", "map": "近くで探す人に、地図で見つけてもらう", "seo": "検索で見つかる記事を、毎月1本",
-              "search-ads": "いま探している人に、広告を出す", "sns-ads": "まだ知らない地域の人に、知らせる", "sns": "週2回の投稿を、続ける"},
+              "search-ads": "今探している人に、広告を出す", "sns-ads": "まだ知らない地域の人に、知らせる", "sns": "週2回の投稿を、続ける"},
         price_note=FROM_NOTE + "広告費・ドメイン代・撮影費などの実費は、別にかかります。",
         cta="増えない理由を、|一緒に確かめます。",
         spans=[(0, 25), (25, 25), (50, 50), (62, 38)],
@@ -215,7 +215,7 @@ WEB_SHORT = {
     ),
     "recruit": dict(
         lead="よい職場でも、求人票の数行では伝わりません。採用ホームページ、求人原稿、広告、応募者への連絡の中から、必要なところを直します。",
-        menu={"plan": "だれを、いつ、どう採るかを決める", "site": "働く一日が見える、6つのページ", "copy": "応募する人が知りたい順に、書き直す", "jobads": "求人サイトやInstagramで、知らせる", "rpo": "応募者への返事と、面接の日程調整"},
+        menu={"plan": "誰を、いつ、どう採るかを決める", "site": "働く一日が見える、6つのページ", "copy": "応募する人が知りたい順に、書き直す", "jobads": "求人サイトやInstagramで、知らせる", "rpo": "応募者への返事と、面接の日程調整"},
         price_note=FROM_NOTE + "広告費・求人サイトの掲載費・撮影費などの実費は、別にかかります。",
         cta="応募が来ない理由を、|一緒に確かめます。",
         spans=[(0, 25), (25, 50), (50, 50), (62, 38)],
@@ -264,11 +264,11 @@ def sv_case_big(cid, href, i):
     said = next((v for k, v in c["rows"] if "声" in k), "")
     voice = f'<p class="sv-big__voice">「{e(said.strip("「」").split("」「")[-1])}」<small>担当者の声</small></p>' if said else ""
     return f"""<li><div class="sv-big__ph" style="--pos: {pos}">{photo(name, alt=alt, width=1920, height=1280, sizes="(max-width: 899px) 100vw, 64vw")}</div>
-          <a href="{href}#case"><i aria-hidden="true">{i:02d}</i><p class="wcase__who">{e(c["who"])}</p><h3>{lines_html(did)}</h3>{sv_nums(c)}{cost}{voice}<span class="wmore">くわしく見る {ARROW}</span></a></li>"""
+          <a href="{href}#case"><i aria-hidden="true">{i:02d}</i><p class="wcase__who">{e(c["who"])}</p><h3>{lines_html(did)}</h3>{sv_nums(c)}{cost}{voice}<span class="wmore">詳しく見る {ARROW}</span></a></li>"""
 
 
 def sv_case(cid, title, ask="", fig="", say="", sid="case", cls=""):
-    """支援した会社の例：数字がいちばん大きい。したことは見出しの1文、依頼の前にかかっていた費用と声は短く見せ、いきさつは開く欄。
+    """支援した会社の例：数字が一番大きい。したことは見出しの1文、依頼の前にかかっていた費用と声は短く見せ、いきさつは開く欄。
     声のない会社は、結果の読み方（say）を同じ場所に置く"""
     c = WEB_CASES[cid]
     side, rest = f'<p class="sv-case__say">{e(say)}</p>', ""
@@ -288,7 +288,7 @@ def sv_case(cid, title, ask="", fig="", say="", sid="case", cls=""):
         <h2 class="sv-h">{lines_html(title)}</h2></div>
         {fig}<div class="sv-case__plate">{sv_nums(c)}</div>{"" if fig or cost or "voices" in c else side}</div>
         {grid if fig or cost or "voices" in c else ""}
-        {sv_more("この会社の、くわしいいきさつ", rows)}
+        {sv_more("この会社の、詳しいいきさつ", rows)}
         <p class="wcase__note">結果は、業種や地域、時期によって変わります。</p>{ask}
       </div>
     </section>"""
@@ -379,7 +379,7 @@ def sv_faq(items, tail=""):
 
 
 def sv_next(links, more=""):
-    """合わせて使えるサービス：いまある絵の札。links は (行き先, 名前, 絵の名前の並び)"""
+    """合わせて使えるサービス：今ある絵の札。links は (行き先, 名前, 絵の名前の並び)"""
     items = "".join(f'<li><a href="{h}"><span class="sv-next__pics">{"".join(sv_pic(p) for p in ps)}</span><b>{lines_html(sv_name(t))}</b>{ARROW}</a></li>' for h, t, ps in links)
     return f"""    <section class="sv-sec sv-sec--soft" id="next">
       <div class="container reveal sv-next"><div><h2 class="sv-h">ほかのサービス</h2>{more}</div><ul class="is-{len(links)}">{items}</ul></div>

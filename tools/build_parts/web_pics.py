@@ -145,7 +145,7 @@ def sv_area():
             else:
                 out += f'<path d="{d}"/>'
     x, y = pt[4, 3]
-    return f"""<figure class="sv-area"><svg viewBox="0 0 640 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="広告を出す地域の図。前は広い範囲の市町村すべて、いまは会社から車で40分以内の市町村だけ">
+    return f"""<figure class="sv-area"><svg viewBox="0 0 640 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="広告を出す地域の図。前は広い範囲の市町村すべて、今は会社から車で40分以内の市町村だけ">
           <g class="sv-area__out">{out}</g><g class="sv-area__hot">{hot}</g>
           {_pin(x, y, 1.7, "w", "s")}
           <text x="{x + 30}" y="{y - 22}" class="is-in">会社</text><text x="{x - 118}" y="{y + 66}" class="is-big">車で40分以内</text></svg>

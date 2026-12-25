@@ -18,7 +18,7 @@ CHECK_QUESTIONS = [
        ("indx", "どちらも難しい地域｜工業専用地域"),
        ("chosei", "個別の相談が必要な地域｜市街化調整区域")])],
     [("hazard", "大雨のときの水や、がけ崩れの心配はありますか？", 'hazard',
-      [("none", "ハザードマップで確かめて、色は付いていなかった"), ("colored", "川・海・がけの近くで心配がある（色が付いていた）"), ("unknown", "わからない")])],
+      [("none", "ハザードマップで確かめて、色は付いていなかった"), ("colored", "川・海・崖の近くで心配がある（色が付いていた）"), ("unknown", "わからない")])],
     [("area", "家の間取りは？", "",
       [("lt60", "1R〜2DK｜約60㎡まで"), ("m60", "2LDK〜4LDK｜約60〜150㎡"), ("m150", "5LDK〜7LDK｜約150〜200㎡"), ("gt200", "8LDK以上｜約200㎡より広い")]),
      ("state", "建物の状態は？", "",
@@ -237,8 +237,8 @@ def media_check_page():
             </section>
 
             <section class="mchk-card mchk-more" data-out="more" aria-labelledby="mchk-more-title">
-              <h3 class="mchk-more__title" id="mchk-more-title">くわしい数字</h3>
-              <div class="mchk-tabs" role="tablist" aria-label="くわしい数字">
+              <h3 class="mchk-more__title" id="mchk-more-title">詳しい数字</h3>
+              <div class="mchk-tabs" role="tablist" aria-label="詳しい数字">
                 <button type="button" role="tab" id="mchk-tab-money" aria-controls="mchk-panel-money" aria-selected="true" data-tab="money">お金</button>
                 <button type="button" role="tab" id="mchk-tab-pay" aria-controls="mchk-panel-pay" aria-selected="false" tabindex="-1" data-tab="pay">回収</button>
                 <button type="button" role="tab" id="mchk-tab-occ" aria-controls="mchk-panel-occ" aria-selected="false" tabindex="-1" data-tab="occ">県の埋まり方</button>

@@ -81,7 +81,7 @@ def text_runs(html):
 # 表記ゆれ（使わない表記 → 統一表記）
 GLOSSARY = [
     (r"ヶ月|カ月|ヵ月", "か月"), (r"下さい", "ください"), (r"出来(る|ます|ない)", "できる"),
-    (r"様々", "さまざま"), (r"例えば", "たとえば"), (r"問合せ|問合わせ", "問い合わせ"),
+    (r"様々", "さまざま"), (r"たとえば", "例えば"), (r"問合せ|問合わせ", "問い合わせ"),
     (r"％", "%（半角）"), (r"Web\s?サイト", "ウェブサイト"), (r"二拠点生活", "二地域居住"),
     (r"町並み|街並み", "まちなみ"), (r"宿泊単価", "客室単価"), (r"(?<!ひとつ)ひとつ(?!ひとつ|ずつ)", "一つ"),
     (r"(?<!を)わか(る|ら|り|れ)", "分かる"),
@@ -164,6 +164,7 @@ def parse_html(text):
     d["h2"] = [strip_tags(h).strip() for _, s in body_secs for h in re.findall(r"<h2[^>]*>(.*?)</h2>", s, re.S)]
     d["sec_lens"] = [len(strip_tags(re.sub(r"<h2[^>]*>.*?</h2>", "", s, flags=re.S)).strip()) for _, s in body_secs]
     d["para_sents"] = para_sents("".join(s for _, s in body_secs))
+    d["unknown"] = unknown_names([s for _, s in body_secs])
     body = "".join(s for _, s in body_secs)
     lead = re.search(r'<p class="article__lead">(.*?)</p>', text, re.S)
     d["body_text"] = (strip_tags(lead.group(1)) if lead else "") + "\n" + strip_tags(body)
@@ -304,6 +305,11 @@ JA_STYLE = [
 ]
 
 
+KANA_WORDS = re.compile(
+    r"まね(?=され|し|でき)|だれ(?=[がもかにをとのでへ])|いちばん|(?<=[をがはも])そろ(?=[えいっうわ])|ごみ|たとえば|あいさつ|しくみ|ほめ(?=[るらて])|"
+    r"いろいろ|とくに|もとづ[いくき]|片づ[けい]|裏づけ|くり返|やりとり|はじめての|くわし[いく]|もうか[るらっ]|いま(?=の[^とう]|は[、。])|うのみ")
+
+
 def ja_style(text):
     """日本語として不自然になりやすい書き方を探す。[(種類, 前後の文字)]"""
     hits = []
@@ -311,6 +317,8 @@ def ja_style(text):
     for name, pat in JA_STYLE:
         for m in re.finditer(pat, text_):
             hits.append((name, text_[max(0, m.start() - 6):m.end() + 4].replace("\n", " ")))
+    for m in KANA_WORDS.finditer(text):  # 普通は漢字・カタカナで書く語（voice.md 2-3・人の指摘 2026-12-24）
+        hits.append(("普通は漢字・カタカナで書く言葉がひらがな（voice.md 2-3）", text[max(0, m.start() - 6):m.end() + 4].replace("\n", " ")))
     sents = [x.strip() for x in re.split(r"(?<=[。！？])|\n", text) if len(x.strip()) >= 5]
     for x in sents:
         # 「一方で」は2つを並べて比べる言葉。注意点や意外な結果を足す所には合わない（voice.md 1章・人の指摘 2026-12-24）
@@ -417,6 +425,23 @@ def long_paras(html):
         if len(t) > PARA_LIMIT:
             out.append(("1段落が長い（文を2つに分ける。スマホで6行まで）", f"{len(t)}字「{t[:24]}…」"))
     return out
+
+
+def unknown_names(sections):
+    """章の中で最初に出る「Aさん」「下田の宿」に、誰・どこの宿かの紹介がない所（docs/seo/writing-master.md 10章の①。人の指摘 2026-12-24）。
+    その人を1本まるごと紹介する記事（10回以上出る・本人の発言「Aさん「…」」がある）と、
+    直前に説明が付く所（「別荘を週末のDIYで直したBさん」）は数えない"""
+    texts = [strip_tags(re.sub(r"<(figure|table|h2)\b.*?</\1>", "", s, flags=re.S)) for s in sections]
+    whole, hits = "".join(texts), []
+    for t in texts:
+        for name in sorted(set(re.findall(r"[A-H]さん", t))):
+            i = t.index(name)
+            if whole.count(name) < 10 and name + "「" not in whole and t[max(0, i - 1):i] not in ("た", "る") and not re.search(r"取材|オーナー|会社員|夫婦|経営者|営む", t[max(0, i - 60):i]):
+                hits.append(("章の最初に出る人の紹介がない（「取材した民泊オーナーのAさん」のように）", t[max(0, i - 12):i + 16].replace("\n", " ")))
+        i = t.find("下田の宿")
+        if i >= 0 and not re.search(r"私たち|創業メンバー|RIVIA|アキヤド|当社", t[:i]):
+            hits.append(("章の最初に出る宿の紹介がない（「私たちが下田市で運営する宿」のように）", t[max(0, i - 12):i + 16].replace("\n", " ")))
+    return hits
 
 
 def repeat_style(d):
@@ -528,7 +553,7 @@ def score(d):
     length_note = f"本文 約{body_len:,}字（目安なし。主題を必要十分に説明できているかで見る）"
     return {"機械採点": total, "機械満点": 40, "項目": items, "ゲート違反": gates, "本文の長さ（参考）": length_note,
             "数値の出現数": len(nums), "注意": "数値ごとの出典の確認は品質管理部（正確性・20点）が行う",
-            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + repeat_style(d) + d.get("long_paras", [])]}
+            "日本語の自然さ（参考）": title_cliches(title) + [f"{n}：{t}" for n, t in ja_style(full) + d.get("unknown", []) + repeat_style(d) + d.get("long_paras", [])]}
 
 
 def main():

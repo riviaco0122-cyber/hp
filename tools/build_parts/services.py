@@ -49,7 +49,7 @@ def flow_html(key):
 # ---------------------------------------------------------------- 協業スキーム（三角形の図）
 TRIANGLES = {
     "partnership": dict(
-        title="協業のしくみ",
+        title="協業の仕組み",
         lead="RIVIAが物件を見極め、不動産会社様が投資家様へご案内し、購入後はRIVIAが運営を担います。",
         nodes=dict(
             top=("PARTNER", "RIVIA", "物件の選定・開業・運営", ["保有物件から民泊に適した物件を選定", "利回りを算出し、販売用の資料を用意", "購入後の開業準備と日々の運営"], "rivia"),
@@ -186,7 +186,7 @@ def property_send_section():
             <div class="psend__checks">{asks}</div>
           </fieldset>
           <div class="form__field">
-            <label for="p-message">くわしく <span class="opt">任意</span></label>
+            <label for="p-message">詳しく <span class="opt">任意</span></label>
             <textarea id="p-message" name="message" rows="4" placeholder="販売の状況や、気になっていることなど"></textarea>
           </div>
           <fieldset class="form__field form__fieldset">
