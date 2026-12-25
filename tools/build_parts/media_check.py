@@ -192,7 +192,6 @@ def media_check_page():
     body = f"""    <section class="mhead mchk-hero">
       <div class="container">{crumbs}
         <div class="mhead__grid">
-          <p class="mhead__en">Check</p>
           <h1 class="mhead__title mchk-hero__title">{lines_html("空き家で|民泊できる？|1分診断")}</h1>
           <p class="mhead__lead mchk-hero__lead">6つの質問に答えると、宿として営業できそうかと売上の目安、そして自分で宿にする・任せる・売るのどれが合いそうかがわかります。</p>
           <ul class="mchk-hero__chips"><li>全{n}問</li><li>約1分</li><li>名前・連絡先の入力なし</li></ul>
@@ -309,4 +308,4 @@ def media_check_page():
               {"@type": "ListItem", "position": 2, "name": "民泊できる？1分診断"}]}]
     page(f"media/{CHECK_SLUG}.html", "空き家で民泊できる？1分診断｜用途地域・災害・売上の目安｜アキヤド",
          "6つの質問で、空き家が旅館業・民泊新法で営業できそうかと、47都道府県の宿の稼働率（観光庁の統計）から計算した売上の目安がわかります。名前・連絡先の入力はいりません。",
-         body, current="media", jsonld=ld)
+         body, current="media", jsonld=ld, mnav="check")
