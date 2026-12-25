@@ -4,6 +4,7 @@ body.is-media {
   --e1: 0 1px 2px rgba(28, 32, 24, 0.06);
   --e2: 0 12px 32px -12px rgba(28, 32, 24, 0.16);
   --e3: 0 30px 70px -24px rgba(28, 32, 24, 0.3);
+  --t-bleed: calc((min(100vw - 2 * var(--gutter), var(--container)) - 100vw) / 2); /* 写真を画面の端まで出す分（負の値） */
   --t-r: 8px; --t-rp: 6px; /* 面・写真の角 */
   --t-pale: #f4f1e9; /* 生成りの地 */
   --t-line: #dcd6c8; /* 細い線 */
@@ -50,36 +51,28 @@ main .media-card__title { font-weight: 500; line-height: 1.7; }
 /* 日付と読む時間は新着の節だけ。種別も1つに絞る：ニュースの一覧に見せない */
 :is(.mread, .mfeat, .msit) :is(.media-card__meta, .ctag + .ctag) { display: none; }
 
-/* 1. 最初の画面：生成りの地に、右の端まで届く大きな写真。その上に白い診断のカードを1枚だけ重ねる */
+/* 1. 最初の画面：生成りの地に、右の端まで届く大きな写真。写真の下端に、検索の白い帯を半分だけ重ねる */
 .mfv { position: relative; padding: 0; background: var(--t-pale); overflow-x: clip; }
 .mfv > .container { position: relative; }
-.mfv__grid { display: grid; grid-template-columns: minmax(0, 1fr) 700px; align-items: start; gap: 32px; }
-.mfv__text { position: relative; z-index: 1; padding-top: 76px; }
+.mfv__grid { display: grid; grid-template-columns: minmax(0, 1fr) 690px; align-items: center; gap: 40px; }
+.mfv__text { position: relative; z-index: 1; padding-bottom: 44px; }
 .mfv__title { font-size: 58px; font-weight: 500; line-height: 1.42; letter-spacing: 0.02em; font-feature-settings: "palt"; white-space: nowrap; }
 .mfv__title span { display: block; }
 .mfv__lead { margin-top: 24px; font-size: 16px; line-height: 2; }
 .mfv__lead .ml-s > span { display: inline-block; }
-.mfv__btns { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 28px; }
-.mfv__btns .mbtn { min-width: 250px; }
+.mfv__btns { display: flex; gap: 12px; margin-top: 36px; }
+body.is-media .mfv__btns .mbtn { padding-left: 24px; }
 .mfv__stage { position: relative; }
-.mfv__photo { margin: 0 calc((min(100vw - 2 * var(--gutter), var(--container, 1200px)) - 100vw) / 2) 0 0; border-radius: 0 0 0 var(--t-r); overflow: hidden; }
-.mfv__photo img { display: block; width: 100%; height: 580px; object-fit: cover; object-position: 62% 50%; }
-.mfv__check { position: absolute; left: -40px; bottom: -36px; width: 332px; padding: 28px 28px 22px; border-radius: var(--t-r); background: #fff; box-shadow: var(--e3); }
-.mfv__check-title { font-size: 20px; font-weight: 500; line-height: 1.45; letter-spacing: 0.01em; }
-.mfv__check-title .ml-s > span { display: inline-block; }
-.mfv__check .mstart { gap: 8px; margin-top: 12px; }
-.mfv__check .mstart__q { font-size: 13px; color: var(--m-sub); }
-.mfv__check select { border: 1px solid #cfc9ba; border-radius: 6px; background: var(--t-field); }
-body.is-media .mfv__check .mstart__btn { width: 100%; margin-top: 4px; }
-.mfv__check .mstart__note { text-align: center; }
-.mfv__ask-wrap { margin-top: 84px; }
+.mfv__photo { margin: 0 var(--t-bleed) 0 0; border-radius: 0 0 0 var(--t-r); overflow: hidden; }
+.mfv__photo img { display: block; width: 100%; height: 640px; object-fit: cover; object-position: 62% 50%; }
+.mfv__ask-wrap { margin-top: -44px; }
 .mfv__ask { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; margin-bottom: -44px; padding: 18px 20px 18px 36px; border-radius: var(--t-r); background: #fff; box-shadow: var(--e3); }
 .mfv__ask-title { font-size: 17px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.5; }
 .mfv__ask .msearch { width: 100%; max-width: none; height: 52px; margin: 0; border: 1px solid #cfc9ba; background: var(--t-field); overflow: visible; }
 .mfv__ask .msearch__input { padding: 0 22px; font-size: 16px; }
 body.is-media .mfv__ask .msearch__btn { min-height: 0; height: 42px; margin: 4px; padding: 0 26px; font-size: 15px; }
 @media (prefers-reduced-motion: no-preference) {
-  .mfv__check { animation: t-rise .8s var(--ease) .15s backwards; }
+  .mfv__ask { animation: t-rise .8s var(--ease) .15s backwards; }
   @keyframes t-rise { from { opacity: 0; transform: translateY(18px); } }
 }
 
@@ -90,16 +83,17 @@ main .mread .thumb { aspect-ratio: 4 / 5; }
 .mread .media-card__title { font-size: 15.5px; letter-spacing: 0; font-feature-settings: "palt"; }
 
 /* 3. 注目の事例：深い緑の地に写真だけを並べる。大きい1本は、写真の下側に白い題名を直接重ねる */
-.mfeat { padding: 104px 0 112px; background: var(--t-deep); scroll-margin-top: var(--header-h); }
+.mfeat { padding: 104px 0 112px; overflow-x: clip; background: var(--t-deep); scroll-margin-top: var(--header-h); }
 body.is-media .mfeat :is(.msec__title, .msec__more, .media-card__title), body.is-media .mfeat .media-card:hover .media-card__title { color: #fff; }
 .mfeat__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 28px; }
 .mfeat__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
 .mfeat .ctags { display: none; }
 .mfeat .media-card__title { margin-top: 0; }
-main .mfeat .media-card--lead { position: relative; }
-main .mfeat .media-card--lead .thumb { flex: 1; aspect-ratio: auto; }
+/* 最初の画面の写真は右の端まで、事例の大きい写真は左の端まで。左右にずらして続ける */
+main .mfeat .media-card--lead { position: relative; margin-left: var(--t-bleed); }
+main .mfeat .media-card--lead .thumb { flex: 1; aspect-ratio: auto; border-radius: 0 var(--t-rp) var(--t-rp) 0; }
 main .mfeat .media-card--lead .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 20, 14, 0.82), rgba(10, 20, 14, 0) 58%); }
-main .mfeat .media-card--lead .media-card__body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 36px 40px; }
+main .mfeat .media-card--lead .media-card__body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 40px 40px 40px calc(-1 * var(--t-bleed)); }
 main .mfeat .media-card--lead .media-card__title { font-size: 32px; font-weight: 500; line-height: 1.5; }
 main .mfeat .media-card--lead .media-card__ln { display: block; }
 .media-card__go { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #fff; }
@@ -177,9 +171,9 @@ body.is-media .mway .mbtn { min-height: 48px; margin-top: auto; padding-left: 24
 .mcompare .container > .mstart__btn { margin-top: 24px; }
 
 /* 8. 当事者：大きな自社の写真に、数字4つの白い面を1枚だけ重ねる */
-main .mrecord { padding-block: 112px; background: #fff; }
+main .mrecord { padding-block: 112px; background: #fff; overflow-x: clip; }
 .mrecord__stage { position: relative; padding-bottom: 76px; }
-.mrecord__photo { display: block; width: 100%; height: 560px; object-fit: cover; object-position: 50% 62%; border-radius: var(--t-r); }
+.mrecord__photo { display: block; width: auto; min-width: calc(100% - 2 * var(--t-bleed)); height: 620px; margin-inline: var(--t-bleed); object-fit: cover; object-position: 50% 62%; }
 .mrecord__card { position: absolute; left: 50%; bottom: 0; width: 1040px; padding: 34px 64px 28px; border-radius: var(--t-r); background: #fff; box-shadow: var(--e3); text-align: center; transform: translateX(-50%); }
 .mrecord__name { font-size: 14px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.6; color: var(--m-green); }
 .mrecord__facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 16px; margin: 14px 0 12px; }
@@ -206,14 +200,17 @@ main .mcta__flow li::before { background: var(--t-green); color: #fff; }
 main .mcta__plans { margin-top: 22px; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
-  .mfv__grid { grid-template-columns: minmax(0, 1fr) 54vw; gap: 24px; }
+  .mfv__grid { grid-template-columns: minmax(350px, 1fr) minmax(0, 56%); gap: 24px; }
   .mfv__title { font-size: 4.5vw; }
-  .mfv__text { padding-top: 44px; }
-  .mfv__check { left: -24px; width: 300px; padding: 18px 20px 16px; }
-  .mfv__photo img { height: 500px; }
+  .mfv__lead { font-size: 14.5px; letter-spacing: 0; }
+  .mfv__photo img { height: 520px; }
+  .mfv__btns { gap: 8px; }
+  body.is-media .mfv__btns .mbtn { padding-inline: 18px 10px; font-size: 14px; letter-spacing: 0.02em; white-space: nowrap; }
   .mread__list { gap: 14px; }
   .mread .media-card__title { font-size: 14px; }
   .mfeat__grid { grid-template-columns: minmax(0, 1fr); }
+  main .mfeat .media-card--lead { margin-right: var(--t-bleed); }
+  main .mfeat .media-card--lead .thumb { border-radius: 0; }
   .mfeat__more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   main .mfeat .media-card--lead .thumb { flex: none; aspect-ratio: 2 / 1; }
   .mfeat__more .media-card__title { font-size: 14px; letter-spacing: 0; }
@@ -246,16 +243,11 @@ main .mcta__plans { margin-top: 22px; }
   .mfv__title span { display: inline; }
   .mfv__title span:last-child { display: block; }
   .mfv__lead { margin-top: 10px; font-size: clamp(13px, 3.7vw, 14.5px); line-height: 1.8; letter-spacing: 0.02em; }
-  .mfv__btns { flex-direction: row; gap: 10px; margin-top: 16px; }
+  .mfv__btns { gap: 10px; margin-top: 18px; }
   body.is-media .mfv__btns .mbtn { flex: 1 1 auto; min-width: 0; padding: 6px 11px 6px 15px; gap: 6px; font-size: 14px; letter-spacing: 0; }
   .mfv__photo { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
-  .mfv__photo img { height: auto; aspect-ratio: 390 / 330; }
-  .mfv__check { position: relative; left: auto; bottom: auto; width: auto; margin: -76px 14px 0; padding: 16px 16px 12px; }
-  .mfv__check-title { font-size: clamp(16px, 4.5vw, 18px); letter-spacing: 0; }
-  .mfv__check-title .ml-s { display: inline; }
-  .mfv__check .mstart { gap: 6px; margin-top: 6px; }
-  .mfv__check .mstart__q { font-size: 12.5px; }
-  .mfv__ask-wrap { margin-top: 24px; }
+  .mfv__photo img { height: auto; aspect-ratio: 390 / 400; object-position: 60% 50%; }
+  .mfv__ask-wrap { margin-top: -56px; }
   .mfv__ask { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: -52px; padding: 16px; }
   .mfv__ask-title { font-size: clamp(14px, 4vw, 16px); letter-spacing: 0; font-feature-settings: "palt"; white-space: nowrap; }
   .mfv__ask .msearch { height: 50px; }
@@ -268,7 +260,7 @@ main .mcta__plans { margin-top: 22px; }
 
   .mfeat { padding: 60px 0 64px; }
   .mfeat__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  main .mfeat .media-card--lead { margin-inline: calc(-1 * var(--gutter)); }
+  main .mfeat .media-card--lead { margin-inline: var(--t-bleed); }
   main .mfeat .media-card--lead .thumb { flex: none; aspect-ratio: 390 / 420; border-radius: 0; }
   main .mfeat .media-card--lead .media-card__body { gap: 12px; padding: 24px var(--gutter); }
   main .mfeat .media-card--lead .media-card__title { font-size: 23px; }
@@ -325,7 +317,7 @@ main .mcta__plans { margin-top: 22px; }
 
   main .mrecord { padding-block: 64px; }
   .mrecord__stage { padding-bottom: 0; }
-  .mrecord__photo { width: 100vw; max-width: none; height: 300px; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+  .mrecord__photo { height: 300px; }
   .mrecord__card { position: relative; left: auto; width: auto; margin: -48px 0 0; padding: 20px 14px 16px; border-radius: var(--t-r); transform: none; }
   .mrecord__name { font-size: 12.5px; }
   .mrecord__facts { grid-template-columns: repeat(2, 1fr); gap: 16px 8px; margin: 14px 0 12px; }

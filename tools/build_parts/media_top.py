@@ -1,5 +1,5 @@
 # アキヤドのトップ（基本設計と経緯は docs/design-refs/akiyado-redesign-2026-12-24.md、決まりは docs/design-guide.md 9章）。
-# 並び：最初の画面（言葉とボタン・写真に重ねた1分診断・またがる検索の帯）→ まず読む5本 → 注目の事例 → 状況から選ぶ → 基礎から学ぶ → 新着 → 比べて読む → 当事者 → 相談。
+# 並び：最初の画面（言葉とボタン・右端まで届く写真・写真の下端に重ねた検索の帯）→ まず読む5本 → 注目の事例 → 状況から選ぶ → 基礎から学ぶ → 新着 → 比べて読む → 当事者 → 相談。
 # 見た目の質感の決まりは docs/design-guide.md 9章（生成り・白・深い緑の地、大きな写真、写真に重ねる白い面）。CSS は css/media-top.css
 # トップだけの見た目は css/media-top.css。ヘッダー・下の帯・カードの骨組みなどの共通の部品は css/style.css
 
@@ -282,10 +282,6 @@ def media_index_page():
         </div>
         <div class="mfv__stage">
           <figure class="mfv__photo">{photo("b-dusk-engawa-house", alt="夕暮れ、灯りのともる縁側のある古い家（イメージ）", width=1672, height=941, sizes="(max-width: 899px) 100vw, 760px", lazy=False, priority=True, big_webp=True)}</figure>
-          <aside class="mfv__check" aria-label="空き家で民泊できる？1分診断">
-            <h2 class="mfv__check-title">{lines_html("空き家で民泊できる？|1分診断")}</h2>
-            {check_start("media-top", "mstart-top")}
-          </aside>
         </div>
       </div>
       <div class="container mfv__ask-wrap">
