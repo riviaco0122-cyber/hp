@@ -14,7 +14,7 @@ description: 指定したテーマ（またはキーワード表の次の候補�
 4. `writer` → 原稿 `docs/seo/drafts/<スラッグ>.md`（自己採点で `tools/article_score.py` の機械採点40点にしてから提出）
    - **編集・校閲部（`editor`）が全文を読んで仕上げてから、採点に進む。そのあと編集長が本文を削る・足す直しをしたら、必ず `editor` に全文を戻してから採点・確認用リンクの送付をする**（`/seo-daily` の「人の指摘で記事を書き直したら」と同じ決まり。人の指摘 2026-12-24「出だしから何言ってるかわからん」。削ったあとの文は、文と文をつなぐ理由が抜けやすい）
 5. `qa` → 100点満点で採点（playbook 5章）。**90点未満・ゲート違反なら、qa が指定した戻る工程（2 リサーチ／3 構成案／4 執筆）からやり直し、最初から採点し直す**（最大3回。人の方針 2026-10-23）。
-6. `engineer` → 記事データ（`tools/articles_auto.py`）に足し、`python3 tools/eyecatch.py <スラッグ>` でアイキャッチを作ってから `python3 tools/build.py` で作り直す（一覧・sitemap・llms.txt・仕様書まで自動で更新）。seo_check エラー0・`node tools/check/site_check.js --no-visual` 重大0、seo_check のエラー 0 を確認
+6. `engineer` → 記事データ（`tools/articles_auto.py`）に足し、`python3 tools/eyecatch.py <スラッグ>` でアイキャッチを作り、`tools/build_parts/thumbs.py` の `THUMB_WORDS` に一覧のサムネイルの言葉を1行足してから `python3 tools/build.py` で作り直す（一覧・sitemap・llms.txt・仕様書まで自動で更新）。seo_check エラー0・`node tools/check/site_check.js --no-visual` 重大0、seo_check のエラー 0 を確認
 7. `qa` → HTML を採点（90点以上・ゲート違反なし）。PR の前に `node tools/check/site_check.js`（本番との見た目の比較つき）を実行する。不合格なら同じく戻る
    - 最終チェック：**スマホ幅と PC 幅のスクリーンショットを自分の目で確認する**（Playwright で幅 390px と 1280px、予約公開の記事は `?preview=1`。画像を Read で開いて見る）。対象は、新規・変更した記事と、**共通 CSS（`css/style.css`・`js/main.js`・`tools/figures.py`・`tools/build.py` の部品）を変えた日は全記事**。図（fig-point・fig-col・fig-step・fig-cyc・fig-flow・計算式の枠）・表・番号つきリスト・注意枠・折りたたみ・目次・画像について、**左右の余白（番号や文字が枠の左端にくっついていないか）・文字のはみ出し・重なり・固定の相談ボタンの被り**を見る。`site_check` の「見た目の崩れ」などの警告も 0 にする（出たら css・figures.py・記事データを直して作り直す）。
 8. 3回で90点に届かなければ PR に入れず、採点結果をログに残して終える

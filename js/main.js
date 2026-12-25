@@ -521,7 +521,7 @@
     var card = function (h) {
       var a = h.a;
       return '<a href="' + a.slug + '.html" class="media-card is-visible">' +
-        '<div class="thumb thumb--photo"><img src="../../images/photos/w/' + a.thumb + '-800.webp" alt="" loading="lazy" decoding="async" width="720" height="450"></div>' +
+        a.cover +
         '<div class="media-card__body"><p class="ctags"><span class="ctag">' + esc(a.cat) + '</span></p>' +
         '<h3 class="media-card__title">' + tailKeep(a.title) + '</h3>' +
         (q ? '<p class="media-card__snippet">' + snippet(a) + '</p>' : '') +

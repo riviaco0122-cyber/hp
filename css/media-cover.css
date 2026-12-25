@@ -1,0 +1,41 @@
+/* アキヤドの記事のサムネイル（一覧のカード）。色の面に、大きな言葉か数字。右に写真か人の絵。
+   中身は tools/build_parts/thumbs.py。字の大きさはサムネイルの幅（cqw）と言葉の長さ（--w＝全角の字数）から決まり、面からはみ出さない */
+.cover { --bg: #1e4a30; --fg: #fff; --sub: rgba(255, 255, 255, 0.86); --area: 56; container-type: inline-size; background: var(--bg); color: var(--fg); }
+.cover--ochre { --bg: #d9a441; --fg: #1d231d; --sub: #2b2a1c; }
+.cover--kinari { --bg: #efe8d8; --fg: #1c3a28; --sub: #454a42; }
+.cover--shu { --bg: #a8452c; }
+.cover--sage { --bg: #b9cbb4; --fg: #17301f; --sub: #2a4132; }
+.cover__photo { position: absolute; inset: 0 0 0 calc(var(--area) * 1cqw); }
+.cover__photo img { width: 100%; height: 100%; object-fit: cover; }
+.cover__t { position: absolute; z-index: 1; inset: 0 auto 0 0; display: flex; flex-direction: column; justify-content: center; gap: 3.2cqw; width: calc(var(--area) * 1cqw); margin: 0; padding: 0 4cqw 0 5.5cqw; }
+.cover__t b { font-size: min(calc((var(--area) - 9.5) * 1cqw / var(--w)), 12.5cqw); font-weight: 500; line-height: 1.24; letter-spacing: 0; font-feature-settings: "palt"; }
+.cover__t span { display: block; white-space: nowrap; }
+.cover__t b.is-num { font-size: min(calc((var(--area) - 9.5) * 1cqw / var(--w)), 21cqw); line-height: 1; letter-spacing: -0.02em; }
+.cover__t i { margin-left: 0.12em; font-size: 0.42em; font-style: normal; letter-spacing: 0; }
+.cover__t small { color: var(--sub); font-size: max(4.3cqw, 10.5px); font-weight: 500; line-height: 1.5; letter-spacing: 0; text-wrap: balance; word-break: auto-phrase; }
+
+/* 人の絵：色の面に大きく立たせる。足もとは切って、顔を近くに見せる */
+.cover--person { --area: 62; }
+.cover__ill { position: absolute; top: 9%; right: 4cqw; width: auto; max-width: none; height: 128%; filter: drop-shadow(-1.6cqw 1.2cqw 1.4cqw rgba(20, 26, 20, 0.24)); }
+.cover__ill--pair { top: auto; bottom: 0; right: 4.5cqw; width: 35cqw; height: auto; } /* 2人の絵は幅があるので、全身のまま下にそろえる */
+/* 人の服は深い緑と黄土色なので、その2色の面だけ明るくして、服が地に溶けないようにする */
+.cover--person.cover--forest { --bg: #8fb092; --fg: #13301e; --sub: #1f3b29; }
+.cover--person.cover--ochre { --bg: #efd08e; }
+/* オーナーの顔：写真と面の境に重ねる */
+.cover--face { --area: 60; }
+.cover__face { position: absolute; z-index: 1; right: 5cqw; bottom: 7%; width: 30cqw; height: 30cqw; border: 0.9cqw solid #fff; border-radius: 50%; box-shadow: -1.4cqw 1.6cqw 3cqw rgba(12, 20, 14, 0.3); }
+
+/* 縦長のカード（トップの「まず読む」）：上に言葉、下に写真。言葉は幅いっぱいに使う */
+.mread .cover { --area: 100; }
+.mread .cover__t { inset: 0 0 auto; justify-content: flex-start; padding: 8.5cqw 8cqw 0; gap: 3.6cqw; }
+.mread .cover__t b { font-size: min(calc(84cqw / var(--w)), 17cqw); }
+.mread .cover__t b.is-num { font-size: min(calc(84cqw / var(--w)), 34cqw); }
+.mread .cover__t small { font-size: max(5.4cqw, 11px); }
+.mread .cover__photo { inset: 52% 0 0; }
+.mread .cover__ill { top: 45%; right: 8cqw; height: 118%; }
+
+/* スマホの一覧の行（幅132px）：補足は横の題名で足りるので、大きな言葉だけにする */
+@container (max-width: 150px) {
+  .cover__t small { display: none; }
+  .cover__t b { font-size: min(calc((var(--area) - 9.5) * 1cqw / var(--w)), 14cqw); }
+}

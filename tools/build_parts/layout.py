@@ -329,7 +329,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="{fonts_css}" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="{fonts_css}"></noscript>
-  <link rel="stylesheet" href="css/style.css?v={asset_version("css/style.css")}">{f'{chr(10)}  <link rel="stylesheet" href="css/media-depth.css?v={asset_version("css/media-depth.css")}">' if is_media else ""}
+  <link rel="stylesheet" href="css/style.css?v={asset_version("css/style.css")}">{"".join(chr(10) + f'  <link rel="stylesheet" href="css/{c}.css?v={asset_version(f"css/{c}.css")}">' for c in ("media-depth", "media-cover")) if is_media else ""}
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。

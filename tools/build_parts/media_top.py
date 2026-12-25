@@ -139,7 +139,7 @@ def media_search_page():
                         " ".join(MEDIA_CAT_NAMES[t] for t in a["topics"])])
         text = _re.sub(r"<[^>]+>", "", " ".join(h for _, _, h in a["sections"]) + " " + " ".join(ans for _, ans in a["faq"]))
         idx.append(dict(slug=a["slug"], title=a["title"], cat=MEDIA_CAT_NAMES[a["category"]], date=a["date"],
-                        thumb=ARTICLE_PHOTOS[a["slug"]][0], desc=a["description"],
+                        cover=_re.sub(r"\n\s*", "", cover(a)).replace("images/", "../../images/"), desc=a["description"],
                         key=_re.sub(r"\s+", " ", key), text=_re.sub(r"\s+", " ", text)))
     with open(os.path.join(OUT, "js", "media-index.js"), "w", encoding="utf-8") as f:
         f.write("// アキヤドの記事検索用の索引（build で自動生成。手で編集しない）\nwindow.MEDIA_INDEX = " + json.dumps(idx, ensure_ascii=False) + ";\n")
@@ -211,7 +211,7 @@ def msit_panel(g, on):
         tool, tool_name, plan, plan_name = "minpaku", "空き家で民泊できる？1分診断", f"media/{sv['slug']}.html", sv["name"]
     else:
         tool, tool_name, plan, plan_name = "yado", "運営中の宿の伸びしろ診断", GUIDE_PLAN_PAGE[k], dict(SERVICES)[g["service"]]
-    cards = "\n".join(article_card(a, title=q) for a, q in msit_reads(g))
+    cards = "\n".join(article_card(a, title=q, tone=i + 1) for i, (a, q) in enumerate(msit_reads(g)))
     return f"""          <div class="msit__panel{" is-on" if on else ""}" id="sit-{k}" role="tabpanel" aria-labelledby="sit-tab-{k}">
             <h3 class="msit__who">{e(g["who"])}</h3>
             <div class="msit__reads">
@@ -311,7 +311,7 @@ def media_index_page():
     # 注目の事例（閲覧数の順ではないので、人気・順位の言葉と番号は付けない）：編集部が選んだ大きい1本と小さい4本。最初の画面の記事とは重ねない。
     # 全部の事例は「基礎から学ぶ」の事例の章にある
     all_cases = live(CASE_SLUGS)
-    case_picks = [article_card(ARTICLE_BY_SLUG[x], kind="" if i else "lead") for i, x in enumerate(x for x in MCASE_PICKS if x in all_cases and x not in MTOP_PICKS)]
+    case_picks = [article_card(ARTICLE_BY_SLUG[x], kind="" if i else "lead", tone=i + 1) for i, x in enumerate(x for x in MCASE_PICKS if x in all_cases and x not in MTOP_PICKS)]
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
     photo_founder = f'<img src="images/{SUPERVISOR["photo"]}" alt="" width="144" height="144" loading="lazy" decoding="async">'
     body = f"""    <link rel="stylesheet" href="css/media-top.css?v={asset_version("css/media-top.css")}">
@@ -337,7 +337,7 @@ def media_index_page():
       <div class="container">
         {msec_head("まず読む")}
         <div class="mread__list">
-{chr(10).join(article_card(a, pic=MTOP_PHOTOS.get(a["slug"])) for a in picks)}
+{chr(10).join(article_card(a, pic=MTOP_PHOTOS.get(a["slug"]), tone=i) for i, a in enumerate(picks))}
         </div>
       </div>
     </section>
