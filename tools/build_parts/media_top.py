@@ -383,7 +383,7 @@ def media_index_page():
 {media_ways()}
         </ul>
         <p class="mways__note">※ 収益を保証するものではありません。</p>
-        <a href="{CHECK_URL}" class="mstart__btn" data-cta="check-media-compare">合う道を1分で診断する</a>
+        <a href="{CHECK_URL}" class="mstart__btn" data-cta="check-media-compare">どれが向くか、無料で診断する</a>
       </div>
     </section>
 
