@@ -253,17 +253,17 @@ def has_eyecatch(a):
     return os.path.exists(os.path.join(OUT, "images", "eyecatch", a["slug"] + ".jpg"))
 
 
-def thumb(a, size=""):
-    """記事のサムネイル（写真）。カードは軽量版、記事トップは原寸を使う"""
-    name, alt = ARTICLE_PHOTOS[a["slug"]]
+def thumb(a, size="", pic=None):
+    """記事のサムネイル（写真）。カードは軽量版、記事トップは原寸を使う。pic=(写真, 代わりの文) は、並べる場所だけで写真を差し替えるとき（トップの最初の画面）"""
+    name, alt = pic or ARTICLE_PHOTOS[a["slug"]]
     if size == "hero":
         # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
         img = photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)
     elif size == "lead":  # トップの最初の画面の大きいカード（最初に出る写真なので、遅延読み込みにしない）
-        img = photo(name, alt=alt, width=1200, height=675, sizes="(max-width: 899px) 100vw, 640px", lazy=False, priority=True)
+        img = photo(name, alt=alt, width=1200, height=800, sizes="(max-width: 899px) 100vw, 780px", lazy=False, priority=True)
     else:
         img = photo(name, width=720, height=480, sizes="(max-width: 899px) 40vw, 400px")
-    if a.get("photo_pos"):  # 横長に切り取っても写真の主役が切れない位置（例 "50% 35%"。縦長の写真で、主役が真ん中にないとき。media_hero の photo_pos と同じ）
+    if a.get("photo_pos") and not pic:  # 横長に切り取っても写真の主役が切れない位置（例 "50% 35%"。縦長の写真で、主役が真ん中にないとき。media_hero の photo_pos と同じ）
         img = img.replace("<img ", f'<img style="object-position:{a["photo_pos"]}" ', 1)
     if size == "hero":
         return f"""<figure class="article__photo">{img}</figure>"""
@@ -301,17 +301,21 @@ def list_name_html(a):
     return "".join(f'<span class="nobr">{e(x)}</span>' for x in segs)
 
 
-def article_card(a, kind="", title=""):
+def article_card(a, kind="", title="", pic=None):
     """記事のカード。種類は3つだけで、全ページで同じものを使う：ふつう（写真つきの小）・"lead"（写真つきの大）・"text"（文字だけ）。
-    行の形（写真を左に置く）は、置き場所の側（スマホの .media-grid・.media-rows）で決める。title は題名の代わりに出す読者の言葉"""
+    行の形（写真を左に置く）は、置き場所の側（スマホの .media-grid）で決める。title は題名の代わりに出す読者の言葉、pic は差し替える写真（thumb と同じ）"""
     # 題名は、短い名前の行（short の1行）ごとの折れないかたまりにして、語の途中で折らない。読者の言葉は「、」で折ってよい
-    name = "".join(f'<span class="media-card__ln">{e(x)}</span>' for x in (re.split(r"(?<=、)", title) if title else [l.strip() for l in a["short"].split("\n")]) if x)
+    lines = [x for x in (re.split(r"(?<=、)", title) if title else [l.strip() for l in a["short"].split("\n")]) if x]
+    if len(lines) > 1 and len(lines[-1]) <= 2:  # 最後の行が1〜2文字だけになる区切りは、前の行につなぐ
+        lines[-2:] = [lines[-2] + lines[-1]]
+    name = "".join(f'<span class="media-card__ln">{e(x)}</span>' for x in lines)
+    go = f'\n              <p class="media-card__go">記事を読む {ARROW}</p>' if kind == "lead" else ""
     return f"""          <a href="media/{a["slug"]}.html" class="media-card{f" media-card--{kind}" if kind else ""}" data-category="{a["category"]}" data-date="{a["date"]}">
-            {"" if kind == "text" else thumb(a, kind)}
+            {"" if kind == "text" else thumb(a, kind, pic)}
             <div class="media-card__body">
               {card_tags(a)}
               <h3 class="media-card__title">{name}</h3>
-              <p class="media-card__meta"><time class="media-card__date" datetime="{a["date"]}">{fmt_date(a["date"])}</time><span>約{read_minutes(a)}分</span></p>
+              <p class="media-card__meta"><time class="media-card__date" datetime="{a["date"]}">{fmt_date(a["date"])}</time><span>約{read_minutes(a)}分</span></p>{go}
             </div>
           </a>"""
 

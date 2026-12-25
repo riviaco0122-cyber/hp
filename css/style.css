@@ -495,13 +495,6 @@ a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px)
 .media-card--lead .thumb { aspect-ratio: 16 / 9; }
 .media-card--lead .media-card__body { padding-top: 20px; }
 .media-card--lead .media-card__title { font-weight: 700; font-size: 25px; line-height: 1.5; letter-spacing: 0.03em; font-feature-settings: "palt"; }
-/* 行の形：写真を左に小さく置く（トップの最初の画面の右側と、スマホの一覧） */
-.media-rows { display: grid; gap: 26px; }
-.media-rows .media-card { flex-direction: row; align-items: center; gap: 16px; }
-.media-rows .media-card .thumb { flex: 0 0 165px; }
-.media-rows .media-card__body { flex: 1; padding-top: 0; }
-.media-rows .media-card__title { font-size: 15px; -webkit-line-clamp: 2; }
-.media-rows .media-card__meta { margin-top: 4px; }
 .media-more { margin-top: 56px; text-align: center; }
 .media-empty { margin-top: 24px; color: var(--c-muted); text-align: center; }
 .media-filter { padding: 8px 20px; border: 1px solid var(--c-line-strong); font-size: 13px; letter-spacing: 0.08em; transition: background .2s, color .2s, border-color .2s; }
@@ -1125,22 +1118,21 @@ picture { display: contents; }
   .article__section .table th, .article__section .table td { padding: 10px 10px; font-size: 13px; line-height: 1.7; }
   /* 記事一覧は、写真を左・題名を右の行にして、1画面で見比べられる数を増やす */
   .media-grid:not(.media-grid--scroll) { grid-template-columns: 1fr; gap: 0; }
-  :is(.media-grid:not(.media-grid--scroll), .media-rows) .media-card { flex-direction: row; align-items: center; gap: 14px; padding: 9px 0; }
+  .media-grid:not(.media-grid--scroll) .media-card { flex-direction: row; align-items: center; gap: 14px; padding: 9px 0; }
   .media-grid:not(.media-grid--scroll) .media-card:has(.media-card__snippet) { align-items: flex-start; }
   .media-card .media-card__snippet { flex: 0 0 100%; -webkit-line-clamp: 2; margin-top: 0; }
-  :is(.media-grid:not(.media-grid--scroll), .media-rows) .media-card .thumb { flex: 0 0 108px; }
+  .media-grid:not(.media-grid--scroll) .media-card .thumb { flex: 0 0 108px; }
   /* 行の形では、題名の下にテーマと日付を1行でまとめる（読む時間は出さない） */
-  :is(.media-grid:not(.media-grid--scroll), .media-rows) .media-card__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; padding-top: 0; }
-  :is(.media-grid:not(.media-grid--scroll), .media-rows) .media-card__title { order: -1; flex: 0 0 100%; margin-top: 0; }
-  :is(.media-grid:not(.media-grid--scroll), .media-rows) .media-card__meta { margin-top: 0; }
-  :is(.media-grid:not(.media-grid--scroll), .media-rows) .media-card__meta span { display: none; }
+  .media-grid:not(.media-grid--scroll) .media-card__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; padding-top: 0; }
+  .media-grid:not(.media-grid--scroll) .media-card__title { order: -1; flex: 0 0 100%; margin-top: 0; }
+  .media-grid:not(.media-grid--scroll) .media-card__meta { margin-top: 0; }
+  .media-grid:not(.media-grid--scroll) .media-card__meta span { display: none; }
   .media-card__title { font-size: 15px; line-height: 1.5; letter-spacing: 0; }
   .media-card__meta { font-size: 11.5px; }
   .media-card .ctags { -webkit-mask-image: none; mask-image: none; }
   .media-card .ctag { font-size: 11.5px; letter-spacing: 0.02em; }
   .media-card--lead .media-card__body { padding-top: 14px; }
   .media-card--lead .media-card__title { font-size: 21px; }
-  .media-rows { gap: 0; }
 }
 /* ナビは日本語。和文に合わせて字体・字間を調整（英語ページは英字体のまま） */
 html[lang="ja"] .gnav__link { font-family: var(--font-sans); font-size: 13.5px; letter-spacing: 0.1em; } /* アキヤドのナビ（.mtabs）と同じ大きさ */
@@ -2203,6 +2195,7 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
   .article__section .stat { padding: 14px 2px 2px; }
   .article__section .stat__num { font-size: clamp(19px, 5.6vw, 24px); } /* 3列の数字は、幅 360px でも1行に収まる大きさ */ .article__section .stats--2 .stat__num { font-size: 28px; } .article__section .stats--1 .stat__num { font-size: 30px; }
   .article__section .stats { padding-inline: 2px; }
+  .article__section .stat__note n-b:not(.nu, .keep) { white-space: normal; } /* 3列のマスより長い「折らないかたまり」は、中で折ってはみ出させない */
   .article__section .stat--accent .stat__num { font-size: clamp(20px, 6.3vw, 25px); } .article__section :is(.stats--1, .stats--2) .stat--accent .stat__num { font-size: 30px; }
   .article__section .stat__num small { font-size: 11px; } .article__section .stat__label { font-size: 12px; }
 }
