@@ -48,29 +48,6 @@
     drop.addEventListener('focusout', function (e) { if (e.relatedTarget && !drop.contains(e.relatedTarget)) setDrop(false); });
     drop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setDrop(false); dropBtn.focus(); } });
   }
-  // アキヤド：切り替え（トップの「ご自身の状況から選ぶ」）。左右の矢印・Home・End でも選べる
-  document.querySelectorAll('[data-tabs]').forEach(function (box) {
-    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
-    var select = function (tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle('is-on', on);
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t); });
-      t.addEventListener('keydown', function (e) {
-        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault();
-        select(tabs[(to + tabs.length) % tabs.length], true);
-      });
-    });
-  });
   var menuBtn = document.querySelector('.menu-btn');
   function setMenu(open) {
     if (!menuBtn || !header) return;
@@ -522,10 +499,10 @@
       var a = h.a;
       return '<a href="' + a.slug + '.html" class="media-card is-visible">' +
         '<div class="thumb thumb--photo"><img src="../../images/photos/w/' + a.thumb + '-800.webp" alt="" loading="lazy" decoding="async" width="720" height="450"></div>' +
-        '<div class="media-card__body"><p class="ctags"><span class="ctag">' + esc(a.cat) + '</span></p>' +
+        '<div class="media-card__body"><p class="ctags"><span class="ctag ctag--who">' + esc(a.cat) + '</span></p>' +
         '<h3 class="media-card__title">' + tailKeep(a.title) + '</h3>' +
         (q ? '<p class="media-card__snippet">' + snippet(a) + '</p>' : '') +
-        '<p class="media-card__meta"><time class="media-card__date" datetime="' + a.date + '">' + a.date.replace(/-/g, '.') + '</time></p></div></a>';
+        '<time class="media-card__date" datetime="' + a.date + '">' + a.date.replace(/-/g, '.') + '</time></div></a>';
     };
     var strong = hits.filter(function (h) { return h.strong; });
     var weak = hits.filter(function (h) { return !h.strong; });

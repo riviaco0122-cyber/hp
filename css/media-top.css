@@ -34,28 +34,17 @@ body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub))::aft
 
 /* 窓から差す光（共通は css/media-depth.css）の当たる場所 */
 .mcompare { --lx: 50%; --lw: 1700px; }
-.mfeat::before { opacity: 0.09; }
 
 /* 横に並ぶカードは、左ほど手前に置く。影は左へ落ちるので、隣のカードの面を汚さない */
-:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > * { position: relative; }
-:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(1) { z-index: 4; }
-:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(2) { z-index: 3; }
-:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(3) { z-index: 2; }
-:is(.mread__list, .mfeat__more, .msvc__list, .msit__reads, .mcourses, .mnew, .mways) > :nth-child(4) { z-index: 1; }
+:is(.msvc__list, .mcourses, .mways) > * { position: relative; }
+:is(.msvc__list, .mcourses, .mways) > :nth-child(1) { z-index: 4; }
+:is(.msvc__list, .mcourses, .mways) > :nth-child(2) { z-index: 3; }
+:is(.msvc__list, .mcourses, .mways) > :nth-child(3) { z-index: 2; }
+:is(.msvc__list, .mcourses, .mways) > :nth-child(4) { z-index: 1; }
 
-/* 節の見出しとカード：記事のカードは箱に入れない。写真を大きく見せ、文字は地に直接置く。乗せると写真がゆっくり寄る */
-main .msec__title { font-size: 36px; font-weight: 500; letter-spacing: 0.04em; }
+/* 節の見出し（記事のカードの見た目は css/style.css の .media-card。ここで変えない） */
+main .msec__title { font-size: 36px; }
 main .msec__head { margin-bottom: 44px; }
-main .media-card { border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-main .media-card:hover { transform: none; box-shadow: none; }
-main .media-card:hover .media-card__title { text-decoration: none; color: var(--m-green); }
-main .media-card .thumb { border-radius: var(--t-rp); overflow: hidden; }
-main .media-card .thumb img { transition: transform 1.2s var(--ease); }
-main .media-card:hover .thumb img { transform: scale(1.05); }
-main .media-card__body { padding: 22px 2px 0; }
-main .media-card__title { font-weight: 500; line-height: 1.7; }
-/* 日付と読む時間は新着の節だけ。種別も1つに絞る：ニュースの一覧に見せない */
-:is(.mread, .mfeat, .msit) :is(.media-card__meta, .ctag + .ctag) { display: none; }
 
 /* 1. 最初の画面：生成りの地に、右の端まで届く大きな写真。写真の下端に、検索の白い帯を半分だけ重ねる */
 .mfv { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(640px, 100svh, 1100px); margin-top: calc(-1 * var(--header-h)); overflow: hidden; background: #10160f; color: #fff; }
@@ -66,7 +55,7 @@ main .media-card__title { font-weight: 500; line-height: 1.7; }
 .mfv__photo::before { content: ""; position: absolute; inset: 0; z-index: 1; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); -webkit-mask: radial-gradient(ellipse 78% 76% at 22% 84%, #000 34%, transparent 92%); mask: radial-gradient(ellipse 78% 76% at 22% 84%, #000 34%, transparent 92%); }
 .mfv__photo::after { z-index: 2; }
 .mfv__body { width: 100%; padding-top: calc(var(--header-h) + 40px); padding-bottom: 32px; }
-.mfv__title { color: #fff; text-shadow: 0 2px 24px rgba(9, 14, 10, 0.45); font-size: clamp(48px, 5vw, 76px); font-weight: 500; line-height: 1.32; letter-spacing: 0.03em; }
+.mfv__title { font-family: var(--font-serif); color: #fff; text-shadow: 0 2px 24px rgba(9, 14, 10, 0.45); font-size: clamp(48px, 5vw, 76px); font-weight: 500; line-height: 1.32; letter-spacing: 0.03em; }
 .mfv__title span { display: block; }
 .mfv__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 28px; }
 .mfv__lead { color: #fff; font-size: 16px; line-height: 2; }
@@ -90,59 +79,35 @@ body:has(.mfv) .header--media:not(.is-scrolled, .is-mnav-open) .mmenu-btn span {
   @supports (animation-timeline: view()) {
     .mfv__photo { animation: t-deep linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
     @keyframes t-deep { to { transform: translateY(16%); } }
-    :is(.mrecord__photo, .mfeat .media-card--lead .thumb img) { animation: t-pan linear both; animation-timeline: view(); }
+    .mrecord__photo { animation: t-pan linear both; animation-timeline: view(); }
     @keyframes t-pan { from { object-position: 50% 20%; } to { object-position: 50% 92%; } }
   }
 }
 
-/* 2. まず読む */
-main .mread { padding-top: 104px; padding-bottom: 112px; }
-.mread__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-main .mread .thumb { aspect-ratio: 4 / 5; }
-.mread .media-card__title { font-size: 15px; letter-spacing: 0; }
+/* 2. 状況から選ぶ：写真4枚の入口 */
+main .mindex { padding-block: 104px 0; }
+.mindex__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.mindex__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 12px; color: var(--m-ink); }
+.mindex__ph { grid-column: 1 / -1; margin-bottom: 16px; aspect-ratio: 4 / 3; overflow: hidden; }
+:is(.mindex__ph, .mcase__photo) img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+:is(.mindex__item:hover .mindex__ph, .mcase:hover .mcase__photo) img { transform: scale(1.04); }
+.mindex__no { font-family: var(--font-en); font-size: 22px; line-height: 1; color: var(--brand-shu); }
+.mindex__label { font-family: var(--font-serif); font-size: 18px; line-height: 1.5; letter-spacing: 0.04em; white-space: nowrap; }
 
-/* 3. 注目の事例：深い緑の地に写真だけを並べる。大きい1本は、写真の下側に白い題名を直接重ねる */
-.mfeat { padding: 104px 0 112px; overflow-x: clip; background: var(--t-deep); scroll-margin-top: var(--header-h); }
-body.is-media .mfeat :is(.msec__title, .msec__more, .media-card__title), body.is-media .mfeat .media-card:hover .media-card__title { color: #fff; }
-.mfeat__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 28px; }
-.mfeat__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
-.mfeat .ctags { display: none; }
-.mfeat .media-card__title { margin-top: 0; }
-/* 最初の画面の写真は右の端まで、事例の大きい写真は左の端まで。左右にずらして続ける */
-main .mfeat .media-card--lead { position: relative; margin-left: var(--t-bleed); }
-main .mfeat .media-card--lead .thumb { flex: 1; aspect-ratio: auto; border-radius: 0 var(--t-rp) var(--t-rp) 0; }
-main .mfeat .media-card--lead .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 20, 14, 0.82), rgba(10, 20, 14, 0) 58%); }
-main .mfeat .media-card--lead .media-card__body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 40px 40px 40px calc(-1 * var(--t-bleed)); }
-main .mfeat .media-card--lead .media-card__title { font-size: 32px; font-weight: 500; line-height: 1.5; }
-main .mfeat .media-card--lead .media-card__ln { display: block; }
-.media-card__go { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #fff; }
-:is(.media-card__go, .msit__link) .arrow { width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--t-go); mask: var(--t-go); }
-:is(.media-card__go, .msit__link) .arrow::after { content: none; }
-
-/* 4. 状況から選ぶ：選んだ見出しが、下の白い面とつながる。選んでいない見出しは地に文字だけ。JS がないときは4つとも縦に並べる */
-main .msit-sec { padding-block: 112px 104px; background: var(--t-pale); }
-.msit__tabs { display: none; }
-.js .msit__tabs { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 0; padding: 0; }
-.js .msit__panel:not(.is-on) { display: none; }
-.msit__panel { padding: 40px 48px 48px; border-radius: 0 0 var(--t-r) var(--t-r); background: #fff; box-shadow: var(--e3); }
-.msit__panel + .msit__panel { margin-top: 32px; }
-.js .msit__panel { margin-top: 0; }
-.msit__tab { min-height: 68px; padding: 8px 12px; border-radius: var(--t-r) var(--t-r) 0 0; background: none; color: #5b625a; font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; transition: color .3s, background .3s; }
-.msit__tab:hover { color: var(--m-green); }
-.msit__tab.is-on { background: #fff; color: var(--m-green); }
-.msit__tab:focus-visible { outline: 2px solid var(--m-green); outline-offset: -5px; }
-.msit__tab .nobr { display: inline-block; }
-.msit .ctags { display: none; } /* だれ向けかは、選んだ状況で分かる */
-.msit__who { margin-bottom: 20px; font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--m-sub); }
-.msit__reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.msit__reads .media-card__title { margin-top: 0; font-size: 18px; }
-.msit__next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
-.msit__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 18px 20px 18px 24px; border-radius: var(--t-rp); background: #f4f0e7; color: var(--m-ink); transition: background .3s, color .3s; }
-.msit__link:hover { background: var(--t-green); color: #fff; }
-.msit__link:hover small { color: inherit; }
-.msit__link small { font-size: 12px; line-height: 1.6; color: var(--m-sub); }
-.msit__link span:not(.arrow) { grid-column: 1; font-size: 15px; font-weight: 500; line-height: 1.5; }
-.msit__link .arrow { grid-column: 2; grid-row: 1 / span 2; }
+/* 3. 事例：大きな写真の1本と、小さな写真の一覧 */
+main .mcases { padding-block: 112px; }
+.mcases__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+.mcase { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; padding: 11px 0; color: var(--m-ink); }
+.mcase__photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.mcase__body { display: grid; gap: 4px; }
+.mcase__title { font-family: var(--font-serif); font-size: 16px; line-height: 1.6; letter-spacing: 0.04em; }
+:is(.mcase:hover .mcase__title, .mq__item:hover .mq__q) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mcase .media-card__date { margin-top: 0; font-size: 14px; }
+.mcases__list > li:first-child .mcase { padding-top: 0; }
+.mcase--lead { display: block; padding: 0; }
+.mcase--lead .mcase__photo { aspect-ratio: 5 / 4; }
+.mcase--lead .mcase__body { gap: 8px; margin-top: 22px; }
+.mcase--lead .mcase__title { font-size: 27px; line-height: 1.5; }
 
 /* 頼めること：写真の下の端に白い面を重ねた、プランのページへの入口3つ */
 main .msvc { padding-block: 112px; background: #fff; }
@@ -159,7 +124,7 @@ main .msvc { padding-block: 112px; background: #fff; }
 .msvc__body .arrow { position: absolute; right: 22px; bottom: 28px; }
 
 /* 5. 基礎から学ぶ：4枚の上下の端をそろえた白いカード */
-main .mlearn { padding-block: 0 120px; background: var(--t-pale); }
+main .mlearn { padding-block: 112px 104px; background: var(--t-pale); }
 .mcourse__ill { position: absolute; right: 22px; bottom: 0; width: auto; height: 138px; filter: var(--e-ill); }
 .mcourses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .mcourse { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 236px; padding: 28px 26px 24px; overflow: hidden; border-radius: var(--t-rp); background: #fff; color: var(--m-ink); transition: transform .3s var(--ease); box-shadow: var(--e2); }
@@ -170,19 +135,22 @@ main .mlearn { padding-block: 0 120px; background: var(--t-pale); }
 .mcourse__count b { margin-right: 3px; font-size: 44px; font-weight: 400; line-height: 1.1; color: var(--m-green); }
 .mcourse__count span { margin-left: 12px; color: var(--m-sub); }
 
-/* 6. 新着：日付を出すのはこの節だけ */
-main .mnew-sec { padding-block: 112px; }
-#themes { margin-bottom: 28px; }
-#themes .ttag { border-color: var(--t-line); box-shadow: none; }
-#themes .ttag.is-current { border-color: var(--t-green); background: var(--t-green); }
-#all .media-more { margin-top: 40px; }
+/* 6. よくある悩み：だれの悩みか（朱）と、読者の言葉の行。PC は2列 */
+main .mqs { padding-block: 112px; }
+.mq { columns: 2; column-gap: 72px; }
+.mq > li { break-inside: avoid; border-bottom: 1px solid var(--t-line); }
+.mq__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; padding: 16px 4px; color: var(--m-ink); }
+.mq__q { grid-column: 1; font-family: var(--font-serif); font-size: 17px; line-height: 1.6; letter-spacing: 0.04em; }
+.mq__item .arrow { grid-column: 2; grid-row: 1 / span 2; }
+
+/* 7. 新着：本番と同じ、生成りの地に写真のカード3列 */
+main .mnew-sec { padding-block: 112px; background: var(--m-sand); }
+#themes { margin-bottom: 40px; }
+#themes .ttag:not(.is-current) { border-color: transparent; }
 body.is-media main .media-more__btn { padding-inline: 32px; }
 body.is-media main .media-more__btn[hidden] { display: none; }
-.mnew { gap: 24px; }
-.mnew .ctags, .mnew .media-card__meta span { display: none; }
-.mnew .media-card__title { margin-top: 0; }
 
-/* 7. 比べて読む：3つの道を、同じ高さの白い列3つで。線は使わず、余白だけで分ける。どれか1つを強調しない。人の絵は枠に入れず、面の上の縁に立たせる */
+/* 8. 比べて読む：3つの道を、同じ高さの白い列3つで。線は使わず、余白だけで分ける。どれか1つを強調しない。人の絵は枠に入れず、面の上の縁に立たせる */
 main .mcompare { padding-block: 104px 96px; background: var(--t-pale); text-align: center; }
 :is(.mcompare, .mrecord) .msec__head { justify-content: center; }
 .mways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 280px; }
@@ -198,7 +166,7 @@ body.is-media .mway .mbtn { min-height: 48px; margin-top: auto; padding-left: 24
 .mways__note { margin-top: 20px; font-size: 12px; line-height: 1.8; color: var(--m-sub); }
 .mcompare .container > .mstart__btn { margin-top: 24px; }
 
-/* 8. 当事者：大きな自社の写真に、数字4つの白い面を1枚だけ重ねる */
+/* 9. 当事者：大きな自社の写真に、数字4つの白い面を1枚だけ重ねる */
 main .mrecord { padding-block: 112px; background: #fff; overflow-x: clip; }
 .mrecord__stage { position: relative; padding-bottom: 76px; }
 .mrecord__photo { display: block; width: auto; min-width: calc(100% - 2 * var(--t-bleed)); height: 620px; margin-inline: var(--t-bleed); object-fit: cover; object-position: 50% 62%; }
@@ -220,7 +188,7 @@ main .mrecord { padding-block: 112px; background: #fff; overflow-x: clip; }
 
 /* 9. 相談：文字は左、右は白い面の奥に人たちが立つ */
 main .mcta { padding: 112px 0; }
-body.is-media main .mcta__title { font-size: 31px; font-weight: 500; }
+body.is-media main .mcta__title { font-size: 31px; }
 main .mcta__flow { position: relative; margin-top: 236px; padding: 32px 40px 34px; border-radius: var(--t-r); box-shadow: var(--e3); }
 .mcta__ill { filter: var(--e-ill); position: absolute; left: 50%; bottom: 100%; width: 94%; height: auto; transform: translateX(-50%); }
 main .mcta__flow li { font-size: 16px; font-weight: 500; }
@@ -228,15 +196,11 @@ main .mcta__flow li::before { background: var(--t-green); color: #fff; }
 main .mcta__plans { margin-top: 22px; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
-  .mread__list { gap: 14px; }
-  .mread .media-card__title { font-size: 14px; }
-  .mfeat__grid { grid-template-columns: minmax(0, 1fr); }
-  main .mfeat .media-card--lead { margin-right: var(--t-bleed); }
-  main .mfeat .media-card--lead .thumb { border-radius: 0; }
-  .mfeat__more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  main .mfeat .media-card--lead .thumb { flex: none; aspect-ratio: 2 / 1; }
-  .mfeat__more .media-card__title { font-size: 14px; letter-spacing: 0; }
-  .msit__tab { font-size: 14px; }
+  .mindex__list { gap: 20px; }
+  .mindex__label { font-size: 15px; letter-spacing: 0; }
+  .mcases__grid { gap: 32px; }
+  .mq { column-gap: 40px; }
+  .mq__q { font-size: 15px; letter-spacing: 0; }
   .msvc__list { gap: 16px; }
   .msvc__body { margin-inline: 12px; padding: 20px 44px 20px 18px; }
   .msvc__body b { font-size: 17px; }
@@ -244,11 +208,7 @@ main .mcta__plans { margin-top: 22px; }
   .mcourses { gap: 14px; }
   .mcourse { padding: 20px 18px; }
   .mcourse__title { font-size: 16px; }
-  .mnew.media-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .mnew .media-card__title { font-size: 14px; }
   .mrecord__card { width: 90%; padding-inline: 24px; }
-  .msit__link { padding: 12px 12px 12px 14px; }
-  .msit__link span:not(.arrow) { font-size: 13.5px; letter-spacing: 0; font-feature-settings: "palt"; }
   main .mcta__grid { gap: 40px; }
   body.is-media main .mcta__title { font-size: 2.35vw; }
 }
@@ -256,13 +216,8 @@ main .mcta__plans { margin-top: 22px; }
   body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { display: none; } /* 相談は下の帯にある */
   main .msec__title { font-size: 24px; }
   main .msec__head { margin-bottom: 22px; }
-  main .media-card__body { padding: 12px 1px 0; }
   body.is-media main :is(.mbtn, .mstart__btn, .media-more__btn) { min-height: 50px; padding: 6px 13px 6px 20px; font-size: 15px; gap: 10px; }
   body.is-media main :is(.mbtn, .mstart__btn)::after { width: 21px; height: 21px; }
-  :is(.mread__list, .mfeat__more, .msit__reads) { grid-template-columns: none; grid-auto-flow: column; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
-  :is(.mread__list, .mfeat__more, .msit__reads) { padding-block: 4px 40px; margin-block: -4px -40px; } /* 横に送る列の中で、写真の影が切れないように */
-  :is(.mread__list, .mfeat__more, .msit__reads)::-webkit-scrollbar { display: none; }
-
   .mfv { min-height: max(600px, calc(100svh - 57px - env(safe-area-inset-bottom))); }
   .mfv__photo img { object-position: 50% 50%; }
   .mfv__photo::before { -webkit-mask: linear-gradient(0deg, #000 46%, transparent 72%); mask: linear-gradient(0deg, #000 46%, transparent 72%); }
@@ -280,34 +235,29 @@ main .mcta__plans { margin-top: 22px; }
   .mfv__ask .msearch__input { padding: 0 16px; }
   body.is-media .mfv__ask .msearch__btn { height: 38px; padding: 0 18px; font-size: 14px; }
 
-  main .mread { padding-top: 64px; padding-bottom: 64px; }
-  .mread__list { grid-auto-columns: 60%; }
-  .mread .media-card__title { font-size: 15px; }
+  main .mindex { padding-block: 60px 0; }
+  .mindex__list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .mindex__item { grid-template-columns: 76px auto minmax(0, 1fr) auto; gap: 0 14px; }
+  .mindex__ph { grid-column: 1; margin: 0; aspect-ratio: 1; }
+  .mindex__no { font-size: 18px; }
+  .mindex__label { font-size: 16px; }
 
-  .mfeat { padding: 60px 0 64px; }
-  .mfeat__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  main .mfeat .media-card--lead { margin-inline: var(--t-bleed); }
-  main .mfeat .media-card--lead .thumb { flex: none; aspect-ratio: 390 / 420; border-radius: 0; }
-  main .mfeat .media-card--lead .media-card__body { gap: 12px; padding: 24px var(--gutter); }
-  main .mfeat .media-card--lead .media-card__title { font-size: 23px; }
-  .media-card__go { font-size: 0; gap: 0; padding: 0 0 3px; }
-  .mfeat__more { grid-auto-columns: 57%; }
-  .mfeat__more .media-card__title { font-size: 14px; letter-spacing: 0.02em; }
+  main .mcases { padding-block: 64px; }
+  .mcases__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mcase { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px 0; }
+  .mcase__title { font-size: 15px; letter-spacing: 0.02em; }
+  .mcases__list > li:first-child .mcase { padding-top: 12px; }
+  .mcase--lead .mcase__photo { margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 3 / 2; }
+  .mcase--lead .mcase__body { margin-top: 16px; }
+  .mcase--lead .mcase__title { font-size: 20px; }
 
-  main .msit-sec { padding-top: 64px; padding-bottom: 60px; }
-  .js .msit__tabs { grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; padding: 0; }
-  .msit__tab, .msit__tab:hover, .msit__tab.is-on { min-height: 50px; padding: 6px 4px; border-radius: var(--t-rp); font-size: 14.5px; letter-spacing: 0; }
-  .msit__tab { background: #fff; color: var(--m-ink); }
-  .msit__tab.is-on { background: var(--t-green); color: #fff; }
-  .js .msit__panel { margin-top: 14px; }
-  .msit__panel { padding: 16px 14px 14px; border-radius: var(--t-r); overflow: hidden; }
-  .msit__who { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* 選んだボタンの言葉で足りる */
-  .msit__reads { grid-auto-columns: 63%; gap: 12px; margin-inline: -14px; padding-inline: 14px; }
-  .msit__reads .media-card__title { font-size: 14.5px; letter-spacing: 0; }
-  .msit__next { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 24px; }
-  .msit__link { padding: 12px 14px 12px 16px; }
+  main .mqs { padding-block: 64px; }
+  .mq { columns: auto; }
+  .mq__item { padding: 13px 0; }
+  .mq__item .arrow { display: none; }
+  .mq__q { font-size: 15px; letter-spacing: 0.02em; }
 
-  main .mlearn { padding-block: 0 68px; }
+  main .mlearn { padding-block: 64px 60px; }
   main .msvc { padding-block: 64px; }
   .msvc__list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .msvc__card { flex-direction: row; align-items: center; }
@@ -334,12 +284,7 @@ main .mcta__plans { margin-top: 22px; }
   #themes ul { flex-wrap: nowrap; padding: 6px var(--gutter) 10px; overflow-x: auto; scrollbar-width: none; }
   #themes ul::-webkit-scrollbar { display: none; }
   #themes .ttag { height: 44px; white-space: nowrap; }
-  #all .media-more { margin-top: 24px; }
-  .mnew.media-grid.media-grid--4 { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
-  .mnew.media-grid.media-grid--4 .media-card { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
-  .mnew.media-grid.media-grid--4 .thumb { flex: none; }
-  .mnew.media-grid.media-grid--4 .media-card__body { padding: 12px 1px 0; }
-  .mnew .media-card__title { font-size: 14px; }
+  #all .media-more { margin-top: 28px; }
 
   main .mcompare { padding-block: 60px 56px; }
   .mways { gap: 9px; margin-top: 140px; }
@@ -385,8 +330,6 @@ main .mcta__plans { margin-top: 22px; }
   main .mcta__plans { margin-top: 8px; }
 }
 @media (min-width: 600px) and (max-width: 899px) { /* タブレット：横に送るカードと写真を大きくしすぎない */
-  .mread__list, .mfeat__more, .msit__reads { grid-auto-columns: 36%; }
-  main .mfeat .media-card--lead .thumb { aspect-ratio: 2 / 1; }
   .mways { gap: 16px; margin-top: 200px; }
   .mway__ill { height: 180px; margin-top: -180px; }
   main .mcta__flow { margin-top: 300px; }

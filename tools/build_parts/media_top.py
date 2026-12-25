@@ -1,6 +1,7 @@
 # アキヤドのトップ（基本設計と経緯は docs/design-refs/akiyado-redesign-2026-12-24.md、決まりは docs/design-guide.md 9章）。
-# 並び：最初の画面（言葉とボタン・右端まで届く写真・写真の下端に重ねた検索の帯）→ まず読む5本 → 注目の事例 → 状況から選ぶ → 基礎から学ぶ → 新着 → 比べて読む → 当事者 → 相談。
+# 並び：最初の画面（言葉とボタン・右端まで届く写真・写真の下端に重ねた検索の帯）→ 状況から選ぶ → 事例 → 3つの道 → 頼めること → 基礎から学ぶ → よくある悩み → 新着 → 当事者 → 相談。地は白と生成りを交互に。
 # 見た目の質感の決まりは docs/design-guide.md 9章（生成り・白・深い緑の地、大きな写真、写真に重ねる白い面）。CSS は css/media-top.css
+# 記事の出し方（状況の写真4枚・事例の大小・悩みの行・新着のカード）は、2026-12-25 に公開中だった形を引き継いでいる（社長の指摘「今の記事の出し方が一番見やすい」）。
 # トップだけの見た目は css/media-top.css。ヘッダー・下の帯・カードの骨組みなどの共通の部品は css/style.css
 
 # 当事者の記録：数字は全部、私たちが運営する下田の宿のもの。どの宿の・いつの数字かを、数字の下に必ず書く
@@ -177,52 +178,18 @@ def media_crumbs(items):
     return f'\n        <nav class="crumbs" aria-label="パンくずリスト">{sep.join(parts)}</nav>'
 
 
-# 最初の画面の「まず読む」：編集部が選んだ5本（4つの状況から1本ずつと、補助金。先頭が大きいカード）。数字の順位ではないので「人気」とは書かない
-MTOP_PICKS = ["akiya-minpaku-suitability", "akiya-law-kanri-fuzen", "kaishain-minpaku-fukugyo", "small-inn-subsidies", "minpaku-remote-operation"]
-# 「まず読む」だけの写真（記事の写真が手元・書類・スマホのときに、並べて色と明るさがそろう家と暮らしの写真に差し替える。記事ページの写真は変えない）。
-# b- の写真はイメージなので、私たちの宿とは書かない（docs/photo-credits.md）
-MTOP_PHOTOS = {
-    "akiya-minpaku-suitability": ("b-rain-garden-living", ""),
-    "kaishain-minpaku-fukugyo": ("b-dusk-talk-kitchen", ""),
-    "small-inn-subsidies": ("u-old-house-hall", ""),
-    "minpaku-remote-operation": ("b-sea-view-living", ""),
-}
-# 「注目の事例」に出す5本（先頭が大きい写真）。家と町の写真がそろう組み合わせを編集部が選ぶ（パソコンや工具の写真の事例は一覧で読める）
-MCASE_PICKS = ["case-owner-satoyama-airdna", "case-owner-castle-town-nagaya", "case-owner-setouchi-cycling", "case-owner-licensed-akiya", "case-owner-fishing-port"]
-MSIT_READS = 3  # 状況ごとに見せる記事の数（4つの状況で同じ数にして、切り替えても高さを変えない）
+MCASE_ROWS = 6  # 事例の小さい写真の行の数（PC で、左の大きい1本と下の端がそろう数。残りは「事例をすべて見る」へ）
 
 
-def msit_reads(g):
-    """その状況の人の「よくある悩み」の記事 [(記事, 題名の代わりに出す読者の言葉)]。MEDIA_QUESTIONS を先に、足りない分はガイドの
-    各 Step の1本目から足す。最初の画面で出した記事と、公開日前の記事は選ばない"""
-    out = {slug: q for k, q, slug in MEDIA_QUESTIONS if k == g["key"]}
-    for i in range(max(len(xs) for _, _, xs in g["stages"])):
-        for _, _, xs in g["stages"]:
-            if i < len(xs):
-                out.setdefault(xs[i], "")
-    return [(ARTICLE_BY_SLUG[s], q) for s, q in out.items() if s not in MTOP_PICKS and ARTICLE_BY_SLUG[s]["date"] <= BUILD_DATE][:MSIT_READS]
-
-
-def msit_panel(g, on):
-    """状況の切り替えの中身：悩みの記事3本 ＋ その状況に合うガイド・診断・プランの1行。JS がないときは4つとも縦に並び、全部読める"""
-    k = g["key"]
-    if k in MEDIA_SERVICE_BY_KEY:
-        sv = MEDIA_SERVICE_BY_KEY[k]
-        tool, tool_name, plan, plan_name = "minpaku", "空き家で民泊できる？1分診断", f"media/{sv['slug']}.html", sv["name"]
-    else:
-        tool, tool_name, plan, plan_name = "yado", "運営中の宿の伸びしろ診断", GUIDE_PLAN_PAGE[k], dict(SERVICES)[g["service"]]
-    cards = "\n".join(article_card(a, title=q) for a, q in msit_reads(g))
-    return f"""          <div class="msit__panel{" is-on" if on else ""}" id="sit-{k}" role="tabpanel" aria-labelledby="sit-tab-{k}">
-            <h3 class="msit__who">{e(g["who"])}</h3>
-            <div class="msit__reads">
-{cards}
-            </div>
-            <div class="msit__next">
-              <a href="media/guide-{k}.html" class="msit__link" data-cta="media-fv-guide"><small>順番に読むガイド（全{len(g["slugs"])}本）</small><span>{e(g["title"])}</span>{ARROW}</a>
-              <a href="{TOOL_URL[tool]}" class="msit__link" data-cta="check-media-{k}"><small>診断で確かめる</small><span>{e(tool_name)}</span>{ARROW}</a>
-              <a href="{plan}" class="msit__link"><small>私たちに頼む</small><span>{e(plan_name)}</span>{ARROW}</a>
-            </div>
-          </div>"""
+def mcase_item(a, lead=False):
+    """事例の1本。lead=True は大きな写真の1本、それ以外は小さな写真の一覧の1行。どちらも、テーマ・題名・日付の順にそろえる"""
+    name, alt = ARTICLE_PHOTOS[a["slug"]]
+    size = dict(width=1200, height=900, sizes="(max-width: 899px) 100vw, 680px", big_webp=True) if lead else dict(width=360, height=270, sizes="120px")
+    inner = f"""<a href="media/{a["slug"]}.html" class="mcase{" mcase--lead" if lead else ""}">
+            <span class="mcase__photo">{photo(name, alt=alt if lead else "", **size)}</span>
+            <span class="mcase__body"><span class="ctag ctag--who">{e(MEDIA_CAT_NAMES[a["category"]])}</span><span class="mcase__title">{card_name(a)}</span><time class="media-card__date" datetime="{a["date"]}">{fmt_date(a["date"])}</time></span>
+          </a>"""
+    return inner if lead else f'          <li data-date="{a["date"]}">{inner}</li>'
 
 
 # 「比べて読む」：3つの道 ×（手間・はじめの費用・収入）だけを、短い一言で。中身は診断の結果の表（media_check.py の CHECK_WAYS）と同じ意味にし、あちらを変えたらここも見直す。
@@ -292,10 +259,13 @@ def mcourse_ill(key):
 
 def media_index_page():
     ordered = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
-    picks = [ARTICLE_BY_SLUG[s] for s in MTOP_PICKS]
-    # 2. 状況から選ぶ（切り替え）
-    tabs = "\n".join(f"""            <button type="button" role="tab" class="msit__tab{"" if i else " is-on"}" id="sit-tab-{g["key"]}" aria-controls="sit-{g["key"]}" aria-selected="{"false" if i else "true"}"{' tabindex="-1"' if i else ""}>{"".join(f'<span class="nobr">{e(x)}</span>' for x in re.split(r"(?<=[をの])", g["label"], maxsplit=1))}</button>""" for i, g in enumerate(MEDIA_GUIDES))
-    panels = "\n".join(msit_panel(g, i == 0) for i, g in enumerate(MEDIA_GUIDES))
+    # 状況から選ぶ：4つの入口（1件＝写真1枚＋名前。写真は行き先のガイドの表紙と同じ）
+    index = "\n".join(f"""          <li><a href="media/guide-{g["key"]}.html" class="mindex__item" data-cta="media-fv-guide">
+            <span class="mindex__ph">{photo(g["photo"], alt="", width=800, height=533, sizes="(max-width: 899px) 112px, 300px")}</span>
+            <span class="mindex__no" aria-hidden="true">{i:02d}</span><span class="mindex__label">{e(g["label"])}</span>{ARROW}</a></li>""" for i, g in enumerate(MEDIA_GUIDES, 1))
+    labels = {g["key"]: g["label"] for g in MEDIA_GUIDES}
+    questions = "\n".join(f"""          <li data-date="{ARTICLE_BY_SLUG[slug]["date"]}"><a href="media/{slug}.html" class="mq__item">
+            <span class="ctag ctag--who">{e(labels[k])}</span><span class="mq__q">{e(q)}</span>{ARROW}</a></li>""" for k, q, slug in MEDIA_QUESTIONS)
     # 3. 基礎から学ぶ：4コース。本数は公開済みの記事を数えて出す
     live = lambda slugs: [x for x in dict.fromkeys(slugs) if ARTICLE_BY_SLUG[x]["date"] <= BUILD_DATE]
     course_items = "\n".join(f"""            <li><a href="media/learn.html#{c["key"]}" class="mcourse">
@@ -303,15 +273,12 @@ def media_index_page():
               <p class="mcourse__count"><b>{len(live([x for _, _, xs in c["chapters"] for x in xs]))}</b>本<span>全{len(c["chapters"])}章</span></p>
               {mcourse_ill(c["key"])}
             </a></li>""" for c in MEDIA_COURSES)
-    # 4. 新着：日付を出すのはこの節だけ。先頭の4本だけを写真のカードで出し、続きはボタンで開く
     cards = [article_card(a) for a in ordered]
     # 当事者：この宿の実物の写真に、数字3つ（どの宿の・いつの数字かの1行つき）の面を重ねる。監修者は1行だけ
     facts = "\n".join(f"""              <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small>{e(pre)}</small>{num}{f"<small>{e(unit)}</small>" if unit else ""}</dd></div>"""
                       for pre, num, unit, label in MRECORD_FACTS)
-    # 注目の事例（閲覧数の順ではないので、人気・順位の言葉と番号は付けない）：編集部が選んだ大きい1本と小さい4本。最初の画面の記事とは重ねない。
-    # 全部の事例は「基礎から学ぶ」の事例の章にある
-    all_cases = live(CASE_SLUGS)
-    case_picks = [article_card(ARTICLE_BY_SLUG[x], kind="" if i else "lead") for i, x in enumerate(x for x in MCASE_PICKS if x in all_cases and x not in MTOP_PICKS)]
+    # 事例：いちばん新しい1本を大きく、続きを小さな写真の一覧（スマホは先頭の4本、残りはボタンで開く）。順位の番号は付けない
+    cases = [ARTICLE_BY_SLUG[x] for x in live(CASE_SLUGS)]
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
     photo_founder = f'<img src="images/{SUPERVISOR["photo"]}" alt="" width="144" height="144" loading="lazy" decoding="async">'
     body = f"""    <link rel="stylesheet" href="css/media-top.css?v={asset_version("css/media-top.css")}">
@@ -333,24 +300,35 @@ def media_index_page():
       </div>
     </section>
 
-    <section class="msec mread">
+    <section class="msec mindex">
       <div class="container">
-        {msec_head("まず読む")}
-        <div class="mread__list">
-{chr(10).join(article_card(a, pic=MTOP_PHOTOS.get(a["slug"])) for a in picks)}
+        {msec_head("ご自身の状況から選ぶ")}
+        <ol class="mindex__list">
+{index}
+        </ol>
+      </div>
+    </section>
+
+    <section class="msec mcases" id="cases">
+      <div class="container">
+        {msec_head("民泊オーナーに聞いた事例", msec_more("media/learn.html#cases", f"事例をすべて見る（全{len(cases)}本）"))}
+        <div class="mcases__grid">
+          {mcase_item(cases[0], lead=True)}
+          <ul class="mcases__list" data-fold-sp="4">
+{chr(10).join(mcase_item(a) for a in cases[1:1 + MCASE_ROWS])}
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="mfeat" id="cases">
+    <section class="msec mcompare" id="services">
       <div class="container">
-        {msec_head("注目の事例", msec_more("media/learn.html#cases", f"事例をすべて見る（全{len(all_cases)}本）"))}
-        <div class="mfeat__grid">
-{case_picks[0]}
-          <div class="mfeat__more">
-{chr(10).join(case_picks[1:])}
-          </div>
-        </div>
+        {msec_head("空き家の3つの道を、|比べて読む")}
+        <ul class="mways">
+{media_ways()}
+        </ul>
+        <p class="mways__note">※ 収益を保証するものではありません。</p>
+        <a href="{CHECK_URL}" class="mstart__btn" data-cta="check-media-compare">どれが向くか、無料で診断する</a>
       </div>
     </section>
 
@@ -363,18 +341,6 @@ def media_index_page():
       </div>
     </section>
 
-    <section class="msec msit-sec" id="questions">
-      <div class="container">
-        {msec_head("ご自身の状況から選ぶ")}
-        <div class="msit" data-tabs>
-          <div class="msit__tabs" role="tablist" aria-label="ご自身の状況">
-{tabs}
-          </div>
-{panels}
-        </div>
-      </div>
-    </section>
-
     <section class="msec mlearn" id="learn">
       <div class="container">
         {msec_head("基礎から学ぶ", msec_more("media/learn.html", "コースの一覧へ"))}
@@ -384,25 +350,23 @@ def media_index_page():
       </div>
     </section>
 
+    <section class="msec mqs" id="questions">
+      <div class="container">
+        {msec_head("よくある悩みから探す")}
+        <ul class="mq" data-fold-sp="5">
+{questions}
+        </ul>
+      </div>
+    </section>
+
     <section class="msec mnew-sec" id="all">
       <div class="container">
         {msec_head("新着記事", msec_more("media/search.html", "記事をさがす"))}
         <div id="themes">{theme_tags("all")}</div>
-        <div class="media-grid media-grid--4 mnew" id="media-list" data-page-size="4" data-page-step="8" data-page-size-sp="2">
+        <div class="media-grid" id="media-list" data-page-size="9" data-page-size-sp="5">
 {chr(10).join(cards)}
         </div>
         <div class="media-more"><button type="button" class="media-more__btn" hidden>もっと記事を見てみる ＋</button></div>
-      </div>
-    </section>
-
-    <section class="msec mcompare" id="services">
-      <div class="container">
-        {msec_head("空き家の3つの道を、|比べて読む")}
-        <ul class="mways">
-{media_ways()}
-        </ul>
-        <p class="mways__note">※ 収益を保証するものではありません。</p>
-        <a href="{CHECK_URL}" class="mstart__btn" data-cta="check-media-compare">どれが向くか、無料で診断する</a>
       </div>
     </section>
 
