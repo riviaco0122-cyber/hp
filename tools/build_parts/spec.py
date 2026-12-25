@@ -53,19 +53,12 @@ def spec_web_index(w, key):
     for st in x["road"]:
         w(f"* **{st['name']}:** 「{plain(st['worry'])}」 → {'・'.join(names[m] for m in st['menus'])}")
     w("")
-    w("**メニューと料金**（1メニュー＝1つのリンク。それぞれの詳しいページへ）")
+    w("**サービス一覧**（1メニュー＝1つのリンク。料金は載せず、それぞれの詳しいページで見せる）")
     w("")
     for m in d["menus"]:
-        w(f"* **{m['name']}**（{price_text(m['price'])}） {WEB_SHORT[key]['menu'][m['id']]} → {m['href']}")
+        w(f"* **{m['name']}**： {WEB_SHORT[key]['menu'][m['id']]} → {m['href']}")
     w("")
-    w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
-    w("")
-    w("**始め方の例**")
-    w("")
-    for s in d["sets"]:
-        w(f"* **{s['name']}** {' ＋ '.join(b for _, b in s['items'])} — はじめに {s['first']}・毎月 {s['monthly']}" + (f"（{s['note']}）" if s["note"] else ""))
-    w("")
-    w(f"**{plain(x['why_title'])}**（事業を始めた理由。始め方の例のあと、ご相談からの流れの前）")
+    w(f"**{plain(x['why_title'])}**（事業を始めた理由。サービス一覧のあと、ご相談からの流れの前）")
     w("")
     w(" ".join("".join(p) for p in x["why"]))
     w("")

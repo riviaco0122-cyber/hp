@@ -275,30 +275,13 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
 
 /* メニューと料金 */
 .sv-menu { margin-top: 32px; }
-.sv-menu a { display: grid; grid-template-columns: 136px minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr) 44px; gap: 32px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); }
+.sv-menu a { display: grid; grid-template-columns: 136px minmax(0, 5fr) minmax(0, 6fr) 44px; gap: 32px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(17, 17, 17, 0.16); }
 .sv-menu li:last-child a { border-bottom: 1px solid rgba(17, 17, 17, 0.16); }
 .sv-menu b { word-break: keep-all; overflow-wrap: anywhere; font-family: var(--font-serif); font-weight: 500; font-size: 25px; line-height: 1.5; }
-.sv-menu b.wprice__num { font-weight: 400; font-size: 44px; line-height: 1.2; }
-.sv-menu .sv-menu__what { font-size: 16px; line-height: 1.8; }
-.sv-menu .wfee__price { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-.sv-menu .wprice__label { font-size: 14px; }
-.sv-menu .wprice__val { font-size: 15px; }
+.sv-menu .sv-menu__what { font-size: 18px; line-height: 1.8; }
 
 
 /* 始め方の例 */
-.sv-sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin-top: 40px; }
-.sv-sets li { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding-top: 28px; border-top: 2px solid var(--c-forest); }
-.sv-sets { grid-template-rows: auto auto auto auto; row-gap: 0; }
-.sv-sets h3 { font-family: var(--font-serif); font-weight: 500; font-size: 24px; line-height: 1.6; }
-.sv-sets li > ul { display: flex; gap: 26px; margin-top: 20px; }
-.sv-sets ul li { position: relative; display: block; flex: 0 1 33.3%; padding: 0; border: 0; font-size: 14px; line-height: 1.6; }
-.sv-sets ul .ml-s > span { display: inline-block; }
-.sv-sets ul .sv-pic { margin-bottom: 8px; aspect-ratio: 1; }
-.sv-sets ul li + li::before { content: "＋"; position: absolute; left: -26px; top: 0; width: 26px; aspect-ratio: 0.26; display: grid; place-items: center; font-size: 18px; color: var(--c-shu); }
-.sv-sets dl { margin-top: 28px; }
-.sv-sets dl > div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--c-rule); font-size: 16px; }
-.sv-sets dd b { font-family: var(--font-serif); font-weight: 400; font-size: 42px; line-height: 1.3; }
-.sv-sets small { font-size: 14px; text-align: right; }
 
 /* やめやすさ */
 .sv-ease { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 40px; }
@@ -311,7 +294,7 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
   .sv-hero__grid { gap: 72px; }
   .sv-case .wcase__nums dt { font-size: 14px; }
   .sv-case__top { gap: 0 56px; }
-  .sv-menu a { grid-template-columns: 120px minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr) 40px; gap: 24px; }
+  .sv-menu a { grid-template-columns: 120px minmax(0, 5fr) minmax(0, 6fr) 40px; gap: 24px; }
   .sv-case__grid .wcase__voice p { font-size: 20px; }
   .sv-case__cost dd { white-space: nowrap; }
   .sv-lanes b { font-size: 16px; }
@@ -422,11 +405,6 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
   .sv-own b { margin: 10px 0 0; font-size: 18px; }
   .sv-own span { display: block; }
   .sv-menu { margin-top: 28px; }
-  .sv-menu b.wprice__num { padding: 0; font-size: 38px; }
-  .sv-sets { display: flex; gap: 20px; margin: 32px calc(-1 * var(--gutter)) 0; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
-  .sv-sets > li { flex: 0 0 84%; scroll-snap-align: start; }
-  .sv-sets small { display: block; }
-  .sv-sets dl { margin-top: 12px; }
   .sv-case__top { display: block; }
   .sv-area { margin: 32px 0 0; }
   .sv-area > img { height: auto; border-radius: 8px; }
@@ -460,12 +438,7 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
   .sv-menu a > :not(.sv-pic) { grid-column: 2; }
   .sv-menu b { font-size: 20px; }
   .sv-menu .sv-menu__what { margin-top: 6px; font-size: 15px; line-height: 1.7; }
-  .sv-menu b.wprice__num { font-size: 30px; }
-  .sv-menu .wfee__price { grid-template-columns: auto 1fr; margin-top: 14px; gap: 0 16px; }
-  .sv-menu .wfee__price > :only-child { grid-column: 1 / -1; }
   .sv-menu .arrow { display: none; }
-  .sv-sets li { display: block; padding-top: 20px; }
-  .sv-sets ul .sv-pic { width: 100%; }
   .sv-ease { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
   .sv-ease ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .sv-ease b { font-size: 25px; }

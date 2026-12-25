@@ -212,7 +212,7 @@ def sns_relay(d, foot):
 
 
 def sns_phone_photo(d):
-    return sv_plate("photo", "撮るのは、|スマホで足ります。", "<p>特別な機材は必要ありません。お店で撮った写真を、そのまま送ってください。</p>", "u-phone-travel", "スマホで海辺の町の写真を撮る人の手", 1920, 1281, "50% 45%")
+    return sv_plate("photo", "投稿の写真は、|スマホで撮れば足ります。", "<p>特別な機材は必要ありません。お店で撮った写真を、そのまま送ってください。</p>", "u-phone-travel", "スマホで海辺の町の写真を撮る人の手", 1920, 1281, "50% 45%")
 
 
 def sns_calendar(d):
@@ -227,7 +227,7 @@ def strategy_hero():
 
 def strategy_meet(d):
     memo = fig("sc-memo", '<dl><div><dt>確かめること</dt><dd>段階ごとの数字と、仮説とのずれ</dd></div><div><dt>決めること</dt><dd>続けること、変えること、やめること</dd></div></dl>')
-    return sv_plate("does", "月に1回、|見直します。", memo, "b-three-talk-sea", "窓の明るい部屋で、机を囲んで話す3人", 1536, 1024, "50% 40%", "is-r")
+    return sv_plate("does", "計画は、|月に1回見直します。", memo, "b-three-talk-sea", "窓の明るい部屋で、机を囲んで話す3人", 1536, 1024, "50% 40%", "is-r")
 
 
 def strategy_keep(d):
@@ -245,7 +245,7 @@ def recruit_plan_sort(d):
 
 
 def recruit_plan_start(d):
-    return sv_plate("start", "4月の入社なら、|11月に始めます。", "<p>求人を出す前に、採りたい人を決め、原稿とホームページを用意します。</p><p class=\"sc-cap\">上の見本に合わせた場合</p>", "u-calendar-pins", "日付に赤い画びょうを留めたカレンダー", 1920, 1281, "50% 60%")
+    return sv_plate("start", "4月の入社なら、|募集の準備は|11月に始めます。", "<p>求人を出す前に、採りたい人を決め、原稿とホームページを用意します。</p><p class=\"sc-cap\">上の見本に合わせた場合</p>", "u-calendar-pins", "日付に赤い画びょうを留めたカレンダー", 1920, 1281, "50% 60%")
 
 
 def recruit_plan_budget(d):
@@ -255,7 +255,7 @@ def recruit_plan_budget(d):
                 f'<ul class="sv-split__key">{"".join(f"<li>{e(n)} <b>{e(x)}</b></li>" for n, x, _ in items)}</ul></li>')
     first = [("採用ホームページ", "10万円", 10), ("求人原稿", "3万円", 3)]
     month = [("広告費", "10万円", 10), ("手数料", "3万円", 3), ("採用ホームページの管理", "5,000円", 0.5)]
-    return sec("budget", "時期と方法と、|予算まで決めます。", fig("sc-budget", f'<ul>{bar("はじめに", "13万円", first)}{bar("広告を出す月", "13万5,000円", month)}</ul>', "架空の旅館。計画と打ち合わせの料金は別です", "予算の計画"))
+    return sec("budget", "募集の時期と方法、|予算まで決めます。", fig("sc-budget", f'<ul>{bar("はじめに", "13万円", first)}{bar("広告を出す月", "13万5,000円", month)}</ul>', "架空の旅館。計画と打ち合わせの料金は別です", "予算の計画"))
 
 
 # ---------------------------------------------------------------- 採用ホームページ
@@ -304,7 +304,7 @@ def recruit_copy_diff(d):
 def recruit_copy_hear(d):
     return f"""    <section class="sc-hear" id="does">
       {pic("u-notebook-writing", "話を聞きながら、ノートに書き取る手元", "40% 50%")}
-      <div class="reveal"><h2 class="sv-h">{lines_html("書く前に、|現場の方にも伺います。")}</h2><p class="sv-lead">社内では当たり前で、求人票に書かれていないことを見つけます。</p>
+      <div class="reveal"><h2 class="sv-h">{lines_html("求人票を書く前に、|現場の方にも伺います。")}</h2><p class="sv-lead">社内では当たり前で、求人票に書かれていないことを見つけます。</p>
         {fig("sc-talk", '<blockquote><b>経営者</b>経験がなくても、来てほしい。</blockquote><blockquote class="is-us"><b>現場の方</b>行事の日は、みんなで代わります。</blockquote>', "架空の介護施設")}</div>
     </section>"""
 

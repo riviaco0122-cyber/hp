@@ -5,7 +5,7 @@
 # 詳しい内容は、メニューごとのページに置く（web_detail.py・web_detail_menus.py）。どのメニューも href で専用ページへつなぐ。
 # 料金の決まり（人の決定 2026-12-23）：ホームページは機能で分けた3プラン（5万円・10万円・20万円〜）、採用ホームページは別のプラン（10万円）。
 # そのほかは相場を見て決めた案。広告の手数料20%・計画と打ち合わせ 月5万円〜・採用代行 月20万円〜は以前から掲載している金額。
-# 金額を変えるときは、ここと web_detail.py・web_detail_menus.py を直す（組み合わせ例の合計も手で合わせる）。
+# 金額を変えるときは、ここと web_detail.py・web_detail_menus.py を直す。
 
 WEB_PRICE_PROMISE = "作業の前に見積もりをお出しします。ご了承なしに費用が増えることはありません。"
 WEB_PRICE_NOTE = "金額は税別です。広告費・ドメイン代・撮影費などの実費は別にかかります。" + WEB_PRICE_PROMISE
@@ -19,8 +19,7 @@ WEB_ASK_NAMES = {
 
 # menus: 先頭は、何をするかを決める上流の相談。残りが個別のメニュー。
 #        price は (前置き, 数字, 単位) の並び。href は専用ページ。
-#        一覧に出す一言は web_short.py の WEB_SHORT の menu に書く
-# sets: 始め方の例。items は (場面, メニュー)
+#        料金を出すのは詳しいページだけ（人の指摘 2026-12-25「料金は各サービスページでの紹介で良い」）。一覧に出す一言は web_short.py の WEB_SHORT の menu に書く
 WEB_MENU = {
     "marketing": dict(
         menus=[
@@ -33,17 +32,6 @@ WEB_MENU = {
             dict(id="sns-ads", name="SNS広告", price=[("手数料", "広告費の20", "%"), ("最低", "月3", "万円")], href="service-sns-ads.html"),
             dict(id="sns", name="SNS運用", price=[("運用", "月10", "万円〜")], href="service-sns.html"),
         ],
-        sets=[
-            dict(name="まず見つかるようにする",
-                 items=[("探す", "Googleマップ対策"), ("確かめる", "ホームページ制作（基本プラン）")],
-                 first="8万円", monthly="1万5,000円", note=""),
-            dict(name="検索から見つけてもらう",
-                 items=[("探す", "Googleマップ対策"), ("探す", "SEO対策・記事づくり"), ("確かめる", "ホームページ制作（基本プラン）")],
-                 first="8万円", monthly="6万5,000円", note=""),
-            dict(name="広告で早く見つけてもらう",
-                 items=[("探す", "検索広告"), ("確かめる", "ホームページ制作（基本プラン）")],
-                 first="5万円", monthly="13万5,000円", note="広告費10万円を含む"),
-        ],
     ),
     "recruit": dict(
         menus=[
@@ -53,17 +41,6 @@ WEB_MENU = {
             dict(id="copy", name="求人原稿の作成", price=[("1職種", "3", "万円〜")], href="service-recruit-copy.html"),
             dict(id="jobads", name="求人広告・SNS採用広告", price=[("手数料", "広告費の20", "%"), ("最低", "月3", "万円")], href="service-recruit-ads.html"),
             dict(id="rpo", name="採用代行", price=[("担当1名", "月20", "万円〜")], href="service-recruit-rpo.html"),
-        ],
-        sets=[
-            dict(name="まず伝わるようにする",
-                 items=[("調べる", "採用ホームページ制作"), ("決める", "求人原稿の作成（1職種）")],
-                 first="13万円", monthly="5,000円", note=""),
-            dict(name="応募を増やす",
-                 items=[("知る", "求人広告・SNS採用広告"), ("調べる", "採用ホームページ制作"), ("決める", "求人原稿の作成（1職種）")],
-                 first="13万円", monthly="13万5,000円", note="広告費10万円を含む"),
-            dict(name="採用の実務を任せる",
-                 items=[("知る", "求人広告・SNS採用広告"), ("面接・入社", "採用代行")],
-                 first="0円", monthly="33万円〜", note="採用代行20万円と、別にかかる広告費10万円・手数料3万円"),
         ],
     ),
 }

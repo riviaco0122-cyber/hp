@@ -7,7 +7,6 @@
 # WEB_SHORT にキーがあるページだけ、この型で組む。見た目は css/service.css（このページだけで読む）。
 
 # 「〜」のつく料金の意味（人の確認 2026-12-25。docs/service-pages/briefs.md 7章）
-FROM_NOTE = "「〜」のつくものは、基本の内容の料金です。ほかに足したいことがあれば、別にお見積もりします。"
 FROM_ONE = "基本の内容の料金です。<wbr><n-b>ほかに足したいことがあれば、</n-b><wbr><n-b>別にお見積もりします。</n-b>"  # 詳しいページ用
 SV_TERMS = "税別｜1か月から｜解約は1週間前まで"
 
@@ -16,9 +15,9 @@ WEB_SHORT = {
     "search-ads": dict(
         fee_at="lb",
         pain_title="広告費を、|無駄にしたくないとき",
-        pains=[("前に出したが、|合わなかった", "合わなかった理由を、地域と言葉から探します"),
+        pains=[("前に広告を出したが、|合わなかった", "合わなかった理由を、地域と言葉から探します"),
                ("どんな広告に|すればよいか、|分からない", "頼みたい人が使う言葉で、広告文を書きます"),
-               ("効いているか|分からない", "毎月の結果を見て、続けるかを決められます")],
+               ("広告が効いているか|分からない", "毎月の結果を見て、続けるかを決められます")],
         lead="困って検索した、そのときに御社の広告を見せます。準備から毎月の見直しまで引き受けます。",
         secs=["case", "words", "vs"],
         case_title="「半信半疑」から、|月平均9件の|見積もり依頼へ。",
@@ -31,7 +30,7 @@ WEB_SHORT = {
     ),
     "website": dict(
         fee_at="rt",
-        pain_title="古いのは|分かっているとき",
+        pain_title="古いホームページを、|直せずにいるとき",
         pains=[("何年も|直していない", "使える文章と写真は残すので、一から用意しなくて済みます"),
                ("仕事の中身が|伝わっていない", "何を頼めるかを、初めての人にも分かる形にします"),
                ("公開したあと、|更新できない", "送っていただければ、月1回、当社で差し替えます")],
@@ -52,7 +51,7 @@ WEB_SHORT = {
         lead="今日は開いているか、どんな店か。地図を見た人が知りたいことを整え、更新と口コミの返信文づくりも続けます。",
         ask_after=("look", ""),
         secs=["look", "reply"],
-        price_title="1回の設定と、|毎月の運用",
+        price_title="はじめの設定と、|毎月の運用の料金",
         note="別にかかるもの：写真の撮影、2店舗目から。",
         steps=[("you", "相談"), ("we", "今の情報の|確認"), ("you", "本人確認と|写真"), ("we", "初期設定・|運用")],
         term="初期設定が終わるまでの期間は、お見積もりのときにお伝えします。",
@@ -68,7 +67,7 @@ WEB_SHORT = {
         secs=["case", "wall", "vs"], case_cls="is-light",
         case_title="毎月数件だった|直接の問い合わせが、|10数件に。",
         case_say="ホームページのつくり直しと、検索から見つけてもらう計画を合わせた結果です。",
-        vs_title="見つかるまで、|数か月かかります。",
+        vs_title="検索で見つかるまで、|数か月かかります。",
         price_title="毎月、|この4つを|続けます",
         works=[("検索される|言葉を調べる", "o-lens"), ("記事を|1本つくる", "o-note"), ("今あるページを|直す", "website"), ("見られた回数を|報告する", "o-letter")],
         note="別にかかるもの：2本目からの記事、撮影、ホームページのつくり直し。つくった記事は、解約したあともそのまま使えます。",
@@ -117,7 +116,7 @@ WEB_SHORT = {
         lead="勧められたものを、全部やる必要はありません。先にすることと、今はしないことを、予算と一緒に決めます。", hero="wide",
         ask_after=("tree", ""),
         secs=["stages", "env", "strong", "aim", "act", "tree", "meet", "keep"],
-        price_title="計画と、|月1回の|打ち合わせ",
+        price_title="計画と、|月1回の|打ち合わせの料金",
         works=[("お客様を|決める", "o-lens"), ("強みを|言葉にする", "o-note"), ("順番と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
         note="別にかかるもの：ホームページの制作や、広告の運用などの作業。",
         steps=[("you", "相談"), ("we", "聞き取りと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
@@ -133,7 +132,7 @@ WEB_SHORT = {
         lead="欠員が出てから求人を急いで出すと、選ぶ時間がありません。採りたい人と、募集の時期・方法・予算を、先に決めておきます。", hero="wide",
         ask_after=("sort", ""),
         secs=["three_r", "sort", "start", "budget"],
-        price_title="計画と、|月1回の|打ち合わせ",
+        price_title="計画と、|月1回の|打ち合わせの料金",
         works=[("採りたい人を|決める", "o-badge"), ("働く魅力を|言葉にする", "o-note"), ("時期と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
         note="別にかかるもの：求人原稿やホームページの制作、広告の運用。",
         steps=[("you", "相談"), ("we", "聞き取りと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
@@ -176,7 +175,7 @@ WEB_SHORT = {
         pain_title="求人が、|見られていないとき",
         pains=[("載せたのに、|誰も見ていない", "求人サイトを見ていない人にも、SNSの広告で知らせます"),
                ("広告の画像を|つくれない", "広告文と画像は、当社でつくります"),
-               ("効いているか|分からない", "応募の数を毎月見て、続けるかを決められます")],
+               ("広告が効いているか|分からない", "応募の数を毎月見て、続けるかを決められます")],
         lead="よい求人票も、見られなければ応募は来ません。求人サイトやInstagramの広告を、毎月の見直しまで引き受けます。",
         ask_after=("cost", ""),
         secs=["cost", "age"],
@@ -206,8 +205,7 @@ WEB_SHORT = {
         lead="よい仕事をしていても、知られていなければ選ばれません。ホームページ、地図、検索、広告、SNSの中から、必要なところを直します。",
         menu={"strategy": "何から始めるかを決める", "website": "会社の顔になる、6つのページ", "map": "近くで探す人に、地図で見つけてもらう", "seo": "検索で見つかる記事を、毎月1本",
               "search-ads": "今探している人に、広告を出す", "sns-ads": "まだ知らない地域の人に、知らせる", "sns": "週2回の投稿を、続ける"},
-        price_note=FROM_NOTE + "広告費・ドメイン代・撮影費などの実費は、別にかかります。",
-        cta="増えない理由を、|一緒に確かめます。",
+        cta="問い合わせが|増えない理由を、|一緒に確かめます。",
         spans=[(0, 25), (25, 25), (50, 50), (62, 38)],
         ease=[("見積もりが先", "追加の費用がかかるときは、先に金額をお伝えします。"),
               ("手元に残る", "ホームページはデータをお渡しします。広告やSNSのアカウントは、解約後もそのまま使えます。")],
@@ -216,7 +214,6 @@ WEB_SHORT = {
     "recruit": dict(
         lead="よい職場でも、求人票の数行では伝わりません。採用ホームページ、求人原稿、広告、応募者への連絡の中から、必要なところを直します。",
         menu={"plan": "誰を、いつ、どう採るかを決める", "site": "働く一日が見える、6つのページ", "copy": "応募する人が知りたい順に、書き直す", "jobads": "求人サイトやInstagramで、知らせる", "rpo": "応募者への返事と、面接の日程調整"},
-        price_note=FROM_NOTE + "広告費・求人サイトの掲載費・撮影費などの実費は、別にかかります。",
         cta="応募が来ない理由を、|一緒に確かめます。",
         spans=[(0, 25), (25, 50), (50, 50), (62, 38)],
         ease=[("見積もりが先", "追加の費用がかかるときは、先に金額をお伝えします。"),
@@ -509,7 +506,7 @@ def short_detail_sections(key):
 
 {sv_faq(d["faq"])}
 
-{sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], f'<a href="service-{d["parent"]}.html#menu" class="wmore">料金一覧 {ARROW}</a>')}"""
+{sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], f'<a href="service-{d["parent"]}.html#menu" class="wmore">サービス一覧 {ARROW}</a>')}"""
 
 
 # ---------------------------------------------------------------- 一覧
@@ -540,12 +537,10 @@ def short_index_sections(key, name, steps, faq, extra):
     d, s = WEB_INDEX[key], WEB_SHORT[key]
     ph, alt, w, h, pos = d["photo"]
     menus = {m["id"]: m for m in WEB_MENU[key]["menus"]}
-    by_name = {m["name"]: m["id"] for m in WEB_MENU[key]["menus"]}
     road = "".join(f"""<li style="--w: {30 - i * 7}px"><h3>{e(st["name"])}</h3>{sv_pic(ROAD_PICS[key][i])}<p>{lines_html(st["worry"].rstrip("。"))}</p><ul>{"".join(f'<li><a href="#menu-{m}"><span>{lines_html(sv_name(menus[m]["name"]))}</span>{ARROW}</a></li>' for m in st["menus"])}</ul></li>""" for i, st in enumerate(d["road"]))
     xs = WEB_INDEX_CASES[key]
     cases = "".join(sv_case_big(c, href) for c, href in xs)
-    rows = "".join(f"""<li id="menu-{m["id"]}"><a href="{m["href"]}">{sv_pic(m["id"])}<b>{e(m["name"]).replace("・", "・<wbr>")}</b><span class="sv-menu__what">{e(s["menu"][m["id"]])}</span><span class="wfee__price">{"".join(price_num(*p) for p in m["price"])}</span>{ARROW}</a></li>""" for m in WEB_MENU[key]["menus"])
-    sets = "".join(f"""<li><h3>{e(x["name"])}</h3><ul>{"".join(f"<li>{sv_pic(by_name[re.sub('（.*', '', b)])}{lines_html(re.sub('（.*|・.*', '', b).replace('採用ホームページ', '採用|ホーム|ページ').replace('ホームページ制作', 'ホームページ|制作').replace('Google', 'Google|').replace('原稿の', '原稿の|'))}</li>" for _, b in x["items"])}</ul><dl><div><dt>はじめに</dt><dd>{money(x["first"])}</dd></div><div><dt>毎月</dt><dd>{money(x["monthly"])}</dd></div></dl>{f'<small>{e(x["note"])}</small>' if x["note"] else ""}</li>""" for x in WEB_MENU[key]["sets"])
+    rows = "".join(f"""<li id="menu-{m["id"]}"><a href="{m["href"]}">{sv_pic(m["id"])}<b>{e(m["name"]).replace("・", "・<wbr>")}</b><span class="sv-menu__what">{e(s["menu"][m["id"]])}</span>{ARROW}</a></li>""" for m in WEB_MENU[key]["menus"])
     own = _own_works(d) if key == "marketing" else _own_people(d)
     ease = "".join(f"<li><b>{e(t)}</b><p>{e(x)}</p></li>" for t, x in s["ease"])
     other = "recruit" if key == "marketing" else "marketing"
@@ -557,10 +552,10 @@ def short_index_sections(key, name, steps, faq, extra):
         <p class="sv-hero__lead">{e(s["lead"])}</p>
         <div class="whero__btn">{ask_btn(key)}</div></div>
       </div>
-      <div class="sv-top__ph" style="--pos: {pos}">{photo(ph, alt=alt, width=w, height=h, lazy=False, priority=True)}<p class="sv-top__least">{e(d["least"])}</p></div>
+      <div class="sv-top__ph" style="--pos: {pos}">{photo(ph, alt=alt, width=w, height=h, lazy=False, priority=True)}</div>
     </section>
 
-    <nav class="sv-nav" aria-label="このページの内容"><ul class="container">{"".join(f'<li><a href="#{i}">{t}{ARROW}</a></li>' for i, t in (("road", "悩みから選ぶ"), ("case", "支援した例"), ("menu", "メニューと料金"), ("faq", "よくあるご質問")))}</ul></nav>
+    <nav class="sv-nav" aria-label="このページの内容"><ul class="container">{"".join(f'<li><a href="#{i}">{t}{ARROW}</a></li>' for i, t in (("road", "悩みから選ぶ"), ("case", "支援した例"), ("menu", "サービス一覧"), ("faq", "よくあるご質問")))}</ul></nav>
 
     <section class="sv-sec sv-road" id="road">
       <div class="container reveal"><h2 class="sv-h">{lines_html(d["road_title"])}</h2></div>
@@ -578,14 +573,9 @@ def short_index_sections(key, name, steps, faq, extra):
 
     <section class="sv-sec sv-sec--soft" id="menu">
       <div class="container reveal">
-        <div class="sv-price__top"><div><h2 class="sv-h">メニューと料金</h2>{sv_terms()}</div><div>{ask_btn(key)}</div></div>
-        <ul class="sv-menu">{rows}</ul>
-        <p class="sv-price__note">{e(s["price_note"])}</p>
+        <h2 class="sv-h">サービス一覧</h2><p class="sv-lead">料金は、それぞれのページに載せています。</p>
+        <ul class="sv-menu">{rows}</ul>{ask_row(key, "1つから頼めます。")}
       </div>
-    </section>
-
-    <section class="sv-sec" id="sets">
-      <div class="container reveal"><h2 class="sv-h">始め方の例</h2><ul class="sv-sets">{sets}</ul>{ask_row(key, "1つから頼めます。")}</div>
     </section>
 
 {web_why(key)}
