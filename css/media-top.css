@@ -197,7 +197,8 @@ main .mcta__plans { margin-top: 22px; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   .mindex__list { gap: 20px; }
-  .mindex__label { font-size: 15px; letter-spacing: 0; }
+  .mindex__item { gap: 0 8px; }
+  .mindex__label { font-size: clamp(13px, 1.4vw, 15px); letter-spacing: 0; }
   .mcases__grid { gap: 32px; }
   .mq { column-gap: 40px; }
   .mq__q { font-size: 15px; letter-spacing: 0; }

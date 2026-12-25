@@ -3922,7 +3922,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 .lchap__list { margin-top: 14px; }
 .lchap__list li + li { border-top: 1px dashed var(--m-line); }
 .lchap__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 10px 0; color: var(--m-ink); }
-.lchap__name { min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.lchap__name { min-width: 0; font-family: var(--font-serif); font-size: 16px; letter-spacing: 0.04em; line-height: 1.6; overflow-wrap: anywhere; }
 .lchap__go { flex-shrink: 0; color: var(--m-ink); }
 .lchap__link:hover .lchap__name { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 900px) {
