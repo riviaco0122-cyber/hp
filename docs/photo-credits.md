@@ -55,7 +55,7 @@
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
 | `u-hearth-window.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
-| `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業）、アキヤドのトップの最初の画面（`MTOP_PHOTOS`） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
+| `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業）、アキヤドのトップの「まず読む」のカード（`MTOP_PHOTOS`） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（2026-12-18 清掃代行の記事に使う案を外した。京都の寺院の丸窓に見え、場所が特定できるため） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | minpaku-setsuzei（2026-12-07。それまで未使用） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling・WEB集客支援の表紙・SNS運用の詳しいページ（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
@@ -92,10 +92,10 @@
 
 | ファイル | 内容 | 使う場所（2026-12-04） |
 |---|---|---|
-| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
-| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | アキヤドのトップの最初の画面（イメージ。2026-12-25、`MTOP_PHOTOS`） |
+| `b-rain-garden-living.jpg` | 雨の庭に開いた古民家の居間（ソファと急須） | アキヤドのトップの「まず読む」のカード（`MTOP_PHOTOS`。小さく使う） |
+| `b-dusk-engawa-house.jpg` | 夕暮れ、灯りのともる縁側のある家 | アキヤドのトップの最初の画面の大きい写真（イメージ。2026-12-25） |
 | `b-rain-window-dining.jpg` | 雨の窓辺と、灯りのともる居間・食卓 | 未使用（ホームページの表紙は元の風景の写真に戻した。人の指摘 2026-12-04：スマホで引き伸ばされて粗い） |
-| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | アキヤドのトップの最初の画面（イメージ。2026-12-25、`MTOP_PHOTOS`） |
+| `b-sea-view-living.jpg` | 海と集落を見下ろす古民家の居間 | アキヤドのトップの「まず読む」のカード（イメージ。2026-12-25、`MTOP_PHOTOS`） |
 | `b-morning-tea-engawa.jpg` | 朝、庭を眺めてお茶を飲む人（和室） | 会社のページの最後の相談（`cta()`。ホームページ・事業ごと・私たちについての共通の部品。一言「観光地でなくても、収益物件になり得ます。」の隣で、ふつうの古い家が人の過ごす場所になる姿を見せる） |
 | `b-forest-room-tea.jpg` | 森に面した部屋で、お茶を手にくつろぐ人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-forest-sofa-tea.jpg` | 木漏れ日の居間のソファで、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
@@ -110,7 +110,7 @@
 | `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | アキヤドのトップの最初の画面（イメージ。2026-12-25、`MTOP_PHOTOS`） |
+| `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | アキヤドのトップの「まず読む」のカード（イメージ。2026-12-25、`MTOP_PHOTOS`） |
 | `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | WEB集客支援（戦略・ブランドづくり）と、その詳しいページ（ホームページからは 2026-12-06 に外した） |
@@ -141,3 +141,14 @@
 | `b-bonfire-forest-night.jpg` | 夜の森の焚き火 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-ember-night.jpg` | 闇に舞う焚き火の火の粉 | アキヤドの相談の節（`media_cta`。トップ・ガイド・テーマ別などの最後。部品の一部なので、どのページでも同じ写真） |
 | `b-ginkgo-leaves.jpg` | `b-ginkgo-shrine` の上の66%を切り取ったもの（黄色いイチョウの葉だけ。名札は入らない。品質92で書き出し） | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
+
+# イラスト（アキヤドのトップ。2026-12-25）
+
+Figma の `generate_image`（ファイル「アキヤド 図解リデザイン」）で作り、白い地を抜いて WebP にした。飾りなので alt は空。画風：深い緑の線、塗りは緑・生成り・木の茶と、朱を少し。人と場面が主役の目の高さの絵にし、パース的な模型・文字・ロゴは入れない。特定の人に似せていない。
+
+| ファイル | 場面 | 使う所 |
+|---|---|---|
+| `images/illust/top-key.webp` | 古い家の玄関で、鍵を渡す人と受け取る人 | 「3つの道を比べて読む」の「売る」 |
+| `images/illust/top-rest.webp` | 縁側でお茶を飲む人と、庭を掃く人 | 同「任せる」 |
+| `images/illust/top-futon.webp` | 和室で布団を整える人 | 同「自分で宿にする」 |
+| `images/illust/top-talk.webp` | 書類を見ながら相談する二人（あごの下の影の塗りを1か所直した） | 相談の節 |

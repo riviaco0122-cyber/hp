@@ -126,5 +126,10 @@
 - **守ること**：事実・数字・出典・体験の文は変えない。図の数字は本文にあるものだけを使う。自社の実物の写真でないものを、自社の宿や体験の写真のように見せない
 - **先に直す記事（10画面以上・27本。長い順）**：`minpaku-guest-question-report`（21.7）、`akiya-demolish-or-renovate`（14.1）、`case-owner-subsidy-akiya`（13.3）、`akiya-utilization-options`（13.2）、`minpaku-shukyaku-first-steps`（13.1）、`case-owner-castle-town-nagaya`（13）、`minpaku-house-guide`（13）、`case-owner-satoyama-airdna`（12.7）、`minpaku-baikyaku`（12.6）、`akiya-holding-costs`（12.4）、`minpaku-mujin-checkin`（12.4）、`minpaku-remote-operation`（12）、`akiyado-consultation-flow`（11.9）、`akiya-3000man-deduction`（11.7）、`akiya-lease-types`（11.7）、`akiya-law-kanri-fuzen`（11.4）、`case-owner-rental-side-business`（11.4）、`case-owner-setouchi-cycling`（11.4）、`inn-kpi-basics`（11.4）、`minpaku-staff-atsumekata`（11.1）、`minpaku-start-steps`（10.8）、`minpaku-ryokin-kimekata`（10.4）、`guest-review-tips`（10.3）、`akiya-minpaku-suitability`（10.1）、`minpaku-investment-yield`（10.1）、`akiya-inherited-house-to-inn`（10）、`minpaku-hoken`（10）
 
+#### トップを立体に組み直す（2026-12-25。社長の確認はまだ）
+- 指摘：もっと他のサービスページを参考にデザインにこだわる／立体感が無くなりすぎ／3つの道の表はもっとシンプルに／当事者の節は文字が多すぎる／イラストが読む合間の緩衝材になる（パース的な模型は不要）
+- 直し方：最初の画面を「記事1本」から「サービスの顔」（言葉とボタン・写真・1分診断のカード・検索の帯）へ。以下、節ごとに重なりを1つずつ持たせる（事例＝題名の札、状況＝手前に出る見出し、学ぶ＝積み重なる板、比べる＝白い列3つ、当事者＝写真に重ねた数字、相談＝絵と流れの面）
+- この節の上にある「方針転換」のうち、主役の記事1本・検索を記事のあとに置く・角 4px は、この組み直しで置き換えた
+
 ## 5. 変えないもの
 URL・公開日・記事の本文・数字・出典・体験・問い合わせの送信先・計測のイベント名（足すのはよい）。非公開の金額が逆算できる見せ方をしない。

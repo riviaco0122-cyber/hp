@@ -262,8 +262,8 @@ def thumb(a, size="", pic=None):
     if size == "hero":
         # 記事の表紙は写真だけを出す。文字入りのアイキャッチは OGP と一覧にだけ使う（見出しのすぐ下に同じ言葉を2度出さない。デザイン部の講評 2026-12-06）
         img = photo(name, alt=alt, width=1600, height=700, sizes="(max-width: 899px) 100vw, 800px", lazy=False, priority=True)
-    elif size == "lead":  # トップの最初の画面の大きいカード（最初に出る写真なので、遅延読み込みにしない）
-        img = photo(name, alt=alt, width=1200, height=800, sizes="(max-width: 899px) 100vw, 780px", lazy=False, priority=True, big_webp=True)
+    elif size == "lead":  # トップの「注目の事例」の大きいカード
+        img = photo(name, alt=alt, width=1200, height=800, sizes="(max-width: 899px) 100vw, 780px", big_webp=True)
     else:
         img = photo(name, width=720, height=480, sizes="(max-width: 899px) 40vw, 400px")
     if a.get("photo_pos") and not pic:  # 横長に切り取っても写真の主役が切れない位置（例 "50% 35%"。縦長の写真で、主役が真ん中にないとき。media_hero の photo_pos と同じ）
@@ -547,19 +547,20 @@ def media_cta_title(category=""):
 def media_cta(category="operation", plans=False):
     """アキヤドの相談の節（トップと、記事以外のページの最後）。左に言葉とボタン、右に「ご相談のあとの流れ」（PLAN_FLOW の手順の名前だけ）。
     宿の集客・採用の相談（MEDIA_CTA_TEXT にある分野）は手順が違うので、流れを出さない。
-    plans はプランへのリンクの行（トップだけ。3つの道の表から会社のプランを外し、ここに寄せた）"""
+    plans はトップだけの形：説明の文を省き、相談の場面のイラストと、プランの条件と流れの記事へのリンクを足す（3つのプランへは「状況から選ぶ」から行ける）"""
     title, lead = media_cta_title(category), MEDIA_CTA_TEXT.get(category, MEDIA_CTA_TEXT[""])[1]
+    pic = '<img class="mcta__ill" src="images/illust/top-talk.webp" alt="" width="880" height="660" loading="lazy" decoding="async">' if plans else ""
     flow = "" if category in MEDIA_CTA_TEXT else f"""
-        <div class="mcta__flow"><p class="mcta__label">ご相談のあとの流れ</p>
+        <div class="mcta__flow">{pic}<p class="mcta__label">ご相談のあとの流れ</p>
           <ol>{"".join(f"<li>{e(n)}</li>" for n, _ in PLAN_FLOW)}</ol></div>"""
-    links = "".join(f'<a href="media/{MEDIA_SERVICE_BY_KEY[k]["slug"]}.html">{e(MEDIA_SERVICE_BY_KEY[k]["name"])}</a>' for k in ("sell", "use", "side"))
+    lead_p = "" if plans else f"""
+          <p class="mcta__lead">{lead}</p>"""
     plan_row = f"""
-          <div class="mcta__plans">{links}{msec_more("media/plans.html", "プランの条件を見る")}{msec_more("media/akiyado-consultation-flow.html", "相談から開業までの流れ")}</div>""" if plans else ""
+          <div class="mcta__plans">{msec_more("media/plans.html", "プランの条件を見る")}{msec_more("media/akiyado-consultation-flow.html", "相談から開業までの流れ")}</div>""" if plans else ""
     return f"""    <section class="mcta" aria-label="ご相談">
       <div class="container mcta__grid{"" if flow else " mcta__grid--solo"}">
         <div class="mcta__box">
-          <h2 class="mcta__title">{title}</h2>
-          <p class="mcta__lead">{lead}</p>
+          <h2 class="mcta__title">{title}</h2>{lead_p}
           {MCTA_POINTS}
           <div class="mcta__btns">
             <a href="contact.html?category={category}&amp;from=akiyado" class="mbtn" data-cta="media-bottom">無料で相談する {ARROW}</a>

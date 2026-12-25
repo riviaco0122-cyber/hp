@@ -1323,7 +1323,6 @@ body.is-media .msec--first { padding-top: 32px; }
 .mcta__btns, .mplans__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
 .mplans__cta { margin-top: 48px; }
 .mcta__plans { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 20px; font-size: 14px; }
-.mcta__plans a:not(.msec__more) { display: inline-flex; align-items: center; min-height: 44px; color: var(--m-ink); text-decoration: underline; text-decoration-color: var(--m-line); text-underline-offset: 5px; }
 .mplans__cards { display: grid; gap: 20px; }
 .mplans__cards--1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mplans__cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

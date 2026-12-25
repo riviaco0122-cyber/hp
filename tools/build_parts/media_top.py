@@ -1,8 +1,7 @@
-# アキヤドのトップ（2026-12-24 作り直し。基本設計は docs/design-refs/akiyado-redesign-2026-12-24.md、決まりは docs/design-guide.md 9章）。
-# アキヤドはメディア：検索から来て、探して、読んで、また戻る場所。読み手の用事は「調べる（記事）・確かめる（診断）・頼む（プラン・相談）」の3つだけ。
-# 並び：最初の画面（主役の記事1本を写真と題名の左右で・続きの4本・診断と検索の1段）→ 注目の事例 → 状況から選ぶ → 基礎から学ぶ → 新着 → 比べて読む → 書いている人 → 相談。
-# ニュースの一面に見せない（2026-12-24 の指摘）：縦積みの小さな行・区切り線・文字だけの一覧・日付を使わず、大きさの差と余白で見せる。日付は新着の節だけに出す
-# トップだけの見た目は css/media-top.css、ヘッダー・下の帯・カード・相談の節などの共通の部品は css/style.css
+# アキヤドのトップ（基本設計と経緯は docs/design-refs/akiyado-redesign-2026-12-24.md、決まりは docs/design-guide.md 9章）。
+# 並び：最初の画面（言葉とボタン・写真に重ねた1分診断・またがる検索の帯）→ まず読む5本 → 注目の事例 → 状況から選ぶ → 基礎から学ぶ → 新着 → 比べて読む → 当事者 → 相談。
+# トップだけは立体で見せる（2026-12-25 の指摘「立体感が無くなりすぎ」）：薄い地に白い面を浮かせ、写真に面を重ね、節の境に面をまたがせる。影は3段だけ。日付を出すのは新着の節だけ
+# トップだけの見た目は css/media-top.css。ヘッダー・下の帯・カードの骨組みなどの共通の部品は css/style.css
 
 # 当事者の記録：数字は全部、私たちが運営する下田の宿のもの。どの宿の・いつの数字かを、数字の下に必ず書く
 # （イメージ写真の宿の数字に見せない。写真はこの宿の実物だけを使う）
@@ -13,7 +12,9 @@ MRECORD_FACTS = [
     ("約", "14", "か月", "初期投資をほぼ回収"),
     ("数か月に", "1", "回ほど", "現地に行く頻度"),
 ]
-MRECORD_SRC = "数字はこの宿の運営記録（2026年9月時点。回収期間は改修工事を除く）。収益を保証するものではありません。"
+MRECORD_SRC = "※ 2026年9月時点。回収期間は改修工事を除く。収益を保証するものではありません。"
+
+
 def msec_head(title, more=""):
     """節の見出し（全部の節で同じ形：見出し、右に「一覧へ」。英字のラベルは付けない）。title の「|」は折ってよい位置"""
     return f'<div class="msec__head"><h2 class="msec__title">{lines_html(title)}</h2>{more}</div>'
@@ -177,10 +178,10 @@ def media_crumbs(items):
 
 # 最初の画面の「まず読む」：編集部が選んだ5本（4つの状況から1本ずつと、補助金。先頭が大きいカード）。数字の順位ではないので「人気」とは書かない
 MTOP_PICKS = ["akiya-minpaku-suitability", "akiya-law-kanri-fuzen", "kaishain-minpaku-fukugyo", "small-inn-subsidies", "minpaku-remote-operation"]
-# 最初の画面だけの写真（記事の写真が手元・書類・スマホのときに、並べて色と明るさがそろう家と暮らしの写真に差し替える。記事ページの写真は変えない）。
+# 「まず読む」だけの写真（記事の写真が手元・書類・スマホのときに、並べて色と明るさがそろう家と暮らしの写真に差し替える。記事ページの写真は変えない）。
 # b- の写真はイメージなので、私たちの宿とは書かない（docs/photo-credits.md）
 MTOP_PHOTOS = {
-    "akiya-minpaku-suitability": ("b-dusk-engawa-house", "夕暮れ、灯りのともる縁側のある古い家（イメージ）"),
+    "akiya-minpaku-suitability": ("b-rain-garden-living", ""),
     "kaishain-minpaku-fukugyo": ("b-dusk-talk-kitchen", ""),
     "small-inn-subsidies": ("u-old-house-hall", ""),
     "minpaku-remote-operation": ("b-sea-view-living", ""),
@@ -223,29 +224,23 @@ def msit_panel(g, on):
           </div>"""
 
 
-# 評価の記号の読み（記号は図形で描く。.mchk-mk）
-MWAY_ROWS = ("effort", "cost", "income", "house")  # トップで比べる行（向いている人・プランは、診断の結果とプランのページで見せる）
-MWAY_READS = {"sell": "akiya-demolish-or-renovate", "use": "akiya-lease-types", "side": "minpaku-start-steps"}  # 表の最後の行から送る、道ごとの記事
-MWAY_MARKS = [("best", "とてもよい"), ("good", "よい"), ("warn", "負担・注意"), ("none", "比べない")]
+# 「比べて読む」：3つの道 ×（手間・はじめの費用・収入）だけを、短い一言で。中身は診断の結果の表（media_check.py の CHECK_WAYS）と同じ意味にし、あちらを変えたらここも見直す。
+# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 上に載せるイラスト)
+MWAYS = [
+    ("売る", "書類の用意", "査定は無料", "代金を一括で", "akiya-demolish-or-renovate", "key"),
+    ("任せる", "ほぼなし", "ほぼなし", "毎月の家賃", "akiya-lease-types", "rest"),
+    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "futon"),
+]
 
 
-def media_ways_table():
-    """3つの道（売る・任せる・自分で宿にする）の比べる表（会社のプランの行は置かず、相談の節に寄せる）。文言は診断の結果の表と同じ CHECK_WAYS（お金の目安の行は、診断で県を選んだ人にだけ出す）。
-    スマホでも横に送らず、4列のまま縦に見比べる"""
-    keys, mark = ("sell", "use", "side"), dict(MWAY_MARKS)
-    mk = lambda m: f'<i class="mchk-mk is-{m}" role="img" aria-label="{mark[m]}"></i>'
-    seg = lambda t: "".join(f'<span class="nobr">{e(x)}</span>' for x in t.split("|"))
-    head = "".join(f'<th scope="col">{seg(CHECK_WAYS[k]["name"])}</th>' for k in keys)
-    rows = "".join(f'<tr><th scope="row">{seg(label)}</th>' + "".join(
-        f'<td>{seg(v) if isinstance(v, str) else mk(v[0]) + seg(v[1])}</td>' for v in (CHECK_WAYS[k][key] for k in keys)) + "</tr>"
-        for key, label in CHECK_WAY_ROWS if key in MWAY_ROWS)
-    rows += '<tr><td></td>' + "".join(f'<td><a href="media/{MWAY_READS[k]}.html" class="mways__read" title="{e(ARTICLE_BY_SLUG[MWAY_READS[k]]["title"])}">記事を読む<span class="visually-hidden">（{e(CHECK_WAYS[k]["name"].replace("|", ""))}）</span></a></td>' for k in keys) + "</tr>"
-    legend = "".join(f"<li>{mk(m)}{n}</li>" for m, n in MWAY_MARKS)
-    return f"""<table class="mways">
-          <thead><tr><td></td>{head}</tr></thead>
-          <tbody>{rows}</tbody>
-        </table>
-        <ul class="mways__legend">{legend}</ul>"""
+def media_ways():
+    """3つの道を、白い列3つで並べる。スマホでも横に送らず、3列のまま見比べる"""
+    return "\n".join(f"""          <li class="mway">
+            <img class="mway__ill" src="images/illust/top-{ill}.webp" alt="" width="600" height="480" loading="lazy" decoding="async">
+            <h3 class="mway__name">{name.replace("自分で", '自分で<wbr>')}</h3>
+            <dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in zip(("手間", "はじめの費用", "収入"), vals))}</dl>
+            <a href="media/{slug}.html" class="mbtn mbtn--sub" title="{e(ARTICLE_BY_SLUG[slug]["title"])}">記事を読む<span class="visually-hidden">（{name}）</span></a>
+          </li>""" for name, *vals, slug, ill in MWAYS)
 
 
 def media_index_page():
@@ -262,32 +257,47 @@ def media_index_page():
             </a></li>""" for c in MEDIA_COURSES)
     # 4. 新着：日付を出すのはこの節だけ。先頭の4本だけを写真のカードで出し、続きはボタンで開く
     cards = [article_card(a) for a in ordered]
-    # 6. 書いている人：この宿の実物の写真・数字3つ（どの宿の・いつの数字かの添え書きつき）と、監修者を1段に
+    # 当事者：この宿の実物の写真に、数字3つ（どの宿の・いつの数字かの1行つき）の面を重ねる。監修者は1行だけ
     facts = "\n".join(f"""              <div class="mrecord__fact"><dt>{e(label)}</dt><dd class="mrecord__num"><small>{e(pre)}</small>{num}<small>{e(unit)}</small></dd></div>"""
                       for pre, num, unit, label in MRECORD_FACTS)
     # 注目の事例（閲覧数の順ではないので、人気・順位の言葉と番号は付けない）：編集部が選んだ大きい1本と小さい4本。最初の画面の記事とは重ねない。
     # 全部の事例は「基礎から学ぶ」の事例の章にある
     all_cases = live(CASE_SLUGS)
-    case_picks = [article_card(ARTICLE_BY_SLUG[x]) for x in MCASE_PICKS if x in all_cases and x not in MTOP_PICKS]
+    case_picks = [article_card(ARTICLE_BY_SLUG[x], kind="" if i else "lead") for i, x in enumerate(x for x in MCASE_PICKS if x in all_cases and x not in MTOP_PICKS)]
     shimoda = ARTICLE_BY_SLUG["case-rental-house-inn-first-year"]
     photo_founder = f'<img src="images/{SUPERVISOR["photo"]}" alt="" width="144" height="144" loading="lazy" decoding="async">'
     body = f"""    <link rel="stylesheet" href="css/media-top.css?v={asset_version("css/media-top.css")}">
     <section class="mfv">
-      <div class="container">
-        <h2 class="visually-hidden">まず読む</h2>
-{article_card(picks[0], kind="lead", pic=MTOP_PHOTOS.get(picks[0]["slug"]))}
-        <div class="mfv__more">
-{chr(10).join(article_card(a, pic=MTOP_PHOTOS.get(a["slug"])) for a in picks[1:])}
+      <div class="container mfv__grid">
+        <div class="mfv__text">
+          <h1 class="mfv__title"><span>空き家を</span><span>売る。活かす。</span><span>民泊をはじめる。</span></h1>
+          <p class="mfv__lead">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
+          <div class="mfv__btns">
+            <a href="contact.html?category=operation&amp;from=akiyado-fv" class="mbtn" data-cta="media-fv">無料で相談する</a>
+            <a href="contact.html?category=document&amp;from=akiyado-fv" class="mbtn mbtn--sub" data-cta="media-fv-doc">資料をダウンロード</a>
+          </div>
         </div>
-        <div class="mfv__tools">
+        <div class="mfv__stage">
+          <figure class="mfv__photo">{photo("b-dusk-engawa-house", alt="夕暮れ、灯りのともる縁側のある古い家（イメージ）", width=1672, height=941, sizes="(max-width: 899px) 100vw, 760px", lazy=False, priority=True, big_webp=True)}</figure>
           <aside class="mfv__check" aria-label="空き家で民泊できる？1分診断">
-            <h2 class="mfv__title">空き家で民泊できる？1分診断</h2>
+            <h2 class="mfv__check-title">{lines_html("空き家で民泊できる？|1分診断")}</h2>
             {check_start("media-top", "mstart-top")}
           </aside>
-          <div class="mfv__ask">
-            <h1 class="mfv__title">{lines_html("空き家と民泊のこと、|何を知りたいですか？")}</h1>
-            {search_form("mfv-search")}
-          </div>
+        </div>
+      </div>
+      <div class="container mfv__ask-wrap">
+        <div class="mfv__ask">
+          <p class="mfv__ask-title">{lines_html("空き家と民泊のこと、|何を知りたいですか？")}</p>
+          {search_form("mfv-search")}
+        </div>
+      </div>
+    </section>
+
+    <section class="msec mread">
+      <div class="container">
+        {msec_head("まず読む")}
+        <div class="mread__list">
+{chr(10).join(article_card(a, pic=MTOP_PHOTOS.get(a["slug"])) for a in picks)}
         </div>
       </div>
     </section>
@@ -304,7 +314,7 @@ def media_index_page():
       </div>
     </section>
 
-    <section class="section msec" id="questions">
+    <section class="msec msit-sec" id="questions">
       <div class="container">
         {msec_head("ご自身の状況から選ぶ")}
         <div class="msit" data-tabs>
@@ -316,7 +326,7 @@ def media_index_page():
       </div>
     </section>
 
-    <section class="section msec" id="learn">
+    <section class="msec mlearn" id="learn">
       <div class="container">
         {msec_head("基礎から学ぶ", msec_more("media/learn.html", "コースの一覧へ"))}
         <ul class="mcourses">
@@ -325,7 +335,7 @@ def media_index_page():
       </div>
     </section>
 
-    <section class="section msec" id="all">
+    <section class="msec mnew-sec" id="all">
       <div class="container">
         {msec_head("新着記事", msec_more("media/search.html", "記事をさがす"))}
         <div id="themes">{theme_tags("all")}</div>
@@ -336,43 +346,35 @@ def media_index_page():
       </div>
     </section>
 
-    <section class="section section--soft msec" id="services">
+    <section class="msec mcompare" id="services">
       <div class="container">
-        <div class="mcompare">
-          <div class="mcompare__head">
-            <h2 class="msec__title">{lines_html("空き家の3つの道を、|比べて読む")}</h2>
-            <a href="{CHECK_URL}" class="mstart__btn" data-cta="check-media-compare">合う道を1分で診断する</a>
-          </div>
-          <div class="mcompare__table">
-        {media_ways_table()}
-            <p class="mways__note">※ 収益を保証するものではありません。</p>
-          </div>
-        </div>
+        {msec_head("空き家の3つの道を、|比べて読む")}
+        <ul class="mways">
+{media_ways()}
+        </ul>
+        <p class="mways__note">※ 収益を保証するものではありません。</p>
+        <a href="{CHECK_URL}" class="mstart__btn" data-cta="check-media-compare">合う道を1分で診断する</a>
       </div>
     </section>
 
-    <section class="section msec" id="record">
+    <section class="msec mrecord" id="record">
       <div class="container">
-        {msec_head("宿を運営する当事者が、|書いています", msec_more(f"media/{shimoda['slug']}.html", "この宿の運営事例を読む"))}
-        <div class="mrecord">
-          <figure class="mrecord__photo">
-            <img src="images/photos/node-shimoda.avif" alt="NODE Shimoda のリビング。白い壁と木の床に、ソファとローテーブル" width="1440" height="960" loading="lazy" decoding="async">
-            <figcaption>私たちの宿「NODE Shimoda」（静岡県下田市）</figcaption>
-          </figure>
-          <div class="mrecord__body">
-            <p class="mrecord__lead">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
+        {msec_head("宿を運営する当事者が、|書いています")}
+        <div class="mrecord__stage">
+          <img class="mrecord__photo" src="images/photos/node-shimoda.avif" alt="NODE Shimoda のリビング。白い壁と木の床に、ソファとローテーブル" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="mrecord__card">
+            <p class="mrecord__name">私たちの宿 NODE Shimoda（静岡県下田市）</p>
             <dl class="mrecord__facts">
 {facts}
             </dl>
             <p class="mrecord__src">{MRECORD_SRC}</p>
-            <div class="mrecord__sup">
-              {photo_founder}
-              <div>
-                <p class="mrecord__sup-name"><small>記事の監修</small>{e(SUPERVISOR["name"])}<span>{e(SUPERVISOR["role"])}</span></p>
-                <p class="mrecord__sup-bio">{e(SUPERVISOR["bio_short"])}</p>
-                {msec_more("media/company.html", "運営者情報")}
-              </div>
-            </div>
+          </div>
+        </div>
+        <div class="mrecord__foot">
+          <p class="mrecord__sup">{photo_founder}<span><small>記事の監修</small><b>{e(SUPERVISOR["name"])}</b><small>{e(SUPERVISOR["role"])}</small></span></p>
+          <div class="mrecord__links">
+            <a href="media/{shimoda['slug']}.html" class="mbtn mbtn--sub">この宿の運営事例を読む</a>
+            <a href="media/company.html" class="mbtn mbtn--sub">運営者情報</a>
           </div>
         </div>
       </div>
