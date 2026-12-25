@@ -3,7 +3,7 @@
 .sv-sec { padding-block: 92px; }
 .sv-sec--soft { background: var(--face-soft); }
 .sv-h { text-wrap: balance; font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 2.95vw, 43px); line-height: 1.45; letter-spacing: 0.02em; }
-.sv-h .ml-s > span, .sv-hero__copy .ml-s > span, .sv-vs .ml-s > span, .sv-road .ml-s > span, .sv-pains .ml-s > span, .sv-works .ml-s > span, .sv-next .ml-s > span, .sv-band p span, .sc-flow .ml-s > span, .sc-p4 .ml-s > span { display: inline-block; }
+.sv-h .ml-s > span, .sv-hero__copy .ml-s > span, .sv-vs .ml-s > span, .sv-road .ml-s > span, .sv-pains .ml-s > span, .sv-works .ml-s > span, .sv-next .ml-s > span, .sv-band p span { display: inline-block; }
 
 /* 冒頭 */
 .sv-hero { padding-block: 28px 0; background: linear-gradient(90deg, #fff 52%, var(--c-kinari) 52%); }
@@ -486,8 +486,8 @@
   .sv-menu a > :not(.sv-pic) { grid-column: 2; }
   .sv-menu b { font-size: 20px; }
   .sv-menu .sv-menu__what { margin-top: 6px; font-size: 15px; line-height: 1.7; }
-  .sv-menu b.wprice__num { font-size: 34px; }
-  .sv-menu .wfee__price { margin-top: 14px; gap: 0 10px; }
+  .sv-menu b.wprice__num { font-size: 30px; }
+  .sv-menu .wfee__price { grid-template-columns: auto 1fr; margin-top: 14px; gap: 0 16px; }
   .sv-menu .wfee__price > :only-child { grid-column: 1 / -1; }
   .sv-menu .arrow { display: none; }
   .sv-sets li { display: block; padding-top: 20px; }

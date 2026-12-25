@@ -115,8 +115,8 @@ WEB_SHORT = {
                ("いくらかければよいか|見当がつかない", "はじめの費用と毎月の費用を、計画書に書きます"),
                ("決めたことが、|続くか不安", "月1回、結果を見て、次にすることを決め直します")],
         lead="勧められたものを、全部やる必要はありません。先にすることと、今はしないことを、予算と一緒に決めます。", hero="wide",
-        ask_after=("fork", ""),
-        secs=["stages", "three", "four", "fork", "meet", "keep"],
+        ask_after=("tree", ""),
+        secs=["stages", "env", "strong", "aim", "act", "tree", "meet", "keep"],
         price_title="計画と、|月1回の|打ち合わせ",
         works=[("お客様を|決める", "o-lens"), ("強みを|言葉にする", "o-note"), ("順番と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
         note="別にかかるもの：ホームページの制作や、広告の運用などの作業。",
@@ -229,7 +229,7 @@ ROAD_PICS = {"marketing": ("know", "find", "check", "o-phone"), "recruit": ("j-k
 
 
 def sv_css():
-    return "\n".join(f'    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service", "service-scenes", "service-depth"))
+    return "\n".join(f'    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service", "service-scenes", "service-analysis", "service-depth"))
 
 
 def sv_more(label, rows):
@@ -441,7 +441,7 @@ SV_SECS = {
     "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組ほどから|月平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
     **{n: (lambda k, f=f: f(WEB_DETAIL[k])) for n, f in dict(
         pages=website_pages, own=website_own, look=map_look, reply=map_reply, wall=seo_own, make=sns_ads_make, calendar=sns_calendar,
-        stages=strategy_flow, three=strategy_three, four=strategy_four, fork=strategy_fork, meet=strategy_meet, keep=strategy_keep, sort=recruit_plan_sort, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
+        stages=strategy_flow, env=strategy_env, strong=strategy_strong, aim=strategy_aim, act=strategy_act, tree=strategy_tree, meet=strategy_meet, keep=strategy_keep, sort=recruit_plan_sort, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
         day=recruit_site_day, when=recruit_site_when, six=recruit_site_pages, diff=recruit_copy_diff, hear=recruit_copy_hear, why=recruit_copy_why,
         cost=recruit_ads_cost, age=recruit_ads_age, days=recruit_rpo_days, rule=recruit_rpo_rule, phone=sns_phone_photo, letter=recruit_rpo_reply).items()},
 }

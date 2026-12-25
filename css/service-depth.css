@@ -240,6 +240,7 @@ main .btn:hover .arrow { transform: none; }
   .sv-big .wcase__nums .is-after b { font-size: 68px; }
   .sv-big .wcase__nums.is-some .is-after b { font-size: 54px; }
   .sc-redo > img { margin-top: 72px; }
+  .sc-redo__old { left: 6px; }
 }
 @media (max-width: 1100px) { .sc-ages { min-width: 0; overflow: hidden; } }
 @media (max-width: 374px) { .sv-menu .wfee__price { gap: 4px 8px; } .sv-menu .wprice__num { font-size: 24px; } }
