@@ -2210,6 +2210,7 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
 .article__section .stat--accent .stat__num { font-size: 52px; }
 @media (max-width: 599px) {
   .article__section .stat { padding: 14px 2px 2px; }
+  .article__section :is(.stats--1, .stats--2) .stat { padding-inline: 10px; } /* 1〜2列は幅に余裕があるので、説明の文字を枠と区切り線から離す */
   .article__section .stat__num { font-size: clamp(19px, 5.6vw, 24px); } /* 3列の数字は、幅 360px でも1行に収まる大きさ */ .article__section .stats--2 .stat__num { font-size: 28px; } .article__section .stats--1 .stat__num { font-size: 30px; }
   .article__section .stats { padding-inline: 2px; }
   .article__section .stat__note n-b:not(.nu, .keep) { white-space: normal; } /* 3列のマスより長い「折らないかたまり」は、中で折ってはみ出させない */
