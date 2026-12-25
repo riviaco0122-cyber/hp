@@ -293,20 +293,16 @@ def media_index_page():
     photo_founder = f'<img src="images/{SUPERVISOR["photo"]}" alt="" width="144" height="144" loading="lazy" decoding="async">'
     body = f"""    <link rel="stylesheet" href="css/media-top.css?v={asset_version("css/media-top.css")}">
     <section class="mfv">
-      <div class="container mfv__grid">
-        <div class="mfv__text">
-          <h1 class="mfv__title"><span>空き家を</span><span>売る。活かす。</span><span>民泊をはじめる。</span></h1>
+      <figure class="mfv__photo">{photo("b-dusk-engawa-house", alt="夕暮れ、灯りのともる縁側のある古い家（イメージ）", width=1672, height=941, sizes="(max-width: 899px) 180vw, 100vw", lazy=False, priority=True, big_webp=True)}</figure>
+      <div class="container mfv__body">
+        <h1 class="mfv__title"><span>空き家を<wbr>売る。<wbr>活かす。</span><span>民泊をはじめる。</span></h1>
+        <div class="mfv__row">
           <p class="mfv__lead">{lines_html("宿を運営する私たちが、空き家と民泊の悩みに、|実際の数字でお答えします。")}</p>
           <div class="mfv__btns">
             <a href="contact.html?category=operation&amp;from=akiyado-fv" class="mbtn" data-cta="media-fv">無料で相談する</a>
             <a href="media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="media-fv-check">無料診断する</a>
           </div>
         </div>
-        <div class="mfv__stage">
-          <figure class="mfv__photo">{photo("b-dusk-engawa-house", alt="夕暮れ、灯りのともる縁側のある古い家（イメージ）", width=1672, height=941, sizes="(max-width: 899px) 100vw, 760px", lazy=False, priority=True, big_webp=True)}</figure>
-        </div>
-      </div>
-      <div class="container mfv__ask-wrap">
         <div class="mfv__ask">
           <p class="mfv__ask-title">{lines_html("空き家と民泊のこと、|何を知りたいですか？")}</p>
           {search_form("mfv-search")}
