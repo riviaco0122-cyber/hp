@@ -226,11 +226,11 @@ def msit_panel(g, on):
 
 
 # 「比べて読む」：3つの道 ×（手間・はじめの費用・収入）だけを、短い一言で。中身は診断の結果の表（media_check.py の CHECK_WAYS）と同じ意味にし、あちらを変えたらここも見直す。
-# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 面の上に立つ人の絵)
+# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 面の上に立つ人の絵, 頼めるプランの key)
 MWAYS = [
-    ("売る", "書類の用意", "査定は無料", "代金を一括で", "akiya-demolish-or-renovate", "key"),
-    ("任せる", "ほぼなし", "ほぼなし", "毎月の家賃", "akiya-lease-types", "rest"),
-    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "linen"),
+    ("売る", "書類の用意", "査定は無料", "代金を一括で", "akiya-demolish-or-renovate", "key", "sell"),
+    ("任せる", "ほぼなし", "ほぼなし", "毎月の家賃", "akiya-lease-types", "rest", "use"),
+    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "linen", "side"),
 ]
 
 MWAY_ILL_W = {"key": 418, "rest": 391, "linen": 300}  # 絵の幅（高さは全部 686。人の大きさをそろえる）
@@ -243,7 +243,29 @@ def media_ways():
             <h3 class="mway__name">{name.replace("自分で", '自分で<wbr>')}</h3>
             <dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in zip(("手間", "はじめの費用", "収入"), vals))}</dl>
             <a href="media/{slug}.html" class="mbtn mbtn--sub" title="{e(ARTICLE_BY_SLUG[slug]["title"])}">記事を読む<span class="visually-hidden">（{name}）</span></a>
-          </li>""" for name, *vals, slug, ill in MWAYS)
+            <a href="media/{MEDIA_SERVICE_BY_KEY[key]["slug"]}.html" class="mway__plan" data-cta="media-way-{key}">プランを見る<span class="visually-hidden">（{e(MEDIA_SERVICE_BY_KEY[key]["name"])}）</span></a>
+          </li>""" for name, *vals, slug, ill, key in MWAYS)
+
+
+# 「アキヤドに頼めること」：3つのプランのページへの入口。(プランの key, 写真, ひとこと)。ひとことは MEDIA_SERVICE_CARDS の内容の言い換えだけにする
+MSVC = [
+    ("sell", "u-empty-tatami-garden", "売却代金を、一括で受け取る"),
+    ("use", "irori-room", "家は持ったまま、毎月の家賃に"),
+    ("side", "scene-stay", "開業準備から、運営まで"),
+]
+
+
+def media_service_cards():
+    """プランへの入口。写真の下の端に白い面を重ねた大きなカード3つ（スマホは写真を左に置いた1行ずつ。横に送らず3つとも見える）。
+    見出しに「アキヤド」があるので、カードの名前では省く"""
+    out = []
+    for key, pic, line in MSVC:
+        sv = MEDIA_SERVICE_BY_KEY[key]
+        out.append(f"""          <li><a href="media/{sv["slug"]}.html" class="msvc__card" data-cta="media-top-plan-{key}">
+            <span class="msvc__photo">{photo(pic, alt="", width=800, height=600, sizes="(max-width: 899px) 50vw, 400px")}</span>
+            <span class="msvc__body"><small>{e(sv["eyebrow"])}</small><b>{e(sv["name"].removeprefix("アキヤド"))}</b><span class="msvc__line">{e(line)}</span>{ARROW}</span>
+          </a></li>""")
+    return "\n".join(out)
 
 
 def media_index_page():
@@ -310,6 +332,15 @@ def media_index_page():
 {chr(10).join(case_picks[1:])}
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="msec msvc" id="plans">
+      <div class="container">
+        {msec_head("アキヤドに頼めること", msec_more("media/plans.html", "3つのプランを比べる"))}
+        <ul class="msvc__list">
+{media_service_cards()}
+        </ul>
       </div>
     </section>
 

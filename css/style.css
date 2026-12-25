@@ -4021,8 +4021,7 @@ a.gitem__link:hover .gitem__title { text-decoration: underline; text-underline-o
 .mlp-hero__title em { font-style: normal; color: var(--brand-shu); } /* 強調は朱の文字色だけ（design-system 4章） */
 .mlp-hero__sub { margin-top: 18px; font-size: 15.5px; line-height: 1.95; color: var(--m-sub); }
 .mlp-hero__promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
-.mlp-hero__promise li { padding: 14px 16px 12px; font-size: 12.5px; line-height: 1.5; color: var(--m-sub); }
-.mlp-hero__promise li:first-child { padding-left: 0; }
+.mlp-hero__promise li { padding: 14px 6px 12px; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--m-sub); }
 .mlp-hero__promise li + li { border-left: 1px solid var(--m-line); }
 .mlp-hero__promise strong { display: block; font-family: var(--m-font-head); font-weight: 500; font-size: 18px; color: var(--m-ink); white-space: nowrap; }
 .mlp-hero__photo { display: block; margin: 28px 0 0; border-radius: var(--m-r); overflow: hidden; }
