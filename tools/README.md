@@ -86,6 +86,7 @@ python3 tools/build.py
 | `node tools/check/line_quality.js [--widths 360,375,390,414] [--only ページ名] [--out ファイル]` | 改行の質の点検。全ページをスマホ幅で開き、文字のはみ出しと、行末に残った開きかっこを数える（どちらも0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/badge_center.js [--widths 390,1280] [--only ページ名]` | 丸い印（円の中の数字・「Q」など）の文字が円の真ん中にあるかを、画面を撮って測る（1px を超えるずれを出す。`docs/design-guide.md` 3章） |
 | `node tools/check/gutters.js [--widths 375,390] [--only ページ名] [--min 16]` | 文字の左右の余白の点検。スマホ幅で全ページを開き、端からの余白が決まりより狭い所と、左右がそろっていない所を数える（0件にする。`docs/design-guide.md`） |
+| `node tools/check/column_center.js [--widths 390,1280] [--only ページ名]` | 縦の線で区切った同じ幅の列（数字＋短い説明の並び）で、文字が列の中央にない所を数える。文章が入る列（1つでも31文字以上）は左揃えでよいので数えない（社長の指摘 2026-12-25） |
 | `node tools/check/punct_center.js [--widths 390,1280] [--only ページ名]` | 中央揃え・右揃えの行で、行末の句読点のせいで見た目の中心がずれていないかを測る（0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/photo_text_contrast.js [--widths 390,1280] [--only ページ名]` | 写真の上の文字の読みやすさの点検。文字を消した画面で文字の下の写真の明るさを測り、コントラスト比が足りない所を数える（大きい文字 3・それ以外 4.5。0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/short_lines.js [--all] [--widths 375,390] [--only ページ名]` | 最後の行が3文字以下の文が、続けて起きている所をスマホ幅で数える（2〜3文字の最後の行そのものは許す。`--all` で全部。`docs/design-guide.md` 3章） |

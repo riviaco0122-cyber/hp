@@ -56,9 +56,9 @@ main .media-card__title { font-weight: 500; line-height: 1.7; }
 .mfv > .container { position: relative; }
 .mfv__grid { display: grid; grid-template-columns: minmax(0, 1fr) 690px; align-items: center; gap: 40px; }
 .mfv__text { position: relative; z-index: 1; padding-bottom: 44px; }
-.mfv__title { font-size: 58px; font-weight: 500; line-height: 1.42; letter-spacing: 0.02em; font-feature-settings: "palt"; white-space: nowrap; }
+.mfv__title { font-size: 54px; font-weight: 500; line-height: 1.55; letter-spacing: 0.04em; white-space: nowrap; }
 .mfv__title span { display: block; }
-.mfv__lead { margin-top: 24px; font-size: 16px; line-height: 2; }
+.mfv__lead { margin-top: 28px; font-size: 16px; line-height: 2; }
 .mfv__lead .ml-s > span { display: inline-block; }
 .mfv__btns { display: flex; gap: 12px; margin-top: 36px; }
 body.is-media .mfv__btns .mbtn { padding-left: 24px; }
@@ -80,7 +80,7 @@ body.is-media .mfv__ask .msearch__btn { min-height: 0; height: 42px; margin: 4px
 main .mread { padding-top: 140px; padding-bottom: 112px; }
 .mread__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 main .mread .thumb { aspect-ratio: 4 / 5; }
-.mread .media-card__title { font-size: 15.5px; letter-spacing: 0; font-feature-settings: "palt"; }
+.mread .media-card__title { font-size: 15px; letter-spacing: 0; }
 
 /* 3. 注目の事例：深い緑の地に写真だけを並べる。大きい1本は、写真の下側に白い題名を直接重ねる */
 .mfeat { padding: 104px 0 112px; overflow-x: clip; background: var(--t-deep); scroll-margin-top: var(--header-h); }
@@ -208,7 +208,7 @@ main .mcta__plans { margin-top: 22px; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   .mfv__grid { grid-template-columns: minmax(350px, 1fr) minmax(0, 56%); gap: 24px; }
-  .mfv__title { font-size: 4.5vw; }
+  .mfv__title { font-size: 4.4vw; }
   .mfv__lead { font-size: 14.5px; letter-spacing: 0; }
   .mfv__photo img { height: 520px; }
   .mfv__btns { gap: 8px; }
@@ -247,20 +247,20 @@ main .mcta__plans { margin-top: 22px; }
   :is(.mread__list, .mfeat__more, .msit__reads) { grid-template-columns: none; grid-auto-flow: column; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
   :is(.mread__list, .mfeat__more, .msit__reads)::-webkit-scrollbar { display: none; }
 
-  .mfv { padding-top: 30px; }
-  .mfv__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .mfv { padding-top: 40px; }
+  .mfv__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .mfv__text { padding: 0; }
-  .mfv__title { font-size: clamp(28px, 8.1vw, 40px); line-height: 1.45; }
+  .mfv__title { font-size: clamp(24px, 7.1vw, 40px); line-height: 1.65; }
   .mfv__title span { display: inline; }
   .mfv__title span:last-child { display: block; }
-  .mfv__lead { margin-top: 10px; font-size: clamp(13px, 3.7vw, 14.5px); line-height: 1.8; letter-spacing: 0.02em; }
-  .mfv__btns { gap: 10px; margin-top: 18px; }
+  .mfv__lead { margin-top: 18px; font-size: clamp(13px, 3.7vw, 14.5px); line-height: 2; letter-spacing: 0.03em; }
+  .mfv__btns { gap: 10px; margin-top: 28px; }
   body.is-media .mfv__btns .mbtn { flex: 1 1 auto; min-width: 0; padding: 6px 11px 6px 15px; gap: 6px; font-size: 14px; letter-spacing: 0; }
   .mfv__photo { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
   .mfv__photo img { height: auto; aspect-ratio: 390 / 400; object-position: 60% 50%; }
   .mfv__ask-wrap { margin-top: -56px; }
   .mfv__ask { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: -52px; padding: 16px; }
-  .mfv__ask-title { font-size: clamp(14px, 4vw, 16px); letter-spacing: 0; font-feature-settings: "palt"; white-space: nowrap; }
+  .mfv__ask-title { font-size: clamp(13px, 3.7vw, 15px); letter-spacing: 0; white-space: nowrap; }
   .mfv__ask .msearch { height: 50px; }
   .mfv__ask .msearch__input { padding: 0 16px; }
   body.is-media .mfv__ask .msearch__btn { height: 40px; min-height: 0; padding: 0 18px; font-size: 14px; }
@@ -277,7 +277,7 @@ main .mcta__plans { margin-top: 22px; }
   main .mfeat .media-card--lead .media-card__title { font-size: 23px; }
   .media-card__go { font-size: 0; gap: 0; padding: 0 0 3px; }
   .mfeat__more { grid-auto-columns: 57%; }
-  .mfeat__more .media-card__title { font-size: 14px; letter-spacing: 0; font-feature-settings: "palt"; }
+  .mfeat__more .media-card__title { font-size: 14px; letter-spacing: 0.02em; }
 
   main .msit-sec { padding-top: 64px; padding-bottom: 60px; }
   .js .msit__tabs { grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; padding: 0; }
@@ -288,7 +288,7 @@ main .mcta__plans { margin-top: 22px; }
   .msit__panel { padding: 16px 14px 14px; border-radius: var(--t-r); overflow: hidden; }
   .msit__who { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* 選んだボタンの言葉で足りる */
   .msit__reads { grid-auto-columns: 63%; gap: 12px; margin: 0 -14px; padding: 0 14px; }
-  .msit__reads .media-card__title { font-size: 14.5px; letter-spacing: 0; font-feature-settings: "palt"; }
+  .msit__reads .media-card__title { font-size: 14.5px; letter-spacing: 0; }
   .msit__next { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 24px; }
   .msit__link { padding: 12px 14px 12px 16px; }
 
