@@ -58,6 +58,11 @@
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（2026-12-18 清掃代行の記事に使う案を外した。京都の寺院の丸窓に見え、場所が特定できるため） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | minpaku-setsuzei（2026-12-07。それまで未使用） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
+| `u-carpenter-mark.jpg` | ホームページ制作の見本（架空の工務店の会社紹介）（2026-12-26） | Craft Kitties（@craftkitties） | https://unsplash.com/photos/GfYA6q5ESLI |
+| `u-kimono-garden.jpg` | 採用ホームページと求人広告の見本（架空の旅館。後ろ姿）（2026-12-26） | Yanhao Fang（@alamanga） | https://unsplash.com/photos/gRX3OisxKkw |
+| `u-grilled-ayu.jpg` | 採用ホームページの見本（架空の旅館の夕食）（2026-12-26） | Kouji Tsuru（@pafuxu） | https://unsplash.com/photos/tbKGFxkzK88 |
+| `u-lantern-tatami.jpg` | 採用ホームページの見本（架空の旅館の夜の部屋）（2026-12-26） | さいとう（@saitousai） | https://unsplash.com/photos/ma4crUDTQUQ |
+| `u-shoji-light.jpg` | ホームページ制作とSNS運用の見本（架空の工務店・茶房）（2026-12-26） | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/ITx82kndvm0 |
 | `u-cycle-shopfront.jpg` | case-owner-setouchi-cycling・WEB集客支援の一覧の冒頭（左端ののれんの文字を切り落として使用） | Mylène Larnaud（@mylenela） | https://unsplash.com/photos/xjE0Uelsbqs |
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
 | `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
