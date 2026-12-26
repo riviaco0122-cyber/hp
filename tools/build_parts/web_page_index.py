@@ -59,7 +59,7 @@ def ix_hero(key, name):
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">{e(name)}</span></nav>
         <h1><span class="st-hero__label">{e(name)}</span><span class="st-hero__copy">{lines_html(d["message"])}</span></h1>
-        <div class="st-hero__foot"><p class="st-hero__lead">{lines_html(s["lead"])}<small>静岡を拠点に、地域企業の事業成長を支援しています。</small></p>
+        <div class="st-hero__foot"><p class="st-hero__lead">{lines_html(s["lead"])}</p>
           <div class="whero__btn">{ask_btn(key)}</div></div>
       </div>
     </section>"""

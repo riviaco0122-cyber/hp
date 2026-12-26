@@ -21,7 +21,7 @@ def st_hero(key, name="", alt="", w=0, h=0, fig="", term="税別・最低1か月
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a>{sep}<a href="service-{d["parent"]}.html">{e(pname)}</a>{sep}<span aria-current="page">{e(d["name"])}</span></nav>
         <h1><span class="st-hero__label">{e(d["name"])}</span><span class="st-hero__copy">{lines_html(d["message"])}</span></h1>
-        <div class="st-hero__foot"><p class="st-hero__lead">{lines_html(s["lead"])}<small>静岡を拠点に、地域企業の事業成長を支援しています。</small></p>
+        <div class="st-hero__foot"><p class="st-hero__lead">{lines_html(s["lead"])}</p>
           <div class="st-hero__fee"><p class="wfee__price">{"".join(price_num(*p) for p in price)}</p><p>{e(term)}</p></div>
           <div class="whero__btn">{ask_btn(key)}</div></div>
       </div>

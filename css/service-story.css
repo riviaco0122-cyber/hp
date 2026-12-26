@@ -15,7 +15,6 @@
 .st-hero__copy { display: block; margin-top: 12px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(42px, 4.5vw, 76px); line-height: 1.4; letter-spacing: 0.01em; }
 .st-hero__foot { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 28px 40px; margin-top: 28px; }
 .st-hero__lead { grid-column: 1 / -1; font-size: 18px; line-height: 1.95; }
-.st-hero__lead small { display: block; margin-top: 10px; font-size: 15px; }
 .st-hero__fee { display: grid; }
 .st-hero__fee .wprice__label { display: none; }
 .st-hero__fee .wprice__num { font-size: 68px; line-height: 0.9; }
@@ -79,9 +78,15 @@
 .st-cs__tab:focus-within:has(:focus-visible) { outline: 3px solid #ffb08f; outline-offset: 2px; }
 .st-cs__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; line-height: 1.5; }
 .st-cs__who b { grid-row: 2; grid-column: 1 / -1; font-size: 19px; }
-.st-cs__who i { position: relative; padding-right: 20px; font-size: 14px; font-style: normal; }
-.st-cs__who i::after { content: ""; position: absolute; right: 3px; top: 5px; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
-.st-cs__tab:has(:checked) i { visibility: hidden; }
+/* 閉じている事例の下に置く、押せることが分かるボタン。開いている事例では「詳細を表示中」に変わる */
+.st-cs__more { position: relative; grid-column: 1 / -1; display: grid; place-items: center; min-height: 58px; padding: 10px 50px; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--c-forest); background: #fff; border-radius: 4px; box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.5); transition: background .3s; }
+.st-cs__more::before { content: ""; position: absolute; right: 10px; top: calc(50% - 17px); width: 34px; height: 34px; border-radius: 50%; background: #b5431f; }
+.st-cs__more::after { content: ""; position: absolute; right: 22px; top: calc(50% - 8px); width: 10px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.st-cs__tab:has(:checked) .st-cs__more::before, .st-cs__tab:has(:checked) .st-cs__more::after { display: none; }
+.st-cs__more > span + span, .st-cs__tab:has(:checked) .st-cs__more > span:first-child { display: none; }
+.st-cs__tab:has(:checked) .st-cs__more > span + span { display: block; }
+.st-cs__tab:not(:has(:checked)):hover .st-cs__more { background: #dfeae2; }
+.st-cs__tab:has(:checked) .st-cs__more { background: #eef2ef; box-shadow: none; }
 .st-cs__who small { justify-self: start; padding: 3px 10px; font-size: 14px; border: 1px solid currentColor; border-radius: 3px; white-space: nowrap; }
 .st-cs__num { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: space-between; gap: 12px 14px; }
 .st-cs__num > span { grid-row: 1 / 3; display: grid; grid-template-rows: subgrid; align-items: end; white-space: nowrap; }
@@ -316,6 +321,7 @@
 .st-proc .is-get dd > b::after { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: linear-gradient(45deg, #b9cbbe 50%, transparent 50.5%); }
 .st-proc .is-post { position: relative; z-index: 1; margin: -24px 0 -24px; padding: 24px 0 0; background: #fff; border-left: 3px solid #b5431f; box-shadow: var(--sh-3); }
 .is-post h3 { padding-left: 22px; }
+.st-proc__join { display: none; }
 .st-proc__terms { grid-area: 6 / 1 / 7 / -1; display: flex; gap: 12px 32px; margin: 12px 0 0; padding: 20px 24px; background: #f4f6f4; border-top: 1px solid #c3cfc6; }
 .st-proc__terms > div { display: flex; gap: 14px; font-size: 16px; line-height: 1.7; }
 .st-proc__terms dt { font-weight: 700; color: var(--c-forest); white-space: nowrap; }
@@ -363,11 +369,14 @@
   .st-sheet { width: 88%; }
   .st-sheet .is-last td { font-size: 48px; }
   .st-case__head { grid-template-columns: minmax(0, 1fr); }
-  .st-cs__tab { padding-inline: 18px; }
+  .st-cs__tab { padding-inline: 14px; }
   .st-cs__who b { font-size: 16px; }
-  .st-cs__num .is-now { padding-left: 24px; }
+  .st-cs__num { gap: 12px 4px; }
+  .st-cs__num .is-now { padding-left: 20px; }
   .st-cs__num .is-now::before { left: 0; }
-  .st-cs__num .is-now b { font-size: 54px; }
+  .st-cs .st-cs__num .is-now b { margin-inline: 0; font-size: 42px; }
+  .st-cs__num > span > span { font-size: 14px; }
+  .st-cs__more { padding-left: 12px; font-size: 16px; }
   .st-cs__num b { margin-inline: 2px; font-size: 30px; }
   .st-cs__num.is-diff .is-now { padding-left: 14px; }
   .st-cs__body > h3 { padding: 36px 32px 0; }
@@ -420,12 +429,13 @@
   .st-h { font-size: min(32px, 7.9vw); line-height: 1.45; letter-spacing: 0; }
   .st-hero { display: block; min-height: 0; }
   .st-hero > .container > * { max-width: none; }
-  .st-hero__ph { position: static; display: block; width: 100%; height: clamp(150px, 23svh, 230px); object-position: 34% 46%; }
-  .st-hero > .container { padding-block: 14px 28px; }
+  .st-hero__ph { position: static; display: block; width: 100%; height: clamp(220px, 38svh, 340px); object-position: 34% 46%; }
+  /* スマホの冒頭は、事業名・見出し・料金・相談ボタンだけにする（人の指摘 2026-12-26「文字がパンパンすぎる、シンプルにして」）。パンくずと説明文は隠す */
+  .st-hero .crumbs, .st-hero__lead { display: none; }
+  .st-hero > .container { padding-block: 28px 32px; }
   .st-hero__label { font-size: 15px; }
-  .st-hero__copy { margin-top: 6px; font-size: min(39px, 9.55vw); line-height: 1.38; letter-spacing: 0; }
-  .st-hero__foot { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 12px; margin-top: 18px; padding: 0; border: 0; }
-  .st-hero__lead { grid-column: 1 / -1; font-size: 16px; line-height: 1.85; }
+  .st-hero__copy { margin-top: 10px; font-size: min(34px, 8.6vw); line-height: 1.45; letter-spacing: 0; }
+  .st-hero__foot { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 12px; margin-top: 24px; padding: 0; border: 0; }
   .st-hero__fee { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.4); }
   .st-hero__fee .wprice__num { font-size: 46px; }
   .st-hero__fee .wprice__val { font-size: 16px; }
@@ -468,8 +478,8 @@
   .st-cs__tab:has(:checked) { box-shadow: none; }
   .st-cs__who b { font-size: 17px; }
   .st-cs__num b { font-size: 32px; }
-  .st-cs__num .is-now b { font-size: 60px; }
-  .st-cs__num .is-now { padding-left: 32px; }
+  .st-cs .st-cs__num .is-now b { font-size: min(60px, 14vw); }
+  .st-cs__num .is-now { padding-left: 24px; }
   .st-cs__num.is-diff .is-now { padding-left: 18px; }
   .st-cs__map h4 { left: 20px; top: 14px; }
   .st-map { min-height: 0; aspect-ratio: 560 / 420; }
@@ -487,21 +497,27 @@
   .st-cs__foot .wmore { justify-self: start; }
 
   .st-procs { padding-block: 76px 72px; }
-  .st-proc { display: block; margin-top: 40px; }
+  /* 1本の線（::before）が、1つ目の段階から条件の欄まで通る。段階の番号は線の上に並ぶ */
+  .st-proc { position: relative; display: block; margin-top: 36px; }
+  .st-proc::before { content: ""; position: absolute; left: 25px; top: 0; bottom: 0; width: 3px; background: var(--c-forest); }
   .st-proc__side { display: none; }
   .st-proc__phase, .st-proc ol, .st-proc li, .st-proc li dl { display: block; }
-  .st-proc__phase h3 { flex-wrap: wrap; padding: 0 0 14px; }
-  .st-proc .is-post { margin: 76px calc(-1 * var(--gutter)) 0; padding: 26px var(--gutter) 0; border-left: 0; border-top: 3px solid #b5431f; }
+  .st-proc__phase h3 { flex-wrap: wrap; padding: 0 0 16px 48px; }
+  .st-proc .is-post { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  .st-proc__join { position: relative; display: block; margin: 14px 0 34px; padding: 15px 16px 15px 48px; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--c-forest); background: #fff; border: 2px solid var(--c-forest); border-radius: 4px; }
+  .st-proc__join::before { content: ""; position: absolute; left: 18px; top: calc(50% - 9px); width: 8px; height: 13px; border: solid currentColor; border-width: 0 3px 3px 0; rotate: 45deg; }
+  .st-proc__join::after { content: ""; position: absolute; left: 13px; top: calc(100% + 2px); border: 12px solid transparent; border-top-color: var(--c-forest); border-bottom: 0; }
   .st-proc li h4, .st-proc li:first-child h4 { min-height: 60px; margin: 0; padding: 8px 18px 16px; font-size: 18px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 50% 100%, 0 calc(100% - 10px)); }
   .st-proc h4 wbr { display: none; }
   .st-proc h4 b { font-size: 30px; }
-  .st-proc li dl { padding-bottom: 22px; }
-  .st-proc li dl > div { grid-template-columns: 6.4em minmax(0, 1fr); align-items: center; padding: 12px 12px 12px 18px; }
+  .st-proc li dl { margin-left: 48px; padding-bottom: 24px; }
+  .st-proc li dl > div { grid-template-columns: 6.4em minmax(0, 1fr); align-items: center; padding: 12px 8px 12px 10px; }
   .st-proc li dl > .is-none { display: none; }
   .st-proc li dt { position: static; width: auto; height: auto; clip-path: none; font-size: 14px; font-weight: 700; color: var(--c-forest); }
-  .st-proc .is-get dd > b { width: max-content; min-height: 0; padding: 14px 34px 14px 18px; }
-  .st-proc__phase > small { left: 0; }
-  .st-proc__terms { display: grid; margin: 12px calc(-1 * var(--gutter)) 0; padding: 20px var(--gutter); }
+  .st-proc li dl > .is-get { grid-template-columns: 96px minmax(0, 1fr); }
+  .st-proc .is-get dd > b { width: max-content; max-width: 100%; min-height: 0; padding: 14px 26px 14px 14px; font-size: 15px; overflow-wrap: anywhere; }
+  .st-proc__phase > small { position: static; display: inline-block; margin: 0 0 12px 48px; padding: 4px 12px 5px; font-size: 14px; }
+  .st-proc__terms { position: relative; display: grid; margin: 0; padding: 20px 18px; background: #fff; }
 
   .st-main { padding-block: 84px 76px; }
   .st-main__head { text-align: left; }

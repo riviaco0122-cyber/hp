@@ -32,6 +32,8 @@ CASE_LAYERS = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in (("興味関心", "�
 def st_case(title, lead, cases, note):
     """支援の実績。cases は dict(id=WEB_CASES のキー, menu=(サービス名, 行き先), was=(時期, 数えたもの), now=(時期, 数えたもの), h=何を変えたか, issue=課題, change=(従来, 変更後), did=[実施内容],
     map=(図の種類, 名前, 以前の配信地域), age=(下, 上), fig=(図の題, HTML。map の代わりに置く図), voice=何文目の声か)。前と後で数えたものが違うときは num に前の数字を渡し、矢印でつながない。切り替えはラジオボタンと CSS だけ"""
+    # 閉じている事例には、押せると分かる横いっぱいのボタンを置く（人の指摘 2026-12-26「クリックしたら展開される仕様なのが分かりづらい」）。1件だけの事例は、はじめから開いているので置かない
+    more_bar = '<span class="st-cs__more" aria-hidden="true"><span>この事例の詳細を見る</span><span>詳細を表示中</span></span>' if len(cases) > 1 else ""
     items = ""
     for i, x in enumerate(cases):
         c = WEB_CASES[x["id"]]
@@ -45,8 +47,8 @@ def st_case(title, lead, cases, note):
         quote = f'<blockquote><p>{e(voice).replace("40代〜60代", "<n-b>40代〜60代</n-b>").replace("ようになりました。」", "<wbr><n-b>ようになりました。」</n-b>")}</p><cite>担当者の声</cite></blockquote>' if voice else "<span></span>"
         more = f'<a href="{x["menu"][1]}" class="wmore">{e(x["menu"][0])}の支援内容 {ARROW}</a>' if x["menu"][1] else ""
         items += f"""
-          <label class="st-cs__tab"><input type="radio" name="case"{"" if i else " checked"}><span class="st-cs__who"><small>{e(x["menu"][0])}</small><b>{e(c["who"])}</b><i aria-hidden="true">詳細を見る</i></span>
-            <span class="st-cs__num{" is-diff" if "num" in x else ""}">{num("is-was", x["was"], before)}{num("is-now", x["now"], after[1:])}</span></label>
+          <label class="st-cs__tab"><input type="radio" name="case"{"" if i else " checked"}><span class="st-cs__who"><small>{e(x["menu"][0])}</small><b>{e(c["who"])}</b></span>
+            <span class="st-cs__num{" is-diff" if "num" in x else ""}">{num("is-was", x["was"], before)}{num("is-now", x["now"], after[1:])}</span>{more_bar}</label>
           <article class="st-cs__body"><h3>{lines_html(x["h"])}</h3>
             <div class="st-cs__map"><h4>{e(head)}</h4>{body}{age}{f"""<ul class="st-tg">{CASE_LAYERS}</ul>""" if "map" in x else ""}</div>
               <dl><div><dt>課題</dt><dd>{lines_html(x["issue"])}</dd></div>
@@ -78,6 +80,8 @@ def st_process(title, lead, phases):
         note = f'<small>{e(p["note"])}</small>' if p.get("note") else ""
         terms = "".join(f"<div><dt>{e(t)}</dt><dd>{lines_html(x)}</dd></div>" for t, x in p.get("terms", []))
         groups += f'<div class="st-proc__phase {cls}" style="--n: {len(p["steps"])}">{note}<h3><span>{e(p["name"])}</span><b>{e(p["fee"])}</b></h3><ol start="{n - len(p["steps"]) + 1}">{li}</ol>{f"""<dl class="st-proc__terms">{terms}</dl>""" if terms else ""}</div>'
+    # 狭い画面では縦に並ぶので、1本の線でつなぎ、契約前と契約後の間に区切りの言葉を置く（人の指摘 2026-12-26「契約前と後が繋がってるの分かりづらい」）
+    groups = groups.replace('<div class="st-proc__phase is-post"', '<p class="st-proc__join">内容にご納得いただけたら、ご契約</p><div class="st-proc__phase is-post"')
     side = "".join(f"<span>{r}</span>" for r in rows)
     return f"""    <section class="st-procs" id="flow">
       <div class="container"><div class="st-procs__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{lines_html(lead)}</p></div>

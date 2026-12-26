@@ -384,7 +384,7 @@
   .og-mix li + li::before { top: -21px; }
   .og-mix span { justify-self: start; }
   .st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; padding: 20px; }
-  .st-cs.is-1 .st-cs__num { justify-content: start; gap: 10px 20px; }
+  .st-cs.is-1 .st-cs__num { justify-content: start; gap: 10px 8px; }
   .og-mx { display: block; }
   .og-mx__ax, .og-mx thead { display: none; }
   .og-mx tbody tr { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 0 8px; margin-bottom: 8px; padding: 16px; background: #f3f6f3; }

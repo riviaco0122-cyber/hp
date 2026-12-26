@@ -320,12 +320,12 @@
   .hp-other small { font-size: 14px; }
   .hp-other .arrow { position: absolute; right: 0; top: calc(50% - 6px); }
 
-  .st-procs:has(.is-pre > small) .is-pre { margin: 76px calc(-1 * var(--gutter)) 0; padding: 26px var(--gutter) 10px; border-width: 3px 0 0; }
+  .st-procs:has(.is-pre > small) .is-pre { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
   .is-pre > small { left: 0; }
   .st-procs:has(.is-pre > small) .is-pre li:last-child h4 { margin-right: 0; }
-  .st-procs:has(.is-pre > small) .is-post { margin: 40px 0 0; padding: 0; border: 0; background: none; }
-  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 200px; padding: 162px 14px 12px 16px; }
-  .st:has(#path) .st-procs .is-pre li:last-child .is-get dd > b { padding-top: 162px; }
+  .st-procs:has(.is-pre > small) .is-post { margin: 0; background: none; }
+  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 190px; padding: 154px 14px 12px 16px; }
+  .st:has(#path) .st-procs .is-pre li:last-child .is-get dd > b { padding-top: 154px; }
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
