@@ -68,6 +68,22 @@
 .ad-stages li:first-child h3 { padding-left: 28px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
 .ad-stages li:last-child h3 { margin-right: 0; }
 .ad-stages h3 b { font-family: var(--font-serif); font-weight: 400; font-size: 36px; line-height: 1; }
+/* 配信対象の設計：3種類の配信と、データが次の配信へ戻る線 */
+.ad-diag.is-deep { color: #fff; background: var(--face-deep); }
+.ad-diag.is-deep .ad-cpa__note { color: #fff; }
+.ad-aud { grid-template-rows: repeat(5, auto); color: var(--c-text); }
+.ad-stages.ad-aud li { grid-row: 1 / 6; }
+.ad-stages.ad-aud dl { grid-row: 2 / 5; }
+/* 広い画面では、人数を下の行に置き、データが戻る線につなげる */
+.ad-aud__n { grid-row: 5; }
+.ad-aud__n { padding: 26px 14px 24px 28px; font-size: 16px; line-height: 1; border-top: 1px solid #d3dad5; }
+.ad-aud li + li .ad-aud__n { border-left: 1px solid #e3e8e4; }
+.ad-aud__n b { margin: 0 5px 0 10px; font-family: var(--font-serif); font-size: 60px; font-weight: 300; line-height: 0.85; letter-spacing: -0.02em; color: var(--c-forest); }
+.ad-aud li:last-child .ad-aud__n b { color: #b5431f; }
+.ad-aud__loop { position: relative; height: 56px; margin: 0 16.6%; border: solid #ffb08f; border-width: 0 2px 2px; }
+.ad-aud__loop::before { content: ""; position: absolute; left: -8px; top: 5px; width: 13px; height: 13px; border: solid #ffb08f; border-width: 2px 0 0 2px; rotate: 45deg; }
+.ad-aud__loop > span { position: absolute; width: max-content; left: 50%; bottom: -1px; translate: -50% 50%; padding: 0 22px; font-size: 18px; font-weight: 700; white-space: nowrap; background: var(--c-forest-deep); }
+.ad-aud__loop + .ad-cpa__note { margin-top: 48px; }
 .ad-stages .is-end h3 { background: #b5431f; }
 .ad-stages dl { grid-row: 2 / 5; display: grid; grid-template-rows: subgrid; margin: 0; }
 .ad-stages dl > div { padding: 24px 14px 26px 28px; border-bottom: 1px solid #d3dad5; }
@@ -102,32 +118,6 @@
 .ad-test .is-stop :is(.ad-test__do b, dl > div:last-child dd) { color: #a83f20; }
 
 /* 差し替えの判断：深い緑の面に、上がクリック率・下が表示回数の2段の図 */
-.ad-fresh { padding-block: 128px 120px; color: #fff; background: var(--face-deep); }
-.ad-fresh__fig { margin-top: 56px; padding: 32px 40px 28px; color: var(--c-text); background: #fff; box-shadow: var(--sh-3); }
-.ad-fresh__fig h3 { font-size: 16px; font-weight: 700; }
-.ad-fresh__line { position: relative; height: 210px; margin: 30px 0 34px; border-bottom: 1px solid #c9d3cc; }
-.ad-fresh__line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ad-fresh__line path { fill: none; stroke: var(--c-forest); stroke-width: 3; vector-effect: non-scaling-stroke; }
-.ad-fresh__line i { position: absolute; width: 13px; height: 13px; border-radius: 50%; translate: -50% -50%; background: var(--c-forest); border: 2px solid #fff; }
-.ad-fresh__line i b { position: absolute; left: 50%; bottom: 14px; translate: -50%; font-family: var(--font-serif); font-weight: 400; font-size: 28px; font-style: normal; line-height: 1; white-space: nowrap; }
-.ad-fresh__line .is-low { background: #b5431f; }
-.ad-fresh__line .is-low b { left: auto; right: 0; bottom: auto; top: 13px; translate: none; color: #b5431f; }
-.ad-fresh__line i:nth-of-type(6) b { left: 0; translate: none; }
-.ad-fresh__line > span { position: absolute; left: 62.5%; top: -14px; bottom: 0; padding-left: 0; border-left: 2px dashed #b5431f; }
-.ad-fresh__line > span { font-size: 15px; font-weight: 700; line-height: 1.4; white-space: nowrap; color: #b5431f; text-indent: calc(-4em - 12px); }
-.ad-fresh :is(.ad-fresh__bar, .ad-fresh__week) { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.ad-fresh__bar { height: 130px; margin-top: 12px; border-bottom: 1px solid var(--c-forest); }
-.ad-fresh__bar li { align-self: end; display: grid; justify-items: center; }
-.ad-fresh__bar li::after { content: ""; width: min(56px, 62%); height: calc(96px * var(--h)); background: #b4cbc0; }
-.ad-fresh__bar li.is-low::after { background: #b5431f; }
-.ad-fresh__bar b { font-size: 17px; line-height: 1.7; }
-.ad-fresh__bar .is-low b { color: #b5431f; }
-.ad-fresh__week { padding-top: 6px; font-size: 15px; text-align: center; }
-.ad-fresh .st-pains { margin-top: 64px; }
-.ad-fresh .st-pains thead th { color: #f2b49c; border-color: rgba(255, 255, 255, 0.7); }
-.ad-fresh .st-pains tbody :is(th, td) { padding-block: 20px; border-color: rgba(255, 255, 255, 0.28); }
-.ad-fresh .st-pains tbody td:last-child { color: #fff; }
-.ad-fresh .ad-cpa__note { color: #fff; }
 
 /* 職種別の広告費と、採用予算の計算：左の一覧の1行を、右の計算に使う */
 .ad-cost { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 64px; max-width: 1200px; margin-inline: auto; }
@@ -164,6 +154,8 @@
   .ad-stages h3 { padding-left: 30px; font-size: 17px; gap: 8px; }
   .ad-stages h3 b { font-size: 28px; }
   .ad-stages dl > div { padding-inline: 14px 8px; }
+  .ad-aud__n { padding-inline: 14px 8px; }
+  .ad-aud__n b { font-size: 46px; }
   .ad-stages dd { font-size: 15px; }
   .ad-cpa__zone li { --pr: 12px; }
   .st-sum .sv-h { font-size: 34px; }
@@ -231,20 +223,6 @@
   .ad-test__do { grid-column: 1 / -1; margin-top: 18px; padding: 14px 16px 16px; font-size: 15px; }
   .ad-test__do b { font-size: 30px; }
 
-  .ad-fresh { padding-block: 76px 72px; }
-  .ad-fresh__fig { margin-top: 32px; padding: 20px 12px 16px; }
-  .ad-fresh__fig h3 { padding-left: 6px; font-size: 15px; }
-  .ad-fresh__line { height: 150px; }
-  .ad-fresh__line i b { font-size: 21px; }
-  .ad-fresh__line i:nth-of-type(6) b { bottom: 22px; }
-  .ad-fresh__bar { height: 104px; }
-  .ad-fresh__bar li::after { height: calc(72px * var(--h)); }
-  .ad-fresh__bar b { font-size: 15px; }
-  .ad-fresh__week { font-size: 14px; letter-spacing: 0; }
-  .ad-fresh .st-pains { margin-top: 40px; }
-  .ad-fresh .st-pains tbody tr { border-color: rgba(255, 255, 255, 0.4); }
-  .ad-fresh .st-pains tbody :is(th, td) { padding-block: 0; }
-  .ad-fresh .st-pains tbody td::before { color: #f2b49c; }
 
   .ad-cost { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .ad-cost h3 { font-size: 18px; }
@@ -274,6 +252,13 @@
   .ad-stages dl > div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); padding: 12px 14px 12px 18px; }
   .ad-stages li + li dl > div { border-left: 0; }
   .ad-stages dt { line-height: 1.9; }
+  .ad-aud__n { padding: 20px 18px 18px; font-size: 15px; border: 0; border-bottom: 1px solid #d3dad5; }
+  .ad-aud li + li .ad-aud__n { border-left: 0; }
+  .ad-aud__n b { font-size: 46px; }
+  .ad-aud__loop { height: auto; margin: 22px 0 0; padding: 14px 18px; border: solid #ffb08f; border-width: 0 0 0 2px; }
+  .ad-aud__loop::before { display: none; }
+  .ad-aud__loop > span { position: static; width: auto; display: block; translate: none; padding: 0; font-size: 16px; line-height: 1.8; white-space: normal; background: none; }
+  .ad-aud__loop + .ad-cpa__note { margin-top: 24px; }
   .ad-stages dd { margin: 0; font-size: 15px; }
 }
 

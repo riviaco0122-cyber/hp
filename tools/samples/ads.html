@@ -97,19 +97,19 @@ P['sns-sp']=()=>`<div class="sp">${head('広告の配信結果','','2027年4月'
  +`<p class="note">「いいね」を増やす設定で配信中</p><table class="tb"><tr><th>広告</th><th>いいね</th><th>金額</th><th>予約</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td><b>${r[3]}</b></td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td></tr>`).join('')}<tr class="sum"><td>合計</td><td>${n(SS[1])}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td></tr></table><style>.sp .tb td{height:56px}</style></div>`;
 
 /* ---------- SNS広告：設計書と月次レポート */
-P.splan=()=>doc('SNS広告 設計書','配信の設計','住まいの悩みを持つ地元の50代へ、3つの訴求で相談会を案内する',
- `<div><h2>1　届ける相手</h2><table class="t"><tr><td style="width:5.5em;color:var(--t)">地域</td><td><b>みどり浜市と隣接3市町</b></td></tr><tr><td style="color:var(--t)">年齢</td><td><b>45〜64歳</b></td></tr><tr><td style="color:var(--t)">関心</td><td>住まい、園芸、リフォーム</td></tr><tr><td style="color:var(--t)">除外</td><td>予約済みの方、遠方の方</td></tr><tr><td style="color:var(--t)">推定人数</td><td>約21,000人</td></tr></table>
+P.splan=()=>doc('SNS広告 設計書','配信の設計','関心・来訪・予約のデータで対象を定め、3つの訴求で相談会を案内する',
+ `<div><h2>1　届ける相手</h2><table class="t"><tr><td style="width:7.6em;color:var(--t)">商圏・年齢</td><td>みどり浜市と隣接3市町、45〜64歳</td></tr><tr><td style="color:var(--t)">興味関心</td><td><b>住まい、園芸、リフォーム</b></td></tr><tr><td style="color:var(--t)">再配信</td><td><b>30日以内にサイトを訪れた人</b></td></tr><tr><td style="color:var(--t)">拡張配信</td><td><b>予約者・来訪者に近い人</b></td></tr><tr><td style="color:var(--t)">除外</td><td>予約済みの方、遠方の方</td></tr></table>
  <h2 style="margin-top:22px">3　次の行動</h2><p>広告 → 相談会のページ → 日時を選んで予約<br><small>入力は、氏名・電話番号・希望日時の3項目</small></p></div>
  <div><h2>2　訴求の検証<small>画像と見出しだけを変え、ほかの条件はそろえる</small></h2><table class="t"><tr><th>案</th><th>仮説：相談をためらう理由</th><th>見出し</th><th class="r">広告費</th></tr>
  ${[['ad1','A','家への愛着があり、壊したくない','縁側のある家を、残して暮らす。'],['ad2','B','総額が分からず、相談しにくい','直す費用を、先に知る。'],['ad3','C','傷みがひどく、直せるか不安','築50年。直せるか、先に確かめる。']].map(([i,a,h,t])=>`<tr><td style="width:88px"><span style="display:flex;align-items:center;gap:10px"><b>${a}</b><img src="../../images/samples/a-${i}.webp" style="width:52px;height:65px"></span></td><td><b>${h}</b></td><td>${t}</td><td class="r">50,000円</td></tr>`).join('')}</table>
  <p style="margin-top:14px"><b>判定の基準</b>　予約1件の費用が、上限の12,000円以内であること</p></div>`,
- '1fr 1.75fr','3案を同じ条件で配信し、予約1件の費用で継続・停止を決める','注：推定人数は、配信設定の画面に表示された人数','2');
+ '1fr 1.75fr','3案を同じ条件で配信し、予約1件の費用で継続・停止を決める','注：再配信はリターゲティング。拡張配信は、予約と来訪のデータをもとに媒体が対象を広げる配信','2');
 P.srep=()=>{const w=['1週','2週','3週','4週'],X=i=>44+i*92;
  return doc('SNS広告 月次レポート','2027年5月','「直せるか不安」への訴求が、予約の5割を占めた',
  `<div><ul class="k4">${[['広告費','150,000円','予算どおり'],['相談会の予約','15件','前月 4件'],['予約1件の費用','10,000円','上限 12,000円'],['来場','12組','予約の80%']].map(([a,b,d])=>`<li><span>${a}</span><b>${b}</b><em>${d}</em></li>`).join('')}</ul>
  <div style="display:grid;grid-template-columns:1.28fr 1fr;gap:36px;margin-top:20px"><div><h2>訴求ごとの結果</h2><table class="t"><tr><th>案</th><th class="r">いいね</th><th class="r">クリック率</th><th class="r">予約</th><th class="r">1件の費用</th><th>6月の対応</th></tr>${[['A　愛着',186,'0.9%',2,'25,000円','no','停止'],['B　費用',64,'1.2%',5,'10,000円','','継続'],['C　不安',41,'1.8%',8,'6,250円','up','増額']].map((r,i)=>`<tr${i==2?' class="on"':''}><td><b>${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r"><b>${r[3]}件</b></td><td class="r${i?'':' s'}">${r[4]}</td><td><span class="tag ${r[5]}">${r[6]}</span></td></tr>`).join('')}</table>
  <p style="margin-top:14px">「いいね」が最も多いA案は、予約が最も少ない。</p></div>
- <div><h2>予約した方の年代<small>15件の内訳</small></h2><svg width="360" height="170" viewBox="0 0 360 170">${[['45〜49歳',3],['50代',9],['60〜64歳',3]].map(([t,v],i)=>`<text x="0" y="${24+i*40}" font-size="14" fill="#1b2623">${t}</text><rect x="74" y="${8+i*40}" width="${v*26}" height="24" fill="${i==1?'#23614a':'#b4cbc0'}"/><text x="${82+v*26}" y="${25+i*40}" font-size="14" font-weight="600" fill="#1b2623">${v}件</text>`).join('')}</svg></div></div></div>`,
+ <div><h2>配信対象ごとの予約<small>15件の内訳</small></h2><svg width="360" height="170" viewBox="0 0 360 170">${[['興味関心',4],['リターゲティング',6],['拡張配信',5]].map(([t,v],i)=>`<text x="0" y="${24+i*40}" font-size="14" fill="#1b2623">${t}</text><rect x="122" y="${8+i*40}" width="${v*26}" height="24" fill="${i==1?'#23614a':'#b4cbc0'}"/><text x="${130+v*26}" y="${25+i*40}" font-size="14" font-weight="600" fill="#1b2623">${v}件</text>`).join('')}</svg></div></div></div>`,
  '1fr','A案の50,000円をC案へ移し、「点検の様子」を見せる新しい画像を2案追加','注：来場は、予約した方のうち当日お越しになった組数。金額は税別','1')};
 
 
