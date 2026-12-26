@@ -4,41 +4,8 @@
      金額は、サービスページに書いた料金（ホームページ10万円・Googleマップ3万円・広告の手数料など）と合わせる -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：集客の計画書（架空の工務店）</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}table{border-collapse:collapse;width:100%}
-body{--d:#143a2b;--g:#23614a;--m:#7daa95;--k:#b4cbc0;--l:#e6eeea;--p:#f5f7f6;--r:#dce2df;--t:#586560;--s:#b5431f;
- position:relative;width:960px;height:540px;overflow:hidden;font:400 14px/1.55 Inter,"Noto Sans JP",sans-serif;color:#1b2623;background:#fff;word-break:auto-phrase;font-feature-settings:"palt","tnum";letter-spacing:.02em}
-b{font-weight:600}small{font-size:13px;color:var(--t)}.s{color:var(--s)}.n{font-weight:500;letter-spacing:-.01em}
-/* 紙面の枠：上に章と現在地、結論の一文、細い罫。下に決定事項、出所、ページ番号 */
-.pos{position:absolute;left:40px;top:17px;font-size:13px;color:var(--t)}.pos b{margin-right:10px;padding-right:11px;border-right:1px solid #b9c3be;font-weight:500;color:var(--g)}
-.trk{position:absolute;right:40px;top:17px;display:flex;gap:6px;font-size:13px;line-height:20px;color:#6b7772}.trk li{padding:0 10px 4px;border-bottom:2px solid var(--r)}.trk .on{font-weight:600;color:var(--d);border-color:var(--g)}
-h1{position:absolute;left:40px;right:40px;top:46px;height:46px;font-size:27px;font-weight:600;line-height:38px;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8;white-space:nowrap}
-main{position:absolute;inset:104px 40px 84px}
-.dec{position:absolute;left:40px;right:40px;bottom:35px;height:36px;display:flex;align-items:center;border-top:1px solid var(--r);border-bottom:1px solid var(--r);font-size:14.5px;font-weight:500}.dec small{width:102px;font-weight:600;color:var(--g)}
-.src{position:absolute;left:40px;right:40px;bottom:10px;display:flex;justify-content:space-between;font-size:11px;line-height:16px;color:#626e69}
-/* 図の見出し・カード・表 */
-h2{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;font-size:14px;font-weight:600;line-height:20px;color:var(--d)}h2 small{font-weight:400}
-.row{display:grid;height:100%}.card{background:#fff;border:1px solid var(--r);border-radius:4px;box-shadow:0 1px 3px rgba(20,58,43,.06)}
-th{padding:0 8px 7px;text-align:left;font-size:13px;font-weight:500;line-height:1.4;vertical-align:bottom;color:var(--t);border-bottom:1px solid #9fb0a8}td{padding:0 8px;line-height:1.45;border-bottom:1px solid var(--r)}td:first-child,th:first-child{padding-left:0}
-.tag{display:inline-block;padding:1px 9px;font-size:13px;font-weight:500;line-height:20px;white-space:nowrap;border:1px solid #b9c3be;border-radius:3px;color:var(--t);background:#fff}.tag.on{color:#fff;background:var(--g);border-color:var(--g)}
-svg{display:block;overflow:visible}svg text{font-family:Inter,"Noto Sans JP"}
-</style></head><body><script>
-/* 部品 */
-const D='#143a2b',G='#23614a',M='#7daa95',K='#b4cbc0',L='#e6eeea',P='#f5f7f6',R='#dce2df',T='#586560',S='#b5431f',I='#1b2623',A='#9fb0a8';
-const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||13}" text-anchor="${o.a||'start'}" font-weight="${o.b||400}" fill="${o.c||I}">${t}</text>`;
-const rc=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`;
-const ln=(x,y,u,v,c=R,o='')=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" fill="none" ${o}/>`,DS='stroke-dasharray="3 3"';
-const dia=(x,y,c,r=6)=>`<path d="M${x} ${y-r}l${r} ${r}-${r} ${r}-${r}-${r}Z" fill="${c}"/>`;
-const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${s}</svg>`;
-const hd=(t,u='')=>`<h2>${t}${u?`<small>${u}</small>`:''}</h2>`;
-/* 工程表：[名前, [[始まりの月, 終わりの月, 文字, 色]]]。節目は [月初, 文字, 色]。文字は棒の上に置く */
-const gantt=(rows,w,lab,rh,marks=[],top=26)=>{const cw=(w-lab)/6,x=m=>lab+(m-1)*cw,h=top+rows.length*rh;
- return svg(w,h,[1,2,3,4,5,6].map(m=>tx(x(m)+cw/2,top-10,m+'月',{a:'middle',c:T})+ln(x(m),top,x(m),h,'#e8ecea')).join('')+ln(0,top,w,top,A)
- +(rows[0][2]?tx(0,top-10,'施策',{c:T})+tx(132,top-10,'担当',{c:T}):'')+rows.map(([n,bs,who],i)=>{const y=top+i*rh;return tx(0,y+rh/2+5,n,{b:500})+(who?tx(132,y+rh/2+5,who,{c:T}):'')+ln(0,y+rh,w,y+rh)+bs.map(([a,b,t,c])=>rc(x(a)+4,y+rh/2+4,(b-a+1)*cw-8,7,c,'rx="1.5"')+tx(x(a)+4,y+rh/2-2,t).replace('<text','<text stroke="#fff" stroke-width="4" paint-order="stroke"')).join('')}).join('')
- +marks.map(([m,t,c],i)=>ln(x(m),top-38,x(m),h,c,DS)+dia(x(m),top-44,c)+tx(x(m)+(i?12:-12),top-39,t,{b:600,c,a:i?'start':'end',s:14})).join(''))};
-/* 四分円で示す評価（2=充実 1=一部 0=なし） */
-const ball=v=>svg(18,18,`<circle cx="9" cy="9" r="7.5" fill="${v==2?G:'#fff'}" stroke="${v?G:A}" stroke-width="1.3"/>`+(v==1?`<path d="M9 1.5a7.5 7.5 0 0 1 0 15Z" fill="${G}"/>`:''));
-const kpi=(a,v,u,c,on)=>`<div class="card" style="padding:9px 14px 8px"><small>${a}</small><p style="display:flex;align-items:baseline;gap:4px;line-height:1.3"><span class="n ${on?'s':''}" style="font-size:26px;${on?'':'color:var(--d)'}">${v}</span>${u}<small style="margin-left:auto">${c}</small></p></div>`;
+<link rel="stylesheet" href="doc.css">
+</head><body><script src="doc.js"></script><script>
 const PLAN=[['ホームページ',[[1,2,'改修',G],[4,6,'施工事例を毎月1件追加',K]]],['Googleマップ',[[2,2,'整備',G],[4,6,'口コミへの返信',K]]],['検索広告',[[4,6,'梅雨前から配信',G]]]];
 
 const CH=['環境分析','強みの特定','ターゲット設計','施策・予算'];
@@ -124,9 +91,8 @@ need:['採用計画書',-1,'人員計画','人員不足は終日ではなく、1
  +`<path d="M${x(9)+4} 40v-6H${x(14)-4}v6" fill="none" stroke="${S}"/>`.replace(/ 40v-6/,' 38v-6')+tx(x(11)+26,24,'不足は延べ13時間',{a:'middle',s:15,b:600,c:S}))}
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2px">${[['6時から8時','余剰','客室清掃をこの時間帯へ移す'],['15時から20時','不足','2名を採用、1名の勤務を朝から移す'],['12時から14時','余剰','夕食準備の一部をこの時間帯へ移す']].map(([a,b,c],i)=>`<div class="card" style="padding:11px 16px;${i==1?'background:#f1f6f3;border-color:var(--g)':''}"><p style="display:flex;justify-content:space-between"><b style="font-size:15px">${a}</b><span class="tag ${i==1?'on':''}">${b}</span></p><p style="margin-top:3px;font-size:13px">${c}</p></div>`).join('')}</div>`})(),'正社員2名の募集を見送り、昼から夜に勤務する客室係を2名採用する',5,'出所：2026年10月の勤務表と、客室・食事の提供記録。平日と休日の平均。延べ不足時間は、不足人数を1時間ごとに合計']};
 
-const p=new URLSearchParams(location.search).get('p'),v=V[p],B=document.body;
-if(v){const [ch,at,nm,h,m,dec,no,src,lab='決定事項']=v;
- B.innerHTML=`<p class="pos"><b>${ch}</b>${nm}</p>${at<0?'':`<ol class="trk">${CH.map((c,i)=>`<li class="${i+1==at?'on':''}">${c}</li>`).join('')}</ol>`}<h1>${h}</h1><main>${m}</main><p class="dec"><small>${lab}</small>${dec}</p><p class="src"><span>${src}</span><span>RIVIA&amp;CO.　${no}</span></p>`}
+const v=V[P1],B=document.body;
+if(v)page(v,CH)
 else{ // スマホ用の要旨（390×588）
  B.style.cssText='width:390px;height:588px;padding:16px 20px 0';
  B.innerHTML=`<p style="font-size:13px;line-height:18px;color:var(--t)"><span style="font-weight:500;color:var(--g)">集客戦略計画書</span>　要旨</p><p style="margin:3px 0 12px;padding-bottom:9px;font-size:22px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8">床下まで確認する調査力を軸に、<br>リフォーム需要を獲得する</p>

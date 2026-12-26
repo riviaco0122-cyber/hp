@@ -1,0 +1,209 @@
+/* 採用戦略・計画づくりと、採用代行のページ（tools/build_parts/web_page_hire.py）。service-story.css のあとに読む */
+
+/* 横に送れる表：左の列が項目。手順の中と、分担表で使う */
+.hi-tbl table { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; }
+.hi-tbl :is(th, td) { padding: 22px 24px; border-bottom: 1px solid #d3dad5; font-size: 16px; line-height: 1.7; text-align: left; vertical-align: middle; }
+.hi-tbl thead th { padding-block: 14px; font-size: 14px; font-weight: 700; color: #fff; background: var(--c-forest); border: 0; }
+.hi-tbl tbody th { font-size: 17px; font-weight: 700; color: var(--c-forest); background: #f4f6f3; }
+.hi-tbl tr > :first-child { width: 24%; }
+.hi-note { margin-top: 28px; font-size: 14px; line-height: 1.8; color: var(--c-sub); }
+
+/* 入社と退職の記録：1人を1本の棒で示す。目盛りは年度の境目だけ */
+.hi-ledger tbody td[colspan] { padding: 0; background: linear-gradient(90deg, #dfe4de 1px, transparent 1px) 0 0 / 33.333% 100%; }
+.hi-ledger td div { position: relative; height: 26px; }
+.hi-ledger td i { position: absolute; left: var(--a); top: 0; width: var(--w); height: 100%; background: linear-gradient(180deg, #2d6245, #23533a); border-radius: 2px; }
+.hi-ledger td span { position: absolute; left: calc(var(--a) + var(--w) + 10px); top: 0; font-size: 15px; line-height: 26px; white-space: nowrap; }
+.hi-ledger.st-sheet { width: auto; }
+/* 右端に近い棒は、文字を棒の左に置く */
+.hi-ledger tbody tr:nth-child(n + 5):not(.is-last) td span { left: auto; right: calc(100% - var(--a) + 10px); }
+
+/* 手順の前に手法の札を置かないページ：題と手順の間を詰める */
+.st-flow__head + .st-flow__sub { margin-top: 24px; }
+
+/* 主役の図：働く人の9分類。右に進むほど関係が深い。いちばん右上が、求人で伝える魅力の手がかり */
+.hi-nine { display: grid; grid-template-columns: 116px minmax(0, 0.86fr) repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; gap: 10px; }
+.hi-nine__side { grid-area: 2 / 1 / 4 / 2; display: grid; grid-template-rows: subgrid; }
+.hi-nine__side span { display: grid; align-content: center; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--c-forest); word-break: keep-all; }
+.hi-nine ol { grid-area: 1 / 2 / 4 / -1; display: grid; grid-template: subgrid / subgrid; }
+.hi-nine li { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
+.hi-nine h3 { padding: 0 4px 6px; font-size: 19px; font-weight: 700; text-align: center; }
+.hi-nine dl { grid-row: 2 / 4; display: grid; grid-template-rows: subgrid; margin: 0; }
+.hi-nine dl > div { display: grid; align-content: center; min-height: 176px; padding: 22px 24px 24px; border-radius: 4px; background: #eef1ee; }
+.hi-nine dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hi-nine dd { margin: 0; font-size: 15px; line-height: 1.75; }
+.hi-nine dd b { display: block; margin-bottom: 6px; font-size: 19px; line-height: 1.5; }
+.hi-nine .is-up { background: #d5e3d8; }
+.hi-nine li:nth-child(4) .is-up { background: #c6d8cb; }
+.hi-nine .is-key { color: #fff; background: var(--face-green); box-shadow: var(--sh-3); }
+.hi-nine .is-first dl > div { grid-row: 1 / 3; background: #fff; border: 1px solid #b9c6bc; }
+.hi-nine__axis { grid-area: 4 / 3 / 5 / -1; display: flex; align-items: center; gap: 18px; margin-top: 10px; font-size: 14px; color: var(--c-sub); }
+.hi-nine__axis::before { content: ""; order: 1; flex: 1; height: 1px; background: currentColor; }
+.hi-nine__axis::after { content: ""; order: 2; width: 8px; height: 8px; margin-left: -26px; border: solid currentColor; border-width: 1px 1px 0 0; rotate: 45deg; }
+
+/* 応募者への連絡の記録：返信までの日数を棒で示す。棒の長さは10日を100％とする */
+.hi-log.st-sheet { width: auto; }
+.hi-log th:first-child { width: 14%; }
+.hi-log :is(th, td):nth-child(4) { width: 40%; }
+.hi-log tbody td { font-size: 17px; }
+.hi-log__days p { display: flex; align-items: center; gap: 12px; height: 26px; margin: 0 24px; padding-right: 84px; }
+.hi-log__days i { flex: none; width: var(--w); height: 100%; background: linear-gradient(180deg, #cf5a35, #b5431f); border-radius: 2px; }
+.hi-log .is-ok i { background: linear-gradient(180deg, #2d6245, #23533a); }
+.hi-log .is-yet i { background: repeating-linear-gradient(-45deg, #dda28c 0 6px, #eec9bb 6px 12px); }
+.hi-log__days b { white-space: nowrap; font-size: 18px; }
+.hi-log__days small { margin-left: 2px; font-size: 14px; font-weight: 400; }
+.hi-log tbody tr:not(.is-ok) td:last-child { font-weight: 700; color: #a83f20; }
+.hi-log__sum { display: flex; align-items: center; justify-content: flex-end; gap: 0 56px; margin: 0; padding: 26px 44px; background: #fdf1ee; border-top: 1px solid #dfe4de; }
+.hi-log__sum > div { display: flex; align-items: center; gap: 20px; }
+.hi-log__sum dt { font-size: 18px; font-weight: 700; }
+.hi-log__sum dd { margin: 0; font-family: var(--font-serif); font-size: 50px; line-height: 1; }
+.hi-log__sum .is-key dd { font-size: 76px; color: #b5301f; }
+.hi-log__sum small { margin-left: 4px; font-size: 18px; }
+
+/* 返信の遅れの根拠：深い緑の面に、割合と、当社が送る最初の返信 */
+.hi-reply { padding-block: 128px; color: #fff; background: radial-gradient(70% 60% at 82% 20%, #24513a, transparent 70%), var(--c-forest-deep); }
+.hi-reply > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 88px; align-items: center; }
+.hi-reply__n { margin-top: 44px; font-family: var(--font-serif); font-size: 40px; line-height: 1; color: #ffb08f; }
+.hi-reply__n b { margin-right: 6px; font-weight: 300; font-size: 148px; line-height: 0.9; letter-spacing: -0.03em; }
+.hi-reply__what { max-width: 25em; margin: 24px 0 16px; font-size: 18px; line-height: 1.8; }
+.hi-reply :is(.wproof__src, .wproof__more) { color: rgba(255, 255, 255, 0.86); }
+.hi-reply figure { margin: 0; }
+.hi-mail { overflow: hidden; padding: 0 36px 36px; color: var(--c-text); background: #fff; border-radius: 6px; box-shadow: 0 34px 64px -16px rgba(0, 0, 0, 0.6); }
+.hi-mail__top { display: flex; justify-content: space-between; margin: 0 -36px 28px; padding: 16px 36px; font-size: 15px; background: #f1f4f1; border-bottom: 1px solid #d3dad5; }
+.hi-mail__top :first-child { font-weight: 700; color: var(--c-forest); }
+.hi-mail h3 { margin-bottom: 14px; font-size: 21px; line-height: 1.6; }
+.hi-mail p { font-size: 16px; line-height: 1.9; }
+.hi-mail ul { margin: 18px 0; border-top: 1px solid #d3dad5; }
+.hi-mail li { display: flex; justify-content: space-between; padding: 12px 4px; font-size: 17px; border-bottom: 1px solid #d3dad5; }
+.hi-mail li b { color: var(--c-forest); }
+.hi-reply figcaption { margin-top: 22px; font-size: 15px; line-height: 1.8; }
+
+/* 主役の図：1週間の予定。1時間を1段とし、緑は当社、朱は貴社 */
+.hi-week { max-width: var(--container); margin-inline: auto; overflow: hidden; background: #fff; border: 1px solid #d3dad5; border-radius: 8px; box-shadow: var(--sh-3); }
+.hi-week__bar { display: flex; gap: 40px; justify-content: flex-end; padding: 18px 28px; font-size: 16px; background: #f7f8f6; border-bottom: 1px solid #d3dad5; }
+.hi-week__bar span { display: flex; align-items: baseline; gap: 8px; }
+.hi-week__bar span::before { content: ""; align-self: center; width: 16px; height: 16px; border-radius: 3px; background: var(--c-forest); }
+.hi-week__bar .is-you::before { background: #b5431f; }
+.hi-week__bar b { font-family: var(--font-serif); font-weight: 400; font-size: 32px; line-height: 1; }
+.hi-week__grid { --r: 74px; display: grid; grid-template-columns: 84px minmax(0, 1fr); }
+.hi-week__hours { display: grid; grid-auto-rows: var(--r); margin-top: 48px; font-size: 14px; text-align: right; color: var(--c-sub); }
+.hi-week__hours span { padding: 4px 14px 0 0; }
+.hi-week ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hi-week ol > li { border-left: 1px solid #dfe4de; }
+.hi-week h3 { height: 48px; font-size: 17px; font-weight: 700; line-height: 48px; text-align: center; border-bottom: 1px solid #d3dad5; }
+.hi-week ul { display: grid; grid-template-rows: repeat(6, var(--r)); background: linear-gradient(#e8ece8 1px, transparent 1px) 0 -1px / 100% var(--r); }
+.hi-week ul li { grid-area: var(--h) / 1 / span var(--n); margin: 3px 4px 4px; padding: 9px 12px; border-radius: 4px; color: #fff; background: var(--face-green); font-size: 14px; line-height: 1.5; }
+.hi-week ul li.is-you { background: #b5431f; box-shadow: 0 0 0 3px #fff, 0 12px 24px -4px rgba(140, 50, 22, 0.6); }
+.hi-week ul li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hi-week ul li b { display: block; font-size: 16px; }
+.hi-week ul li small { font-size: 14px; }
+
+/* 段階ごとの分担表 */
+.hi-scope { padding-block: 120px 128px; background: #fff; }
+.hi-scope > .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; align-items: start; }
+.hi-scope p { margin-top: 20px; font-size: 17px; line-height: 1.95; }
+.hi-scope table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.hi-scope :is(th, td) { padding: 20px 22px; border-bottom: 1px solid #d3dad5; font-size: 16px; line-height: 1.65; text-align: left; vertical-align: middle; }
+.hi-scope tr > :first-child { width: 25%; padding-left: 0; background: #fff; }
+.hi-scope thead th { padding-block: 14px; font-size: 17px; border-bottom: 2px solid var(--c-forest); }
+.hi-scope thead th:nth-child(2) { color: #fff; background: var(--c-forest); }
+.hi-scope tbody th { font-weight: 700; }
+.hi-scope tbody td:nth-child(2) { font-weight: 700; color: var(--c-forest); background: #edf4ee; }
+.hi-scope tbody .is-you td:last-child { font-weight: 700; color: #a83f20; background: #fdf1ee; }
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .hi-week ul li { padding: 8px; }
+  .hi-week ul li b { font-size: 15px; }
+  .hi-reply > .container { gap: 48px; }
+  .hi-reply__n b { font-size: 112px; }
+  .hi-scope > .container { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hi-nine { grid-template-columns: 74px minmax(0, 0.86fr) repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .hi-nine__side span { font-size: 14px; }
+  .hi-nine h3 { font-size: 16px; }
+  .hi-nine dl > div { min-height: 208px; padding: 16px 14px; }
+  .hi-nine dd { font-size: 14px; }
+  .hi-nine dd b { font-size: 16px; }
+}
+
+@media (max-width: 899px) {
+  .hi-tbl table { width: 600px; }
+  .hi-tbl :is(th, td) { padding: 16px 14px; font-size: 15px; }
+  .hi-tbl tbody th { font-size: 15px; }
+
+  .hi-ledger table { width: 100%; }
+  .st-sheet.hi-ledger th:first-child { width: 86px; }
+  .hi-ledger td div { height: 18px; }
+  .hi-ledger td span { font-size: 13px; line-height: 18px; left: calc(var(--a) + var(--w) + 6px); }
+  .hi-ledger tbody tr:nth-child(n + 5):not(.is-last) td span { right: calc(100% - var(--a) + 6px); }
+
+  /* 9分類は、関係ごとに2つの枠を横に並べた縦の一覧にする */
+  .hi-nine, .hi-nine ol, .hi-nine li { display: block; }
+  .hi-nine__side, .hi-nine__axis { display: none; }
+  .hi-nine li + li { margin-top: 22px; }
+  .hi-nine h3 { padding: 0 0 8px; font-size: 18px; text-align: left; }
+  .hi-nine dl { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 8px; }
+  .hi-nine dl > div { align-content: start; min-height: 0; padding: 12px 14px 14px; }
+  .hi-nine dt { position: static; width: auto; height: auto; clip-path: none; font-size: 13px; }
+  .hi-nine dd { font-size: 14px; line-height: 1.65; }
+  .hi-nine dd b { margin-bottom: 4px; font-size: 16px; }
+  .hi-nine .is-first dl > div { grid-area: auto / 1 / auto / 3; }
+
+  .hi-log.st-sheet table { width: 100%; }
+  .hi-log :is(th, td):is(:nth-child(2), :nth-child(3)) { display: none; }
+  .st-sheet.hi-log th:first-child { width: 54px; }
+  .hi-log :is(th, td):nth-child(4) { width: auto; }
+  .hi-log :is(th, td):nth-child(5) { width: 88px; }
+  .hi-log tbody td { font-size: 14px; }
+  .hi-log__days p { height: 18px; margin: 0 10px; padding-right: 58px; gap: 8px; }
+  .hi-log__days b { font-size: 15px; line-height: 18px; }
+  .hi-log__days small { font-size: 13px; }
+  .hi-log__sum { justify-content: space-between; gap: 0 16px; padding: 16px 14px; }
+  .hi-log__sum > div { gap: 10px; }
+  .hi-log__sum dt { font-size: 14px; }
+  .hi-log__sum dd { font-size: 32px; }
+  .hi-log__sum .is-key dd { font-size: 50px; }
+  .hi-log__sum small { font-size: 14px; }
+
+  .hi-reply { padding-block: 76px; }
+  .hi-reply > .container { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .hi-reply__n { margin-top: 28px; font-size: 30px; }
+  .hi-reply__n b { font-size: 104px; }
+  .hi-reply__what { margin-top: 16px; font-size: 16px; }
+
+  /* 予定表は、曜日ごとの一覧にする */
+  .hi-week__bar { gap: 20px; justify-content: space-between; padding: 14px 16px; font-size: 14px; }
+  .hi-week__bar b { font-size: 26px; }
+  .hi-week__hours { display: none; }
+  .hi-week__grid, .hi-week ol, .hi-week ul { display: block; }
+  .hi-week ol > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); border: 0; border-top: 1px solid #dfe4de; }
+  .hi-week ol > li:first-child { border-top: 0; }
+  .hi-week h3 { height: auto; padding-top: 14px; line-height: 1.6; border: 0; }
+  .hi-week ul { padding: 8px 10px 8px 0; background: none; }
+  .hi-week ul li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 8px; margin: 0; padding: 8px 12px; }
+  .hi-week ul li + li { margin-top: 6px; }
+  .hi-week ul li.is-you { box-shadow: none; }
+  .hi-week ul li span { position: static; width: auto; height: auto; clip-path: none; line-height: 24px; }
+  .hi-week ul li small { grid-column: 2; }
+
+  .hi-scope { padding-block: 72px 80px; }
+  .hi-scope > .container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hi-scope p { margin-top: 14px; font-size: 16px; }
+  .hi-scope :is(th, td) { padding: 14px 10px; font-size: 15px; }
+  .hi-scope .tbl-x { margin-right: 0; padding-right: 0; }
+  .hi-scope tr > :first-child { width: 84px; padding: 14px 6px 14px 0; }
+  .hi-mail { padding: 0 20px 24px; }
+  .hi-mail__top { margin: 0 -20px 20px; padding: 12px 20px; }
+  .hi-mail h3 { font-size: 19px; }
+  .hi-mail li { font-size: 16px; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .st-sheet.hi-ledger th:first-child { width: 128px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hi-ledger td i { transition: scale .6s calc(.2s + var(--i) * .18s) var(--ease); transform-origin: 0 50%; }
+  .js .hi-ledger td span { transition: opacity .4s calc(.6s + var(--i) * .18s); }
+  .js .hi-log__days i { transition: scale .6s calc(.2s + var(--i) * .15s) var(--ease); transform-origin: 0 50%; }
+  .js :is(.hi-ledger, .hi-log):not(.is-visible) td i { scale: 0 1; }
+  .js .hi-ledger:not(.is-visible) td span { opacity: 0; }
+}

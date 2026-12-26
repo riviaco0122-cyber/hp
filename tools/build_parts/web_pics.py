@@ -23,7 +23,7 @@ SV_PIC = {
     "strategy": ("p-sum", "is-d", ""), "website": ("nokiba-top-pc", "is-d", ""), "map": ("m-after", "is-s", ""), "seo": ("d-article", "is-s", ""),
     "search-ads": ("d-serp", "is-s", ""), "sns-ads": ("d-ad", "is-s", ""), "sns": ("d-feed", "is-f", "50% 78%"),
     # 採用のメニューで届くもの
-    "plan": ("d-back", "is-d", ""), "site": ("minamo-top-sp", "is-s", ""), "jobads": ("d-jobsite", "is-s", ""), "rpo": ("d-week", "is-d", ""),
+    "plan": ("h-sum", "is-d", ""), "site": ("minamo-top-sp", "is-s", ""), "jobads": ("d-jobsite", "is-s", ""), "rpo": ("d-week", "is-d", ""),
 }
 
 
