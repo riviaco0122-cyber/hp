@@ -189,6 +189,28 @@
 
 /* 6 どこに頼むのが合うか：合う場面を大きく。最後の行だけ、画面の右端まで緑を敷く */
 
+/* 実務の工程：左に時期、右に作業と内容。下に、起こりうる問題と対応 */
+.st-ops { padding-block: 120px 128px; background: #eef2ee; }
+.st-ops__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; }
+.st-ops__head p { max-width: 19em; font-size: 17px; line-height: 1.9; }
+.st-ops table { width: 100%; margin-top: 56px; border-collapse: collapse; background: #fff; box-shadow: var(--sh-3); }
+.st-ops tbody { border-bottom: 1px solid #b9c7bd; }
+.st-ops tbody:last-child { border-bottom: 0; }
+.st-ops :is(th, td) { padding: 22px 28px; font-size: 16px; line-height: 1.8; text-align: left; vertical-align: middle; }
+.st-ops tr + tr > * { border-top: 1px solid #e0e6e1; }
+.st-ops th { width: 27%; font-size: 18px; font-weight: 700; line-height: 1.55; }
+.st-ops .st-ops__when { width: 16%; font-size: 21px; color: #fff; background: linear-gradient(100deg, #2d6245, #173c26); }
+.st-ops tbody + tbody .st-ops__when { border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.st-ops__risk { display: grid; grid-template-columns: 16% minmax(0, 1fr); margin-top: 40px; border-block: 1px solid #b9c7bd; }
+.st-ops__risk h3 { padding: 24px 20px 24px 0; font-size: 17px; font-weight: 700; line-height: 1.7; color: #a83f20; }
+.st-ops__risk dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.st-ops__risk dl > div { padding: 24px 28px; }
+.st-ops__risk dl > div + div { border-left: 1px solid #cfd8d1; }
+.st-ops__link { margin-top: 20px; font-size: 14px; line-height: 1.8; }
+.st-ops__link a { text-decoration: underline; text-underline-offset: 3px; }
+.st-ops dt { font-size: 17px; font-weight: 700; line-height: 1.6; }
+.st-ops dd { margin: 6px 0 0; font-size: 16px; line-height: 1.8; }
+
 .st-ways { padding-block: 112px 120px; background: #fff; }
 .st-ways .container > p { margin-top: 14px; font-size: 17px; line-height: 1.9; }
 .st-ways .tbl-x { margin-top: 48px; }
@@ -516,6 +538,25 @@
   .st-judge { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
   .st-judge li { padding: 22px 20px 24px; }
   .st-judge h3 { font-size: 22px; }
+  .st-ops { padding-block: 68px 72px; }
+  .st-ops__head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .st-ops__head p { max-width: none; font-size: 16px; }
+  .st-ops table { display: block; margin-top: 28px; }
+  .st-ops :is(tbody, tr, th, td) { display: block; }
+  .st-ops tbody, .st-ops tbody + tbody .st-ops__when { border: 0; }
+  .st-ops :is(th, .st-ops__when) { width: auto; padding: 16px 18px 0; font-size: 17px; }
+  .st-ops .st-ops__when { padding: 9px 18px; font-size: 17px; }
+  .st-ops td { padding: 4px 18px 16px; font-size: 15px; }
+  .st-ops tr + tr > * { border-top: 0; }
+  .st-ops tr + tr { border-top: 1px solid #e0e6e1; }
+  .st-ops__risk { grid-template-columns: minmax(0, 1fr); margin-top: 28px; padding-block: 18px; }
+  .st-ops__risk h3 { padding: 0 0 4px; font-size: 16px; }
+  .st-ops__risk dl { grid-template-columns: minmax(0, 1fr); }
+  .st-ops__risk dl > div { padding: 12px 0; }
+  .st-ops__risk dl > div + div { border: 0; border-top: 1px solid #cfd8d1; }
+  .st-ops dt { font-size: 16px; }
+  .st-ops dd { font-size: 15px; }
+
   .st-ways { padding-block: 72px 80px; }
   .st-ways .container > p { font-size: 16px; }
   .st-ways .tbl-x { margin-top: 28px; }
