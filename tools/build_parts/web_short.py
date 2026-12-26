@@ -10,7 +10,7 @@
 FROM_ONE = "基本の内容の料金です。<wbr><n-b>ほかに足したいことがあれば、</n-b><wbr><n-b>別にお見積もりします。</n-b>"  # 詳しいページ用
 SV_TERMS = "税別｜1か月から｜解約は1週間前まで"
 
-# secs＝冒頭のあとの節の並び（SV_SECS の名前）。fee_at＝冒頭で料金の札を絵のどの角に重ねるか（rt・lb・rb）。works＝当社がすること（言葉, 絵。絵は web_pics.py の sv_pic の名前）。ask_after＝（どの節のあとに相談のボタンを足すか, 添える言葉）。pains＝冒頭のすぐ下に置く、悩みと当社がすること（悩み, すること。悩みは docs/service-pages/briefs.md 4章の仮の言葉なので、お客様の声のように見せない）。works＝料金に含む作業。next＝相談のあとに当社がすること（最後の相談の帯に出す）。note＝料金のすぐ下に、開かなくても見える形で置く条件
+# what＝横いっぱいの書類を置く冒頭で、書類の上に書く題と説明（何の書類か）。secs＝冒頭のあとの節の並び（SV_SECS の名前）。fee_at＝冒頭で料金の札を絵のどの角に重ねるか（rt・lb・rb）。works＝当社がすること（言葉, 絵。絵は web_pics.py の sv_pic の名前）。ask_after＝（どの節のあとに相談のボタンを足すか, 添える言葉）。pains＝冒頭のすぐ下に置く、悩みと当社がすること（悩み, すること。悩みは docs/service-pages/briefs.md 4章の仮の言葉なので、お客様の声のように見せない）。works＝料金に含む作業。next＝相談のあとに当社がすること（最後の相談の帯に出す）。note＝料金のすぐ下に、開かなくても見える形で置く条件
 WEB_SHORT = {
     "search-ads": dict(
         fee_at="lb",
@@ -36,7 +36,7 @@ WEB_SHORT = {
                ("公開したまま、|古くなっていく", "誰が、いつ直すかが決まっていない", "送っていただいた文章や写真を、月1回、当社で差し替えます")],
         lead="紹介された人も、検索した人も、頼む前にホームページで確かめます。見た目を新しくする前に、何が不安で、何が決め手になるかを考え、載せることと順番を決めます。",
         ask_after=("price", "プランは、|あとから変えられます。"),
-        secs=["pages", "case", "own"],
+        secs=["pages", "case"],
         case_title="毎月数件だった|直接の問い合わせが、|10数件に|なりました。",
         steps=[("you", "相談"), ("we", "無料の|見本"), ("you", "見本を見て|決める"), ("we", "制作・|公開")],
         next="会社のことを伺い、無料の見本をつくります。頼むかどうかは、見てから決められます。",
@@ -107,6 +107,7 @@ WEB_SHORT = {
         next="今の投稿を見て、何を投稿できそうかを一緒に考えます。ほかの方法が合うときは、そうお伝えします。",
     ),
     "strategy": dict(
+        what=("計画は、|1枚にまとめて|お渡しします。", "古い家を直す工務店の例です。誰に、何を、どう届けるか。半年後の目標と、毎月すること、かかる金額まで載せます。"),
         fee_at="rt",
         pain_title="施策を増やしても、|成果が出ないとき", pain_lead="誰に、何を伝えるかが決まっていないと、施策は1つずつ空回りします。",
         pains=[("広告もSNSもしたのに、|問い合わせが増えない", "誰に何を伝えるかが、施策ごとに違う", "来てほしい人と伝えることを決め、すべての施策をそろえます"),
@@ -123,6 +124,7 @@ WEB_SHORT = {
         next="今していることと困りごとを伺います。計画より先にすることがあれば、そうお伝えします。",
     ),
     "recruit-plan": dict(
+        what=("募集の予定を、|1枚の工程表に|します。", "旅館が、4月に客室係を2人迎える例です。来てほしい人を決める11月から、入社して3か月後の見直しまでを載せます。"),
         fee_at="rt",
         pain_title="採用しても、|人が足りない|ままのとき", pain_lead="応募の数を増やす前に、人が続かない理由を確かめます。",
         pains=[("採用しても、|すぐに辞めてしまう", "聞いていた仕事と、実際の仕事が違っている", "辞めた理由を伺い、求人の書き方と受け入れ方を直します"),
@@ -169,6 +171,7 @@ WEB_SHORT = {
         next="職種と地域を伺い、広告費の目安をお伝えします。求人票が先のときは、そうお伝えします。",
     ),
     "recruit-rpo": dict(
+        what=("担当者が、|1週間に|することです。", "旅館の客室係を募集する例です。緑は当社、朱は御社の仕事。御社は、応募した方との面接と、採用を決めることに集中できます。"),
         fee_at="rt",
         pain_title="現場の仕事と、|採用の仕事が|重なっているとき", pain_lead="忙しい時期ほど、返事が遅れ、来てくれるはずの人が離れていきます。",
         pains=[("応募者への返事が、|遅れてしまう", "現場の仕事の合間に、1人で対応している", "お礼も日程の調整も、専任の担当者が引き受けます"),
@@ -431,7 +434,7 @@ SV_SECS = {
     "seitai": lambda k: sv_case("seitai", "3か月後、|初めての予約が|約4倍に|なりました。", ask_row(k, WEB_DETAIL[k]["ask"]), ages_fig()),
     "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組ほどから|月平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
     **{n: (lambda k, f=f: f(WEB_DETAIL[k])) for n, f in dict(
-        own=website_own, look=map_look, reply=map_reply, rank=map_rank, wall=seo_own, only=seo_only, make=sns_ads_angles, calendar=sns_calendar, pillars=sns_pillars,
+        look=map_look, reply=map_reply, rank=map_rank, wall=seo_own, only=seo_only, make=sns_ads_angles, calendar=sns_calendar, pillars=sns_pillars,
         stages=strategy_flow, env=strategy_env, strong=strategy_strong, aim=strategy_aim, act=strategy_act, tree=strategy_tree, meet=strategy_meet, keep=strategy_keep, issue=strategy_issue, need=recruit_plan_need, stay=recruit_plan_stay, who=recruit_plan_who, sort=recruit_plan_whw, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
         first=recruit_site_first, real=recruit_site_real, sheet=recruit_rpo_sheet,
         cost=recruit_ads_cost, age=recruit_ads_age, days=recruit_rpo_scope, letter=recruit_rpo_reply).items()},
@@ -477,6 +480,8 @@ def short_detail_sections(key):
 
     <section class="sv-ask"><div class="container">{ask_row(key, text or d["ask"])}</div></section>""" if n == after else ""
     secs = [SV_SECS[n](key) + ask(n) for n in s["secs"]]
+    # 横いっぱいの書類は、何の書類かを題で言ってから見せる（説明なしに出すと、何の話か分からない。人の指摘 2026-12-26）
+    intro = f'<div class="sv-hero__what"><h2>{lines_html(s["what"][0])}</h2><p>{e(s["what"][1])}</p></div>' if "what" in s else ""
     return f"""{sv_css()}
     <section class="sv-hero{" sv-hero--wide" if s.get("hero") == "wide" else ""}">
       <div class="container sv-hero__grid">
@@ -487,7 +492,7 @@ def short_detail_sections(key):
           <p class="sv-hero__lead">{e(s["lead"])}</p>
           <div class="whero__btn">{ask_btn(key)}</div></div>
         </div>
-        <div class="sv-hero__fig is-{s["fee_at"]}"><p class="sv-hero__fee wfee__price{" is-plans" if plans else ""}">{price}<small>税別</small></p>
+        <div class="sv-hero__fig is-{s["fee_at"]}">{intro}<p class="sv-hero__fee wfee__price{" is-plans" if plans else ""}">{price}<small>税別</small></p>
         {SV_HERO[key]()}</div>
       </div>
     </section>
@@ -508,20 +513,6 @@ def short_detail_sections(key):
 
 
 # ---------------------------------------------------------------- 一覧
-def _own_works(d):
-    """集客：自分たちでつくっている実物。宿は、写真を想いの節に置くので、ここは場所を地図で見せる"""
-    import japan_map
-
-    def art(img, a):
-        if img:
-            return f'<img src="images/{img}" alt="{e(a)}" width="960" height="527" loading="lazy" decoding="async">'
-        x, y = japan_map.project(138.945, 34.676)
-        return (f'<svg class="sv-own__map" viewBox="{x - 250:.0f} {y - 170:.0f} 460 252" role="img" aria-label="{e(a)}"><image href="images/about/japan-dots.svg" width="{japan_map.W}" height="{japan_map.H}"/>'
-                f'{_pin(round(x), round(y), 1.5, "s")}<text x="{x + 26:.0f}" y="{y - 18:.0f}">静岡県下田市</text></svg>')
-    items = "".join(f'<li><a href="{href}">{art(img, a)}<b>{e(n)}</b><span>{e(kind)}</span></a></li>' for kind, n, _, href, img, a in WEB_WORKS)
-    return sec("project", d["own_title"], f'<ul class="sv-own">{items}</ul><p class="sv-people"><span>代表の2人は、新規事業の立ち上げと、行政・データ分析の仕事をしてきました。</span><a href="about.html">代表の紹介</a></p>')
-
-
 def _own_people(d):
     """採用：応募1件の広告費の実績（3職種）と、代表の2人の経歴"""
     rows = [x for x in WEB_AD_COST if x[0] in ("店舗スタッフ（アルバイト）", "介護", "施工管理")]
@@ -539,7 +530,7 @@ def short_index_sections(key, name, steps, faq, extra):
     xs = WEB_INDEX_CASES[key]
     cases = "".join(sv_case_big(c, href) for c, href in xs)
     rows = "".join(f"""<li id="menu-{m["id"]}"><a href="{m["href"]}">{sv_pic(m["id"])}<b>{e(m["name"]).replace("・", "・<wbr>")}</b><span class="sv-menu__what">{e(s["menu"][m["id"]])}</span>{ARROW}</a></li>""" for m in WEB_MENU[key]["menus"])
-    own = _own_works(d) if key == "marketing" else _own_people(d)
+    own = _own_people(d) if key == "recruit" else ""
     ease = "".join(f"<li><b>{e(t)}</b><p>{e(x)}</p></li>" for t, x in s["ease"])
     other = "recruit" if key == "marketing" else "marketing"
     return f"""{sv_css()}

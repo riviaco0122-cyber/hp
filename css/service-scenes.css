@@ -31,7 +31,12 @@
 /* 絵を横幅いっぱいに置く冒頭（計画書・予定表） */
 /* 横長の書類を置く冒頭。白い書類が白い地とつながって見えないよう、書類の上の縁より先に、濃い地の帯を始める */
 .sv-hero--wide { padding-bottom: 0; background: none; }
-.sv-hero--wide .sv-hero__fig { padding-block: 56px 64px; }
+.sv-hero--wide .sv-hero__fig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 36px 56px; align-items: end; justify-self: center; width: 100%; max-width: 1040px; padding-block: 64px 72px; }
+.sv-hero__what { position: relative; }
+.sv-hero__what h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.5; }
+.sv-hero__what h2 .ml-s > span { display: inline-block; }
+.sv-hero__what p { max-width: 38em; margin-top: 10px; font-size: 16px; line-height: 1.9; }
+.sv-hero--wide .sc-board { grid-column: 1 / -1; width: 100%; }
 .sv-hero--wide .sv-hero__fig::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: linear-gradient(160deg, #c3d2c3, #a9bfac); }
 .sv-hero--wide .sc-board { position: relative; }
 .sv-hero--wide .sv-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -71,9 +76,6 @@
 .sc-reel p b { margin-right: 6px; font-family: var(--font-serif); font-weight: 400; font-size: 56px; line-height: 1; }
 
 .sv-more + .sv-more { margin-top: 0; border-top: 0; }
-.sc-site .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
-.sc-site a { margin-right: calc(-1 * max(0px, (100vw - var(--container)) / 2)); }
-.sc-site img { width: 100%; height: auto; }
 
 /* 3つのプラン：積み上がる量で比べる */
 .sc-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 36px; }
@@ -240,7 +242,7 @@
   .sc-feed > .is-phone { width: 82%; margin: 28px auto 56px; }
   .sc-ad > .is-phone { width: 280px; margin: 28px var(--gutter) 0 auto; }
   .sc-board.is-hero { margin-inline: 0; }
-  .sv-hero--wide .sv-hero__fig { padding-block: 28px 44px; }
+  .sv-hero--wide .sv-hero__fig { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 40px 48px; }
   .sv-hero--wide .sv-hero__grid { gap: 36px; }
   .sv-hero--wide .sv-hero__text { grid-template-columns: minmax(0, 1fr); }
   .sv-hero--wide .sv-hero__whom { margin-top: 18px; }
@@ -260,8 +262,6 @@
   .sc-reel > div { width: 340px; max-width: 100%; }
   .sc-reel p { font-size: 16px; }
   .sc-reel p b { font-size: 44px; }
-  .sc-site .container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .sc-site a { margin-right: calc(-1 * var(--gutter)); }
   .sc-plans { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: 36px; }
   .sc-plans > li { display: block; }
   .sc-plans__stack li { min-height: 44px; }

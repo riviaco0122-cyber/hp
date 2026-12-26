@@ -31,7 +31,7 @@ main .btn:hover .arrow { transform: none; }
 .is-rb .sv-hero__fee { right: 0; bottom: 40px; }
 .is-rt .sv-hero__fee { right: 0; top: 24px; }
 .sv-hero__fig:has(.sc-map) .sv-hero__fee { bottom: 24px; }
-.sv-hero--wide .sv-hero__fee { top: 24px; right: 0; color: #fff; background: var(--c-forest); gap: 6px 12px; padding: 14px 18px 16px; }
+.sv-hero--wide .sv-hero__fig[class] .sv-hero__fee { position: relative; inset: auto; margin: 0; color: #fff; background: var(--c-forest); gap: 6px 12px; padding: 14px 18px 16px; }
 .sv-hero--wide .sv-hero__fee :is(p, span, dt, small) { color: inherit; }
 .sv-hero__fig:has(.sc-feed) .sv-hero__fee { bottom: 300px; }
 .sv-hero__fig:has(.sc-ad__who) .sv-hero__fee { right: 0; bottom: 14px; }
@@ -72,7 +72,7 @@ main .btn:hover .arrow { transform: none; }
 .sc-reply > div { padding-bottom: 104px; }
 
 /* 1段浮く紙と札 */
-.sv-next li a, .sc-diff__rows > li > div, .sc-plans__stack li, .sc-look > li, .sv-voices dd, .sv-lanes li, .sc-relay__say, .sc-relay__doc, .sc-memo, .sc-keep li, .sv-own img { box-shadow: var(--sh-1); }
+.sv-next li a, .sc-diff__rows > li > div, .sc-plans__stack li, .sc-look > li, .sv-voices dd, .sv-lanes li, .sc-relay__say, .sc-relay__doc, .sc-memo, .sc-keep li { box-shadow: var(--sh-1); }
 .sv-next li a { border-radius: 6px; overflow: hidden; }
 .sv-lanes li { border-radius: 4px; }
 .sv-vs .is-own { position: relative; z-index: 1; margin-block: -14px; padding-block: 54px 50px; border-radius: 8px; background: var(--face-green); box-shadow: var(--sh-2); }
@@ -97,7 +97,7 @@ main .btn:hover .arrow { transform: none; }
   main .btn, main .btn--lg { padding: 14px 14px 14px 20px; }
   .sv-hero .sv-hero__fig[class] .sv-hero__fee { position: relative; inset: auto; width: max-content; max-width: 100%; margin: 0 0 -26px; gap: 4px 20px; padding: 14px 20px 16px; }
   .sv-hero .sv-hero__fig:is(.is-rb, .is-rt) .sv-hero__fee { margin-left: auto; }
-  .sv-hero--wide .sv-hero__fig[class] .sv-hero__fee { margin-bottom: -10px; }
+  .sv-hero--wide .sv-hero__fig[class] .sv-hero__fee { justify-self: start; margin: 0; }
   .sv-hero__fee .wprice__num { font-size: 38px; }
   .sv-hero__fee.is-plans { gap: 4px 14px; }
   .sv-hero__fee.is-plans .wprice__num { font-size: 28px; }

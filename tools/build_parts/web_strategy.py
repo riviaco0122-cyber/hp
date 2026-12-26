@@ -14,17 +14,18 @@ SHEETS = {"市場の見通し": "market", "競合の比較": "rivals", "選ば�
 
 
 def chapter(sid, no, title, why, body, methods, doc, cls="", fold=""):
-    """段階1つ分。why＝なぜやるか（段落の列）、methods＝[(手法, 何をして何を決めるか)]、doc＝計画書に残るページ（SHEETS の名前。先頭の1枚を大きく見せる）、fold＝手法を開く欄にまとめるときの見出し（図と表だけで文字が多い段階）"""
+    """段階1つ分。why＝なぜやるか（段落の列）、methods＝[(手法, 何をして何を決めるか)]、doc＝計画書に残るページ（SHEETS の名前。1枚ずつ横幅いっぱいで切り替える。小さく並べると文字が読めない。人の指摘 2026-12-26）、fold＝手法を開く欄にまとめるときの見出し（図と表だけで文字が多い段階）"""
     ps = "".join(f"<p>{e(p)}</p>" for p in why)
     ms = "".join(f"<div><dt>{e(n)}</dt><dd>{e(x)}</dd></div>" for n, x in methods)
     way = sv_more(fold, [(n, e(x)) for n, x in methods]) if fold else f'<dl class="sa-ms">{ms}</dl>'
-    dd = "".join(f'<li><a href="images/samples/p-{SHEETS[x]}.webp" target="_blank" rel="noopener">{shot("p-" + SHEETS[x], f"計画書の「{x}」のページの見本")}<b>{e(x)}</b></a></li>' for x in doc)
+    tabs = "".join(f'<label><input type="radio" name="doc-{sid}"{" checked" if not i else ""}><span>{e(x)}</span></label>' for i, x in enumerate(doc))
+    dd = "".join(f'<a href="images/samples/p-{SHEETS[x]}.webp" target="_blank" rel="noopener">{shot("p-" + SHEETS[x], f"計画書の「{x}」のページの見本")}</a>' for x in doc)
     return f"""    <section class="sv-sec sa-ch{" " + cls if cls else ""}" id="{sid}">
       <div class="container reveal">
         <div class="sa-head"><div><p class="sa-no">段階<b>{no}</b></p><h2 class="sv-h">{lines_html(title)}</h2></div><div class="sa-why">{ps}</div></div>
         {body}
         {way}
-        <div class="sa-doc"><h3>計画書に残るページ</h3><ul>{dd}</ul><p>押すと、大きく見られます。</p></div>
+        <fieldset class="sa-doc"><legend>計画書に残るページ</legend><div class="sa-doc__tabs">{tabs}</div><div class="sa-doc__pages">{dd}</div></fieldset>
       </div>
     </section>"""
 

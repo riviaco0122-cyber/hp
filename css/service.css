@@ -236,17 +236,6 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
 .sv-road li .arrow { flex: none; width: 26px; color: var(--c-shu); }
 
 /* 自分たちでつくっているもの：1枚目を大きく */
-.sv-own { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 40px; margin-top: 40px; }
-.sv-own li:first-child { grid-row: span 2; }
-.sv-own img { width: 100%; height: auto; aspect-ratio: 960 / 527; object-fit: cover; }
-.sv-own li:first-child img { aspect-ratio: 960 / 700; object-position: 0 50%; }
-.sv-own b { display: inline-block; margin: 12px 16px 0 0; font-family: var(--font-serif); font-weight: 500; font-size: 20px; }
-.sv-own span { font-size: 16px; }
-
-.sv-own__map { display: block; width: 100%; height: auto; background: var(--c-forest); }
-.sv-own__map .s { fill: var(--c-shu); }
-.sv-own__map .w { fill: #fff; }
-.sv-own__map text { font-size: 17px; font-weight: 700; fill: #fff; }
 
 /* 代表の2人が働いてきた所 */
 .sv-way { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin-top: 40px; }
@@ -384,11 +373,6 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
   .sv-road ol p::after { display: none; }
   .sv-road ul { grid-area: 3 / 1 / 4 / 3; min-height: 0; margin-top: 16px; padding: 8px 20px; }
   .sv-road li a { min-height: 48px; font-size: 16px; }
-  .sv-own { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; margin-top: 28px; }
-  .sv-own li:first-child { grid-area: auto / span 2; }
-  .sv-own li:first-child img { aspect-ratio: 960 / 527; }
-  .sv-own b { margin: 10px 0 0; font-size: 18px; }
-  .sv-own span { display: block; }
   .sv-menu { margin-top: 28px; }
   .sv-case__top { display: block; }
   .sv-area { margin: 32px 0 0; }

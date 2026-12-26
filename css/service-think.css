@@ -82,13 +82,12 @@ tbody:not(:has(tr:nth-child(5))) tr:nth-child(4) .th-step, tbody:not(:has(tr:nth
 :is(.th-whw, .th-diag) td a { text-decoration: underline; text-decoration-color: #b5431f; text-underline-offset: 5px; }
 
 /* 仮説を絞る表と、計画書の1枚 */
-.th-issue { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 6fr); gap: 0 36px; align-items: center; }
+.th-issue { display: grid; gap: 48px; }
 .th-issue .th-whw tbody th { width: 30%; font-size: 18px; word-break: auto-phrase; }
-.th-issue .th-whw :is(th, td) { padding-inline: 18px; }
 .th-issue .is-q { font-weight: 700; color: #a83f20; }
 .th-sheet { margin: 0; }
 .th-sheet img { display: block; width: 100%; height: auto; box-shadow: var(--sh-3); }
-.th-arrow + .th-sheet { max-width: 920px; margin: 56px auto 0; }
+.th-arrow + .th-sheet { margin-top: 56px; }
 .th-base li ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 20px; }
 .th-base li li { padding: 12px 0; font-size: 17px; font-weight: 700; color: inherit; background: none; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 
@@ -205,7 +204,9 @@ tbody:not(:has(tr:nth-child(5))) tr:nth-child(4) .th-step, tbody:not(:has(tr:nth
   .th-whw tbody tr { background: #fff; box-shadow: var(--sh-1); }
   .th-whw :is(tbody th, td) { padding: 14px 18px; }
   .th-whw tbody th, .th-issue .th-whw tbody th { width: auto; color: #fff; background: var(--c-forest); }
-  .th-issue { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .th-issue { gap: 32px; }
+  .th-sheet { overflow-x: auto; margin-right: calc(-1 * var(--gutter)); }
+  .th-sheet a, .th-sheet img { display: block; width: 720px; }
   .th-arrow + .th-sheet { margin-top: 36px; }
   .th-base li ul { grid-template-columns: minmax(0, 1fr); }
   .th-base li li { padding: 9px 0; font-size: 16px; }

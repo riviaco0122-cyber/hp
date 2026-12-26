@@ -103,13 +103,6 @@ def website_plans(d):
     </section>"""
 
 
-def website_own(d):
-    _, _, _, href, img, alt = WEB_WORKS[0]
-    return f"""    <section class="sv-sec sc-site" id="own">
-      <div class="container reveal"><h2 class="sv-h">{lines_html("このサイトも、|社内でつくりました。")}</h2><a href="{href}"><img src="images/{img}" alt="{e(alt)}" width="960" height="560" loading="lazy" decoding="async"></a></div>
-    </section>"""
-
-
 # ---------------------------------------------------------------- Googleマップ対策
 def map_hero():
     return fig("sc-map", f"""{shot("m-town", "港町の地図。海の近くに、喫茶店の印がある", eager=True, cls="sc-map__bg")}
@@ -144,7 +137,7 @@ def seo_own(d):
     return f"""    <section class="sc-wall" id="own">
       <a href="media.html"><img src="images/works/akiyado-wall.webp" alt="アキヤドで公開している記事の表紙を並べたところ" width="1920" height="630" loading="lazy" decoding="async"></a>
       <div class="container reveal"><p class="sc-wall__n">約<b>{len(ARTICLES) // 10 * 10}</b>本</p>
-        <h2 class="sv-h">{lines_html("自社のメディアも、|記事で育てています。")}</h2>
+        <h2 class="sv-h">{lines_html("どんな記事を書くかは、|アキヤドで読めます。")}</h2>
         <div><p>空き家と民泊のメディア「アキヤド」。調べて書き、古くなった情報は直しています。</p><ul>{links}</ul></div></div>
     </section>"""
 

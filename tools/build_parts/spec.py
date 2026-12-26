@@ -67,8 +67,6 @@ def spec_web_index(w, key):
     for t, a in WEB_EASE:
         w(f"* {plain(t)}: {a}")
     w("")
-    w(f"**{plain(x['own_title'])}**")
-    w("")
 
 
 def spec_detail(w, key):
