@@ -42,9 +42,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../../css/style.css?v=3a673fbd">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/style.css?v=37ca03de">
+  <link rel="stylesheet" href="../../css/media-depth.css?v=6179fbb2">
+  <link rel="stylesheet" href="../../css/buttons.css?v=e8cc4404">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -60,21 +62,21 @@
   <header class="header header--media">
     <div class="container mheader__inner">
       <a href="../media.html" class="mheader__logo"><span class="mlogo"><svg class="amark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1a472a"/><circle cx="32" cy="32" r="24.9" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M21.6 21.6 32 14.84l10.4 6.76" fill="none" stroke="#fff" stroke-width="3.52" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="43.6" text-anchor="middle" font-family="'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif" font-size="21" fill="#fff">ア</text></svg><span class="mlogo__name"><span class="mlogo__ja" translate="no"><n-w class="h">アキヤド</n-w></span><span class="mlogo__by" lang="en">by RIVIA&amp;CO.</span></span><span class="mlogo__sub"><n-w class="h">空き家と<wbr>民泊の<wbr><n-b>メディア</n-b></n-w></span></span></a>
-      <nav class="mtabs" aria-label="アキヤドのガイド"><ul class="mtabs__list"><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li></ul></nav>
+      <nav class="mtabs" aria-label="アキヤドのメニュー"><ul class="mtabs__list">
+        <li class="mtabs__drop"><button type="button" class="mtabs__link" aria-expanded="false" aria-controls="mtabs-guides"><n-w class="h">状況から選ぶ</n-w><span class="mtabs__caret" aria-hidden="true"></span></button>
+          <ul class="mtabs__menu" id="mtabs-guides"><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li></ul></li><li><a href="../media/search.html" class="mtabs__link"><n-w class="h">記事をさがす</n-w></a></li><li><a href="../media.html#cases" class="mtabs__link"><n-w class="h">事例</n-w></a></li><li><a href="../media/minpaku-check.html" class="mtabs__link"><n-w class="h">無料診断</n-w></a></li><li><a href="../media/plans.html" class="mtabs__link" aria-current="page"><n-w class="h"><n-b><n-b>プラン・料金</n-b></n-b></n-w></a></li></ul></nav>
       <div class="mheader__right">
-      <a href="../media/search.html" class="mheader__search" aria-label="記事をさがす"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <a href="../media/contact.html?category=document&amp;from=akiyado-header" class="mheader__cta mheader__cta--sub" data-cta="media-header-doc"><n-w class="h">資料請求</n-w></a>
       <a href="../media/contact.html?from=akiyado" class="mheader__cta" data-cta="media-header"><n-w class="h">無料相談</n-w></a>
       <button type="button" class="mmenu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
-    <nav class="mnav" id="mnav" aria-label="アキヤドのメニュー">
-      <div class="container"><ul class="mnav__list"><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li><li><a href="../media/minpaku-check.html"><n-w class="h">民泊で<n-b>きる？</n-b><wbr><n-b>1分診断</n-b></n-w></a></li><li><a href="../media/learn.html"><n-w class="h">基礎から学ぶ</n-w></a></li><li><a href="../media.html#cases"><n-w class="h">事例から探す</n-w></a></li><li><a href="../media/search.html"><n-w class="h">記事をさがす</n-w></a></li><li><a href="../media/plans.html" aria-current="page"><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></a></li></ul>
-        <div class="mnav__ctas">
-          <a href="../media/contact.html?from=akiyado-menu" class="mbtn" data-cta="media-menu"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-          <a href="../media/contact.html?category=document&amp;from=akiyado-menu" class="mbtn mbtn--sub" data-cta="media-menu-doc"><n-w class="h">資料を<wbr>もらう<wbr><n-b><n-b>（無</n-b>料）</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-          <a href="/" class="mnav__corp"><n-w class="h">運営会社：<n-b>合同会社RIVIA&amp;CO.</n-b></n-w></a>
-        </div>
+    <nav class="mnav" id="mnav" aria-label="アキヤドのすべてのメニュー">
+      <div class="container"><p class="mnav__label"><n-w class="h">状況から選ぶ</n-w></p>
+        <ul class="mnav__ways"><li><a href="../media/guide-sell.html"><img src="../../images/photos/u-mountain-house.jpg" srcset="../../images/photos/w/u-mountain-house-800.webp 800w, ../../images/photos/u-mountain-house.jpg 1080w" sizes="200px" alt="" width="800" height="533" loading="lazy" decoding="async"><span><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span></a></li><li><a href="../media/guide-use.html"><img src="../../images/photos/b-chair-sunlit-forest.jpg" srcset="../../images/photos/w/b-chair-sunlit-forest-800.webp 800w, ../../images/photos/b-chair-sunlit-forest.jpg 1536w" sizes="200px" alt="" width="800" height="533" loading="lazy" decoding="async"><span><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></span></a></li><li><a href="../media/guide-side.html"><img src="../../images/photos/b-kitchen-breakfast.jpg" srcset="../../images/photos/w/b-kitchen-breakfast-800.webp 800w, ../../images/photos/b-kitchen-breakfast.jpg 1672w" sizes="200px" alt="" width="800" height="533" loading="lazy" decoding="async"><span><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></span></a></li><li><a href="../media/guide-run.html"><img src="../../images/photos/b-three-talk-sea.jpg" srcset="../../images/photos/w/b-three-talk-sea-800.webp 800w, ../../images/photos/b-three-talk-sea.jpg 1536w" sizes="200px" alt="" width="800" height="533" loading="lazy" decoding="async"><span><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></span></a></li></ul>
+        <ul class="mnav__list"><li><a href="../media/search.html"><n-w class="h">記事をさがす</n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media/learn.html"><n-w class="h">基礎から学ぶ</n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media.html#cases"><n-w class="h">事例</n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media/minpaku-check.html"><n-w class="h">民泊で<n-b>きる？</n-b><wbr><n-b>1分診断</n-b></n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media/yado-check.html"><n-w class="h">宿の<wbr>伸び<n-b>しろ診断</n-b></n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media/plans.html" aria-current="page"><n-w class="h"><n-b><n-b>プラン・料金</n-b></n-b></n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media/company.html"><n-w class="h">運営者情報</n-w><span class="arrow" aria-hidden="true"></span></a></li><li><a href="../media/contact.html?category=document&amp;from=akiyado-menu" data-cta="media-menu-doc"><n-w class="h">資料をもらう</n-w><span class="arrow" aria-hidden="true"></span></a></li></ul>
+        <a href="../media/contact.html?from=akiyado-menu" class="mbtn mnav__cta" data-cta="media-menu"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w></a>
+        <a href="/" class="mnav__corp"><n-w class="h">運営会社：<n-b>合同会社RIVIA&amp;CO.</n-b></n-w></a>
       </div>
     </nav>
   </header>
@@ -152,10 +154,15 @@
         <div class="mprice__formula reveal"><div class="mprice__term"><span class="mprice__term-t"><span class="pc-only"><n-w class="h">宿に<wbr>した<wbr>ときに<wbr>見込<n-b>める収益</n-b></n-w></span><span class="sp-only"><n-w class="h">宿の収益</n-w></span></span><span class="mprice__term-n pc-only"><n-w class="h">周辺の<wbr>宿の<wbr>料金と<wbr><n-b>稼働から</n-b></n-w></span></div><span class="mprice__op" aria-hidden="true">−</span><div class="mprice__term"><span class="mprice__term-t"><span class="pc-only"><n-w class="h">宿に<wbr>する<wbr>ための<wbr><n-b>改修の費用</n-b></n-w></span><span class="sp-only"><n-w class="h">改修費</n-w></span></span><span class="mprice__term-n pc-only"><n-w class="h">建物の<wbr>状態と<wbr>法令の<wbr><n-b>条件から</n-b></n-w></span></div><span class="mprice__op" aria-hidden="true">＝</span><div class="mprice__term is-result"><span class="mprice__term-t"><span class="pc-only"><n-w class="h"><n-b>買取価格の目安</n-b></n-w></span><span class="sp-only"><n-w class="h">買取価格</n-w></span></span><span class="mprice__term-n pc-only"><n-w class="h">根拠と<wbr>あわせ<n-b>て書面で</n-b></n-w></span></div></div>
         <ul class="mprice__facts reveal"><li><span class="mprice__fact-big"><n-w class="h">無料</n-w></span><span class="mprice__fact-l"><n-w class="h">相談・<n-b><n-b>拝見・査定</n-b></n-b></n-w></span></li><li><span class="mprice__fact-big"><n-w class="h">2〜4週間</n-w></span><span class="mprice__fact-l"><n-w class="h">ご提示ま<n-b>での目安</n-b></n-w></span></li><li><span class="mprice__fact-big"><n-w class="h">不要</n-w></span><span class="mprice__fact-l"><n-w class="h">仲介手数料</n-w></span></li></ul>
         <p class="mprice__note"><n-w class="h">※ 金額は<wbr>物件の<wbr><n-b><n-b><n-b class="num">状態・</n-b><n-b class="num">立地・</n-b><n-b class="num">法令</n-b></n-b>の</n-b><wbr>条件で<wbr>変わ<n-b>り<n-b>ます。</n-b></n-b><br class="sb">現地を<wbr>拝見し、<wbr>根拠と<wbr>あわせて<wbr>書面で<wbr>ご提示<n-b>し<n-b>ます。</n-b></n-b></n-w></p>
-        <aside class="mcheck reveal" aria-label="空き家で民泊できる？1分診断">
-          <div class="mcheck__head"><p class="mcheck__en">Check</p><p class="mcheck__title"><span class="ml-s"><span><n-w class="h">空き家で<wbr>民泊<n-b>で<n-b>きる？</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">1分診断</n-w></span></span></p></div>
-          <p class="mcheck__lead"><n-w><n-b>6つ</n-b><wbr>の<wbr>質問で、<wbr>宿と<wbr>して<wbr>営業できそうかと<wbr>売上の<wbr>目安、<wbr>自分で<wbr>宿に<wbr>す<n-b>る・任</n-b>せ<n-b>る・売</n-b>るの<wbr>どれが<wbr>合いそうかが<wbr>わかり<n-b>ます。</n-b><wbr><n-b>名前・連絡先</n-b>の<wbr>入力は<wbr>いり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p>
-          <a href="../media/minpaku-check.html" class="mbtn mbtn--sub mcheck__btn" data-cta="check-service-sell"><n-w class="h">診断する</n-w> <span class="arrow" aria-hidden="true"></span></a>
+        <aside class="mcheck" aria-label="空き家で民泊できる？1分診断">
+          <div><p class="mcheck__title"><span class="ml-s"><span><n-w class="h">空き家で<wbr>民泊<n-b>で<n-b>きる？</n-b></n-b></n-w></span></span><span class="ml-s"><span><n-w class="h">1分診断</n-w></span></span></p>
+          <p class="mcheck__lead"><n-w><n-b>6つ</n-b><wbr>の<wbr>質問で、<wbr>宿と<wbr>して<wbr>営業できそうかと<wbr>売上の<wbr>目安、<wbr>自分で<wbr>宿に<wbr>す<n-b>る・任</n-b>せ<n-b>る・売</n-b>るの<wbr>どれが<wbr>合いそうかが<wbr>わかり<n-b>ます。</n-b><wbr><n-b>名前・連絡先</n-b>の<wbr>入力は<wbr>いり<n-b>ま<n-b>せん。</n-b></n-b></n-w></p></div>
+          <form class="mstart" action="../media/minpaku-check.html" method="get" data-cta="check-service-sell">
+            <p class="mstart__q" id="mstart-service-sell"><n-w class="h">物件の<wbr>ある<wbr><n-b>都道府県は？</n-b></n-w></p>
+            <div class="mchk__select"><select required name="place" aria-labelledby="mstart-service-sell"><option value="" selected disabled>選んでください</option><optgroup label="北海道・東北"><option value="北海道">北海道</option><option value="青森県">青森県</option><option value="岩手県">岩手県</option><option value="宮城県">宮城県</option><option value="秋田県">秋田県</option><option value="山形県">山形県</option><option value="福島県">福島県</option></optgroup><optgroup label="関東"><option value="茨城県">茨城県</option><option value="栃木県">栃木県</option><option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option><option value="千葉県">千葉県</option><option value="東京都">東京都</option><option value="神奈川県">神奈川県</option></optgroup><optgroup label="中部"><option value="新潟県">新潟県</option><option value="富山県">富山県</option><option value="石川県">石川県</option><option value="福井県">福井県</option><option value="山梨県">山梨県</option><option value="長野県">長野県</option><option value="岐阜県">岐阜県</option><option value="静岡県">静岡県</option><option value="愛知県">愛知県</option></optgroup><optgroup label="近畿"><option value="三重県">三重県</option><option value="滋賀県">滋賀県</option><option value="京都府">京都府</option><option value="大阪府">大阪府</option><option value="兵庫県">兵庫県</option><option value="奈良県">奈良県</option><option value="和歌山県">和歌山県</option></optgroup><optgroup label="中国"><option value="鳥取県">鳥取県</option><option value="島根県">島根県</option><option value="岡山県">岡山県</option><option value="広島県">広島県</option><option value="山口県">山口県</option></optgroup><optgroup label="四国"><option value="徳島県">徳島県</option><option value="香川県">香川県</option><option value="愛媛県">愛媛県</option><option value="高知県">高知県</option></optgroup><optgroup label="九州・沖縄"><option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option><option value="長崎県">長崎県</option><option value="熊本県">熊本県</option><option value="大分県">大分県</option><option value="宮崎県">宮崎県</option><option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option></optgroup></select></div>
+            <button type="submit" class="mstart__btn"><n-w class="h">診断を<wbr><n-b>はじめる</n-b></n-w></button>
+            <p class="mstart__note"><n-w class="h"><n-b>6<n-b>問・約</n-b>1<n-b>分・名前</n-b>の</n-b><wbr><n-b>入力なし</n-b></n-w></p>
+          </form>
         </aside>
       </div>
     </section>
@@ -391,24 +398,40 @@
       </div>
     </section>
 
-    <section class="section section--soft msec mcases">
+    <section class="section section--soft msec">
       <div class="container">
-        <div class="msec__head reveal"><div><p class="msec__en">Cases</p><h2 class="msec__title"><n-w class="h">手放す前に<wbr>読んで<wbr>おき<n-b>たい記事</n-b></n-w></h2></div></div>
-        <div class="mcases__grid">
-        <a href="../media/akiya-inherited-house-to-inn.html" class="mcase mcase--lead reveal">
-          <span class="mcase__photo"><img src="../../images/photos/old-town-street.jpg" srcset="../../images/photos/w/old-town-street-800.webp 800w, ../../images/photos/old-town-street.jpg 918w" sizes="(max-width: 899px) 100vw, 680px" alt="古い町家が並ぶ路地" width="1200" height="900" loading="lazy" decoding="async"></span>
-          <span class="mcase__body"><span class="mcase__cat"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span><span class="mcase__title"><n-w class="h">放置した<wbr>実家は<wbr><n-b>「売</n-b>るか」か<n-b>ら決める</n-b></n-w></span><span class="mcase__text"><n-w>空いたままの<wbr>実家にも、<wbr>固定資産税と<wbr>管理の<wbr>手間は<wbr>毎年かかり<n-b>ます。</n-b><wbr>宿や<wbr>賃貸に<wbr>使うと、<wbr>売る<wbr>ときの<wbr><n-b>3,000万円</n-b><wbr>控除が<wbr>使えなくなるので、<wbr>先に<wbr>家族で<wbr><n-b>「売</n-b>るか」を<wbr>決め<n-b>ます。</n-b><wbr>宿に<wbr>するなら<wbr>先に<wbr>見る<wbr>配線と<wbr>周りの<wbr>店を、<wbr>下田で<wbr>宿を<wbr>開いた<wbr>経験から<wbr>書<n-b>き<n-b>ます。</n-b></n-b></n-w></span><time class="mcase__date" datetime="2026-09-29">2026.09.29</time></span>
-        </a>
-        <ul class="mcases__list reveal">
-<li data-date="2026-10-11"><a href="../media/akiya-holding-costs.html" class="mcase">
-            <span class="mcase__photo"><img src="../../images/photos/u-roadside-house.jpg" srcset="../../images/photos/w/u-roadside-house-800.webp 800w, ../../images/photos/u-roadside-house.jpg 1920w" sizes="120px" alt="" width="360" height="270" loading="lazy" decoding="async"></span>
-            <span class="mcase__body"><span class="mcase__cat"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span><span class="mcase__title"><n-w class="h">空き家の<wbr>維持費の<wbr>税金と<wbr>見回<n-b>りの金額</n-b></n-w></span><time class="mcase__date" datetime="2026-10-11">2026.10.11</time></span>
-          </a></li>
-<li data-date="2026-10-11"><a href="../media/akiya-3000man-deduction.html" class="mcase">
-            <span class="mcase__photo"><img src="../../images/photos/u-house-gate-pine.jpg" srcset="../../images/photos/w/u-house-gate-pine-800.webp 800w, ../../images/photos/u-house-gate-pine.jpg 1920w" sizes="120px" alt="" width="360" height="270" loading="lazy" decoding="async"></span>
-            <span class="mcase__body"><span class="mcase__cat"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span><span class="mcase__title"><n-w class="h">相続した<wbr>空き家を<wbr>売る<wbr>ときの<wbr>3,000<n-b>万円特別控除</n-b></n-w></span><time class="mcase__date" datetime="2026-10-11">2026.10.11</time></span>
-          </a></li>
-        </ul>
+        <div class="msec__head"><h2 class="msec__title"><span class="ml-s"><span><n-w class="h">手放す前に<wbr>読んで<wbr>おき<n-b>たい記事</n-b></n-w></span></span></h2></div>
+        <div class="media-grid">
+          <a href="../media/akiya-inherited-house-to-inn.html" class="media-card" data-category="sell" data-date="2026-09-29">
+            <div class="thumb thumb--photo">
+              <img src="../../images/photos/old-town-street.jpg" srcset="../../images/photos/w/old-town-street-800.webp 800w, ../../images/photos/old-town-street.jpg 918w" sizes="(max-width: 899px) 40vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </div>
+            <div class="media-card__body">
+              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span><span class="ctag"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span></span>
+              <h3 class="media-card__title"><span class="media-card__ln"><n-w class="h">放置し<n-b>た実家は</n-b></n-w></span><span class="media-card__ln"><n-w class="h"><n-b>「売</n-b>るか」か<n-b>ら決める</n-b></n-w></span></h3>
+              <time class="media-card__date" datetime="2026-09-29">2026.09.29</time>
+            </div>
+          </a>
+          <a href="../media/akiya-holding-costs.html" class="media-card" data-category="sell" data-date="2026-10-11">
+            <div class="thumb thumb--photo">
+              <img src="../../images/photos/u-roadside-house.jpg" srcset="../../images/photos/w/u-roadside-house-800.webp 800w, ../../images/photos/u-roadside-house.jpg 1920w" sizes="(max-width: 899px) 40vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </div>
+            <div class="media-card__body">
+              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span><span class="ctag"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span></span>
+              <h3 class="media-card__title"><span class="media-card__ln"><n-w class="h">空き家の<wbr><n-b>維持費の</n-b></n-w></span><span class="media-card__ln"><n-w class="h">税金と<wbr>見回<n-b>りの金額</n-b></n-w></span></h3>
+              <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
+            </div>
+          </a>
+          <a href="../media/akiya-3000man-deduction.html" class="media-card" data-category="sell" data-date="2026-10-11">
+            <div class="thumb thumb--photo">
+              <img src="../../images/photos/u-house-gate-pine.jpg" srcset="../../images/photos/w/u-house-gate-pine-800.webp 800w, ../../images/photos/u-house-gate-pine.jpg 1920w" sizes="(max-width: 899px) 40vw, 400px" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </div>
+            <div class="media-card__body">
+              <span class="ctags"><span class="ctag ctag--who"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></span><span class="ctag"><n-w class="h">売る<n-b>・手放す</n-b></n-w></span></span>
+              <h3 class="media-card__title"><span class="media-card__ln"><n-w class="h">相続した<wbr>空き家を<wbr>売<n-b>るときの</n-b></n-w></span><span class="media-card__ln"><n-w class="h">3,000<n-b>万円特別控除</n-b></n-w></span></h3>
+              <time class="media-card__date" datetime="2026-10-11">2026.10.11</time>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -433,16 +456,15 @@
         </div>
         <a href="../media/contact.html?from=akiyado-footer" class="footer__cta" data-cta="media-footer"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
       </div>
-      <div class="footer__cols"><div class="footer__col"><p class="footer__label"><n-w class="h">状況から読む</n-w></p><ul><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr>手放し<n-b>たい方へ</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr>任せ<n-b>たい方へ</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>はじめ<n-b>たい方へ</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸ばし<n-b>たい方へ</n-b></n-w></a></li></ul></div><div class="footer__col"><p class="footer__label"><n-w class="h">テーマ<n-b>から探す</n-b></n-w></p><ul><li><a href="../media/category-sell.html"><n-w class="h">売る<n-b>・手放す</n-b></n-w></a></li><li><a href="../media/category-lend.html"><n-w class="h"><n-b>貸<n-b>す・任</n-b>せる</n-b></n-w></a></li><li><a href="../media/category-house.html"><n-w class="h"><n-b><n-b>物件・改修</n-b></n-b></n-w></a></li><li><a href="../media/category-start.html"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></a></li><li><a href="../media/category-money.html"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></a></li><li><a href="../media/category-operate.html"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></a></li><li><a href="../media/category-trend.html"><n-w class="h">観光と地域</n-w></a></li></ul></div><div class="footer__col"><p class="footer__label"><n-w class="h">アキヤド<n-b>について</n-b></n-w></p><ul><li><a href="../media/learn.html"><n-w class="h">基礎から学ぶ</n-w></a></li><li><a href="../media/search.html"><n-w class="h">記事をさがす</n-w></a></li><li><a href="../media/plans.html"><n-w class="h">アキヤド<n-b>のプラン</n-b></n-w></a></li><li><a href="../media/company.html"><n-w class="h">運営者情報</n-w></a></li><li><a href="https://note.com/calm_quokka8545/n/n6de4ea4f8b5f" target="_blank" rel="noopener" data-cta="note-story-footer"><n-w class="h"><n-b><n-b>代表・片井</n-b>の</n-b><wbr>体験記<wbr><n-b>（n</n-b><n-b>ote）</n-b></n-w></a></li><li><a href="../media/contact.html"><n-w class="h">ご<n-b>相談・お</n-b>問<n-b>い合わせ</n-b></n-w></a></li></ul></div></div>
+      <div class="footer__cols"><div class="footer__col"><p class="footer__label"><n-w class="h">状況から選ぶ</n-w></p><ul><li><a href="../media/guide-sell.html"><n-w class="h">空き家を<wbr><n-b>手放したい</n-b></n-w></a></li><li><a href="../media/guide-use.html"><n-w class="h">空き家を<wbr><n-b>任せたい</n-b></n-w></a></li><li><a href="../media/guide-side.html"><n-w class="h">宿を<wbr>は<n-b>じめたい</n-b></n-w></a></li><li><a href="../media/guide-run.html"><n-w class="h">宿の<wbr>運営を<wbr>伸<n-b>ばしたい</n-b></n-w></a></li></ul></div><div class="footer__col"><p class="footer__label"><n-w class="h">テーマ<n-b>から選ぶ</n-b></n-w></p><ul><li><a href="../media/category-sell.html"><n-w class="h">売る<n-b>・手放す</n-b></n-w></a></li><li><a href="../media/category-lend.html"><n-w class="h"><n-b>貸<n-b>す・任</n-b>せる</n-b></n-w></a></li><li><a href="../media/category-house.html"><n-w class="h"><n-b><n-b>物件・改修</n-b></n-b></n-w></a></li><li><a href="../media/category-start.html"><n-w class="h"><n-b><n-b>開業・手続</n-b>き</n-b></n-w></a></li><li><a href="../media/category-money.html"><n-w class="h"><n-b>お<n-b>金・税金</n-b></n-b></n-w></a></li><li><a href="../media/category-operate.html"><n-w class="h"><n-b><n-b>集客・運営</n-b></n-b></n-w></a></li><li><a href="../media/category-trend.html"><n-w class="h">観光と地域</n-w></a></li></ul></div><div class="footer__col"><p class="footer__label"><n-w class="h">記事と診断</n-w></p><ul><li><a href="../media/search.html"><n-w class="h">記事をさがす</n-w></a></li><li><a href="../media/learn.html"><n-w class="h">基礎から学ぶ</n-w></a></li><li><a href="../media.html#cases"><n-w class="h">事例</n-w></a></li><li><a href="../media/minpaku-check.html"><n-w class="h">民泊で<n-b>きる？</n-b><wbr><n-b>1分診断</n-b></n-w></a></li><li><a href="../media/yado-check.html"><n-w class="h">宿の<wbr>伸び<n-b>しろ診断</n-b></n-w></a></li></ul></div><div class="footer__col"><p class="footer__label"><n-w class="h">プランと<wbr><n-b>運営会社</n-b></n-w></p><ul><li><a href="../media/plans.html"><n-w class="h"><n-b><n-b>プラン・料金</n-b></n-b></n-w></a></li><li><a href="../media/company.html"><n-w class="h">運営者情報</n-w></a></li><li><a href="../media/contact.html"><n-w class="h">ご<n-b>相談・お</n-b>問<n-b>い合わせ</n-b></n-w></a></li><li><a href="https://note.com/calm_quokka8545/n/n6de4ea4f8b5f" target="_blank" rel="noopener" data-cta="note-story-footer"><n-w class="h">代表の<wbr>体験記<wbr><n-b>（n</n-b><n-b>ote）</n-b></n-w></a></li></ul></div></div>
       <div class="footer__bottom">
         <a href="/" class="footer__corp"><img src="../../images/logo/logo-white.svg" alt="RIVIA&amp;CO." width="325" height="64" loading="lazy"><span><n-w class="h">アキヤドは、<wbr>合同会社RIVIA&amp;CO.が<wbr>運営する<wbr><n-b>メディアです</n-b></n-w></span></a>
         <a href="../privacy.html"><n-w class="h">プラ<n-b>イバシーポリシー</n-b></n-w></a>
         <p><n-w class="h">© 2026 <n-b>合同会社RIVIA&amp;CO.</n-b></n-w></p>
       </div>
     </div>
-    <p class="footer__mark" aria-hidden="true">Akiyado</p>
   </footer>
-  <div class="fixed-cta fixed-cta--media"><a href="../media/contact.html?category=operation&amp;from=akiyado" class="btn" data-cta="media-fixed"><n-w class="h">無料で<wbr><n-b>相談する</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></div>
-  <script src="../../js/main.js?v=7b2a5b4d"></script>
+
+  <script src="../../js/main.js?v=6f2362c9"></script>
 </body>
 </html>

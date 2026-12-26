@@ -23,7 +23,8 @@
 .hi-tbl thead th { padding-block: 14px; font-size: 14px; font-weight: 700; color: #fff; background: var(--c-forest); border: 0; }
 .hi-tbl tbody th { font-size: 17px; font-weight: 700; color: var(--c-forest); background: #f4f6f3; }
 .hi-tbl tr > :first-child { width: 24%; }
-.hi-note { margin-top: 28px; font-size: 14px; line-height: 1.8; color: var(--c-sub); }
+.hi-swipe { display: none; }
+.hi-nine__x:focus-visible { outline: 3px solid #b5431f; outline-offset: 3px; }
 
 /* 入社と退職の記録：1人を1本の棒で示す。目盛りは年度の境目だけ */
 /* 右端に近い棒は、文字を棒の左に置く */
@@ -149,17 +150,15 @@
   .hi-tbl tbody th { font-size: 15px; }
 
 
-  /* 9分類は、関係ごとに2つの枠を横に並べた縦の一覧にする */
-  .hi-nine, .hi-nine ol, .hi-nine li { display: block; }
-  .hi-nine__side, .hi-nine__axis { display: none; }
-  .hi-nine li + li { margin-top: 22px; }
-  .hi-nine h3 { padding: 0 0 8px; font-size: 18px; text-align: left; }
-  .hi-nine dl { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 8px; }
-  .hi-nine dl > div { align-content: start; min-height: 0; padding: 12px 14px 14px; }
-  .hi-nine dt { position: static; width: auto; height: auto; clip-path: none; font-size: 13px; }
+  /* 9分類は、同じ段の意向どうしを見比べる図なので、並びを変えずに横に送る。段の名前は左に残す */
+  .hi-swipe { display: block; margin-bottom: 14px; font-size: 14px; color: var(--c-sub); }
+  .hi-nine__x { position: relative; overflow-x: auto; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter)); padding-bottom: 14px; }
+  .hi-nine { width: max-content; padding-right: var(--gutter); grid-template-columns: 74px 148px repeat(4, 164px); gap: 8px; }
+  .hi-nine__side { position: sticky; left: 0; z-index: 1; margin-right: -8px; padding: 0 8px 0 var(--gutter); background: #fff; }
+  .hi-nine__side span { font-size: 13px; letter-spacing: 0; }
+  .hi-nine dl > div { min-height: 156px; padding: 14px; }
   .hi-nine dd { font-size: 14px; line-height: 1.65; }
   .hi-nine dd b { margin-bottom: 4px; font-size: 16px; }
-  .hi-nine .is-first dl > div { grid-area: auto / 1 / auto / 3; }
 
   .hi-log.st-sheet table { width: 100%; }
   .hi-log :is(th, td):is(:nth-child(2), :nth-child(3)) { display: none; }

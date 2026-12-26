@@ -10,6 +10,7 @@
 | `u-washitsu-shoji.jpg` | kani-shukusho-kyoka-guide・集客支援の一覧（事例） | Viviana Nysaether（@viviana_nysaether） | https://unsplash.com/photos/_bpLpkLWVxU |
 | `u-ryokan-room.jpg` | case-owner-licensed-akiya・採用支援の一覧（事例） | Filiz Elaerts（@filizelaerts） | https://unsplash.com/photos/58ApUELd3Ec |
 | `u-futon-room.jpg` | cleaning-linen-operations・採用広告の詳しいページの見本（架空の旅館の求人広告） | Lucas Calloch（@dreiimos） | https://unsplash.com/photos/MrXbVczGSGc |
+| `u-washitsu-shoji-2x.jpg` | アキヤドのトップの最初の画面（上の写真を、Real-ESRGAN で縦横2倍に高精細化したもの。2026-12-25） | Viviana Nysaether（@viviana_nysaether） | https://unsplash.com/photos/_bpLpkLWVxU |
 | `u-old-living-room.jpg` | inherited-house-family-talk | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/c6NOIRunSbI |
 | `u-canal-apartments.jpg` | minpaku-chintai-start | Risto Kokkonen（@risto_kokkonen） | https://unsplash.com/photos/SB7euC5AAGI |
 | `u-tokyo-city.jpg` | kaishain-minpaku-fukugyo | Mykyta Voloshyn（@mykytavv） | https://unsplash.com/photos/_-P-C9l3r0Q |
@@ -170,3 +171,16 @@ Figma の `generate_image`（ファイル「アキヤド 図解リデザイン�
 |---|---|---|
 | `svc-c-strategists`・`svc-c-customers`・`svc-c-carpenter`・`svc-c-other`・`svc-c-planners`・`svc-c-couple` | グラフを見る2人・迷うお客様・工務店の人・ほかの会社の人・商品を考える2人・夫婦 | 戦略のページの手順・3C・4P×4C |
 | `svc-r-seeker`・`svc-r-pair`・`svc-r-other` | 仕事を探す人・2人1組の宿の人・ほかの宿の人 | 採用戦略のページの3C |
+
+# イラスト（アキヤドのトップと記事。2026-12-25）
+
+記事では、この4枚と、同じ作り方で足した12枚（`top-plan`・`calc`・`papers`・`laptop`・`travel`・`think`・`broom`・`camera`・`welcome`・`family`・`phone`・`deal`。Figma の画像生成、2026-12-25）を「この記事のポイント」・途中の相談の案内・「よくある質問」に使う（割り当ては `tools/build_parts/article_ills.py`）。
+
+Figma の `generate_image`（ファイル「アキヤド 図解リデザイン」）で作り、マゼンタの地を抜いて WebP にした。飾りなので alt は空。画風：輪郭線のない面だけの絵。色は深い緑・くすんだ緑・生成り・黄土。人と場面が主役の目の高さの絵にし、パース的な模型・文字・ロゴは入れない。特定の人に似せていない。
+
+| ファイル | 場面 | 使う所 |
+|---|---|---|
+| `images/illust/top-key.webp` | 鍵を渡す人と受け取る人（切り抜き） | 「3つの道を比べて読む」の「売る」。面の上の縁に立つ |
+| `images/illust/top-rest.webp` | お茶と手紙を手に、くつろぐ二人（切り抜き） | 同「任せる」 |
+| `images/illust/top-linen.webp` | 布類を運ぶ人（切り抜き） | 同「自分で宿にする」 |
+| `images/illust/top-people.webp` | 並んで立つ6人（切り抜き） | 相談の節。流れの面の奥に立つ |

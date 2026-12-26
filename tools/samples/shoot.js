@@ -33,13 +33,15 @@ const SHOTS = [
   const out = path.join(__dirname, '../../images/samples'), b = await chromium.launch();
   const todo = SHOTS.filter(([n]) => !process.argv[2] || n.startsWith(process.argv[2]));
   const run = async () => { while (todo.length) { // 4枚ずつ同時に撮る
-    const [name, src, p, width, height, deviceScaleFactor] = todo.shift();
+    const [name, src, p, width, height, k] = todo.shift();
+    const deviceScaleFactor = width <= 500 ? Math.max(k, 3) : k; // スマホで横いっぱいに出る画像は、画面の細かさ（3倍）に合わせる。2倍だと文字がにじむ（人の指摘 2026-12-26）
     const page = await b.newPage({ viewport: { width, height }, deviceScaleFactor });
     await page.goto(`file://${__dirname}/${src}.html?p=${p}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
+    // 文字と線だけの書類は劣化のない形式（lossless）で、写真の入った画面は高い品質（90）で保存する
     const png = path.join(os.tmpdir(), name + '.png');
     await page.screenshot({ path: png }); await page.close();
-    execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=82,method=6)', png, path.join(out, name + '.webp')]);
+    execFileSync('python3', ['-c', 'import sys,os;from PIL import Image;i=Image.open(sys.argv[1]).convert("RGB");o=sys.argv[2];i.save(o,quality=90,method=6);n=os.path.getsize(o);i.save(o+".l",format="WEBP",lossless=True,method=6);os.replace(o+".l",o) if os.path.getsize(o+".l")<n*1.7 else os.remove(o+".l")', png, path.join(out, name + '.webp')]);
     fs.unlinkSync(png);
   } };
   await Promise.all([1, 2, 3, 4].map(run));

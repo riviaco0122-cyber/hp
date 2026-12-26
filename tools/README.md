@@ -29,6 +29,7 @@ python3 tools/build.py
 | `check/enchk.js` | 英語版のリンク切れ・はみ出し・訳し漏れの確認 |
 | `gen_diff.py`・`page_text.py` | 生成物の変化の要約（生成物は `git diff` に本文が出ない設定）と、HTML を本文だけのテキストにする（AI が読む量を減らす） |
 | `css_prune.py`・`code_health.py` | 使われていない CSS の一覧・削除と、コードの健康診断（月1回の点検） |
+| `media_preview.js` | ホームページの「私たちのメディア」に載せるアキヤドの画面見本を、今のトップから撮り直す。**アキヤドのトップの見た目を変えたら必ず実行する**（人の指摘 2026-12-25：刷新後も古い画面が載っていた）。`node tools/media_preview.js` のあと `build.py` |
 | `check/site_check.js` | サイト全体の点検（全ページ×スマホ・PC幅で、JSエラー・読み込み失敗・リンク切れ・はみ出し・本番との見た目の差分。例：`node tools/check/site_check.js --no-visual`） |
 | `forms/Code.gs` | お問い合わせフォームの受け口（Google Apps Script。自動返信・添付ファイル保存） |
 | `check/lazyshot.js` | ページ全体のスクリーンショット（例：`node tools/check/lazyshot.js media.html 390 shot.png`） |
@@ -87,6 +88,7 @@ python3 tools/build.py
 | `node tools/check/line_quality.js [--widths 360,375,390,414] [--only ページ名] [--out ファイル]` | 改行の質の点検。全ページをスマホ幅で開き、文字のはみ出しと、行末に残った開きかっこを数える（どちらも0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/badge_center.js [--widths 390,1280] [--only ページ名]` | 丸い印（円の中の数字・「Q」など）の文字が円の真ん中にあるかを、画面を撮って測る（1px を超えるずれを出す。`docs/design-guide.md` 3章） |
 | `node tools/check/gutters.js [--widths 375,390] [--only ページ名の一部] [--min 16]` | 文字の左右の余白の点検。スマホ幅で全ページを開き、端からの余白が決まりより狭い所（文字そのものの位置で測る）と、左右がそろっていない所を数える（0件にする。`docs/design-guide.md`） |
+| `node tools/check/column_center.js [--widths 390,1280] [--only ページ名]` | 縦の線で区切った同じ幅の列（数字＋短い説明の並び）で、文字が列の中央にない所を数える。文章が入る列（1つでも31文字以上）は左揃えでよいので数えない（社長の指摘 2026-12-25） |
 | `node tools/check/punct_center.js [--widths 390,1280] [--only ページ名]` | 中央揃え・右揃えの行で、行末の句読点のせいで見た目の中心がずれていないかを測る（0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/photo_text_contrast.js [--widths 390,1280] [--only ページ名の一部]` | 写真の上の文字の読みやすさの点検。文字を消した画面で文字の下の写真の明るさを測り、コントラスト比が足りない所を数える（大きい文字 3・それ以外 4.5。0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/short_lines.js [--all] [--widths 375,390] [--only ページ名]` | 最後の行が3文字以下の文が、続けて起きている所をスマホ幅で数える（2〜3文字の最後の行そのものは許す。`--all` で全部。`docs/design-guide.md` 3章） |

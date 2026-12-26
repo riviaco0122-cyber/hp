@@ -18,7 +18,7 @@ const lim=(a,b,c)=>{const l=t=>`<b style="margin:0 10px 0 24px;font-size:13px;co
 const PLAN=[['採用ホームページ',[[1,1,'制作',G],[2,7,'公開',K]]],['求人広告',[[2,3,'配信',G]]],['選考',[[2,4,'面接・見学',G]]],['受け入れ',[[4,4,'準備',K],[5,7,'入社後90日の教育・面談',G]]]];
 
 const V={
-sum:['採用計画書',0,'要旨','昼から夜に働く客室係を2名迎え、1年後も2名が在籍する',(()=>{const st=[['応募',14,10],['面接',6,6],['入社',2,2],['90日後',1,2],['1年後',0,2]],y=v=>112-v*6.2;
+sum:['採用計画書',0,'要旨','昼から夜に働く客室係を2名迎え、夕方の受け入れ体制を整える',(()=>{const st=[['応募',14,10],['面接',6,6],['入社',2,2],['90日後',1,2],['1年後',0,2]],y=v=>112-v*6.2;
  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">${kpi('入社1年後の在籍者数','2','名','前回 0名',1)+kpi('採用人数（4月入社）','2','名','前回 2名')+kpi('必要な応募数','10','名','前回 14名')+kpi('採用予算（7か月間）','390,000','円','税別')}</div>
  ${three([['来てほしい人','接客の経験があり、<br>昼から夜の勤務を希望する方'],['選ばれる理由','担当は2人1組で客室3部屋まで。<br>90日間の教育計画がある'],['募集方法','採用ホームページと、<br>1月から2月の求人広告']],'margin:10px 0 13px')}
  <div style="display:grid;grid-template-columns:350px 1fr;gap:34px"><div><div style="display:flex;justify-content:space-between">${hd('段階別の人数','名')}${key([[rc(0,1,14,10,'#c9d0cd'),'前回'],[rc(0,1,14,10,G),'今回の目標']])}</div>${svg(350,134,ln(0,112,350,112,A)+st.map(([n,a,b],i)=>{const x=8+i*70;return rc(x,y(a),24,a*6.2,'#c9d0cd')+rc(x+27,y(b),24,b*6.2,G)+tx(x+12,y(a)-5,a,{a:'middle',c:T})+tx(x+39,y(b)-5,b,{a:'middle',b:600,s:14})+tx(x+25,130,n,{a:'middle',c:T})}).join(''))}</div><div>${hd('実行計画','2026年12月〜2027年6月')}${gantt(PLAN,496,112,32,[],20,MS)}</div></div>`})(),lim('12月からの採用ホームページ制作','11月30日','1月の求人広告に間に合わない'),2,'注：前回は、2025年4月入社の募集。金額は税別','ご承認事項'],
@@ -76,7 +76,7 @@ const v=V[P1],B=document.body;
 if(v)page(v,CH);
 else{ // スマホ用の要旨（390×588）
  B.style.cssText='width:390px;height:588px;padding:16px 20px 0';
- B.innerHTML=`<p style="font-size:13px;line-height:18px;color:var(--t)"><span style="font-weight:500;color:var(--g)">採用計画書</span>　要旨</p><p style="margin:3px 0 12px;padding-bottom:9px;font-size:22px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8">昼から夜に働く客室係を2名迎え、<br>1年後も2名が在籍する</p>
+ B.innerHTML=`<p style="font-size:13px;line-height:18px;color:var(--t)"><span style="font-weight:500;color:var(--g)">採用計画書</span>　要旨</p><p style="margin:3px 0 12px;padding-bottom:9px;font-size:22px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8">昼から夜に働く客室係を2名迎え、<br>夕方の受け入れ体制を整える</p>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['入社1年後の在籍者数','2','名（前回 0名）',1],['採用人数（4月入社）','2','名'],['必要な応募数','10','名（前回 14名）'],['採用予算（7か月間）','390,000','円']].map(([a,b,c,on])=>`<div class="card" style="padding:7px 12px 6px"><small>${a}</small><p style="font-size:13px;line-height:1.25"><span class="n ${on?'s':''}" style="margin-right:3px;font-size:23px;${on?'':'color:var(--d)'}">${b}</span>${c}</p></div>`).join('')}</div>
  <dl style="margin:8px 0 8px;font-size:13.5px">${[['来てほしい人','接客の経験があり、<br>昼から夜の勤務を希望する方'],['選ばれる理由','2人1組で3部屋まで。90日間の教育計画'],['募集方法','採用ホームページと、求人広告'],['ご承認事項','12月からの制作（期限 11月30日）']].map(([a,b])=>`<div style="display:grid;grid-template-columns:92px 1fr;padding:4px 0;line-height:1.5;border-bottom:1px solid var(--r)"><dt style="font-size:13px;font-weight:600;color:var(--g)">${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${gantt([['ホームページ',[[1,1,'制作',G],[2,7,'公開',K]]],['求人広告',[[2,3,'配信',G]]],['受け入れ',[[5,7,'教育・面談',G]]]],350,86,34,[],20,MS)}

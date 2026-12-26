@@ -7,7 +7,7 @@
 #   ・料金に含まない作業を、当社がすることとして書かない
 
 
-def seg9(cols, tops, first, cells, note, axis):
+def seg9(cols, tops, first, cells, axis):
     """相手を9つに分けた図。図には名前と番号だけを置き、解説は下の文章で読ませる（人の指示 2026-12-26）。横＝今の関係、縦＝これからの気持ち。
     cols は左から4つの関係、cells は (上の段, 下の段)、axis は横の軸の名前。番号は、いちばん右上（手がかりになる人）を1にする"""
     n = len(cols)
@@ -21,7 +21,7 @@ def seg9(cols, tops, first, cells, note, axis):
     chip = lambda k: f'<b{" class=is-key" if k == 1 else ""}>{k}</b>'
     li = "".join(f'<li><h4>{br2(cols[i])}</h4>' + "".join(f'<p>{chip(num(i, r))}<span><strong>{e(tops[r].replace("|", ""))}</strong>{e(cells[i][r])}</span></p>' for r in (0, 1)) + "</li>" for i in reversed(range(n)))
     li += f'<li><h4>{br2(first[0])}</h4><p>{chip(n * 2 + 1)}<span>{e(first[1])}</span></p></li>'
-    return f'<figure class="sg">{fig}<ul class="sg-read">{li}</ul><figcaption>{e(note)}</figcaption></figure>'
+    return f'<figure class="sg">{fig}<ul class="sg-read">{li}</ul></figure>'
 
 
 def mini_figs(items):
@@ -115,16 +115,13 @@ def src_bars(title, unit, rows, on, src, gap=""):
 
 
 # ---------------------------------------------------------------- 戦略・採用戦略
-SEG_NOTE = "相手を9つに分けて1人の声を深く聞く考え方は、西口一希『たった一人の分析から事業は成長する 実践 顧客起点マーケティング』（翔泳社）を参考にしています。"
-
-
 def strategy_who():
     return seg9(["認知・|未利用", "離反|顧客", "一般|顧客", "ロイヤル|顧客"], ["利用|意向|あり", "利用|意向|なし"],
                 ("未認知", "課題が生じた際の、情報収集の経路を調査します。"),
                 [("利用をためらう要因を特定し、解消します。", "貴社を選ぶ理由が、伝わっていない層です。"),
                  ("再利用の契機を提供します。", "不満による離反か、接点の不足かを見極めます。"),
                  ("対応可能なサービスの認知を広げます。", "競合との違いが、伝わっていない層です。"),
-                 ("選定理由を調査し、訴求の軸とします。", "利便性や習慣による利用が中心で、競合の参入時に離反しやすい層です。")], SEG_NOTE, "右に進むほど、関係性が深い")
+                 ("選定理由を調査し、訴求の軸とします。", "利便性や習慣による利用が中心で、競合の参入時に離反しやすい層です。")], "右に進むほど、関係性が深い")
 
 
 BCG_STAY = ("ボストン コンサルティング グループ「New Year, New Job? How Employers Can Retain Staff」（2024年1月）", "https://www.bcg.com/publications/2024/how-to-retain-staff")

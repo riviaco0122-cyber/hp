@@ -438,7 +438,6 @@ main .btn:hover .arrow { transform: none; }
 .sg-read li:last-child p { grid-column: 2 / -1; }
 .sg-read li:last-child p b { background: #f3f0e6; }
 .sg-read strong { display: block; font-size: 14px; }
-.sg figcaption { margin-top: 20px; font-size: 14px; line-height: 1.8; color: var(--c-muted); }
 /* 分析手法の一覧 */
 .mt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .mt li { position: relative; padding: 14px 14px 20px; background: #fff; border: 1px solid #dbe2dc; border-radius: 6px; box-shadow: 0 1px 2px rgba(18, 48, 29, 0.06), 0 10px 24px -12px rgba(18, 48, 29, 0.22); }

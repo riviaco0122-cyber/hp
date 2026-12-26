@@ -1,0 +1,57 @@
+/* 会社とアキヤドの全ページのボタン。見た目はここの1か所だけに書く（大きさ・置き場所は css/style.css）。
+   形・色・丸い矢印は共通。立体にするのはアキヤドだけで、会社のページは影を使わない平らなデザインなので、ボタンも平らにする（社長の指摘 2026-12-26）。
+   アキヤド：押せる厚みのある立体（社長の指摘 2026-12-26「浮き立ってる」）。上の縁に光、下に濃い色の厚み（--lh）、床に落ちる影。
+   押すと厚みの分だけ沈む。主（朱）・副（白）・診断と検索（緑）で作りは1つ。色は --hi（上）・--bg（下）・--lip（厚み）・--bs（影）で変える */
+:root { --t-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm.9 6.7 5.3 5.3-5.3 5.3-1.3-1.3 3.1-3.1H6.2v-1.8h8.5l-3.1-3.1z'/%3E%3C/svg%3E") center / contain no-repeat; } /* 丸の中に矢印を抜いた形（ボタンの右端。色は background で変える） */
+:where(:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta))) {
+  --hi: #c9502b; --bg: #b5421e; --lip: #8a2f13; --bs: rgba(96, 34, 12, 0.42); --shine: rgba(255, 255, 255, 0.38); --lh: 4px; --ring: transparent;
+  --sh: inset 0 1px 0 var(--shine), 0 0 0 1px var(--ring), 0 var(--lh) 0 var(--lip), -5px calc(var(--lh) + 10px) 18px -4px var(--bs);
+  --sh-h: inset 0 1px 0 var(--shine), 0 0 0 1px var(--ring), 0 calc(var(--lh) + 2px) 0 var(--lip), -7px calc(var(--lh) + 16px) 24px -4px var(--bs);
+  --sh-a: inset 0 1px 0 var(--shine), 0 0 0 1px var(--ring), 0 1px 0 var(--lip), -2px 4px 8px -2px var(--bs);
+  --up: -2px; --down: calc(var(--lh) - 1px);
+}
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta)) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: auto; min-height: 56px; margin-bottom: var(--lh); padding: 8px 16px 8px 28px; border: 0; border-radius: 999px;
+  background: linear-gradient(180deg, var(--hi), var(--bg)); color: #fff; font-family: var(--font-sans); font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: 0.06em; white-space: nowrap;
+  box-shadow: var(--sh);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta))::after { content: ""; flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--t-go); mask: var(--t-go); transition: transform .2s var(--ease); }
+:is(body.is-media :is(main .mbtn, main .qform__submit), .btn, .footer__cta) > .arrow { display: none; }
+body.is-media main :is(.mbtn, .mstart__btn, .msearch__btn, .media-more__btn) { width: auto; }
+body.is-media main :is(.mstart__btn, .msearch__btn) { --hi: #2c5b41; --bg: #1c3f2c; --lip: #0e2418; --bs: rgba(14, 40, 26, 0.42); --shine: rgba(255, 255, 255, 0.24); }
+body.is-media main :is(.mbtn--sub, .media-more__btn) { --hi: #fff; --bg: #f6f2e9; --lip: #c9c0ad; --bs: rgba(60, 48, 24, 0.26); --shine: #fff; --ring: #ddd5c4; color: var(--m-ink); }
+body.is-media main .mbtn--sub::after { background: var(--m-green); }
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta)):hover { background: linear-gradient(180deg, var(--hi), var(--bg)); transform: translateY(var(--up)); box-shadow: var(--sh-h); }
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta)):not(.mbtn--sub, .media-more__btn):hover { color: #fff; }
+body.is-media main :is(.mbtn--sub, .media-more__btn):hover { color: var(--m-green); }
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta)):hover::after { transform: translateX(3px); }
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta)):active { transform: translateY(var(--down)); box-shadow: var(--sh-a); }
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta)):focus-visible { outline: 2px solid var(--m-green); outline-offset: 6px; }
+:is(body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta, .mheader__cta:not(:where(.mheader__cta--sub))), body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta))[disabled] { --hi: #c9c6bd; --bg: #bdb9ae; --lip: #a29e92; --bs: transparent; opacity: 1; cursor: not-allowed; }
+body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { --lh: 3px; min-height: 40px; padding: 6px 10px 6px 20px; gap: 9px; font-size: 14px; }
+body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub))::after { width: 20px; height: 20px; }
+/* 会社のページ：影も厚みもない平らなボタン。乗せると色だけが変わる。
+   相談・送信・いちばん大きな行動は朱、そのほかの主なボタンは森の緑、第2のボタンは細い線 */
+body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta) { --hi: var(--bg); --lh: 0px; --up: 0; --down: 0; --sh: inset 0 0 0 1px var(--ring); --sh-h: var(--sh); --sh-a: var(--sh); --bg: var(--brand-shu); }
+body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta):hover { --bg: var(--brand-shu-deep); }
+body:not(.is-media) .btn:not(:is(.hero--photo, .cta--side, .fixed-cta, .whero__btn, .form--steps) *) { --bg: var(--brand-forest); }
+body:not(.is-media) .btn:not(:is(.hero--photo, .cta--side, .fixed-cta, .whero__btn, .form--steps) *):hover { --bg: #12331e; }
+body:not(.is-media) .btn.btn--ghost.btn--ghost.btn--ghost { --bg: transparent; --ring: var(--brand-ink); color: var(--brand-ink); }
+body:not(.is-media) .btn.btn--ghost.btn--ghost.btn--ghost:hover { --ring: var(--brand-forest); color: var(--brand-forest); }
+body:not(.is-media) .btn.btn--ghost.btn--on-photo.btn--on-photo.btn--on-photo { --bg: rgba(16, 22, 18, 0.28); --ring: #fff; color: #fff; }
+body:not(.is-media) .btn.btn--ghost.btn--on-photo.btn--on-photo.btn--on-photo:hover { --bg: #fff; color: var(--brand-ink); }
+body:not(.is-media) .btn--lg.btn--lg.btn--lg { min-height: 68px; padding-left: 40px; padding-right: 24px; gap: 20px; font-size: 16px; }
+body:not(.is-media) .gnav__link--cta.gnav__link--cta { min-height: 40px; padding: 6px 20px; font-size: 13px; }
+body:not(.is-media) .gnav__link--cta.gnav__link--cta::after { content: none; }
+body:not(.is-media) .fixed-cta.fixed-cta .btn { min-height: 42px; padding: 6px 10px 6px 18px; font-size: 14px; }
+@media (max-width: 899px) {
+  body:not(.is-media) .gnav__link--cta.gnav__link--cta { width: calc(100% - 2 * var(--gutter)); min-height: 52px; margin: 24px var(--gutter) 28px; font-size: 15px; } /* 会社のスマホのメニューの中 */
+  body.is-media :is(main .mbtn, main .mstart__btn, main .media-more__btn, main .qform__submit, .mnav__cta, .footer__cta) { min-height: 50px; padding: 6px 13px 6px 20px; gap: 10px; }
+  body.is-media :is(main .mbtn, main .mstart__btn, main .qform__submit, .mnav__cta, .footer__cta)::after { width: 21px; height: 21px; }
+  /* スマホのヘッダーの相談：小さく1つ。最初の画面・メニューの中に大きな相談ボタンがあるときと、フォームのページでは出さない */
+  body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { min-height: 34px; margin-right: 4px; padding: 4px 14px; font-size: 12.5px; }
+  body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub))::after { content: none; }
+  body.is-media:is(:has(.mfv), :has(.qform), :has(.mform__submit), :has(.is-mnav-open)) .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { display: none; }
+  body.is-media :is(.mnav__cta, .footer__cta, main .qform__submit) { width: 100%; }
+}

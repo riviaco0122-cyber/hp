@@ -1,0 +1,31 @@
+/* アキヤドの全ページに共通の光と影（社長の指摘 2026-12-25「全体的に2Dでのっぺりしたまま」）。決まりは docs/design-guide.md 9章。
+   光は右上の窓から差す。影はすべて左下へ落とし、接した所の細い影＋離れた所の広い影の2枚で作る。
+   影を付けるのは「写真・白い面・人の絵」だけ。本文・表・図には付けない */
+body.is-media {
+  --e2: -1px 2px 3px rgba(52, 42, 24, 0.07), -14px 26px 44px -16px rgba(52, 42, 24, 0.26);
+  --e3: -2px 4px 8px rgba(52, 42, 24, 0.09), -24px 44px 76px -28px rgba(52, 42, 24, 0.34);
+  --e-photo: -1px 2px 4px rgba(40, 32, 18, 0.16), -12px 22px 34px -14px rgba(40, 32, 18, 0.4);
+  --e-ill: drop-shadow(-20px 10px 9px rgba(70, 54, 26, 0.24)); /* 絵の人が、後ろの壁に落とす影 */
+  --e-ill-s: drop-shadow(-10px 6px 6px rgba(70, 54, 26, 0.24));
+  --t-pale: #ece6d9; /* 光が当たっていない所の生成り */
+}
+/* 窓から差す光：生成りの地に、障子の桟と枝葉の影を落とした光を1枚だけ重ねる */
+body.is-media :is(.mcompare, .mcta, .mhead, .mlp-sec--soft, .article-cta) { position: relative; isolation: isolate; }
+body.is-media :is(.mcta, .mhead, .mlp-sec--soft, .article-cta, .section--soft, .mlearn) { background-color: var(--t-pale); --m-mute: #5f635a; --c-muted: #5f635a; --m-sub: #50544b; --m-label: var(--m-sub); } /* 小さな灰の文字は、白地より一段濃く */
+body.is-media :is(.mcompare, .mcta, .mhead, .mlp-sec--soft, .article-cta)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: url("../images/texture/window-light.webp") var(--lx, 100%) 0 / var(--lw, 1500px) auto no-repeat; pointer-events: none;
+}
+/* 写真：紙に焼いた写真を、面の上に置いた厚み */
+body.is-media main :is(.mpl__photo, .mlp-worry__photo img, .mscheme__photo img, .mvideo__frame) { box-shadow: var(--e-photo); }
+/* 白い面：読む人が操作する・確かめる所だけ */
+body.is-media main :is(.mcta__flow, .mplan:not(.is-rec), .dflow__body, .mform) { box-shadow: var(--e2); }
+body.is-media main .mform2 { box-shadow: var(--e3); }
+/* 人の絵 */
+.aill { filter: var(--e-ill-s); }
+@media (min-width: 900px) {
+  body.is-media main :is(.article__photo, .mhead__photo, .mlp-hero__photo) { box-shadow: var(--e3); }
+}
+@media (max-width: 899px) {
+  body.is-media { --e-ill: var(--e-ill-s); --lw: 900px; --lx: 70%; }
+  body.is-media main :is(.mform, .mpl__photo) { box-shadow: none; } /* 画面の端まで出す所 */
+}

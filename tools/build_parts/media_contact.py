@@ -42,7 +42,6 @@ def media_contact_page():
       <div class="container">{crumbs}
         <div class="mcontact__grid">
           <div class="mcontact__side">
-            <p class="mhead__en reveal">Contact</p>
             <h1 class="mhead__title reveal" data-delay="1">{lines_html("無料相談・|お問い合わせ")}</h1>
             <p class="mhead__lead reveal" data-delay="2">{lines_html("空き家の売却・活用、民泊の開業について、アキヤドが無料でご相談に乗ります。まだ決めていない段階でも大丈夫です。2営業日以内に、メールでご連絡します。")}</p>
             <ul class="mcontact__points reveal" data-delay="2"><li>相談・お見積りは無料</li><li>全国対応・オンライン可</li><li>しつこい営業はしません</li></ul>
@@ -121,6 +120,6 @@ def media_thanks_page():
               <a href="media.html" class="mbtn">アキヤドのトップへ {ARROW}</a>
               <a href="media/learn.html" class="mbtn mbtn--sub">基礎から学ぶ {ARROW}</a>
             </div>"""
-    body = f"""{media_hero("Thank you", "送信が完了しました", "お問い合わせいただき、ありがとうございます。内容を確認のうえ、2営業日以内にメールでご連絡します。", aside=aside)}
+    body = f"""{media_hero("送信が完了しました", "お問い合わせいただき、ありがとうございます。内容を確認のうえ、2営業日以内にメールでご連絡します。", aside=aside)}
     <span hidden data-lead-form="akiyado"></span>"""
     page("media/thanks.html", "送信完了｜アキヤド", "アキヤドへのお問い合わせを受け付けました。", body, current="media", noindex=True)

@@ -38,6 +38,16 @@
     // PC：メニューの外をクリックしたら閉じる
     document.addEventListener('click', function (e) { if (mheader.classList.contains('is-mnav-open') && !mheader.contains(e.target)) setMmenu(false); });
   }
+  // アキヤド：PC のヘッダーの「状況から選ぶ」（押すと4つのガイドが開く。外を押す・Esc・フォーカスが外れると閉じる）
+  var drop = document.querySelector('.mtabs__drop');
+  if (drop) {
+    var dropBtn = drop.querySelector('button');
+    var setDrop = function (open) { dropBtn.setAttribute('aria-expanded', String(open)); };
+    dropBtn.addEventListener('click', function () { setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!drop.contains(e.target)) setDrop(false); });
+    drop.addEventListener('focusout', function (e) { if (e.relatedTarget && !drop.contains(e.relatedTarget)) setDrop(false); });
+    drop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setDrop(false); dropBtn.focus(); } });
+  }
   var menuBtn = document.querySelector('.menu-btn');
   function setMenu(open) {
     if (!menuBtn || !header) return;
@@ -343,29 +353,6 @@
     });
     list.after(btn);
   });
-  // 記事ページのガイド欄：公開前の記事は出さない
-  // 前後の記事は、公開済みの記事の中で決める
-  document.querySelectorAll('.guide-box').forEach(function (box) {
-    var items = Array.prototype.slice.call(box.querySelectorAll('.guide-box__list li'));
-    items.forEach(function (li) { if (li.getAttribute('data-date') > today) li.hidden = true; });
-    var shown = items.filter(function (li) { return !li.hidden; });
-    var i = shown.findIndex(function (li) { return li.hasAttribute('aria-current'); });
-    // 5件を超えるときは、この記事とその前後の3件だけ見せ、残りは「ほかの◯本を見る」で開く
-    if (shown.length <= 5 || i < 0) return;
-    var rest = shown.filter(function (li, k) { return Math.abs(k - i) > 1; });
-    if (rest.length < 2) return;
-    rest.forEach(function (li) { li.hidden = true; });
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'guide-steps__more guide-box__more';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = 'ほかの' + rest.length + '本を見る ＋';
-    btn.addEventListener('click', function () {
-      rest.forEach(function (li) { li.hidden = false; });
-      btn.remove();
-    });
-    box.querySelector('.guide-box__list').after(btn);
-  });
   // シェア：リンクをコピー
   document.querySelectorAll('.share__copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -390,6 +377,10 @@
     var started = false;
     v.addEventListener('play', function () { if (!started) { started = true; track('video_play', { video_name: v.getAttribute('data-video'), page_path: location.pathname }); } });
     v.addEventListener('ended', function () { track('video_complete', { video_name: v.getAttribute('data-video'), page_path: location.pathname }); });
+  });
+  // 1分診断の1問目を選んで始めるフォーム（トップ・ガイド・プランのページ）
+  document.querySelectorAll('form.mstart').forEach(function (f) {
+    f.addEventListener('submit', function () { track('cta_click', { cta_position: f.getAttribute('data-cta'), link_text: '診断をはじめる', page_path: location.pathname }); });
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
@@ -439,24 +430,15 @@
     }, { passive: true });
     toToc.addEventListener('click', function () { if (tocDetails) tocDetails.open = true; toToc.hidden = true; });
   }
-  var fixedMedia = document.querySelector('.fixed-cta');
-  // 冒頭の入口・フォーム・相談ブロック・本文の相談ボタンが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
-  var hideTargets = document.querySelectorAll('.qform, .mcta__box, .msv-band, .inline-cta, .article-cta, .whero__btn, .cta__btn');
-  if (hideTargets.length && fixedMedia && 'IntersectionObserver' in window) {
+  // 会社のページ：かんたんフォームと、本文の相談ボタンが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
+  var fixedCta = document.querySelector('.fixed-cta'), qforms = document.querySelectorAll('.qform, .whero__btn, .cta__btn');
+  if (qforms.length && fixedCta && 'IntersectionObserver' in window) {
     var visible = new Set();
-    // 記事では、「この記事のポイント」を読み終えるまで出さない（何の記事か分かる前に相談を出さない。デザイン部の講評 2026-12-06）
-    var kp = document.querySelector('.keypoints'), before = !!kp;
-    var update = function () { fixedMedia.classList.toggle('is-hidden', visible.size > 0 || before); };
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) {
-        if (x.target === kp) { before = x.isIntersecting || x.boundingClientRect.top > 0; return; }
-        if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target);
-      });
-      update();
+      en.forEach(function (x) { if (x.isIntersecting) visible.add(x.target); else visible.delete(x.target); });
+      fixedCta.classList.toggle('is-hidden', visible.size > 0);
     }, { threshold: 0.05 });
-    hideTargets.forEach(function (t) { io.observe(t); });
-    if (kp) io.observe(kp);
-    update();
+    qforms.forEach(function (t) { io.observe(t); });
   }
   // お問い合わせフォーム：流入元（例：アキヤドの記事）を一緒に送る
   var fromField = document.getElementById('from-field');
@@ -507,7 +489,7 @@
       var a = h.a;
       return '<a href="' + a.slug + '.html" class="media-card is-visible">' +
         '<div class="thumb thumb--photo"><img src="../../images/photos/w/' + a.thumb + '-800.webp" alt="" loading="lazy" decoding="async" width="720" height="450"></div>' +
-        '<div class="media-card__body"><span class="media-card__cat">' + esc(a.cat) + '</span>' +
+        '<div class="media-card__body"><p class="ctags"><span class="ctag ctag--who">' + esc(a.cat) + '</span></p>' +
         '<h3 class="media-card__title">' + tailKeep(a.title) + '</h3>' +
         (q ? '<p class="media-card__snippet">' + snippet(a) + '</p>' : '') +
         '<time class="media-card__date" datetime="' + a.date + '">' + a.date.replace(/-/g, '.') + '</time></div></a>';
@@ -561,6 +543,8 @@
     var spSize = window.matchMedia('(max-width: 899px)').matches && mediaList.getAttribute('data-page-size-sp');
     var pageSize = parseInt(spSize || mediaList.getAttribute('data-page-size'), 10) || 6;
     var shown = pageSize;
+    // 「もっと見る」で足す数（格子に案内の1枚がはさまるトップは、最初だけ1枚少ない）
+    var step = parseInt(mediaList.getAttribute('data-page-step'), 10) || pageSize;
     var current = 'all';
 
     var renderMedia = function () {
@@ -587,7 +571,7 @@
     });
     if (moreBtn) {
       moreBtn.addEventListener('click', function () {
-        shown += pageSize;
+        shown += step;
         renderMedia();
       });
     }
