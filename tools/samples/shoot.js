@@ -2,14 +2,19 @@
 // 1枚＝[ファイル名, 元の HTML, ページ, 幅, 高さ, 倍率]。変えたら web_samples.py の画像の大きさも合わせる
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const NOKIBA = ['top', 'service', 'company', 'contact', 'faq', 'privacy'];
+const BANDS = [[308, 540], [84, 128], [128, 204], [164, 208], [80, 150], [76, 134]]; // トップページの設計図の6つの帯の高さ（PC・スマホ）
 const SHOTS = [
-  ['nokiba-top-pc', 'nokiba', 'top', 1440, 900, 1.25],
-  ...NOKIBA.map(p => [`nokiba-${p}-card`, 'nokiba', p, 1200, 800, 1]),
+  // ホームページ制作（site.html）：6つのページ（PC・スマホ）と、トップページの設計図の帯
+  ['nokiba-top-pc', 'site', 'top', 1440, 900, 1.25],
+  ...NOKIBA.flatMap(p => [[`s-${p}`, 'site', p, 1200, 800, 1.7], [`s-${p}-sp`, 'site', p, 390, 620, 2]]),
+  ...BANDS.flatMap(([h, sp], i) => [[`s-b${i + 1}`, 'site', `b${i + 1}`, 800, h, 2], [`s-b${i + 1}-sp`, 'site', `b${i + 1}`, 390, sp, 2]]),
   ['hirune-top-sp', 'shops', 'cafe', 390, 620, 2],
   ['hoshimizu-top-sp', 'shops', 'mizu', 390, 620, 2],
   ['minamo-top-pc', 'minamo', 'top', 1440, 900, 1.25], ['minamo-top-sp', 'minamo', 'top', 390, 760, 2],
   ['minamo-work-pc', 'minamo', 'work', 1440, 1040, 1.25], ['minamo-work-sp', 'minamo', 'work', 390, 760, 2],
   ...['top', 'work', 'people', 'terms', 'faq', 'form'].map(p => [`minamo-${p}-card`, 'minamo', p, 1000, 760, 1]),
+  // 採用ホームページ制作：読める大きさの6ページ（PC・スマホ）
+  ...['top', 'work', 'people', 'terms', 'faq', 'form'].flatMap(p => [[`s-r-${p}`, 'minamo', p, 1200, 912, 1.7], [`s-r-${p}-sp`, 'minamo', p, 390, 760, 2]]),
   // 困りごとの画面と書類
   ...[['website', 560, 560], ['map', 360, 640], ['seo', 520, 520], ['search-ads', 360, 640], ['sns-ads', 400, 430], ['sns', 360, 514], ['recruit-plan', 460, 376], ['recruit-site', 360, 620], ['recruit-ads', 420, 470], ['recruit-rpo', 360, 560]].map(([p, w, h]) => [`t-${p}`, 'trouble', p, w, h, 720 / w]),
   // 戦略の計画書（1枚の要約と、段階ごとの3ページ）
