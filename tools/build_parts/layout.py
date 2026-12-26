@@ -346,6 +346,8 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     if is_media:
         # アキヤドの中の相談・資料請求は、アキヤド専用のお問い合わせページへ（運営会社への問い合わせだけはコーポレートへ）
         html = html.replace('href="contact.html', 'href="media/contact.html').replace('href="CORP_CONTACT"', 'href="contact.html?from=akiyado"')
+    # 見本の画像は同じ名前のまま差し替えるので、版番号を付ける（端末に30日残る古い画像を使わせない。人の指摘 2026-12-27）
+    html = re.sub(r"images/samples/[\w-]+\.webp(?!\?)", lambda m: f"{m[0]}?v={asset_version(m[0])}", html)
     html = phrase_breaks(highlight(relative_to_root(html, filename)))
     path = os.path.join(OUT, PAGES_DIR, filename)
     os.makedirs(os.path.dirname(path), exist_ok=True)
