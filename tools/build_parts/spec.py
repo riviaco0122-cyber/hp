@@ -111,7 +111,7 @@ def spec_detail(w, key):
         rows("毎月の費用の例（表）", [(f"広告費{a}万円", f"手数料{f}万円、合計{t}万円") for a, f, t in d["examples"]])
     if "scope" in d:
         heads = [f"{t}（{x}）" for t, x in d["scope"]["heads"]]
-        rows("作業と料金（表）", [(r[0], "、".join(h if v is True else f"{h} {v.replace('|', '')}" for h, v in zip(heads, r[1:]) if v)) for r in d["scope"]["rows"]] + [("含まないもの", d["without"])])
+        rows("作業と料金（表）", [(r[0], "、".join(h if v is True else f"{h} {v.replace('|', '')}" for h, v in zip(heads, r[1:]) if v)) for r in d["scope"]["rows"]] + ([("含まないもの", d["without"])] if "without" in d else []))
     if "please" in d:
         rows("お願いすること", [("内容", d["please"])])
     if "people" in d:
