@@ -37,7 +37,10 @@
 .ix-top__text > small { font-size: 15px; font-weight: 700; color: #ffb08f; }
 .ix-top__text > b { margin: 10px 0 18px; font-family: var(--font-serif); font-size: 36px; font-weight: 400; line-height: 1.5; }
 .ix-top .ix-card__get { margin: 24px 0 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.35); font-weight: 700; }
-.ix-top__text > svg { align-self: flex-end; margin-top: -58px; }
+.ix-top .ix-card__get { padding-right: 44px; }
+.ix-top__text > :is(svg, .arrow) { align-self: flex-end; margin-top: -48px; }
+/* 数字の桁が多い会社があるので、3社の札では大きな数字を少し小さくする */
+.st-cs .st-cs__num .is-now b { font-size: 68px; }
 .ix-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 28px 0 0; padding: 0; list-style: none; }
 .ix-cards a { position: relative; display: flex; flex-direction: column; height: 100%; padding-bottom: 28px; background: #f4f6f4; transition: background .3s; }
 .ix-cards a:hover { background: #e6eee8; }
@@ -84,6 +87,7 @@
   .ix-top__pic { padding: 20px 16px; }
   .ix-top__text { padding: 28px 24px 30px; font-size: 16px; }
   .ix-top__text > b { font-size: 28px; }
+  .st-cs .st-cs__num .is-now b { font-size: 56px; }
   .ix-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
   .ix-card__pic { height: 180px; margin-bottom: 20px; }
   .ix-cards h3, .ix-cards p { margin-inline: 20px; }

@@ -193,9 +193,6 @@
   .st #price .wprice + .wprice .wprice__val { font-size: 16px; }
   .st #price .sv-fee { margin-top: 48px; }
   .st-plan .st-book__tabs > div { gap: 0 22px; }
-  /* 事例が1社のとき：スマホでは名前と数字を上下に置く */
-  .st-cs.is-2 { grid-template-columns: minmax(0, 1fr); }
-  .st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 22px; }
   .ad-screen { margin-top: 28px; border-radius: 6px; }
   .ad-cpa__eq { grid-template-columns: minmax(0, 1fr); }
   .ad-cpa__eq li, .ad-cpa__eq li:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 18px 0 20px; border-width: 1px 0 0; }
@@ -286,5 +283,4 @@
   .ad-test dl { align-content: space-between; }
   .ad-test dl > div:last-child { display: flex; }
   .st-ways table { width: 100%; }
-  .st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr) auto; }
 }
