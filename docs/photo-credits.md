@@ -41,10 +41,10 @@
 | `u-waterside-house.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
 | `u-snow-cedar-path.jpg` | 会社のホームページの表紙（冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
-| `u-engawa-garden.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
+| `u-engawa-garden.jpg` | いまは使っていない | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
 | `u-irori-hearth.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
-| `u-slope-to-sea.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
+| `u-slope-to-sea.jpg` | いまは使っていない | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
 | `u-ryokan-table.jpg` | SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
@@ -97,16 +97,39 @@
 
 - `terraced-fields.jpg`：海を望む棚田（社長提供。PR #265）。サービスページの「なぜ当社か」にも使う。場所は未確認なので、ページに地名を書かない（2026-12-26）
 
+### Pexels の写真
+
+Pexels ライセンス（商用利用可・クレジット表記は任意）。https://www.pexels.com/license/ 写っている人を、当社の社員・支援先・応募者として説明しない。
+
+| ファイル | 使う場所 | 内容 | 元のページ |
+|---|---|---|---|
+| `u-interview-window.jpg` | WEB採用支援の一覧の冒頭、採用ホームページの帯 | 明るい窓辺の席で、向かい合って話す二人 | https://www.pexels.com/photo/8547306/ （撮影者は未確認） |
+| `u-meeting-piechart.jpg` | WEB集客支援の一覧の冒頭 | 円グラフの資料を指さして話す二人 | https://www.pexels.com/photo/7845346/ （撮影者は未確認） |
+| `u-writing-laptop.jpg` | SEO対策の冒頭 | ノートパソコンに向かって文章を書く人 | https://www.pexels.com/photo/6077097/ （撮影者は未確認） |
+| `u-phone-dessert.jpg` | SNS運用の冒頭 | 菓子と飲み物をスマートフォンで撮影する手元 | https://www.pexels.com/photo/9501557/ （撮影者は未確認） |
+| `u-woman-phone-window.jpg` | SNS広告の冒頭、SNS運用の相談の帯 | 窓辺でスマートフォンの画面を見る人 | https://www.pexels.com/photo/6690784/ （撮影者は未確認） |
+| `u-woman-phone-desk.jpg` | 求人広告の冒頭、採用計画の 3C の図（求職者） | 席に座り、スマートフォンで情報を探す人 | https://www.pexels.com/photo/7643793/ （撮影者は未確認） |
+| `u-meeting-diagram.jpg` | 採用計画の冒頭、集客戦略の相談の帯 | 会議室で、図の資料を見せながら説明する人 | https://www.pexels.com/photo/7964184/ （撮影者は未確認） |
+| `u-office-welcome.jpg` | 求人広告の帯、採用計画（入社後の受け入れ）、採用代行の相談の帯 | 職場で握手を交わす二人 | https://www.pexels.com/photo/7964253/ （撮影者は未確認） |
+| `u-interview-clipboard.jpg` | 採用計画の帯と支援内容、WEB採用支援の一覧の相談の帯 | 窓際の机で向かい合う、面接の場面 | https://www.pexels.com/photo/7643735/ （撮影者は未確認） |
+| `u-phone-food.jpg` | SNS運用の帯 | 料理をスマートフォンで撮る手元 | https://www.pexels.com/photo/3756456/ （撮影者は未確認） |
+| `u-team-desk.jpg` | 集客戦略と採用計画の 3C の図（自社） | 机の図面に書き込みながら話す二人 | https://www.pexels.com/photo/8278902/ （撮影者は未確認） |
+| `u-meeting-window.jpg` | WEB集客支援の一覧と採用計画の相談の帯 | 窓の大きい会議室で向かい合う二人 | https://www.pexels.com/photo/8101765/ （撮影者は未確認） |
+| `u-notes-laptop.jpg` | 採用代行の帯、SEO対策の相談の帯 | ノートを横に置き、ノートパソコンで文章を打つ手元 | https://www.pexels.com/photo/7255295/ （撮影者は未確認） |
+
 ### 社長がアプリから取得した写真（2026-12-25。集客・採用のページ）
 Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元のページは不明。日本の会社や当社の支援先の写真に見える置き方・説明はしない。
 
 | ファイル | 使う場所 | 内容 |
 |---|---|---|
-| `u-metal-grinding.jpg` | WEB採用支援の一覧の冒頭 | 火花を散らして金属を削る人 |
+| `u-metal-grinding.jpg` | いまは使っていない | 火花を散らして金属を削る人 |
 | `u-two-papers.jpg` | 採用代行の詳しいページ | 書類を見ながら話す二人の手元 |
 | `u-notebook-writing.jpg` | 求人原稿の詳しいページ | ノートに書く手元（ペンの商品名を塗りつぶした） |
 | `u-cafe-counter.jpg` | Googleマップ対策の詳しいページ | カフェのカウンター |
 | `u-cafe-terrace.jpg` | SNS運用の詳しいページ | 丸い卓に置いたパンとコーヒー |
+| `u-matcha-cream.jpg` | SNS運用の動画の見本（Pexels 37745278） | 抹茶の飲み物にクリームを絞る手元 |
+| `u-pour-over.jpg` | SNS運用の動画の見本（Pexels 30267628） | コーヒーを淹れる手元 |
+| `u-two-sweets.jpg` | SNS運用の動画の見本（Pexels 29186454） | 緑色の甘味とロールケーキ |
 
 ## ブランドの写真（社長の提供 2026-12-04）
 社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。使い方の決まりは `docs/brand/design-system.md` 2章。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。

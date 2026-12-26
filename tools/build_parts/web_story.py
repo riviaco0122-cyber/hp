@@ -9,12 +9,23 @@
 #   ・事例は web_index.py の WEB_CASES の数字と文だけを使う。別のメニューの支援なら、どのメニューかを書いてリンクする
 
 
-def st_hero(key, name="", alt="", w=0, h=0, fig="", term="税別・最低1か月"):
+def hero_photo(name, alt, pos=""):
+    """冒頭の写真。画面の幅に合う WebP（800・1200・1600・元の幅）だけを配る。元の JPEG（200〜900KB）は読ませない（人の指摘 2026-12-27「しばらく待たないと表示されない」）。
+    PC は高さに合わせて左右を切るので、見えている幅（44vw）より大きい幅の写真が要る"""
+    from PIL import Image
+    w, h = Image.open(os.path.join(OUT, "images/photos", f"{name}.jpg")).size
+    srcs = {tw: url for url, tw, _ in (webp_cover(name, x) for x in (800, 1200, 1600, w))}
+    at = f' style="object-position: {pos}"' if pos else ""
+    return (f'<img class="st-hero__ph"{at} src="{srcs[min(1200, w)]}" srcset="{", ".join(f"{u} {x}w" for x, u in sorted(srcs.items()))}" sizes="(max-width: 899px) 100vw, 72vw" '
+            f'alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high" decoding="async">')
+
+
+def st_hero(key, name="", alt="", pos="", fig="", term="税別・最低1か月"):
     """冒頭：左に約束を1つ、右に写真（name）か、できあがるものの画面（fig の HTML）。文字の面と絵の面は重ねない"""
     d, s = WEB_DETAIL[key], STORY[key]
     pname = dict(SERVICES)[d["parent"]]
     price = [d["plans"][0]["price"][0][:2] + ("万円〜",)] if "plans" in d else d["price"]
-    side = f'<div class="st-hero__fig">{fig}</div>' if fig else photo(name, cls="st-hero__ph", alt=alt, width=w, height=h, lazy=False, priority=True)
+    side = f'<div class="st-hero__fig">{fig}</div>' if fig else hero_photo(name, alt, pos)
     sep = '<span class="crumbs__sep" aria-hidden="true">/</span>'
     return f"""    <section class="st-hero{" has-fig" if fig else ""}">
       {side}
@@ -106,7 +117,7 @@ def st_why(key, title="集客と採用の|支援経験をもとに、|実行で�
     nums = "".join(f'<li><p class="st-why__num"><b>{n}</b>社以上</p><h3>{e(t)}</h3><p>{lines_html(x)}</p></li>' for n, t, x in (WHY_NUMS[k] for k in sorted(WHY_NUMS, key=lambda k: k != first)))
     people = "".join(f"<li><h3>代表社員 {e(n)}</h3><p>{e(t)}</p></li>" for n, t in people or WEB_DETAIL[key]["people"])
     return f"""    <section class="st-why" id="{sid}">
-      <div class="st-why__ph">{photo("terraced-fields", alt="海へ続く谷の棚田と、かやぶきの小屋", width=1620, height=1080)}<div class="container"><h2 class="st-h">{lines_html(title)}</h2></div></div>
+      <div class="st-why__ph">{photo("terraced-fields", alt="海へ続く谷の棚田と、かやぶきの小屋", width=1620, height=1080, big_webp=True)}<div class="container"><h2 class="st-h">{lines_html(title)}</h2></div></div>
       <div class="container">
         <ul class="st-why__nums reveal">{nums}</ul>
         <ul class="st-why__reasons reveal">{"".join(f"<li><h3>{lines_html(t)}</h3><p>{e(x)}</p></li>" for t, x in reasons)}</ul>
@@ -130,7 +141,7 @@ def st_ways(title, lead, heads, rows):
 def st_free(key, title, text, name, alt, w, h):
     """計画だけでも頼める：手元の写真の帯に、約束と相談の入口"""
     return f"""    <section class="st-free" id="free">
-      <div class="st-free__band">{photo(name, alt=alt, width=w, height=h)}
+      <div class="st-free__band">{photo(name, alt=alt, width=w, height=h, big_webp=True)}
         <div class="container reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{e(text)}</p><div class="whero__btn">{ask_btn(key)}</div></div></div>
     </section>"""
 

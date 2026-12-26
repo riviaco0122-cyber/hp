@@ -10,35 +10,26 @@
 .ix-pick ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; gap: 0 6px; margin: 64px 0 0; padding: 0; list-style: none; filter: drop-shadow(0 24px 32px rgba(18, 48, 29, 0.14)); }
 .ix-pick li { min-width: 0; }
 .ix-pick ol > li { display: grid; grid-row: 1 / 5; grid-template-rows: subgrid; }
-.ix-pick h3 { display: flex; align-items: center; gap: 14px; height: 92px; padding: 0 20px 0 42px; font-size: 22px; font-weight: 700; color: #fff; background: #4f7a62; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%); margin-right: -20px; }
+.ix-pick h3 { display: flex; align-items: center; gap: 14px; height: 92px; padding: 0 20px 0 42px; font-size: 22px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; color: #fff; background: #4f7a62; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%); margin-right: -20px; }
 .ix-pick h3 small { font-family: var(--font-serif); font-size: 30px; font-weight: 400; }
 .ix-pick ol > li:first-child h3 { padding-left: 30px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
 .ix-pick ol > li:nth-child(2) h3 { background: #3a664d; }
 .ix-pick ol > li:nth-child(3) h3 { background: #26523a; }
 .ix-pick ol > li:nth-child(4) h3 { margin-right: 0; background: var(--c-forest-deep); }
 .ix-pick__now, .ix-pick__why, .ix-pick ol > li > div { padding-inline: 30px 22px; background: #fff; }
-.ix-pick__now { padding-block: 32px 22px; font-size: 20px; font-weight: 700; line-height: 1.65; }
+.ix-pick__now { padding-block: 32px 22px; font-size: 20px; font-weight: 500; line-height: 1.65; }
 .ix-pick__why { padding-bottom: 28px; font-size: 16px; line-height: 1.8; }
 .ix-pick b { display: block; margin-bottom: 6px; color: #a83f20; }
 .ix-pick ol > li > div { padding-block: 24px 30px; background: #e6eee8; }
 .ix-pick div b { color: var(--c-forest); }
 .ix-pick ul { margin: 0; padding: 0; list-style: none; }
-.ix-pick ul a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 58px; font-size: 17px; font-weight: 700; line-height: 1.5; border-bottom: 1px solid #b9ccbf; }
+.ix-pick ul a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 58px; font-size: 17px; font-weight: 500; line-height: 1.5; border-bottom: 1px solid #b9ccbf; }
 .ix-pick ul a:hover { color: #a83f20; }
 .ix-pick__multi { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: 28px; padding: 26px 30px; font-size: 17px; line-height: 1.8; background: #fff; border-left: 4px solid #c04a26; }
-.ix-pick__multi a { flex: none; font-weight: 700; border-bottom: 1px solid #c04a26; }
+.ix-pick__multi a { flex: none; font-weight: 500; border-bottom: 1px solid #c04a26; }
 
-/* サービス一覧：上流の1つを大きく、残りは成果物の画面で見分ける */
+/* サービス一覧：同じ大きさ・同じ色の札を、成果物の画面で見分ける */
 .ix-menu { padding-block: 128px; background: #fff; }
-.ix-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 64px; color: #fff; background: var(--c-forest-deep); box-shadow: 0 28px 48px -20px rgba(18, 48, 29, 0.42); }
-.ix-top__pic { display: grid; place-items: center; padding: 44px 44px; background: linear-gradient(160deg, #dbe6de, #a9c0b1); }
-.ix-top__pic img { display: block; width: 100%; height: auto; box-shadow: 0 18px 34px -12px rgba(18, 48, 29, 0.45); }
-.ix-top__text { display: flex; flex-direction: column; justify-content: center; padding: 48px 52px; font-size: 17px; line-height: 1.9; }
-.ix-top__text > small { font-size: 15px; font-weight: 700; color: #ffb08f; }
-.ix-top__text > b { margin: 10px 0 18px; font-family: var(--font-serif); font-size: 36px; font-weight: 400; line-height: 1.5; }
-.ix-top .ix-card__get { margin: 24px 0 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.35); font-weight: 700; }
-.ix-top .ix-card__get { padding-right: 44px; }
-.ix-top__text > :is(svg, .arrow) { align-self: flex-end; margin-top: -48px; }
 /* 数字の桁が多い会社があるので、3社の札では大きな数字を少し小さくする */
 /* SNS採用広告の実績：職種ごとの応募1件あたりの広告費 */
 .ix-cost { flex: 1; display: grid; align-content: center; padding: 60px 28px 26px; }
@@ -46,37 +37,34 @@
 .ix-cost li { display: grid; grid-template: auto 10px / minmax(0, 1fr) auto; align-items: end; gap: 4px 12px; padding: 7px 0 9px; font-size: 15px; line-height: 1.5; border-bottom: 1px solid #cddbd1; }
 .ix-cost li::before { content: ""; grid-area: 2 / 1 / 3 / 3; width: calc(100% * var(--v)); height: 10px; background: #9dbba9; }
 .ix-cost b { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1; text-align: right; }
-.ix-cost .is-on { font-weight: 700; }
+.ix-cost .is-on { font-weight: 500; }
 .ix-cost .is-on::before { background: var(--c-forest); }
 .ix-cost .is-on b { color: #b5431f; }
 @media (min-width: 1280px) { .st-cs .st-cs__num .is-now b { font-size: 68px; } }
-.ix-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ix-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 64px 0 0; padding: 0; list-style: none; }
 .ix-cards a { position: relative; display: flex; flex-direction: column; height: 100%; padding-bottom: 28px; background: #f4f6f4; transition: background .3s; }
 .ix-cards a:hover { background: #e6eee8; }
-.ix-card__pic { height: 230px; overflow: hidden; margin-bottom: 26px; padding: 30px 32px 0; background: linear-gradient(160deg, #dbe6de, #b7cbbd); }
+.ix-card__pic { height: 200px; overflow: hidden; margin-bottom: 24px; padding: 24px 24px 0; background: linear-gradient(160deg, #dbe6de, #b7cbbd); }
 .ix-card__pic :is(.svc-shot, img) { display: block; width: 100%; height: auto; }
 .ix-card__pic img { box-shadow: 0 14px 28px -10px rgba(18, 48, 29, 0.45); }
 .ix-card__pic.is-m-town { padding: 0; }
 .ix-card__pic.is-m-town img { box-shadow: none; }
-.ix-card__pic:is(.is-d-serp, .is-d-ad) { padding-inline: 72px; }
-.ix-card__pic.is-d-jobsite { padding: 22px 32px 0; }
+.ix-card__pic:is(.is-d-serp, .is-d-ad) { padding-inline: 56px; }
+.ix-card__pic.is-d-jobsite { padding: 20px 24px 0; }
 .ix-card__pic.is-d-jobsite img { border-radius: 14px 14px 0 0; }
-.ix-cards h3, .ix-cards p { margin-inline: 28px; }
-.ix-cards h3 { font-size: 23px; font-weight: 700; line-height: 1.5; }
+.ix-cards h3, .ix-cards p { margin-inline: 24px; }
+.ix-cards h3 { font-size: 23px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
 .ix-cards p { margin-top: 10px; font-size: 16px; line-height: 1.8; }
-.ix-cards .ix-card__get { margin-top: auto; padding-right: 48px; padding-top: 18px; font-weight: 700; }
+.ix-cards .ix-card__get { margin-top: auto; padding-right: 48px; padding-top: 18px; font-weight: 500; }
 .ix-card__get small { display: block; font-weight: 400; }
-.ix-cards a > svg, .ix-cards a > .arrow { position: absolute; right: 28px; bottom: 34px; }
+.ix-cards a > svg, .ix-cards a > .arrow { position: absolute; right: 24px; bottom: 34px; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   .ix-pick h3 { padding-left: 34px; font-size: 18px; gap: 10px; }
   .ix-pick__now, .ix-pick__why, .ix-pick ol > li > div { padding-inline: 20px 14px; }
   .ix-pick__now { font-size: 17px; }
   .ix-pick ul a { font-size: 16px; }
-  .ix-top__pic { padding: 28px; }
-  .ix-top__text { padding: 36px 32px; }
-  .ix-top__text > b { font-size: 28px; }
-  .ix-cards { gap: 18px; }
+  .ix-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .ix-cards h3, .ix-cards p { margin-inline: 20px; }
 }
 @media (max-width: 899px) {
@@ -94,11 +82,7 @@
   .ix-pick ul li:last-child a { border: 0; }
   .ix-pick__multi { display: block; padding: 20px; font-size: 16px; }
   .ix-pick__multi a { display: inline-block; margin-top: 12px; }
-  .ix-top { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .ix-top__pic { padding: 20px 16px; }
-  .ix-top__text { padding: 28px 24px 30px; font-size: 16px; }
-  .ix-top__text > b { font-size: 28px; }
-  .ix-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .ix-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
   .ix-card__pic { height: 180px; margin-bottom: 20px; }
   .ix-card__pic.is-d-jobsite { height: 250px; }
   .ix-cost { padding: 48px 20px 18px; }
