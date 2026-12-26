@@ -13,6 +13,8 @@ const SHOTS = [
   ['minamo-top-pc', 'minamo', 'top', 1440, 900, 1.25], ['minamo-top-sp', 'minamo', 'top', 390, 760, 2],
   ['minamo-work-pc', 'minamo', 'work', 1440, 1040, 1.25], ['minamo-work-sp', 'minamo', 'work', 390, 760, 2],
   ...['top', 'work', 'people', 'terms', 'faq', 'form'].map(p => [`minamo-${p}-card`, 'minamo', p, 1000, 760, 1]),
+  // 採用ホームページ制作：読める大きさの6ページ（PC・スマホ）
+  ...['top', 'work', 'people', 'terms', 'faq', 'form'].flatMap(p => [[`s-r-${p}`, 'minamo', p, 1200, 912, 1.7], [`s-r-${p}-sp`, 'minamo', p, 390, 760, 2]]),
   // 困りごとの画面と書類
   ...[['website', 560, 560], ['map', 360, 640], ['seo', 520, 520], ['search-ads', 360, 640], ['sns-ads', 400, 430], ['sns', 360, 514], ['recruit-plan', 460, 376], ['recruit-site', 360, 620], ['recruit-ads', 420, 470], ['recruit-rpo', 360, 560]].map(([p, w, h]) => [`t-${p}`, 'trouble', p, w, h, 720 / w]),
   // 戦略の計画書（1枚の要約と、段階ごとの3ページ）

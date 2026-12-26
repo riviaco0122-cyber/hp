@@ -122,19 +122,8 @@ WEB_SHORT = {
         next="来てほしい人と時期を伺います。求人票を直すだけで足りるときは、そうお伝えします。",
     ),
     "recruit-site": dict(
-        fee_at="lb",
-        pain_title="応募はあるのに、|合う人と|出会えないとき", pain_lead="応募の数より先に、会社のどこを、誰に伝えるかを見直します。",
-        pains=[("応募はあっても、|会社に合う人が|少ない", "来てほしい人が、社内でも言葉になっていない", "活躍している方の様子を伺い、来てほしい人を決めます"),
-               ("面接や内定のあとに、|辞退される", "会社の中身が分からず、条件だけで比べられている", "仕事、人、目指すことを見せ、選ぶ理由をつくります"),
-               ("入社しても、|早く辞めてしまう", "入る前の期待と、実際の仕事がずれている", "大変なことも載せ、分かったうえで応募してもらいます")],
-        lead="求人票で伝わるのは、給与や勤務地などの条件です。条件だけで比べられると、御社で働く理由は伝わりません。誰に来てほしいかを決め、その人が応募を決めるまでの疑問に、6つのページで答えます。",
-        ask_after=("pages", "会社のホームページが|なくても頼めます。"),
-        secs=["first", "pages", "case", "real"],
-        case_title="0件だった|直接の応募が、|毎月来るように|なりました。",
-        price_title="つくる費用と、|毎月の管理",
-        note="撮影と、ドメイン代などの実費は、別にかかります。",
-        steps=[("you", "相談"), ("we", "無料の|見本"), ("you", "見本を見て|決める"), ("we", "制作・|公開")],
-        next="職種と職場のことを伺い、無料の見本をつくります。頼むかどうかは、見てから決められます。",
+        band=("u-ryokan-corridor", "60% 60%"),  # 中身は web_page_site.py
+        next="職種と採用の課題を伺い、|無料の見本を制作します。",
     ),
     "recruit-ads": dict(
         fee_at="rt",
@@ -426,8 +415,8 @@ SV_SECS = {
 def sv_price(key):
     """料金：金額・条件・含む作業（絵）・別にかかるもの。残りの条件は開く欄にまとめる"""
     d, s = WEB_DETAIL[key], WEB_SHORT[key]
-    if "plans" in d:
-        return hp_plans(key)
+    if key in HP_PRICE:  # web_page_site.py
+        return HP_PRICE[key](key)
     monthly = any(n.startswith("月") for _, n, _ in d["price"])
     body = sv_fee(d["examples"]) if "examples" in d else ""
     if "scope" in d:
