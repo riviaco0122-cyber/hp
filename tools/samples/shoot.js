@@ -14,6 +14,8 @@ const SHOTS = [
   ...[['website', 560, 560], ['map', 360, 640], ['seo', 520, 520], ['search-ads', 360, 640], ['sns-ads', 400, 430], ['sns', 360, 514], ['recruit-plan', 460, 376], ['recruit-site', 360, 620], ['recruit-ads', 420, 470], ['recruit-rpo', 360, 560]].map(([p, w, h]) => [`t-${p}`, 'trouble', p, w, h, 720 / w]),
   // 戦略の計画書（1枚の要約と、段階ごとの3ページ）
   ...['sum', 'issue', 'lines', 'need', 'market', 'rivals', 'reason', 'strong', 'fix', 'stop', 'who', 'promise', 'later', 'order', 'budget', 'watch'].map(p => [`p-${p}`, 'plan', p, 960, 540, 2.2]), ['p-sum-sp', 'plan', 'sum-sp', 390, 588, 2],
+  // 採用計画書（8枚で1つの計画）
+  ...['sum', 'need', 'who', 'reason', 'budget', 'select', 'days', 'watch'].map(p => [`h-${p}`, 'hire', p, 960, 540, 2.2]), ['h-sum-sp', 'hire', 'sum-sp', 390, 588, 2],
   // 地図と、地図に出る店の情報
   ['m-town', 'map', 'town', 900, 980, 1.6], ['m-wide', 'map', 'wide', 720, 540, 2], ['m-clinic', 'map', 'clinic', 720, 540, 2],
   ['m-before', 'map', 'before', 340, 474, 2], ['m-after', 'map', 'after', 380, 700, 2], ['m-reply', 'map', 'reply', 480, 452, 2.2],

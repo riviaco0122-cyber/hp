@@ -1,0 +1,18 @@
+/* 計画書の見本の紙面（plan.html・hire.html で共通）。書体はゴシックだけ、色は深緑の濃淡とグレー、朱（--s）は1ページに1か所の注目値だけ */
+*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}table{border-collapse:collapse;width:100%}
+body{--d:#143a2b;--g:#23614a;--m:#7daa95;--k:#b4cbc0;--l:#e6eeea;--p:#f5f7f6;--r:#dce2df;--t:#586560;--s:#b5431f;
+ position:relative;width:960px;height:540px;overflow:hidden;font:400 14px/1.55 Inter,"Noto Sans JP",sans-serif;color:#1b2623;background:#fff;word-break:auto-phrase;font-feature-settings:"palt","tnum";letter-spacing:.02em}
+b{font-weight:600}small{font-size:13px;color:var(--t)}.s{color:var(--s)}.n{font-weight:500;letter-spacing:-.01em}
+/* 紙面の枠：上に章と現在地、結論の一文、細い罫。下に決定事項、出所、ページ番号 */
+.pos{position:absolute;left:40px;top:17px;font-size:13px;color:var(--t)}.pos b{margin-right:10px;padding-right:11px;border-right:1px solid #b9c3be;font-weight:500;color:var(--g)}
+.trk{position:absolute;right:40px;top:17px;display:flex;gap:6px;font-size:13px;line-height:20px;color:#6b7772}.trk li{padding:0 10px 4px;border-bottom:2px solid var(--r)}.trk .on{font-weight:600;color:var(--d);border-color:var(--g)}
+h1{position:absolute;left:40px;right:40px;top:46px;height:46px;font-size:27px;font-weight:600;line-height:38px;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8;white-space:nowrap}
+main{position:absolute;inset:104px 40px 84px}
+.dec{position:absolute;left:40px;right:40px;bottom:35px;height:36px;display:flex;align-items:center;border-top:1px solid var(--r);border-bottom:1px solid var(--r);font-size:14.5px;font-weight:500}.dec small{width:102px;font-weight:600;color:var(--g)}
+.src{position:absolute;left:40px;right:40px;bottom:10px;display:flex;justify-content:space-between;font-size:11px;line-height:16px;color:#626e69}
+/* 図の見出し・カード・表 */
+h2{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;font-size:14px;font-weight:600;line-height:20px;color:var(--d)}h2 small{font-weight:400}
+.row{display:grid;height:100%}.card{background:#fff;border:1px solid var(--r);border-radius:4px;box-shadow:0 1px 3px rgba(20,58,43,.06)}
+th{padding:0 8px 7px;text-align:left;font-size:13px;font-weight:500;line-height:1.4;vertical-align:bottom;color:var(--t);border-bottom:1px solid #9fb0a8}td{padding:0 8px;line-height:1.45;border-bottom:1px solid var(--r)}td:first-child,th:first-child{padding-left:0}
+.tag{display:inline-block;padding:1px 9px;font-size:13px;font-weight:500;line-height:20px;white-space:nowrap;border:1px solid #b9c3be;border-radius:3px;color:var(--t);background:#fff}.tag.on{color:#fff;background:var(--g);border-color:var(--g)}
+svg{display:block;overflow:visible}svg text{font-family:Inter,"Noto Sans JP"}
