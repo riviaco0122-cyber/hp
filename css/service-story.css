@@ -126,6 +126,16 @@
 .st-tg b { color: var(--c-forest); }
 .st-age ol { position: relative; height: 32px; border-top: 1px solid var(--c-forest); }
 .st-age li { position: absolute; white-space: nowrap; top: 6px; font-size: 14px; translate: -50%; }
+/* 採用広告の図：表示 → 閲覧 → 応募の件数を矢羽の段で重ね、段の間に次へ進む割合を置く */
+.st-fn { flex: 1; display: grid; align-content: center; justify-items: center; padding: 64px 36px 32px; }
+.st-fn > li:not(.is-rate) { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 14px; width: 100%; padding: 16px 20px 28px; color: #fff; background: #3f7458; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
+.st-fn > li:nth-child(3) { width: 84%; background: #2b5f44; }
+.st-fn > li:nth-child(5) { width: 68%; padding-bottom: 16px; background: #b5431f; clip-path: none; }
+.st-fn span { font-size: 15px; font-weight: 700; }
+.st-fn p { font-size: 15px; white-space: nowrap; }
+.st-fn p b { margin-right: 4px; font-family: var(--font-serif); font-size: 34px; font-weight: 400; line-height: 1.2; }
+.st-fn .is-rate { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; color: var(--c-forest); }
+.st-fn .is-rate b { font-size: 20px; }
 .st-cs__body > h3 { grid-column: 2; padding: 44px 52px 0; font-size: 27px; font-weight: 700; line-height: 1.5; }
 .st-cs__body > dl { margin: 24px 52px 28px; }
 .st-cs__body > dl > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); padding: 18px 0; border-top: 1px solid #d3dad5; }
@@ -485,6 +495,7 @@
   .st-map { min-height: 0; aspect-ratio: 560 / 420; }
   .st-map p { font-size: 17px; }
   .st-map > span { right: 20px; top: 14px; }
+  .st-fn { padding: 52px 20px 24px; }
   .st-age { padding: 16px 34px 12px; border-right: 0; }
   .st-tg { padding: 8px 20px; border-right: 0; }
   .st-cs__body > h3 { grid-column: 1; padding: 22px 20px 20px; border-top: 1px solid #d3dad5; font-size: 22px; }

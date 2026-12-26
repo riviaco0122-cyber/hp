@@ -109,19 +109,11 @@ def service_category(current):
     return current if current in SERVICE_NAMES else WEB_DETAIL.get(current, {}).get("parent", "")
 
 
-def with_sub_pages(its):
-    """メニュー・フッターの (キー, やりたいこと) の並びに、事業の下のページを親の事業のすぐ後ろへ足す"""
-    out = []
-    for k, t in its:
-        out += [(k, t)] + [(s, d["nav"]) for s, d in WEB_DETAIL.items() if d["parent"] == k and d.get("nav")]
-    return out
-
-
 def header(current):
     def cur(key):
         return ' aria-current="page"' if current == key else ""
 
-    names = {**dict(SERVICES), **{k: d["name"] for k, d in WEB_DETAIL.items()}}
+    names = dict(SERVICES)
     category = service_category(current)
 
     # 「〜したい」の一言で、目的からまっすぐサービスを選べるようにする
@@ -131,7 +123,7 @@ def header(current):
             f'<li><a href="service-{k}.html"{cur(k)}><span class="subnav__text">'
             f'<span class="subnav__intent">{e(intent)}</span><span class="subnav__name">{e(names[k])}</span>'
             f'</span> {ARROW}</a></li>'
-            for k, intent in with_sub_pages(its))
+            for k, intent in its)
         for aud, its in NAV_INTENTS)
     sub = (f'              <li class="subnav__intents"><ul>{items}</ul></li>\n'
            f'              <li class="subnav__foot"><a href="services.html">事業内容の一覧を見る {ARROW}</a></li>')
@@ -190,7 +182,7 @@ def brand_footer(brand, copy, cta, cols, bottom, mark=""):
 
 def footer():
     # 列：ご相談の内容から（お客様の立場ごと）と、会社の主なページ。アキヤドのフッターと同じ形（brand_footer）
-    cols = [(e(aud), [(f"service-{k}.html", e(t), "") for k, t in with_sub_pages(its)]) for aud, its in NAV_INTENTS]
+    cols = [(e(aud), [(f"service-{k}.html", e(t), "") for k, t in its]) for aud, its in NAV_INTENTS]
     cols.append(("RIVIA&amp;CO.", [
         ("about.html", "私たちについて", ""), ("services.html", "事業内容", ""), ("index.html#project", "実績", ""),
         ("media.html", "アキヤド", ""), ("careers.html", "採用情報", ""), ("contact.html", "お問い合わせ", "")]))

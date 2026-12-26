@@ -2767,10 +2767,6 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
 .sidx__name { margin-top: 8px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.5; letter-spacing: 0.08em; transition: color .3s; }
 .sidx__text { margin-top: 10px; font-size: 14px; line-height: 1.9; color: var(--c-sub); }
 .sidx__item .arrow { justify-self: end; transition: translate .4s var(--ease); }
-/* 事業の下のページ（ホームページ制作）への行 */
-.sidx__list li:has(.sidx__sub) { padding-bottom: 20px; border-bottom: 1px solid var(--c-rule); }
-.sidx__list li:has(.sidx__sub) .sidx__item { padding-bottom: 20px; border-bottom: 0; }
-.sidx__sub { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-left: 80px; padding: 12px 6px 12px 0; border-top: 1px solid var(--c-rule); font-size: 14px; }
 @media (hover: hover) {
   .sidx__item:hover .sidx__name { color: var(--c-shu); }
   .sidx__item:hover .arrow { translate: 6px 0; }
@@ -2785,7 +2781,6 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
   .sidx__list { margin-top: 28px; }
   .sidx__item { grid-template-columns: 32px minmax(0, 1fr) 24px; gap: 14px; padding: 24px 0; }
   .sidx__num { font-size: 22px; }
-  .sidx__sub { margin-left: 46px; }
   .sidx__name { margin-top: 4px; font-size: 19px; }
   .sidx__text { margin-top: 6px; font-size: 13.5px; }
 }
