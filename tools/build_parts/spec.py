@@ -41,31 +41,27 @@ def spec_claim(w, key):
 
 
 def spec_web_index(w, key):
-    """集客・採用の一覧のページ（正本は web_index.py と web_menu.py）"""
-    d, x = WEB_MENU[key], WEB_INDEX[key]
-    names = {m["id"]: m["name"] for m in d["menus"]}
+    """集客・採用の一覧のページ（正本は web_page_index.py・web_index.py・web_menu.py）"""
+    d, x, s = WEB_MENU[key], WEB_INDEX[key], INDEX_STORY[key]
+    m = {m["id"]: m for m in d["menus"]}
+    what = {s["top"]["id"]: s["top"]["what"], **{k: v[1] for k, v in s["cards"].items()}}
     plain = lambda t: t.replace("|", "")
     w(f"* **冒頭の一文:** {plain(x['message'])}")
-    w(f"* **冒頭の文:** {x['lead']}")
+    w(f"* **冒頭の文:** {plain(s['lead'])}")
     w("")
-    w(f"**{plain(x['road_title'])}**（道の図。場面ごとに、離れる人の一言と、効くメニューへのリンクを置く）")
+    w(f"**{plain(s['pick'][0])}**（段階の表。課題の状態と主な要因から、対応するサービスを選ぶ）")
     w("")
-    for st in x["road"]:
-        w(f"* **{st['name']}:** 「{plain(st['worry'])}」 → {'・'.join(names[m] for m in st['menus'])}")
+    for name, now, why, ids in s["stages"]:
+        w(f"* **{name}:** {plain(now)}（{plain(why)}） → {'・'.join(m[i]['name'] for i in ids)}")
     w("")
     w("**サービス一覧**（1メニュー＝1つのリンク。料金は載せず、それぞれの詳しいページで見せる）")
     w("")
-    for m in d["menus"]:
-        w(f"* **{m['name']}**： {WEB_SHORT[key]['menu'][m['id']]} → {m['href']}")
+    for k, v in what.items():
+        w(f"* **{m[k]['name']}**： {plain(v)} → {m[k]['href']}")
     w("")
-    w(f"**{plain(x['why_title'])}**（事業を始めた理由。サービス一覧のあと、ご相談からの流れの前）")
+    w(f"**{plain(x['why_title'])}**（事業を始めた理由。実績のあと、体制の前）")
     w("")
     w(" ".join("".join(p) for p in x["why"]))
-    w("")
-    w("**小さく始めて、合わなければやめられます**")
-    w("")
-    for t, a in WEB_EASE:
-        w(f"* {plain(t)}: {a}")
     w("")
 
 
@@ -84,14 +80,14 @@ def spec_detail(w, key):
     w("")
     w(f"* **メッセージ:** {d['message'].replace('|', '')} {d['whom']}。{d['lead']}")
     w(f"* **相談のボタン:** {WEB_ASK_NAMES[key]}を無料で相談する")
-    names = re.findall(r'<h2 class="(?:sv|st)-h[^"]*">(.*?)</h2>', short_detail_sections(key), re.S)
+    names = re.findall(r'<h2 class="(?:sv|st)-h[^"]*">(.*?)</h2>', story_sections(key), re.S)
     w("* **節の並び:** " + " → ".join(re.sub(r"<[^>]+>", "", n).strip() for n in names))
     w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
     if "price" in d:
         w(f"* **料金:** {price_text(d['price'])}")
     w("")
-    w("* **並び:** 冒頭（一言・だれに向けたものか・料金・相談・お渡しするものの見本） → ページごとの場面（見本・図・調査・支援した会社の例。順番は web_short.py の WEB_SHORT） → 料金 → 相談と進み方 → よくあるご質問 → 近いメニュー" if key not in STORY else "* **並び:** 冒頭（全面の写真・約束の一言・料金・相談） → 困りごとの記録 → 支援した3社の実績（結果の比較と、配信対象・課題・見直した点・実施内容・声） → 主役の図 → 計画書の閲覧枠 → なぜ当社か（代表の経験の数字・経歴・理由3つ） → 頼み先の比べ方 → 計画だけでも頼めること → 進め方（段階ごとに開く） → 料金 → ご支援の流れ（工程表） → 相談 → よくあるご質問 → 近いメニュー（web_story.py・web_casework.py）")
-    w("* 見本の会社・店はすべて架空（正本は web_scenes.py と tools/samples/）")
+    w("* **並び:** 冒頭（一言・だれに向けたものか・料金・相談・お渡しするものの見本） → 支援の概要 → 課題と記録 → 事例（あるページだけ）→ 決めることと納品物 → 主役の図 → 選ばれる理由 → 方法の比較 → 料金 → 相談と進み方 → よくあるご質問 → 近いメニュー" if key not in STORY else "* **並び:** 冒頭（全面の写真・約束の一言・料金・相談） → 困りごとの記録 → 支援した3社の実績（結果の比較と、配信対象・課題・見直した点・実施内容・声） → 主役の図 → 計画書の閲覧枠 → なぜ当社か（代表の経験の数字・経歴・理由3つ） → 頼み先の比べ方 → 計画だけでも頼めること → 進め方（段階ごとに開く） → 料金 → ご支援の流れ（工程表） → 相談 → よくあるご質問 → 近いメニュー（web_story.py・web_casework.py）")
+    w("* 見本の会社・店はすべて架空（正本は web_page_*.py・web_strategy.py と tools/samples/）")
     w("")
     if "claim" in d:
         spec_claim(w, key)

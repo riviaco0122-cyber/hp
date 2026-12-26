@@ -205,7 +205,7 @@ def detail_offers(d, url):
 
 
 def detail_page(key):
-    """節の並びと中身は web_short.py。ここは題・説明・構造化データだけ"""
+    """節の並びと中身は STORY（web_story.py）。ここは題・説明・構造化データだけ"""
     d = WEB_DETAIL[key]
     url = f"{SITE}/service-{key}.html"
     parent = d["parent"]
@@ -219,4 +219,4 @@ def detail_page(key):
             {"@type": "ListItem", "name": pname, "item": f"{SITE}/service-{parent}.html"},
             {"@type": "ListItem", "name": d["name"]}]},
     ]
-    page(f"service-{key}.html", d["title"], d["description"], short_detail_sections(key), current=key, jsonld=ld)
+    page(f"service-{key}.html", d["title"], d["description"], story_sections(key), current=key, jsonld=ld)

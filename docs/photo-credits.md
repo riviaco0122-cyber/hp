@@ -29,7 +29,7 @@
 | `u-lit-tatami.jpg` | minpaku-start-steps | Mmoka .（@pedarun） | https://unsplash.com/photos/mhBIl-xKUDE |
 | `u-signing-paper.jpg` | souzoku-touki-gimuka | Scott Graham（@amstram） | https://unsplash.com/photos/OQMZwNd3ThU |
 | `u-residential-alley.jpg` | minpaku-neighbor-rules | Ivan Yeo（@ivanyeors） | https://unsplash.com/photos/x9QnHBXJbuQ |
-| `u-phone-travel.jpg` | minpaku-shukyaku-first-steps・SNS運用のページ | Dominik Dancs（@dodancs） | https://unsplash.com/photos/YumiD4DmYBA |
+| `u-phone-travel.jpg` | minpaku-shukyaku-first-steps | Dominik Dancs（@dodancs） | https://unsplash.com/photos/YumiD4DmYBA |
 | `u-made-bed.jpg` | minpaku-staff-atsumekata | Dave Photoz（@mirapolis） | https://unsplash.com/photos/6MYm-cUJRB0 |
 | `u-phone-map.jpg` | minpaku-google-map | henry perks（@hjkp） | https://unsplash.com/photos/BJXAxQ1L7dI |
 | `u-filling-forms.jpg` | small-inn-subsidies | Romain Dancre（@romaindancre） | https://unsplash.com/photos/doplSDELX7E |
@@ -128,11 +128,11 @@ Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元の�
 | ファイル | 内容 | 使う場所 |
 |---|---|---|
 | `b-bed-reading-window.jpg` | 窓辺のベッドで本を読む人 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-breakfast-table-forest.jpg` | 森に面した食卓の朝ごはん | SNS運用のページの冒頭・Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
 | `b-coast-walk-evening.jpg` | 夕方の磯を歩く人の後ろ姿 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | 戦略・ブランドづくりの詳しいページ（写真の帯） |
 | `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） |
-| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
+| `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | SNS運用のページの冒頭・Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
 | `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | WEB集客支援の一覧（相談の節） |
 | `b-chair-sunlit-forest.jpg` | 木漏れ日の入る部屋の椅子と、森の窓 | アキヤド：ガイド「空き家を任せたい方へ」の表紙 |
 | `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙・SNS広告の詳しいページ（動画の見本）・戦略のページ（工務店の事例。イメージと明記） |
@@ -168,8 +168,5 @@ Figma の `generate_image`（ファイル「アキヤド 図解リデザイン�
 
 | ファイル（`images/illust/`） | 場面 | 使う所 |
 |---|---|---|
-| `svc-w-<ページ名>.webp`（12枚） | そのサービスの悩みを抱えた人（戦略・ホームページ・Googleマップ・SEO・検索広告・SNS広告・SNS運用・採用戦略・採用ホームページ・求人原稿・求人広告・採用代行） | 各ページの「悩み」の節 |
-| `svc-g-<ページ名>.webp`（12枚） | うまくいった場面（打ち合わせ・店を見つけた旅行者・取材・電話を受ける人など） | 各ページの相談の帯の上 |
-| `svc-g-marketing.webp`・`svc-g-recruit.webp` | 並んで立つ、地元の店や会社の人／地元で働く人 | 一覧2ページの相談の帯の上 |
 | `svc-c-strategists`・`svc-c-customers`・`svc-c-carpenter`・`svc-c-other`・`svc-c-planners`・`svc-c-couple` | グラフを見る2人・迷うお客様・工務店の人・ほかの会社の人・商品を考える2人・夫婦 | 戦略のページの手順・3C・4P×4C |
 | `svc-r-seeker`・`svc-r-pair`・`svc-r-other` | 仕事を探す人・2人1組の宿の人・ほかの宿の人 | 採用戦略のページの3C |

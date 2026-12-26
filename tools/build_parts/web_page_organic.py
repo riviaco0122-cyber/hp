@@ -9,10 +9,6 @@ def og_plan(title, lead, points, sub, note, body):
     return st_plan(title, lead, points, sub, note, []).replace(st_book("plan", []), body)
 
 
-def og_tbl(label, body, cls=""):
-    return f'<div class="tbl-x{" " + cls if cls else ""}" tabindex="0" role="region" aria-label="{e(label)}">{body}</div>'
-
-
 # 代表の経歴の横に置く理由。3ページで共通なのは1つ目だけ
 OG_LOCAL = ("地域の実情に即した|計画", "静岡を拠点に、地域産業の課題解決に取り組んできました。商圏や人員体制を踏まえ、継続できる方法を設計します。")
 

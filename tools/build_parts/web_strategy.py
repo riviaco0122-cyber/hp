@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# build.py の一部：戦略・採用戦略のページの、分析の進め方。単独では動かない。見た目は css/service-analysis.css
+# build.py の一部：戦略・採用戦略のページの、分析の進め方。単独では動かない。見た目は css/service.css
 #
 # 組み立て（手本：docs/service-pages/design-patterns.md「参考：andplus.co.jp」。人の指摘 2026-12-25「説明の内容が浅すぎる」）
 #   全体の流れの図 → 段階ごとに「なぜやるか → 図 → 手法の名前と、何をして何を決めるか → 計画書に残るページ（絵）」の順でそろえる
@@ -31,19 +31,6 @@ def three_c(sides, edges, center="選ばれる|理由"):
     tr = "".join(f'<tr><th scope="row">{e(t)}</th><td><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></td><td>{e(lack)}</td></tr>' for _, t, _, xs, lack in sides)
     return f"""<div class="c3"><div class="c3-tri"><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 17 18 70H82Z"/></svg><ol>{li}</ol>{ed}<p class="c3-core">{lines_html(center)}</p></div>
           <div class="tbl-x" tabindex="0" role="region" aria-label="3C分析の項目"><table class="c3-tbl"><thead><tr><th scope="col">視点</th><th scope="col">分析項目</th><th scope="col">条件を満たさない場合</th></tr></thead><tbody>{tr}</tbody></table></div></div>"""
-
-
-def sheet_fig(name, alt):
-    """計画書のページを1枚だけ、大きく見せる。押すと原寸"""
-    return f'<figure class="th-sheet"><a href="images/samples/p-{name}.webp" target="_blank" rel="noopener">{shot("p-" + name, alt)}</a></figure>'
-
-
-def recruit_plan_three(d):
-    body = three_c([(("u-kimono-garden", "62% 50%"), "求職者", "Candidate", ["転職を検討する理由", "比較対象と、入社の決定要因", "求人情報の収集経路"], "魅力として伝えても、応募の理由になりません"),
-                    (("u-ryokan-room", "50% 50%"), "自社", "Company", ["長期勤続者が継続している理由", "早期離職の要因", "見直しが可能な労働条件"], "入社後の認識のずれが、早期離職につながります"),
-                    (("u-residential-alley", "50% 50%"), "競合求人", "Competitor", ["同じ人材を募集している企業", "給与・休日などの条件差", "求人票に記載されていない情報"], "違いが伝わらず、条件のみで比較されます")],
-                   ("入社の動機", "条件の比較", "差別化"), "働く|理由")
-    return sec("three", "選ばれる職場の条件を、|3つの視点から|導き出します。", body, "sv-sec--soft", "求職者が求め、競合求人にはなく、自社が提供できる価値を特定します。")
 
 
 # ---------------------------------------------------------------- 戦略・ブランド構築（web_story.py の型で組む）

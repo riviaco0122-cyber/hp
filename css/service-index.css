@@ -32,7 +32,7 @@
 .ix-menu { padding-block: 128px; background: #fff; }
 .ix-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 64px; color: #fff; background: var(--c-forest-deep); box-shadow: 0 28px 48px -20px rgba(18, 48, 29, 0.42); }
 .ix-top__pic { display: grid; place-items: center; padding: 44px 44px; background: linear-gradient(160deg, #dbe6de, #a9c0b1); }
-.ix-top__pic .svc-shot, .ix-top__pic img { display: block; width: 100%; height: auto; box-shadow: 0 18px 34px -12px rgba(18, 48, 29, 0.45); }
+.ix-top__pic img { display: block; width: 100%; height: auto; box-shadow: 0 18px 34px -12px rgba(18, 48, 29, 0.45); }
 .ix-top__text { display: flex; flex-direction: column; justify-content: center; padding: 48px 52px; font-size: 17px; line-height: 1.9; }
 .ix-top__text > small { font-size: 15px; font-weight: 700; color: #ffb08f; }
 .ix-top__text > b { margin: 10px 0 18px; font-family: var(--font-serif); font-size: 36px; font-weight: 400; line-height: 1.5; }

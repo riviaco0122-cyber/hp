@@ -223,7 +223,6 @@
   .ad-test__do { grid-column: 1 / -1; margin-top: 18px; padding: 14px 16px 16px; font-size: 15px; }
   .ad-test__do b { font-size: 30px; }
 
-
   .ad-cost { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .ad-cost h3 { font-size: 18px; }
   .ad-cost .sc-cost { margin-top: 12px; }

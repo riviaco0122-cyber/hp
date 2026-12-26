@@ -77,6 +77,3 @@ def ask_btn(key, cls=""):
     return f'<a href="{ask_href(key)}" class="btn{cls}">{e(WEB_ASK_NAMES[key])}を無料で相談する {ARROW}</a>'
 
 
-def ask_row(key, text):
-    """読んで納得した所に置く相談の入口（一覧と詳しいページで共通）：左に一文、右にボタン"""
-    return f'<div class="wask whero__btn"><p>{lines_html(text)}</p>{ask_btn(key)}</div>'

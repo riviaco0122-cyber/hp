@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # build.py の一部：サービスページの、読み物のように組む型（戦略・ブランド構築が手本。人の指摘 2026-12-26「のっぺりして見える」「作り込みがない」）。単独では動かない。
-# web_short.py の short_detail_sections が、STORY にキーがあるページをこの型で組む。見た目は css/service-story.css（.st- で始まる。このページだけで読む）。
+# web_detail.py の detail_page が、STORY のページをこの型で組む。見た目は css/service-story.css（.st- で始まる。このページだけで読む）。
 #
 # 決まり
 #   ・節ごとに画面の組み方を変える：全面の写真 → 机の上の記録 → 余白だけの一文 → 3社の実績（web_casework.py） → 画面を占める図 → 閲覧枠 → 比べる3行 → 写真の帯 → 開く段階 → 工程表（web_casework.py）

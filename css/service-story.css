@@ -507,7 +507,6 @@
   .st-book.is-small { margin-top: 44px; }
   .st-book.is-small .st-book__tabs > div { gap: 0 22px; margin-inline: 0; padding: 0; }
 
-
   .st-sum { padding-block: 56px 64px; }
   .st-sum > .container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .st-sum dl > div { grid-template-columns: minmax(0, 1fr); padding: 16px 0 18px; }
