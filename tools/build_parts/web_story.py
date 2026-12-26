@@ -3,7 +3,7 @@
 # web_short.py の short_detail_sections が、STORY にキーがあるページをこの型で組む。見た目は css/service-story.css（.st- で始まる。このページだけで読む）。
 #
 # 決まり
-#   ・節ごとに画面の組み方を変える：全面の写真 → 机の上の記録 → 余白だけの一文 → 巨大な数字 → 画面を占める図 → 閲覧枠 → 比べる3行 → 写真の帯 → 開く段階
+#   ・節ごとに画面の組み方を変える：全面の写真 → 机の上の記録 → 余白だけの一文 → 3社の実績（web_casework.py） → 画面を占める図 → 閲覧枠 → 比べる3行 → 写真の帯 → 開く段階 → 工程表（web_casework.py）
 #   ・1ページの約束は1つ。主役の図も1つ。細かい分析は、開く段階（st_steps）に入れる
 #   ・動きは CSS だけ。js/main.js の .reveal が付ける .is-visible をきっかけにし、JS がないとき・動きを減らす設定では、はじめから全部見せる
 #   ・事例は web_index.py の WEB_CASES の数字と文だけを使う。別のメニューの支援なら、どのメニューかを書いてリンクする
@@ -54,28 +54,6 @@ def st_trouble(title, name, months, rows, last, pains, end):
     </section>"""
 
 
-def st_case(title, menu, big, sub):
-    """なぜ信じられるか：結果の数字を、画面でいちばん大きな文字にする。big・sub は dict(id=WEB_CASES のキー, photo, alt, what=何の数字か, did=[(見出し, 中身)])。menu は、どのメニューの支援か（名前, 行き先）"""
-    def nums(x):
-        a, b = WEB_CASES[x["id"]]["num"]
-        return (f'<dl class="st-num"><div><dt>{e(a[0])}</dt><dd>{e(a[1])}<b>{e(a[2])}</b>{e(a[3])}</dd></div>'
-                f'<div class="is-after"><dt>{e(b[0])}</dt><dd><span>{e(b[1])}</span><b>{e(b[2])}</b><span>{e(b[3])}</span></dd></div></dl>')
-    did = lambda x: f'<dl class="st-did">{"".join(f"<div><dt>{e(t)}</dt><dd>{lines_html(v)}</dd></div>" for t, v in x["did"])}</dl>'
-    who = lambda x: f'<p class="st-case__who">{e(WEB_CASES[x["id"]]["who"])}<b>{e(x["what"])}</b></p>'
-    voice = next(v for k, v in WEB_CASES[big["id"]]["rows"] if "声" in k)
-    return f"""    <section class="st-case" id="case">
-      <div class="st-case__ph">{photo(big["photo"], alt=big["alt"], width=1920, height=1282, sizes="(max-width: 899px) 100vw, 60vw")}</div>
-      <div class="container">
-        <div class="reveal"><h2 class="st-h">{lines_html(title)}</h2><p class="st-case__lead"><a href="{menu[1]}#case">{e(menu[0])}</a>でご支援した2社の実績です。</p></div>
-        <div class="st-case__star st-play reveal">{who(big)}{nums(big)}</div>
-        <div class="st-case__how reveal"><blockquote><p>{lines_html(voice.replace("40代〜60代の方も", "|40代〜60代の方も|").replace("、", "、|"))}</p><cite>担当者の声</cite></blockquote>{did(big)}</div>
-      </div>
-      <div class="container"><div class="st-case__sub reveal">{photo(sub["photo"], alt=sub["alt"], width=1536, height=1024, sizes="(max-width: 899px) 100vw, 40vw")}
-        <div>{who(sub)}{nums(sub)}{did(sub)}</div></div>
-        <p class="st-case__note">成果は、業種・地域・時期により異なります。写真はイメージです。</p></div>
-    </section>"""
-
-
 def st_figure(sid, label, title, lead, body):
     """主役の図：1ページに1つだけ。画面の幅いっぱいを使い、スクロールで組み上がる"""
     return f"""    <section class="st-main" id="{sid}">
@@ -105,7 +83,7 @@ def st_plan(title, lead, points, sub, note, pages):
 
 
 # 代表の支援経験（人が確認ずみ 2026-12-26。docs/brand/experience.md）。会社の支援社数ではないので、「代表の経験」と必ず添える
-WHY_NUMS = {"web": ("100", "集客支援の経験", "代表社員 石原 佑真の累計です。"),
+WHY_NUMS = {"web": ("100", "集客支援の経験", "代表社員 石原 佑真の、これまでの経歴を通じた累計です。"),
             "recruit": ("200", "採用支援の経験", "代表社員2名の累計です。|両名とも、リクルートでの勤務経験があります。")}
 WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、地域産業の課題解決に取り組んできました。商圏や人員体制を踏まえ、実行可能な計画を策定します。"),
                ("最新の知見を|実務に反映", "都市部で活用されているマーケティング手法を、貴社の規模と体制に合わせて導入します。")]
@@ -172,7 +150,7 @@ def story_sections(key):
     menus = {m["id"]: m for m in WEB_MENU[d["parent"]]["menus"]}
     css = f'\n    <link rel="stylesheet" href="css/service-story.css?v={asset_version("css/service-story.css")}">'
     more = f'<a href="service-{d["parent"]}.html#menu" class="wmore">サービス一覧 {ARROW}</a>'
-    tail = [sv_price(key), sv_flow(key, people=False), sv_band(key, d["cta"]), sv_faq(d["faq"]), sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], more)]
+    tail = [sv_price(key), st_process(**STORY[key]["flow"]), sv_band(key, d["cta"]), sv_faq(d["faq"]), sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], more)]
     return f"""{sv_css()}{css}
     <div class="st">
 {(chr(10) * 2).join(STORY[key]["secs"](key) + tail)}

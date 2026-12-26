@@ -107,12 +107,10 @@ WEB_SHORT = {
         next="今の投稿を見て、何を投稿できそうかを一緒に考えます。ほかの方法が合うときは、そうお伝えします。",
     ),
     "strategy": dict(
-        band=("b-dusk-talk-kitchen", "60% 45%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金から下だけ
+        band=("b-dusk-talk-kitchen", "60% 45%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金と相談の帯だけ
         price_title="計画策定と|定例会議の料金",
         works=[("ターゲットの|選定", ("u-laptop-graph-pointing", "60% 50%")), ("強みと|提供価値の特定", ("u-notebook-writing", "60% 50%")), ("優先順位と|予算の策定", ("u-calculator-pen", "50% 50%")), ("月次の検証と|改善提案", ("u-two-papers", "50% 50%"))],
         note="ホームページ制作や広告運用などの実務は、別途お見積もりいたします。",
-        steps=[("you", "ご相談"), ("we", "ヒアリングと|分析"), ("you", "計画の|ご確認"), ("we", "月次の|検証・改善")],
-        term="計画書のご提出時期は、お見積もり時にご案内します。",
         next="現在の施策と課題を伺い、|優先して取り組む|事項をご提案します。",
     ),
     "recruit-plan": dict(
@@ -314,15 +312,15 @@ def sv_people(key):
     return both + "".join(f'<p class="sv-people"><b>代表社員 {e(n)}</b><span>{e(t)}</span>{"" if i < len(xs) - 1 else """<a href="about.html">代表の紹介</a>"""}</p>' for i, (n, t) in enumerate(xs))
 
 
-def sv_flow(key, people=True):
-    """進み方と担当（別の節で紹介したページは people=False）：相談の帯の前に、小さく置く。SNS運用は投稿1本ができるまでの受け渡し、ホームページは公開までの期間も見せる"""
+def sv_flow(key):
+    """進み方と担当：相談の帯の前に、小さく置く。SNS運用は投稿1本ができるまでの受け渡し、ホームページは公開までの期間も見せる"""
     s = WEB_SHORT[key]
     if key == "sns":
         return sns_relay(WEB_DETAIL[key], f'<p class="sv-flow__term">{e(s["term"])}</p>{sv_people(key)}')
     fig, term = (sv_term_bars(), "") if key in ("website", "recruit-site") else ("", f'<p class="sv-flow__term">{e(s["term"])}</p>')
     return f"""    <section class="sv-sec" id="flow">
       <div class="container reveal sv-flow"><div><h2 class="sv-h">ご支援の流れ</h2>{term}</div>
-        <div>{sv_lanes(s["steps"])}{fig}{sv_people(key) if people else ""}</div>
+        <div>{sv_lanes(s["steps"])}{fig}{sv_people(key)}</div>
       </div>
     </section>"""
 

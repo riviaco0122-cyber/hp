@@ -1241,3 +1241,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(shape);
 })();
 
+/**
+ * 支援の実績（.st-cs）：スマホで下の会社を開くと、上の会社が閉じて画面がずれるので、選んだ見出しまで戻す
+ */
+(function () {
+  'use strict';
+  document.querySelectorAll('.st-cs__tab input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var tab = input.closest('.st-cs__tab');
+      requestAnimationFrame(function () {
+        if (tab.getBoundingClientRect().top < 56) tab.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    });
+  });
+})();
