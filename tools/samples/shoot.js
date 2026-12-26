@@ -15,7 +15,7 @@ const SHOTS = [
   // 戦略の計画書（1枚の要約と、段階ごとの3ページ）
   ...['sum', 'issue', 'lines', 'need', 'market', 'rivals', 'reason', 'strong', 'fix', 'stop', 'who', 'promise', 'later', 'order', 'budget', 'watch'].map(p => [`p-${p}`, 'plan', p, 960, 540, 2.2]), ['p-sum-sp', 'plan', 'sum-sp', 390, 588, 2],
   // 地図と、地図に出る店の情報
-  ['m-town', 'map', 'town', 900, 980, 1.6], ['m-wide', 'map', 'wide', 720, 540, 2], ['m-clinic', 'map', 'clinic', 720, 540, 2],
+  ['m-town', 'map', 'town', 900, 980, 1.6], ['m-trio', 'map', 'trio', 760, 900, 1.6], ['m-dist', 'map', 'dist', 500, 300, 2], ['m-wide', 'map', 'wide', 720, 540, 2], ['m-clinic', 'map', 'clinic', 720, 540, 2],
   ['m-before', 'map', 'before', 340, 474, 2], ['m-after', 'map', 'after', 380, 700, 2], ['m-reply', 'map', 'reply', 480, 452, 2.2],
   // 仕事で使う・できあがる画面と書類
   ...[['cal', 1120, 676, 2.15], ['cal-sp', 390, 736, 2], ['back', 900, 480, 2.4], ['back-sp', 390, 456, 2], ['week', 900, 538, 2.4], ['week-sp', 390, 672, 2], ['mail', 620, 560, 1.9],

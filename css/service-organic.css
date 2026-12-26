@@ -1,0 +1,184 @@
+/* Googleマップ対策・SEO対策・SNS運用のページだけの部品（tools/build_parts/web_page_organic.py）。service-story.css のあとに読む */
+.og-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; }
+.og-head p { max-width: 24em; font-size: 18px; line-height: 1.9; }
+.og-star { letter-spacing: 1px; color: #b06f00; }
+.og-star i { font-style: normal; color: #c9cec9; }
+
+/* 冒頭の料金が2つあるときは、何の料金かを添える */
+.st-hero__fee .wfee__price:has(.wprice + .wprice) { display: flex; flex-flow: row; gap: 30px; white-space: nowrap; }
+.st-hero__fee .wprice:has(+ .wprice) .wprice__label, .st-hero__fee .wprice + .wprice .wprice__label { display: block; margin-bottom: 6px; font-size: 14px; color: #fff; }
+/* 料金の表：深い緑の面に合わせる */
+.st #price .wscope { margin-top: 56px; border-top: 1px solid rgba(255, 255, 255, 0.55); }
+.st #price .wscope :is(th, td) { padding: 17px 16px; font-size: 17px; border-color: rgba(255, 255, 255, 0.24); }
+.st #price .wscope thead th { padding-block: 20px; font-family: var(--font-sans); font-size: 19px; font-weight: 700; color: #fff; }
+.st #price .wscope thead small { margin-top: 2px; font-size: 14px; color: #d5e0d8; }
+.st #price .wscope i { width: 14px; height: 14px; background: none; border: 3px solid #fff; }
+.st #price .wscope .is-none { color: #a9bbaf; }
+.st #price .wscope td:not(.is-none) { font-weight: 700; }
+
+/* 地図の検索結果：左に3店、右に地図。貴社の行だけ、欠けている所を朱で示す */
+.og-map { display: grid; grid-template-columns: minmax(0, 1fr) 380px; margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.og-map__q { display: flex; align-items: center; gap: 12px; margin: 22px 28px 20px; padding: 13px 22px; font-size: 18px; border: 1px solid #cfd6d0; border-radius: 28px; }
+.og-map__q svg { width: 22px; height: 22px; fill: none; stroke: #4a5a50; stroke-width: 2; stroke-linecap: round; }
+.og-map__list li { display: grid; grid-template-columns: 176px minmax(0, 1fr) 236px; align-items: center; gap: 0 28px; padding: 20px 28px; border-top: 1px solid #dfe4de; }
+.og-map__ph { height: 124px; border-radius: 6px; overflow: hidden; }
+.og-map__ph img { width: 100%; height: 100%; object-fit: cover; }
+.og-map__ph p { display: grid; place-items: center; height: 100%; font-size: 17px; font-weight: 700; color: #b5301f; background: #fff; border: 1px dashed #cf8173; border-radius: 6px; }
+.og-map__name h3 { font-size: 22px; font-weight: 700; line-height: 1.5; }
+.og-map__name p { font-size: 16px; line-height: 1.7; color: var(--c-sub); }
+.og-map__name small { display: inline-block; margin-bottom: 4px; padding: 2px 12px; font-size: 14px; font-weight: 700; color: #fff; background: #b5301f; border-radius: 3px; }
+.og-map__list dl { display: grid; gap: 12px; margin: 0; }
+.og-map__list dt { font-size: 14px; color: var(--c-sub); }
+.og-map__list dd { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; color: #17603a; }
+.og-map .is-own { background: #fdf1ee; }
+.og-map .is-own dd { font-size: 20px; color: #b5301f; }
+.og-map__map { position: relative; }
+.og-map__map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+
+/* 整備の前と後：後の画面の右の縁に番号を付け、隣の項目と対にする */
+.og-ba { display: grid; grid-template-columns: 264px 356px minmax(0, 1fr); align-items: start; justify-content: space-between; gap: 0 72px; margin-top: 36px; }
+.og-ba figure, .og-reply figure { margin: 0; }
+.og-ba figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 700; color: var(--c-sub); }
+.og-ba__now figcaption { color: var(--c-forest); }
+.og-ba img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 24px 44px -20px rgba(18, 48, 29, 0.45); }
+.og-ba__was { position: relative; }
+.og-ba__was::after { content: ""; position: absolute; top: 200px; right: -44px; width: 14px; height: 14px; border: solid var(--c-forest); border-width: 3px 3px 0 0; rotate: 45deg; }
+.og-ba__was img { filter: saturate(0.6); }
+.og-ba__now > div { position: relative; }
+.og-ba__now i { position: absolute; top: var(--y); right: -26px; display: grid; place-items: center; width: 34px; height: 34px; margin-top: -17px; font: 700 17px/1 var(--font-sans); color: #fff; background: #b5431f; border-radius: 50%; }
+.og-ba__list { padding-top: 40px; }
+.og-ba__list h4 { font-size: 20px; font-weight: 700; }
+.og-ba ol, .og-reply ol { counter-reset: n; margin-top: 16px; border-top: 2px solid var(--c-forest); }
+.og-ba li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding: 17px 0; border-bottom: 1px solid #bccabf; }
+.og-ba li::before { content: counter(n); grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; font-size: 17px; font-weight: 700; color: #fff; background: #b5431f; border-radius: 50%; }
+.og-ba li b, .og-reply li b { font-size: 19px; line-height: 1.6; }
+.og-ba li span, .og-reply li span { font-size: 16px; line-height: 1.7; }
+.og-reply { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 0 64px; margin-top: 88px; padding: 48px 56px; background: #fff; border-radius: 4px; box-shadow: 0 14px 30px -18px rgba(18, 48, 29, 0.35); }
+.og-reply img { display: block; width: 100%; height: auto; border: 1px solid #dfe4de; border-radius: 8px; }
+.og-reply h3 { font-size: 24px; font-weight: 700; }
+.og-reply p { margin-top: 10px; font-size: 16px; line-height: 1.85; }
+.og-reply li { display: grid; grid-template-columns: 4em minmax(0, 1fr); align-items: baseline; padding: 14px 0; border-bottom: 1px solid #d3dad5; }
+.og-reply li b { color: var(--c-forest); }
+
+/* 主役の図（地図）：整備する2つを緑の枠で1つに囲み、距離だけを外に置く */
+.og-rank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.08fr); max-width: 1360px; margin-inline: auto; }
+.og-rank ol { display: contents; }
+.og-rank > p { padding: 14px 0; font-size: 19px; font-weight: 700; text-align: center; border-radius: 6px 6px 0 0; }
+.og-rank__on { grid-column: span 2; color: #fff; background: var(--c-forest); }
+.og-rank > .og-rank__off { margin-left: 32px; color: var(--c-sub); background: #e1e6e1; }
+.og-rank li { padding: 36px 36px 40px; border: 2px solid var(--c-forest); border-top: 0; }
+.og-rank li:first-child { border-right: 0; border-radius: 0 0 0 6px; }
+.og-rank li:nth-child(2) { border-left: 1px solid #bccabf; border-radius: 0 0 6px 0; }
+.og-rank li:last-child { margin-left: 32px; border-color: #e1e6e1; border-radius: 0 0 6px 6px; }
+.og-rank__v { display: grid; align-items: center; height: 212px; padding: 18px 22px; background: #eef3ef; border-radius: 6px; overflow: hidden; }
+.og-rank__v:has(> img) { padding: 0; }
+.og-rank__v > img { width: 100%; height: 100%; object-fit: cover; }
+.og-rank h3 { margin-top: 28px; font-family: var(--font-serif); font-weight: 400; font-size: 42px; line-height: 1.3; color: var(--c-forest); }
+.og-rank li:last-child h3 { color: var(--c-sub); }
+.og-rank h3 + p { margin-top: 6px; font-size: 17px; line-height: 1.8; }
+.og-rank__do { margin-top: 18px; padding-top: 18px; font-size: 18px; font-weight: 700; line-height: 1.75; border-top: 1px solid #ccd5ce; }
+.og-rank li:last-child .og-rank__do { font-weight: 400; }
+.og-rank mark { white-space: nowrap; padding: 1px 3px; font-weight: 700; color: #8e2f13; background: #fbdfd3; }
+.og-rel { display: grid; gap: 9px; font-size: 16px; line-height: 1.5; }
+.og-rel__q { justify-self: start; margin-bottom: 7px; padding: 10px 24px; background: #fff; border: 1px solid #c3cdc5; border-radius: 24px; }
+.og-rel__a { display: grid; grid-template-columns: 4em minmax(0, 1fr); align-items: baseline; padding-left: 4px; }
+.og-rel small, .og-rep small { font-size: 14px; color: var(--c-sub); }
+.og-rep__n { display: flex; align-items: center; gap: 16px; }
+.og-rep__n b { font-size: 44px; font-weight: 500; line-height: 1; }
+.og-rep__n small { display: block; }
+.og-rep__t { margin-top: 14px; padding: 12px 16px; font-size: 15px; line-height: 1.65; background: #fff; border-left: 3px solid var(--c-forest); }
+.og-rep__t small { display: block; font-weight: 700; color: var(--c-forest); }
+.st-main__fig > .proof__src { max-width: 1360px; margin: 20px auto 0; }
+
+/* 確認される割合：棒の長さと、整備する内容を同じ行で読む */
+.og-see { padding-block: 128px 120px; background: #e9efea; }
+.og-see table { width: 100%; margin-top: 56px; border-collapse: collapse; background: #fff; border-top: 3px solid var(--c-forest); box-shadow: 0 14px 30px -18px rgba(18, 48, 29, 0.35); }
+.og-see thead th { padding: 16px 32px; font-size: 15px; font-weight: 700; text-align: left; color: var(--c-forest); border-bottom: 1px solid #ccd5ce; }
+.og-see tbody :is(th, td) { padding: 26px 32px; text-align: left; vertical-align: middle; border-bottom: 1px solid #dfe4de; }
+.og-see tbody th { width: 21%; font-size: 22px; font-weight: 700; }
+.og-see__v span { height: 26px; background: linear-gradient(90deg, var(--c-forest) var(--v), #e6ebe6 var(--v)); }
+.og-see__v b { text-align: right; font-family: var(--font-serif); font-weight: 400; font-size: 46px; line-height: 1; color: var(--c-forest); }
+.og-see__v { display: grid; grid-template-columns: minmax(0, 1fr) 122px auto; align-items: center; font-size: 18px; }
+.og-see td:last-child { width: 31%; }
+.og-see td:last-child b { display: block; font-size: 19px; line-height: 1.6; }
+.og-see td small { font-size: 16px; color: var(--c-sub); }
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .og-map { grid-template-columns: minmax(0, 1fr) 260px; }
+  .og-map__list li { grid-template-columns: 132px minmax(0, 1fr) 190px; gap: 0 20px; padding: 18px 20px; }
+  .og-map__ph { height: 104px; }
+  .og-ba { grid-template-columns: 210px 300px minmax(0, 1fr); gap: 0 56px; }
+  .og-ba__was::after { right: -35px; top: 160px; }
+  .og-reply { gap: 0 36px; padding: 36px; }
+  .og-rank li { padding: 24px 22px 28px; }
+  .og-rank__v > img { object-position: 22% 50%; }
+  .og-rank > .og-rank__off, .og-rank li:last-child { margin-left: 20px; }
+  .og-rank__v { padding: 14px 16px; }
+  .og-rel__q { padding-inline: 16px; }
+  .og-see tbody :is(th, td), .og-see thead th { padding-inline: 20px; }
+}
+
+@media (max-width: 899px) {
+  .st-hero__fee .wfee__price:has(.wprice + .wprice) { gap: 22px; }
+  .st-hero__fee .wprice:has(+ .wprice) .wprice__label, .st-hero__fee .wprice + .wprice .wprice__label { margin-bottom: 2px; }
+  .st #price .wscope { margin-top: 36px; }
+  .st #price .wscope :is(th, td) { padding: 14px 4px; font-size: 15px; }
+  .st #price .wscope thead th { font-size: 16px; }
+  .st #price .wscope thead small { font-size: 13px; }
+  .og-head { grid-template-columns: minmax(0, 1fr); }
+  .og-head p { font-size: 16px; }
+  .og-map { display: flex; flex-direction: column-reverse; margin-top: 32px; }
+  .og-map__map { height: 190px; }
+  .og-map__q { margin: 14px 16px; padding: 9px 16px; font-size: 16px; }
+  .og-map__list li { grid-template-columns: 96px minmax(0, 1fr); gap: 0 16px; padding: 16px; }
+  .og-map__ph { grid-row: span 2; align-self: start; height: 96px; }
+  .og-map__ph p { font-size: 15px; }
+  .og-map__name h3 { font-size: 18px; }
+  .og-map__name p { font-size: 14px; }
+  .og-map__list dl { gap: 2px; margin-top: 6px; }
+  .og-map__list dl > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); align-items: baseline; }
+  .og-map__list dd { font-size: 15px; }
+  .og-map .is-own dd { font-size: 17px; }
+  .og-ba { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .og-ba__was { display: none; } /* 整備前の欠けは、前の節の記録で見せている */
+  .og-ba__now { width: min(100% - 14px, 400px); }
+  .og-ba figcaption { font-size: 16px; }
+  .og-ba__now i { right: -14px; width: 26px; height: 26px; margin-top: -13px; font-size: 14px; }
+  .og-ba__list { padding-top: 0; }
+  .og-ba li { padding: 13px 0; }
+  .og-ba li b, .og-reply li b { font-size: 17px; }
+  .og-reply { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; padding: 20px 20px 28px; }
+  .og-reply > div { order: -1; }
+  .og-reply h3 { font-size: 20px; }
+  .og-rank { grid-template-columns: minmax(0, 1fr); }
+  .og-rank ol { display: grid; }
+  .og-rank > p { padding: 11px 0; font-size: 17px; }
+  .og-rank__on { grid-column: auto; }
+  .og-rank > .og-rank__off { display: none; }
+  .og-rank li { padding: 20px 20px 26px; }
+  .og-rank li:first-child { border-right: 2px solid var(--c-forest); border-bottom: 1px solid #bccabf; border-radius: 0; }
+  .og-rank li:nth-child(2) { border-left: 2px solid var(--c-forest); border-radius: 0 0 6px 6px; }
+  .og-rank li:last-child { margin: 28px 0 0; padding-top: 0; }
+  .og-rank li:last-child::before { content: "変更できない要素"; display: block; margin: 0 -20px 20px; padding: 11px 0; font-size: 17px; font-weight: 700; text-align: center; color: var(--c-sub); background: #e1e6e1; }
+  .og-rank__v { height: auto; min-height: 150px; padding: 18px; }
+  .og-rank__v > img { height: 200px; }
+  .og-rank h3 { margin-top: 18px; font-size: 32px; }
+  .og-rank h3 + p { font-size: 16px; }
+  .og-rank__do { margin-top: 12px; padding-top: 12px; font-size: 16px; }
+  .og-see { padding-block: 72px; }
+  .og-see table { margin-top: 32px; }
+  .og-see thead { display: none; }
+  .og-see tr { display: block; padding: 18px 20px 20px; border-bottom: 1px solid #ccd5ce; }
+  .og-see tbody :is(th, td), .og-see tbody td:last-child { display: block; width: auto; padding: 0; border: 0; }
+  .og-see tbody th { font-size: 18px; }
+  .og-see__v { grid-template-columns: minmax(0, 1fr) 98px auto; margin: 4px 0 12px; }
+  .og-see__v b { font-size: 36px; }
+  .og-see__v span { height: 18px; }
+  .og-see td:last-child b { font-size: 17px; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .og-map__map { height: 420px; }
+  .og-map__map img { object-position: 50% 48%; }
+  .og-ba { grid-template-columns: 340px minmax(0, 1fr); gap: 48px; }
+}
