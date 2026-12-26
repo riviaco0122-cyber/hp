@@ -47,6 +47,7 @@
 .og-ba__now > div { position: relative; }
 .og-ba__now i { position: absolute; top: var(--y); right: -26px; display: grid; place-items: center; width: 34px; height: 34px; margin-top: -17px; font: 700 17px/1 var(--font-sans); color: #fff; background: #b5431f; border-radius: 50%; }
 .og-ba__list { padding-top: 40px; }
+.og-ba__list small, .og-ba__cut { display: none; }
 .og-ba__list h4 { font-size: 20px; font-weight: 500; }
 .og-ba ol, .og-reply ol { counter-reset: n; margin-top: 16px; border-top: 2px solid var(--c-forest); }
 .og-ba li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding: 17px 0; border-bottom: 1px solid #bccabf; }
@@ -340,12 +341,17 @@
   .og-map__list dd { font-size: 15px; }
   .og-map .is-own dd { font-size: 17px; }
   .og-ba { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .og-ba__was { display: none; } /* 整備前の欠けは、前の節の記録で見せている */
-  .og-ba__now { width: min(100% - 14px, 400px); }
-  .og-ba figcaption { font-size: 16px; }
-  .og-ba__now i { right: -14px; width: 26px; height: 26px; margin-top: -13px; font-size: 14px; }
+  /* スマホ：番号で照合させず、画面の該当部分のすぐ下に説明を置く */
+  .og-ba figure { display: none; }
   .og-ba__list { padding-top: 0; }
-  .og-ba li { padding: 13px 0; }
+  .og-ba ol { display: grid; gap: 14px; border-top: 0; }
+  .og-ba li { grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: baseline; gap: 0 14px; padding: 0 0 15px; overflow: hidden; background: #fff; border: 0; border-top: 3px solid var(--c-forest); border-radius: 4px; box-shadow: 0 14px 28px -16px rgba(18, 48, 29, 0.4); }
+  .og-ba li::before { content: none; }
+  .og-ba li b { order: 1; padding: 11px 0 9px 16px; }
+  .og-ba__list small { display: block; order: 2; padding-right: 16px; font-size: 14px; text-align: right; color: #b5301f; }
+  .og-ba__cut { display: block; box-sizing: content-box; position: relative; order: 3; grid-column: 1 / -1; aspect-ratio: 380 / var(--h); overflow: hidden; border-block: 1px solid #dfe4de; }
+  .og-ba__cut img { position: absolute; left: 0; top: calc(var(--y) / var(--h) * -100%); border-radius: 0; box-shadow: none; }
+  .og-ba li span { order: 4; grid-column: 1 / -1; padding: 12px 16px 0; font-weight: 500; }
   .og-ba li b, .og-reply li b { font-size: 17px; }
   .og-reply { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; padding: 20px 20px 28px; }
   .og-reply > div { order: -1; }
@@ -496,5 +502,5 @@
 @media (min-width: 600px) and (max-width: 899px) {
   .og-map__map { height: 420px; }
   .og-map__map img { object-position: 50% 48%; }
-  .og-ba { grid-template-columns: 340px minmax(0, 1fr); gap: 48px; }
+  .og-ba ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
