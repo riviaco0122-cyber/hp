@@ -458,5 +458,5 @@ def article_page(a):
             ],
         },
     ]
-    page(f"media/{a['slug']}.html", a["title"], a["description"], body, current="media", jsonld=ld, cv_category=a["services"][0],
+    page(f"media/{a['slug']}.html", a["title"], a["description"], body, current="media", jsonld=ld,
          og_type="article", og_image=(eyecatch_path(a) if has_eyecatch(a) else f"images/photos/{ARTICLE_PHOTOS[a['slug']][0]}.jpg"))

@@ -724,7 +724,7 @@ def media_service_page(sv):
               {"@type": "ListItem", "position": 2, "name": "アキヤドのプラン", "item": f"{SITE}/media/plans.html"},
               {"@type": "ListItem", "position": 3, "name": sv["name"]}]}]
     page(f"media/{sv['slug']}.html", f"{sv['name']}｜{sv['eyebrow']}｜アキヤド",
-         f"{sv['lead']}相談・お見積りは無料、全国対応です。", body, current="media", jsonld=ld, mnav="plans", cv_category=sv["category"])
+         f"{sv['lead']}相談・お見積りは無料、全国対応です。", body, current="media", jsonld=ld, mnav="plans")
 
 
 def media_company_page():
