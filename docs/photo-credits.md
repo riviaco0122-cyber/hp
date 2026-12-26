@@ -127,9 +127,21 @@ Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元の�
 | `u-notebook-writing.jpg` | 求人原稿の詳しいページ | ノートに書く手元（ペンの商品名を塗りつぶした） |
 | `u-cafe-counter.jpg` | Googleマップ対策の詳しいページ | カフェのカウンター |
 | `u-cafe-terrace.jpg` | SNS運用の詳しいページ | 丸い卓に置いたパンとコーヒー |
-| `u-matcha-cream.jpg` | SNS運用の動画の見本（Pexels 37745278） | 抹茶の飲み物にクリームを絞る手元 |
-| `u-pour-over.jpg` | SNS運用の動画の見本（Pexels 30267628） | コーヒーを淹れる手元 |
-| `u-two-sweets.jpg` | SNS運用の動画の見本（Pexels 29186454） | 緑色の甘味とロールケーキ |
+| `u-matcha-cream.jpg` | いまは使っていない（Pexels 37745278） | 抹茶の飲み物にクリームを絞る手元 |
+| `u-pour-over.jpg` | いまは使っていない（Pexels 30267628） | コーヒーを淹れる手元 |
+| `u-two-sweets.jpg` | いまは使っていない（Pexels 29186454） | 緑色の甘味とロールケーキ |
+| `u-tuna-bowl.jpg` | SNS運用の動画の見本（Pexels 15264013） | まぐろとサーモンの丼 |
+| `u-kaisendon.jpg` | SNS運用の動画の見本（Pexels 35559950） | 笹を添えた海鮮丼 |
+| `u-scallop-cut.jpg` | SNS運用の動画の見本（Pexels 23436806） | 貝柱を切る手元 |
+| `u-skewers-plate.jpg` | SNS運用の動画の見本（Pexels 32722820） | 皿に並ぶ串焼き |
+| `u-charcoal-smoke.jpg` | SNS運用の動画の見本（Pexels 8112397） | 網の上の串と煙 |
+| `u-skewer-table.jpg` | SNS運用の動画の見本（Pexels 30682902） | 串の皿が並ぶ卓と手 |
+| `u-kaisendon-night.jpg` | SNS運用の動画の見本（Pexels 29989984） | 暗い卓の海鮮丼 |
+| `u-kushikatsu.jpg` | SNS運用の動画の見本（Pexels 12984977） | 串揚げと飲み物が並ぶ卓 |
+| `u-gyoza.jpg` | SNS運用の動画の見本（Pexels 1860196） | 餃子と枝豆 |
+| `u-izakaya-table.jpg` | SNS運用の動画の見本（Pexels 31459995） | 小皿が並ぶ卓 |
+| `u-grill-tongs.jpg` | SNS運用の動画の見本（Pexels 31459984） | 串を焼く手元 |
+| `u-lantern-alley.jpg` | SNS運用の動画の見本（Pexels 38994490） | 赤い提灯の路地 |
 
 ## ブランドの写真（社長の提供 2026-12-04）
 社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。使い方の決まりは `docs/brand/design-system.md` 2章。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。
