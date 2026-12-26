@@ -14,7 +14,7 @@ WEB_CONTRACT_NOTE = "毎月の料金がかかるメニューは、1か月から�
 # 相談のボタンと、お問い合わせのページの見出しに使う名前（「〜を無料で相談する」「〜のご相談」）
 WEB_ASK_NAMES = {
     "marketing": "集客", "strategy": "集客の計画", "website": "ホームページ", "map": "Googleマップ", "seo": "SEO対策", "search-ads": "検索広告", "sns-ads": "SNS広告", "sns": "SNS運用",
-    "recruit": "採用", "recruit-plan": "採用の計画", "recruit-site": "採用ホームページ", "recruit-copy": "求人原稿", "recruit-ads": "求人広告", "recruit-rpo": "採用代行",
+    "recruit": "採用", "recruit-plan": "採用の計画", "recruit-site": "採用ホームページ", "recruit-ads": "求人広告", "recruit-rpo": "採用代行",
 }
 
 # menus: 先頭は、何をするかを決める上流の相談。残りが個別のメニュー。
@@ -38,7 +38,6 @@ WEB_MENU = {
             dict(id="plan", name="採用戦略・計画づくり", price=[("計画と打ち合わせ", "月5", "万円〜")],
                  href="service-recruit-plan.html"),
             dict(id="site", name="採用ホームページ制作", price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")], href="service-recruit-site.html"),
-            dict(id="copy", name="求人原稿の作成", price=[("1職種", "3", "万円〜")], href="service-recruit-copy.html"),
             dict(id="jobads", name="求人広告・SNS採用広告", price=[("手数料", "広告費の20", "%"), ("最低", "月3", "万円")], href="service-recruit-ads.html"),
             dict(id="rpo", name="採用代行", price=[("担当1名", "月20", "万円〜")], href="service-recruit-rpo.html"),
         ],

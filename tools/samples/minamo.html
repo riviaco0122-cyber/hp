@@ -1,64 +1,57 @@
 <!DOCTYPE html>
-<!-- 見本：架空の旅館の採用ホームページ（service-recruit-site.html に載せる画面）。shoot.js で撮り、images/samples/ に置く。宿・人・場所は架空。
-     トップページ・仕事紹介・働く人・募集要項・よくある質問・応募フォームの6つを data-show で切り替える -->
-<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
-<title>見本：旅館 みなも坂 採用ホームページ（架空の宿）</title>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- 見本：架空の旅館の採用ホームページ（service-recruit-site.html に載せる画面）。shoot.js で撮り、images/samples/ に置く。宿・人・場所・条件は架空。
+     ?p= で6つのページを切り替える。PC は 1440×1094 で組んで画面の幅に合わせて縮め、スマホ（top・work）は 390 で別に組む
+     6ページとも、応募する前の疑問に最初の画面で答える（web_think.py の recruit_site_design と合わせる） -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>見本：旅館 みなも坂 採用ホームページ（架空の宿）</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ai:#1d3a4f;--mizu:#e6eef0;--line:#b9c9ce;--ki:#f0c75e;--sub:#4a5f69}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--ai);background:#fff;font-size:17px;line-height:1.95;letter-spacing:.04em;word-break:auto-phrase;text-wrap:pretty;font-feature-settings:"palt"}
-img{display:block;width:100%;height:100%;object-fit:cover}ul,ol{list-style:none}
-main{display:none}body[data-show=top] .p-top,body[data-show=work] .p-work,body[data-show=people] .p-people,body[data-show=terms] .p-terms,body[data-show=faq] .p-faq,body[data-show=form] .p-form{display:block}
-.m{font-family:"Shippori Mincho",serif;font-weight:500}
-.hd{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:36px;height:96px;padding:0 0 0 48px;font-size:15.5px}
-.logo{font-family:"Shippori Mincho",serif;font-size:25px;font-weight:700;letter-spacing:.14em}.logo small{margin-left:14px;font:500 14px "Zen Kaku Gothic New";letter-spacing:.1em}
-.hd nav{display:flex;gap:32px;margin-left:auto}.apply{display:grid;place-items:center;width:172px;height:96px;background:var(--ki);font-weight:700;font-size:17px}
-.burger{display:none}
-.hero{position:relative;height:900px;padding-top:96px;background:var(--mizu)}
-.hero .a{position:absolute;left:48px;top:128px;width:760px;height:700px}
-.hero .b{position:absolute;right:0;bottom:0;width:470px;height:270px}
-.hero h1{position:absolute;right:140px;top:132px;writing-mode:vertical-rl;font-size:53px;line-height:1.7;letter-spacing:.12em;height:640px;white-space:nowrap}
-.hero h1 span{padding:14px 0;background:#fff}
-.hero .s{position:absolute;left:840px;bottom:72px;writing-mode:vertical-rl;height:380px;font-size:17px;line-height:2.1}
-.sec{padding:120px 48px}
-.h2{font-size:44px;line-height:1.55;letter-spacing:.08em}
-.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}.jobs .im{height:300px}.jobs h3{margin-top:18px;font-size:26px}.jobs p{font-size:16.5px}
-.day{display:grid;grid-template-columns:5fr 7fr;gap:72px;background:var(--ai);color:#fff}
-.day .im{height:100%;min-height:560px}
-.day li{display:grid;grid-template-columns:104px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.3)}
-.day li b{font-family:"Shippori Mincho",serif;font-size:29px;line-height:1.4;color:var(--ki);font-weight:500}.day li span{font-size:19px}.day li small{display:block;font-size:15.5px;line-height:1.7;opacity:.86}
-.ask{display:flex;justify-content:space-between;align-items:center;padding:72px 48px;background:var(--ki)}.btn{display:inline-block;padding:22px 50px;background:var(--ai);color:#fff;font-weight:700;font-size:18px}
-/* 仕事紹介 */
-.wt{position:relative;padding:168px 48px 60px;background:var(--mizu)}.wt h1{font-size:54px;letter-spacing:.1em;line-height:1.5}.wt p{margin-top:10px;font-size:19px}
-.wt+.day{padding:88px 48px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:56px 48px}.two .im{height:330px}.two h3{margin-top:18px;font-size:27px}.two p{font-size:18px}
-.rows{padding:44px 48px}.rows>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:21px}.rows b{font-weight:700}
-.q{padding:44px 48px}.q li{margin-bottom:18px;padding:24px 30px;background:var(--mizu);font-size:22px}.q b{margin-right:16px;font-family:"Shippori Mincho",serif;font-size:26px;color:#a0700c}.q p{margin-top:8px;font-size:18px}
-.f{padding:40px 48px}.f label{display:grid;grid-template-columns:220px 1fr;align-items:center;margin-bottom:18px;font-size:20px;font-weight:700}.f i{height:58px;border:1px solid var(--line);background:#f7fafb}.f span{display:block;width:360px;margin:30px auto 0;padding:20px;text-align:center;font-size:21px;font-weight:700;background:var(--ki)}
-@media(max-width:700px){
-body{font-size:15.5px;line-height:1.85}
-.hd{height:60px;padding-left:18px}.hd nav{display:none}.logo{font-size:20px}.logo small{font-size:12.5px;margin-left:8px}.apply{width:88px;height:60px;margin-left:auto;font-size:15px}
-.hero{height:596px;padding-top:60px}.hero .a{left:0;top:60px;width:286px;height:380px}.hero .b{width:210px;height:128px;bottom:24px}
-.hero h1{right:16px;top:86px;font-size:33px;height:410px;letter-spacing:.06em}.hero h1 span{padding:8px 0}
-.hero .s{writing-mode:horizontal-tb;left:18px;right:18px;bottom:26px;height:auto;width:160px;line-height:1.75;font-size:14px}
-.sec{padding:52px 18px}.h2{font-size:28px}.jobs{grid-template-columns:1fr;gap:26px;margin-top:22px}.jobs .im{height:200px}.jobs h3{font-size:22px;margin-top:10px}.jobs p{font-size:15.5px}
-.day{grid-template-columns:1fr;gap:20px}.day .im{min-height:0;height:180px;order:-1}.day li{grid-template-columns:70px 1fr;gap:12px;padding:12px 0}.day li b{font-size:23px}.day li span{font-size:17px}.day li small{font-size:14px}
-.ask{display:block;padding:36px 18px}.ask .h2{margin-bottom:16px}
-.wt{padding:88px 18px 24px}.wt h1{font-size:33px}.wt p{font-size:15.5px;margin-top:4px}.wt+.day{padding:28px 18px}
-}
-</style></head><body data-show="top">
-<header class="hd"><div class="logo">みなも坂<small>採用情報</small></div><nav><span>仕事紹介</span><span>働く人と職場</span><span>募集要項</span><span>よくある質問</span></nav><span class="apply">応募する</span></header>
-<main class="p-top">
-<section class="hero"><div class="a"><img src="../../images/photos/u-ryokan-corridor.jpg" style="object-position:40% 50%"></div><div class="b"><img src="../../images/photos/u-ryokan-table.jpg"></div><h1 class="m"><span>また来たよ、と</span><br><span>言われる宿で働く。</span></h1><p class="s">客室は十二室。<br class="pc">顔を覚えて迎えられる<br class="pc">小さな旅館です。</p></section>
-<section class="sec"><h2 class="h2 m">三つの仕事から選べます</h2><div class="jobs"><div><div class="im"><img src="../../images/photos/u-ryokan-room.jpg"></div><h3 class="m">客室係</h3><p>お出迎え、夕食の配膳、お見送りまで。</p></div><div><div class="im"><img src="../../images/photos/b-kitchen-breakfast.jpg"></div><h3 class="m">調理の補助</h3><p>野菜の下ごしらえと盛り付けから始めます。</p></div><div><div class="im"><img src="../../images/photos/u-folded-towels.jpg"></div><h3 class="m">清掃</h3><p>午前だけの勤務です。二人一組で回ります。</p></div></div></section>
-<section class="ask"><h2 class="h2 m">まず、宿を見に来ませんか</h2><span class="btn">見学を申し込む</span></section>
-</main>
-<main class="p-work"><section class="wt"><h1 class="m">客室係の一日</h1><p>昼から夜までの勤務です。朝の仕事は、別の人が受け持ちます。</p></section>
-<section class="sec day"><div class="im"><img src="../../images/photos/u-futon-room.jpg"></div><ol><li><b>13:00</b><span>その日のお客様を確かめる<small>食べられないものや、記念日を全員で共有します。</small></span></li><li><b>15:00</b><span>お出迎え<small>お茶をお出しして、お部屋へご案内します。</small></span></li><li><b>16:30</b><span>まかないと休憩<small>調理場がつくる夕食を、みんなで食べます。</small></span></li><li><b>18:00</b><span>夕食の配膳<small>一人が、三部屋を受け持ちます。</small></span></li><li><b>20:30</b><span>布団の用意と片づけ<small>二人一組で回ります。</small></span></li><li><b>21:30</b><span>終わり<small>次の日の係に、気づいたことを書いて帰ります。</small></span></li></ol></section></main>
-<main class="p-people"><section class="wt"><h1 class="m">働く人と、職場</h1><p>休憩の時間も、仕事の時間も、近くにいる人たちです。</p></section><section class="two"><div><div class="im"><img src="../../images/photos/b-three-talk-sea.jpg" style="object-position:50% 50%"></div><h3 class="m">午後の打ち合わせ</h3><p>その日のお客様のことを、全員で話します。</p></div><div><div class="im"><img src="../../images/photos/b-kitchen-breakfast.jpg" style="object-position:30% 40%"></div><h3 class="m">調理場</h3><p>まかないも、ここでつくります。</p></div></section></main>
-<main class="p-terms"><section class="wt"><h1 class="m">募集要項</h1><p>客室係・調理の補助・清掃を募集しています。</p></section><section class="rows"><div><b>仕事</b><span>客室係</span></div><div><b>時給</b><span>1,250円〜</span></div><div><b>時間</b><span>13時〜21時30分（休憩あり）</span></div><div><b>休み</b><span>週2日から相談できます</span></div><div><b>経験</b><span>なくても応募できます</span></div></section></main>
-<main class="p-faq"><section class="wt"><h1 class="m">よくある質問</h1><p>応募の前に、よく聞かれることです。</p></section><section class="q"><ul><li><b>問</b>着物を着たことがなくても、働けますか。<p>はい。着付けは、はじめの1週間で一緒に覚えます。</p></li><li><b>問</b>車がないと、通えませんか。<p>駅から歩いて12分です。</p></li><li><b>問</b>見学だけでも、いいですか。<p>はい。客室と調理場をご案内します。</p></li></ul></section></main>
-<main class="p-form"><section class="wt"><h1 class="m">応募する</h1><p>3分ほどで送れます。履歴書は、面接の日で構いません。</p></section><section class="f"><label>お名前<i></i></label><label>電話番号<i></i></label><label>希望の仕事<i></i></label><label>聞きたいこと<i style="height:96px"></i></label><span>この内容で送る</span></section></main>
-<script>document.body.dataset.show=new URLSearchParams(location.search).get('p')||'top'</script>
-</body></html>
+:root{--n:#16283b;--c:#f5efe3;--o:#d9622b;--l:#cfc4ae;--s:#5b6470}
+*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}img{display:block;width:100%;height:100%;object-fit:cover}
+body{position:relative;width:1440px;height:1094px;overflow:hidden;font:400 18px/1.85 "IBM Plex Sans JP",sans-serif;color:var(--n);background:var(--c);letter-spacing:.03em;word-break:auto-phrase;font-feature-settings:"palt"}
+.m,h1,h2,h3{font-family:"Zen Old Mincho",serif;font-weight:700}b{font-weight:700}
+.hd{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;height:92px;padding-left:56px;font-size:16.5px;font-weight:500}.hd .m{font-size:29px;letter-spacing:.16em}.hd small{margin-left:16px;font-size:14px}
+.hd nav{display:flex;gap:36px;margin:0 40px 0 auto}.hd .on{border-bottom:3px solid var(--o)}.hd i{align-self:stretch;display:grid;place-items:center;width:190px;font-style:normal;font-weight:700;font-size:18px;color:#fff;background:var(--o)}.w{color:#fff}
+/* トップ */
+.top .ph{position:absolute;left:430px;right:0;top:0;height:742px}.top .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,20,14,.6),transparent 22%)}
+.top h1{position:absolute;z-index:3;left:182px;top:128px;writing-mode:vertical-rl;font-size:63px;line-height:1.62;letter-spacing:.1em;white-space:nowrap}.top h1 span{display:block;padding:18px 0;background:var(--c)}
+.top .s{position:absolute;left:70px;top:300px;writing-mode:vertical-rl;font-size:18px;line-height:2.2;letter-spacing:.12em;height:420px}
+.top ul{position:absolute;z-index:4;left:470px;right:0;top:672px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}.top li{position:relative;height:228px;color:#fff}.top li::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(16,24,34,.86))}.top li p{position:absolute;z-index:2;left:26px;right:20px;bottom:16px;font-size:16px;line-height:1.5}.top li b{display:block;font:700 30px/1.5 "Zen Old Mincho"}
+.top .vi{position:absolute;left:56px;right:56px;top:936px;display:flex;align-items:center;justify-content:space-between}.top .vi h2{font-size:38px}.top .vi span{padding:18px 48px;font-weight:700;color:#fff;background:var(--n)}
+/* 仕事：昼から夜へ */
+.work{position:absolute;inset:0;background:linear-gradient(90deg,#f8f0de,#f5dcb0 30%,#efb27a 46%,#a65236 53%,#3c3a58 66%,#13202f)}.work h1{position:absolute;left:56px;top:140px;font-size:66px;line-height:1.4}.work>p{position:absolute;left:60px;top:240px;width:420px;font-size:19px;line-height:1.7}
+.work .im{position:absolute;overflow:hidden}.work ol{position:absolute;left:56px;right:40px;top:672px;display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid currentColor}.work li{position:relative;padding:30px 20px 0 0;font-size:16.5px;line-height:1.75}.work li::before{content:"";position:absolute;left:0;top:-11px;width:19px;height:19px;border-radius:50%;background:var(--o);border:4px solid #fff}.work li:nth-child(n+4){color:#fff}.work li .m{display:block;font-size:40px;line-height:1.2}.work li b{display:block;margin:8px 0 6px;font-size:20px;line-height:1.5}
+/* 人 */
+.ppl .ph{position:absolute;left:0;top:0;width:764px;bottom:0}.ppl .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,24,34,.6),transparent 24% 60%,rgba(16,24,34,.75))}.ppl .ph p{position:absolute;z-index:2;left:56px;bottom:48px;color:#fff;font-size:18px}.ppl .ph p b{display:block;font:700 30px/1.5 "Zen Old Mincho"}
+.ppl .q{position:absolute;left:720px;right:64px;top:176px;padding:56px 60px 52px;background:var(--c)}.ppl h1{font-size:48px;line-height:1.6}.ppl dl{margin-top:34px}.ppl dt{font-weight:700;font-size:17px;color:var(--o)}.ppl dd{margin:4px 0 24px;font-size:19.5px;line-height:1.95}
+.ppl ul{position:absolute;left:876px;right:64px;bottom:64px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.ppl li{padding:20px 24px;color:#fff;background:var(--n);font-size:16px;line-height:1.6}.ppl li b{display:block;font:700 24px/1.5 "Zen Old Mincho"}
+/* 条件 */
+.trm h1,.faq h1{position:absolute;left:56px;top:146px;font-size:64px}.trm .pay{position:absolute;left:56px;top:290px;width:560px;height:430px;padding:44px 48px;color:#fff;background:var(--n)}.trm .pay b{font-size:20px}.trm .pay .m{font-size:104px;line-height:1.2}.trm .pay .m small{font-size:34px}.trm .pay li{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #4a5c6e;font-size:18px}.trm .pay ul{margin-top:18px}
+.trm dl{position:absolute;left:672px;right:56px;top:290px}.trm dl>div{display:grid;grid-template-columns:130px 1fr;padding:23px 0;border-top:1px solid var(--l);min-height:107px;align-items:center}.trm dl>div:last-child{border-bottom:1px solid var(--l)}.trm dt{font-weight:700;font-size:19px}.trm dd{font-size:20px;line-height:1.7}.trm dd small{display:block;font-size:16px;color:var(--s)}
+.trm .bar{display:block;height:20px;margin:6px 0 5px;background:linear-gradient(90deg,#e6dcc6 29%,var(--o) 29% 66%,#e6dcc6 66% 76%,var(--o) 0 100%)}
+.trm .st{position:absolute;left:56px;right:56px;bottom:62px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.trm .st li{padding:24px 46px 24px 34px;background:#e6dcc6;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);font-size:16.5px;line-height:1.6}.trm .st b{display:block;font:700 25px/1.5 "Zen Old Mincho"}.trm .st li:last-child{color:#fff;background:var(--o)}
+/* 質問 */
+.faq .ph{position:absolute;right:0;top:92px;bottom:0;width:430px}.faq ul{position:absolute;left:56px;width:890px;top:288px}.faq li{padding:28px 0;border-top:1px solid var(--l)}.faq li b{display:flex;gap:20px;font:700 28px/1.5 "Zen Old Mincho"}.faq li b::before{content:"問";color:var(--o)}.faq li p{margin:8px 0 0 48px;font-size:19px;line-height:1.9}
+/* 応募 */
+.frm .ph{position:absolute;left:0;top:0;bottom:0;width:600px}.frm .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,24,34,.62),rgba(16,24,34,.2) 40%,rgba(16,24,34,.86))}.frm .t{position:absolute;z-index:2;left:56px;bottom:60px;width:500px;color:#fff}.frm h1{font-size:60px;line-height:1.4}.frm .t li{display:flex;gap:20px;padding:12px 0;font-size:18px}.frm .t li b{flex:none;width:112px;color:#ffc79f}.frm .t ol{margin-top:24px}
+.frm .f{position:absolute;left:672px;right:64px;top:156px}.frm .f>b{display:block;margin:0 0 10px;font-size:19px}.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}.ch span{display:grid;place-items:center;height:72px;border:2px solid var(--n);font-weight:700;font-size:19px}.ch .on{color:#fff;background:var(--n)}.in{height:68px;margin-bottom:28px;padding:0 22px;border:1px solid #a99c82;background:#fff;font-size:20px;line-height:66px}.frm .go{display:grid;place-items:center;height:88px;margin-top:34px;color:#fff;background:var(--o);font-weight:700;font-size:23px}
+/* スマホ */
+.sp{width:390px;height:760px;font-size:15.5px}.sp .hd{height:60px;padding-left:20px}.sp .hd .m{font-size:22px}.sp .hd small{margin-left:10px;font-size:12.5px}.sp .hd i{width:96px;margin-left:auto;font-size:15px}
+.sp .top .ph{left:78px;top:60px;height:450px}.sp .top .ph::after{display:none}.sp .top h1{left:20px;top:86px;font-size:41px;line-height:1.6}.sp .top h1 span{padding:9px 0}.sp .top .c{position:absolute;z-index:3;right:0;top:470px;width:236px;padding:16px 18px 4px;background:var(--c);line-height:1.8}
+.sp .top ul{left:20px;right:-120px;top:588px;gap:10px;grid-template-columns:repeat(3,160px)}.sp .top li{height:150px}.sp .top li p{left:14px;bottom:10px;font-size:13.5px}.sp .top li b{font-size:21px}
+.sp .work{background:linear-gradient(#f8f0de,#f5dcb0 34%,#f0bb84 52%,#a65236 59%,#3c3a58 74%,#13202f)}.sp .work h1{left:20px;top:76px;font-size:36px}.sp .work>p{left:20px;top:128px;width:350px;font-size:14px}.sp .work ol{left:30px;right:20px;top:182px;display:block;border-top:0;border-left:2px solid #fff}.sp .work li{display:grid;grid-template-columns:78px 1fr;padding:0 0 19px 22px;font-size:14px;line-height:1.65}.sp .work li::before{left:-9px;top:8px;width:16px;height:16px;border-width:3px}.sp .work li .m{font-size:26px}.sp .work li b{margin:3px 0 0;font-size:16.5px}
+</style></head><body><script>
+const im=(p,o='50% 50%')=>`<img src="../../images/photos/${p}.jpg" style="object-position:${o}">`,sp=innerWidth<700,p=new URLSearchParams(location.search).get('p')||'top';
+const day=[['13:00','今日のお客様を知る','食べられないものや記念日を、全員で共有します。'],['15:00','お出迎え','お茶をお出しして、お部屋へご案内します。'],['16:30','まかない','調理場がつくる夕食を、みんなで食べます。'],['18:00','夕食の配膳','二人一組で、三部屋まで受け持ちます。'],['20:30','布団の用意','二人一組です。腰を痛めない敷き方から覚えます。'],['21:30','終わり','気づいたことを、次の日の係に書いて帰ります。']];
+const jobs=`<ul>${[['u-ryokan-table','客室係','昼から夜まで'],['u-folded-towels','清掃','午前だけ、二人一組'],['b-breakfast-table-forest','朝食の準備','朝6時から10時']].map(([q,a,b])=>`<li>${im(q)}<p><b>${a}</b>${b}</p></li>`).join('')}</ul>`;
+const V={
+top:sp?`<div class="top"><div class="ph">${im('u-ryokan-corridor','62% 50%')}</div><h1><span>また来たよ、と</span><span>言われる宿で働く。</span></h1><p class="c">客室は十二室。お客様の顔と好みを、覚えられる大きさです。</p>${jobs}</div>`
+ :`<div class="top"><div class="ph">${im('u-ryokan-corridor','50% 62%')}</div><h1><span>また来たよ、と</span><span>言われる宿で働く。</span></h1><p class="s">客室は十二室。お客様の顔と好みを、<br>覚えられる大きさの旅館です。</p>${jobs}<div class="vi"><h2>応募の前に、宿を見に来てください</h2><span>見学を申し込む</span></div></div>`,
+work:`<section class="work"><h1>客室係の一日</h1><p>昼から夜までの勤務です。朝の仕事は、別の人が受け持ちます。</p>${sp?'':`<div class="im" style="left:56px;top:322px;width:430px;height:286px">${im('u-tea-room')}</div><div class="im" style="left:518px;top:236px;width:420px;height:372px">${im('u-ryokan-room')}</div><div class="im" style="right:0;top:152px;width:470px;height:456px">${im('u-lit-tatami')}</div>`}<ol>${day.map(([a,b,c])=>`<li><span class="m">${a}</span><div><b>${b}</b>${c}</div></li>`).join('')}</ol></section>`,
+people:`<section class="ppl"><div class="ph">${im('b-two-talk-sea-window','30% 50%')}<p><b>客室係　6年目</b>前の仕事は、事務でした</p></div><div class="q"><h1>名前を覚えてもらえたのは、<br>私のほうでした。</h1><dl><dt>入った理由</dt><dd>一人のお客様と、もう少し長く話せる仕事がしたくて。</dd><dt>大変だったこと</dt><dd>はじめの2か月は、料理の説明が覚えられませんでした。帰る前に、調理場で毎日教わりました。</dd><dt>続けている理由</dt><dd style="margin-bottom:0">気づいたことを書くと、次の日には試してもらえます。</dd></dl></div><ul><li><b>12人</b>いっしょに働く人</li><li><b>7年</b>働いている年数の平均</li></ul></section>`,
+terms:`<section class="trm"><h1>募集要項</h1><div class="pay"><b>客室係の時給</b><p class="m">1,250<small>円から</small></p><ul><li><span>着付けを一人でできる</span><b>+50円</b></li><li><span>夕食の説明を任せられる</span><b>+80円</b></li><li><span>新しい人に教える</span><b>+100円</b></li></ul></div><dl><div><dt>働く時間</dt><dd>13時〜21時30分<i class="bar"></i><small>まかないと休憩が1時間あります</small></dd></div><div><dt>休み</dt><dd>週2日から<small>希望は、前の月の20日までに聞きます</small></dd></div><div><dt>残業</dt><dd>月に3時間ほど<small>大型連休の前後に多くなります</small></dd></div><div><dt>通い方</dt><dd>駅から歩いて12分<small>車で通う方の駐車場は、8台分</small></dd></div></dl><ul class="st">${[['見学','30分。私服で'],['面接','1回。女将と'],['お返事','3日以内に電話で'],['はじめの日','制服はお貸しします']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></section>`,
+faq:`<section class="faq"><h1>面接では、聞きにくいこと</h1><ul>${[['忙しい日は、どれくらい大変ですか','満室の日は、21時半まで座る時間がほとんどありません。月に6日ほどです。翌日の昼は、出勤を1時間遅らせています。'],['着物を着たことがなくても、働けますか','はい。はじめの1週間、毎日一緒に着ます。10日ほどで、一人で着られるようになります。'],['子どもの熱で、急に休めますか','休めます。電話を1本ください。代わりは、宿のほうで探します。'],['合わないと思ったら、辞められますか','はい。1か月たったところで、続けるかどうかを一緒に話します。']].map(([a,b])=>`<li><b>${a}</b><p>${b}</p></li>`).join('')}</ul><div class="ph">${im('u-round-window','32% 50%')}</div></section>`,
+form:`<section class="frm"><div class="ph">${im('u-open-entrance')}</div><div class="t"><h1>応募は、<br>3分で終わります</h1><ol><li><b>今日</b>届いたことを、メールでお知らせ</li><li><b>2日以内</b>女将から、電話かメールで連絡</li><li><b>1週間以内</b>宿の見学と、面接</li></ol></div><div class="f"><b>希望の仕事</b><div class="ch"><span class="on">客室係</span><span>清掃</span><span>朝食の準備</span></div><b>まず、したいこと</b><div class="ch" style="grid-template-columns:1fr 1fr"><span class="on">見学だけしたい</span><span>応募したい</span></div><b>お名前</b><div class="in">木下</div><b>電話番号かメールアドレス</b><div class="in"></div><b>聞いておきたいこと（なくても送れます）</b><div class="in" style="height:104px;margin-bottom:0"></div><div class="go">この内容で送る</div><p style="margin-top:14px;text-align:center;font-size:16px">履歴書は、面接の日で構いません</p></div></section>`};
+if(sp)document.body.className='sp';else document.body.style.zoom=innerWidth/1440;
+const lw=['people','form'].includes(p),nw=p=='top'||p=='work';
+document.body.innerHTML=`<header class="hd"><span class="m ${lw?'w':''}">みなも坂</span><small class="${lw?'w':''}">採用情報</small>${sp?'':`<nav class="${nw?'w':''}">${[['work','仕事の一日'],['people','働く人'],['terms','募集要項'],['faq','よくある質問']].map(([k,t])=>`<span class="${k==p?'on':''}">${t}</span>`).join('')}</nav>`}<i>応募する</i></header>`+V[p];
+</script></body></html>

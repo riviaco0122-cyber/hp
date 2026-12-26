@@ -49,24 +49,7 @@
 .sa-swot li span { font-size: 14px; font-weight: 700; }
 .sa-swot h3 { margin-top: 6px; font-family: var(--font-serif); font-weight: 500; font-size: 32px; line-height: 1.5; }
 .sa-swot li p { margin-top: 10px; font-size: 16px; line-height: 1.9; }
-/* 立ち位置の図と、相手を選ぶ基準 */
-.sa-aim { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 56px; align-items: center; }
-.sa-map svg { display: block; width: 100%; height: auto; }
-.sa-map figcaption { margin-top: 10px; font-size: 14px; }
-.m-bg { fill: #fff; }
-.m-ax { fill: none; stroke: #8b8f85; }
-.m-co circle { fill: #dcdcd2; }
-.sa-map text { text-anchor: middle; font-size: 17px; fill: var(--c-text); }
-.m-t text { font-weight: 700; }
-.sa-map .is-l { text-anchor: start; }
-.sa-map .is-r { text-anchor: end; }
-.m-me { fill: #b5431f; }
-.sa-map .m-word { font-family: var(--font-serif); font-size: 27px; fill: #fff; }
-.sa-aim h3, .sa-path > h3 { font-family: var(--font-serif); font-weight: 500; font-size: 24px; line-height: 1.6; }
-.sa-aim dl { margin-top: 16px; }
-.sa-aim dl > div { padding: 15px 0; border-top: 1px solid #b9b39f; }
-.sa-aim dt { font-size: 16px; font-weight: 700; color: var(--c-forest); }
-.sa-aim dd { font-size: 16px; line-height: 1.8; }
+.sa-path > h3 { font-family: var(--font-serif); font-weight: 500; font-size: 24px; line-height: 1.6; }
 /* 買うまでの動き：矢羽根でつなぎ、型ごとに違う段を濃くする */
 .sa-path { margin-top: 64px; }
 .sa-path > ul { margin-top: 20px; }
@@ -150,7 +133,6 @@
   .sc-flow a > b { font-size: 46px; }
   .sc-flow a > :nth-child(n + 3) { grid-column: 2; }
   .sc-flow h3 { margin: 4px 0 0; font-size: 22px; }
-  .sc-flow h3 .ml-s > span { display: inline; }
   .sc-flow li ul { display: none; }
   .sc-flow a > p { margin-top: 10px; font-size: 18px; }
   .sc-flow__back { height: auto; margin: 0 20px; padding: 20px 16px 18px; font-size: 15px; line-height: 1.8; text-align: left; }
@@ -170,13 +152,7 @@
   .sa-swot h3 { font-size: 23px; }
   .sa-swot li span { font-size: 13px; letter-spacing: 0; }
   .sa-swot li p { font-size: 15px; line-height: 1.8; }
-  .sa-aim { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .sa-map svg { width: 100%; }
-  .sa-map text { font-size: 29px; }
-  .m-co text { font-size: 25px; }
-  .sa-map .m-word { font-size: 34px; }
-  .sa-aim h3, .sa-path > h3 { font-size: 21px; }
-  .sa-aim dl > div { padding: 12px 0; }
+  .sa-path > h3 { font-size: 21px; }
   .sa-path { margin-top: 44px; }
   .sa-path > ul > li { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 0 20px; }
   .sa-path ol { gap: 2px; }

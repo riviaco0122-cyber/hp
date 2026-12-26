@@ -31,7 +31,8 @@ main .btn:hover .arrow { transform: none; }
 .is-rb .sv-hero__fee { right: 0; bottom: 40px; }
 .is-rt .sv-hero__fee { right: 0; top: 24px; }
 .sv-hero__fig:has(.sc-map) .sv-hero__fee { bottom: 24px; }
-.sv-hero--wide .sv-hero__fee { top: -70px; right: -32px; gap: 6px 12px; padding: 14px 18px 16px; }
+.sv-hero--wide .sv-hero__fee { top: 24px; right: 0; color: #fff; background: var(--c-forest); gap: 6px 12px; padding: 14px 18px 16px; }
+.sv-hero--wide .sv-hero__fee :is(p, span, dt, small) { color: inherit; }
 .sv-hero__fig:has(.sc-feed) .sv-hero__fee { bottom: 300px; }
 .sv-hero__fig:has(.sc-ad__who) .sv-hero__fee { right: 0; bottom: 14px; }
 .sv-hero__fig:has(.sc-article) .sv-hero__fee { top: auto; right: 0; bottom: 28px; }
@@ -51,7 +52,7 @@ main .btn:hover .arrow { transform: none; }
 /* 当社がすること・一覧の札に置く、立体の物 */
 .sv-obj { display: block; overflow: hidden; background: #cfdccd; }
 .sv-obj img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sv-pic :is(.w, .of, .i, image) { filter: drop-shadow(2px 4px 5px rgba(15, 38, 24, 0.16)); }
+.sv-pic :is(.w, .i, image) { filter: drop-shadow(2px 4px 5px rgba(15, 38, 24, 0.16)); }
 
 /* 料金：金額とボタンの札が、前の節との境目をまたぐ */
 #price .sv-price__top > div:last-child:has(.wfee__price) { position: relative; z-index: 2; align-self: start; margin-top: -148px; padding: 28px 36px 34px; border-radius: 8px; background: #fff; box-shadow: var(--sh-3); }
@@ -71,14 +72,14 @@ main .btn:hover .arrow { transform: none; }
 .sc-reply > div { padding-bottom: 104px; }
 
 /* 1段浮く紙と札 */
-.sv-next li a, .sc-diff__rows > li > div, .sc-plans__stack li, .sc-days li, .sc-look > li, .sv-voices li, .sv-lanes li, .sc-relay__say, .sc-relay__doc, .sc-memo, .sc-fork > p, .sc-keep li, .sc-talk blockquote, .sv-own img { box-shadow: var(--sh-1); }
+.sv-next li a, .sc-diff__rows > li > div, .sc-plans__stack li, .sc-look > li, .sv-voices dd, .sv-lanes li, .sc-relay__say, .sc-relay__doc, .sc-memo, .sc-keep li, .sv-own img { box-shadow: var(--sh-1); }
 .sv-next li a { border-radius: 6px; overflow: hidden; }
 .sv-lanes li { border-radius: 4px; }
 .sv-vs .is-own { position: relative; z-index: 1; margin-block: -14px; padding-block: 54px 50px; border-radius: 8px; background: var(--face-green); box-shadow: var(--sh-2); }
 .sv-split i, .sv-fee .sv-split { border-radius: 3px; }
 .sv-fee .sv-split { box-shadow: var(--sh-1); }
 .sv-menu .sv-pic { border-radius: 4px; box-shadow: var(--sh-1); }
-.sv-term i, .sc-cost li, .sc-budget .sv-split { border-radius: 3px; box-shadow: inset 1px 2px 4px rgba(15, 38, 24, 0.2); }
+.sv-term i, .sc-budget .sv-split { border-radius: 3px; box-shadow: inset 1px 2px 4px rgba(15, 38, 24, 0.2); }
 
 /* 悩みの場面：お客様の目の前にある画面と紙 */
 .sv-tr { margin: 0; }
@@ -88,7 +89,6 @@ main .btn:hover .arrow { transform: none; }
 .tr-set .svc-p { position: absolute; left: 12px; bottom: 0; width: auto; height: 424px; }
 .tr-set > img:not(.svc-p) { position: relative; z-index: 2; width: 58%; height: auto; border-radius: 6px; box-shadow: var(--sh-3); }
 .sv-tr:is(.sv-tr--website, .sv-tr--strategy, .sv-tr--seo, .sv-tr--recruit-plan, .sv-tr--recruit-ads) .tr-set > img:not(.svc-p) { width: 66%; }
-.sv-tr figcaption { margin-top: 28px; }
 
 @media (max-width: 899px) {
   main .btn .arrow { width: 28px; height: 28px; }
@@ -137,12 +137,11 @@ main .btn:hover .arrow { transform: none; }
 .sv-plate__card li, .sv-plate__card dl > div { padding: 14px 0; border-top: 1px solid var(--c-rule); font-size: 18px; }
 .sv-plate__card li { font-weight: 700; }
 .sv-plate__card dt { font-weight: 700; }
-.sv-plate .sc-memo { position: static; width: auto; margin-top: 8px; padding: 0; background: none; box-shadow: none; }
 
 /* 一覧の、支援した例：写真は画面の端まで。札を写真に重ねる */
 .sv-big { background: var(--face-soft); }
 .sv-big > ol { margin-top: 40px; }
-.sv-big > ol > li { position: relative; display: grid; grid-template-columns: 1fr minmax(0, var(--container)) 1fr; align-items: center; min-height: 560px; margin-bottom: 72px; }
+.sv-big > ol > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--container)) minmax(0, 1fr); align-items: center; min-height: 560px; margin-bottom: 72px; }
 .sv-big__ph { grid-area: 1 / 1 / 2 / 4; width: 64vw; height: 560px; }
 .sv-big__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
 .sv-big > ol > li:nth-child(even) .sv-big__ph { margin-left: auto; }
@@ -157,18 +156,34 @@ main .btn:hover .arrow { transform: none; }
 .sv-big .wcase__nums .is-after b { font-size: 88px; line-height: 1; }
 .sv-big .wcase__nums.is-some .is-after b { font-size: 72px; }
 .sv-big .wcase__nums .is-only::before, .sv-big .wcase__nums .is-only::after { display: none; }
-.sv-big__did { margin-top: 24px; font-size: 16px; font-weight: 700; line-height: 1.8; }
+/* 前と後のラベルは上で、数字は下でそろえる */
+.sv-big .wcase__nums { align-items: stretch; }
+.sv-big .wcase__nums > div { display: flex; flex-direction: column; justify-content: space-between; }
+.sv-big__did { display: grid; gap: 10px; margin-top: 24px; font-size: 16px; line-height: 1.75; }
+.sv-big__did dt { font-size: 14px; font-weight: 700; color: #b5431f; }
+/* 例が1社だけのとき：依頼の前・したこと・そのあと */
+.sv-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+.sv-steps li { min-width: 0; }
+.sv-steps h4 { padding: 14px 44px 14px 24px; font-size: 18px; font-weight: 700; color: #fff; background: #4c7058; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%); }
+.sv-steps > li:nth-child(1) h4 { color: var(--c-text); background: #b9cbb9; }
+.sv-steps > li:nth-child(3) h4 { background: var(--c-forest); }
+.sv-steps > li > p { margin: 20px 0 24px; font-size: 17px; line-height: 1.9; min-height: 5.7em; }
+.sv-steps > li > img { width: 100%; height: auto; border-radius: 6px; box-shadow: var(--sh-2); }
+.sv-steps__said p { font-size: 15px; font-weight: 700; }
+.sv-steps__said ul { display: grid; gap: 8px; margin-top: 12px; }
+.sv-steps__said li { padding: 10px 18px; border-radius: 4px 18px 18px 18px; font-family: var(--font-serif); font-size: 17px; background: #fff; box-shadow: var(--sh-1); }
 .sv-big .sv-big__voice { margin-top: 24px; padding-top: 22px; text-align: left; border-top: 1px solid var(--c-rule); font-family: var(--font-serif); font-size: 17px; line-height: 1.8; }
+.sv-big__voice n-b { white-space: nowrap; }
 .sv-big__voice small { display: block; margin-top: 8px; font-family: var(--font-sans, inherit); font-size: 14px; color: var(--c-muted); }
 .sv-big .wmore { margin-top: 24px; }
 
 /* 古いページ（奥）と、つくったページ（手前） */
-.sc-redo { position: relative; padding: 40px 0 0 0; }
-.sc-redo > img { position: relative; z-index: 1; display: block; width: 84%; height: auto; margin: 96px 0 0 auto; border-radius: 6px; box-shadow: var(--sh-3); }
+.sc-redo { position: relative; }
+.sc-redo > img { position: relative; z-index: 1; display: block; width: 88%; height: auto; margin: 84px 0 0 auto; border-radius: 6px; box-shadow: var(--sh-3); }
 .sc-redo > .sc-redo__old { position: absolute; left: 0; top: 0; z-index: 0; width: 56%; margin: 0; rotate: -3deg; box-shadow: var(--sh-2); }
-.sc-redo figcaption { margin-top: 20px; }
 .sc-letter__do { margin-top: 18px; font-size: 18px; font-weight: 700; line-height: 1.8; }
 .sv-people--both { margin-bottom: 4px; font-size: 19px; }
+.sv-people--both span { margin: 0; }
 
 @media (max-width: 899px) {
   .sv-plate { padding-bottom: 56px; }
@@ -181,6 +196,9 @@ main .btn:hover .arrow { transform: none; }
   .sv-big > ol > li a, .sv-big > ol > li:nth-child(even) a { width: auto; margin: -56px 0 0 24px; padding: 32px 24px 28px; border-radius: 8px 0 0 8px; }
   .sv-big > ol > li:nth-child(even) a { margin: -56px 24px 0 0; border-radius: 0 8px 8px 0; }
   .sv-big h3 { font-size: 25px; margin-bottom: 18px; }
+  .sv-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .sv-steps > li > p { min-height: 0; margin: 16px 0 18px; font-size: 16px; }
+  .sv-steps > li > img { max-width: 320px; }
   .sv-big .wcase__nums { grid-template-columns: 112px auto; gap: 0 44px; }
   .sv-big .wcase__nums dt { font-size: 14px; }
   .sv-big .wcase__nums .is-after b { font-size: 68px; }
@@ -188,10 +206,12 @@ main .btn:hover .arrow { transform: none; }
   .sc-redo > img { margin-top: 72px; }
   .sc-redo__old { left: 6px; }
 }
-@media (min-width: 900px) { .sv-hero .sc-map figcaption { left: 32px; right: auto; bottom: 150px; padding: 4px 12px; border-radius: 4px; background: #fff; } }
 
 /* 支援の前と後：同じ起点から伸ばす2本の棒 */
-.sv-gain { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; margin-top: 20px; font-size: 14px; line-height: 1; }
+.sv-gain { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; margin-top: 20px; font-size: 14px; line-height: 1; }
 .sv-gain i { width: var(--w); height: 14px; border-radius: 0 3px 3px 0; background: var(--c-shu); }
 .sv-gain i:first-of-type { background: #a9b5a8; }
+/* 差の印：前と後の棒を括弧でつなぎ、何倍かを書く */
+.sv-gain b { grid-column: 3; grid-row: 1 / 3; display: flex; align-items: center; align-self: stretch; padding-left: 28px; background: linear-gradient(#b5431f, #b5431f) 8px 50% / 12px 2px no-repeat; font-size: 17px; white-space: nowrap; color: #b5431f; position: relative; }
+.sv-gain b::before { content: ""; position: absolute; inset: 6px auto 6px 0; width: 8px; border: 2px solid #b5431f; border-left: 0; }
 @media (max-width: 899px) { .sc-reach { width: 100%; } }

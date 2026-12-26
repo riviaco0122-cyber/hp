@@ -14,12 +14,12 @@ SV_TERMS = "税別｜1か月から｜解約は1週間前まで"
 WEB_SHORT = {
     "search-ads": dict(
         fee_at="lb",
-        pain_title="広告費を、|無駄にしたくないとき",
-        pains=[("前に広告を出したが、|合わなかった", "合わなかった理由を、地域と言葉から探します"),
-               ("どんな広告に|すればよいか、|分からない", "頼みたい人が使う言葉で、広告文を書きます"),
-               ("広告が効いているか|分からない", "毎月の結果を見て、続けるかを決められます")],
-        lead="困って検索した、そのときに御社の広告を見せます。準備から毎月の見直しまで引き受けます。",
-        secs=["case", "words", "vs"],
+        pain_title="クリックは増えたのに、|問い合わせが|来ないとき", pain_lead="広告が悪いとは限りません。出す言葉、広告文、開いたページのどれかが、ずれています。",
+        pains=[("クリックはあるのに、|問い合わせがない", "依頼と関係のない検索にも、広告が出ている", "実際に検索された言葉を見て、出さない言葉を足します"),
+               ("広告を開いて、|すぐ離れてしまう", "広告で言ったことが、開いたページに書かれていない", "広告文と、ページの最初の言葉を合わせます"),
+               ("効いているか、|判断できない", "電話やLINEで来た問い合わせを、数えていない", "問い合わせを数え、1件あたりの費用でお伝えします")],
+        lead="検索広告は、見せる相手を広げるほど、頼む気のない人のクリックにも費用がかかります。出す言葉と出さない言葉を決め、問い合わせ1件にいくらかかったかを見て、毎月直します。",
+        secs=["words", "case", "numbers", "vs"],
         case_title="「半信半疑」から、|月平均9件の|見積もり依頼へ。",
         works=[("言葉を選ぶ", "o-lens"), ("広告文を書く", "o-note"), ("地域と予算を|決める", "o-pin"), ("毎月、|報告して直す", "o-letter")],
         vs_title="急ぐなら検索広告、|長く続けるならSEO。",
@@ -30,27 +30,26 @@ WEB_SHORT = {
     ),
     "website": dict(
         fee_at="rt",
-        pain_title="古いホームページを、|直せずにいるとき",
-        pains=[("何年も|直していない", "使える文章と写真は残すので、一から用意しなくて済みます"),
-               ("仕事の中身が|伝わっていない", "何を頼めるかを、初めての人にも分かる形にします"),
-               ("公開したあと、|更新できない", "送っていただければ、月1回、当社で差し替えます")],
-        lead="何を頼める会社かが、初めて見た人にも伝わるように。6つのページをつくり、公開したあとの管理まで引き受けます。",
+        pain_title="きれいにしても、|問い合わせが|増えないとき", pain_lead="足りないのは、デザインではなく、頼む人が知りたいことかもしれません。",
+        pains=[("見られているのに、|問い合わせがない", "会社の言いたいことが並び、料金や頼み方が分からない", "頼む人が確かめる順に、範囲、料金の目安、流れを載せます"),
+               ("ほかの会社と、|同じに見える", "「丁寧」「安心」など、どこでも言える言葉で書いている", "選ばれている理由を伺い、仕事の事実で違いを書きます"),
+               ("公開したまま、|古くなっていく", "誰が、いつ直すかが決まっていない", "送っていただいた文章や写真を、月1回、当社で差し替えます")],
+        lead="紹介された人も、検索した人も、頼む前にホームページで確かめます。見た目を新しくする前に、何が不安で、何が決め手になるかを考え、載せることと順番を決めます。",
         ask_after=("price", "プランは、|あとから変えられます。"),
-        secs=["case", "pages", "own"],
+        secs=["pages", "case", "own"],
         case_title="毎月数件だった|直接の問い合わせが、|10数件に|なりました。",
-        case_say="15年ほど前のページを、すべてつくり直しました。検索から見つけてもらう計画も、一緒に考えました。",
         steps=[("you", "相談"), ("we", "無料の|見本"), ("you", "見本を見て|決める"), ("we", "制作・|公開")],
         next="会社のことを伺い、無料の見本をつくります。頼むかどうかは、見てから決められます。",
     ),
     "map": dict(
         fee_at="lb",
-        pain_title="地図の情報が、|古いままのとき",
-        pains=[("営業時間が|前のまま", "登録と更新を引き受け、今の時間が出るようにします"),
-               ("載せる写真を|選べない", "写真を送るだけで、載せる10枚ほどを当社が選びます"),
-               ("口コミの返事に|迷う", "月1回、下書きをまとめて届けます。確かめて返すだけです")],
-        lead="今日は開いているか、どんな店か。地図を見た人が知りたいことを整え、更新と口コミの返信文づくりも続けます。",
+        pain_title="地図に出ているのに、|来てもらえないとき", pain_lead="地図で見つけたお客様は、口コミや写真を見て、行くかどうかを決めています。",
+        pains=[("近くで検索しても、|店が出てこない", "業種やサービスの登録が、探す人の言葉と合っていない", "業種、サービス、説明文を、お客様の言葉で書き直します"),
+               ("見られているのに、|来店が増えない", "店内、料金、駐車場など、決める材料が足りない", "来る前の不安が消える写真を、10枚ほど選びます"),
+               ("厳しい口コミが、|そのままに|なっている", "返信がなく、読んだ人には店の考えが分からない", "次に読む人に向けて、返信文の下書きをつくります")],
+        lead="地図で上に出ても、営業時間が違う、店の中が分からない、では選ばれません。見つけてもらうことと、選んでもらうこと。その両方を整えます。",
         ask_after=("look", ""),
-        secs=["look", "reply"],
+        secs=["rank", "look", "reply"],
         price_title="はじめの設定と、|毎月の運用の料金",
         note="別にかかるもの：写真の撮影、2店舗目から。",
         steps=[("you", "相談"), ("we", "今の情報の|確認"), ("you", "本人確認と|写真"), ("we", "初期設定・|運用")],
@@ -59,12 +58,12 @@ WEB_SHORT = {
     ),
     "seo": dict(
         fee_at="rt",
-        pain_title="記事が、|続かないとき",
-        pains=[("書く題が|思いつかない", "書く題は当社が決めるので、題に悩まなくて済みます"),
-               ("書く時間がない", "お話しいただくだけで、記事になります"),
-               ("前のページが|古いまま", "今あるページも、見つかりやすく直します")],
-        lead="お客様によく聞かれることを、検索する人に向けた記事にします。毎月1本つくり、今あるページも直します。",
-        secs=["case", "wall", "vs"], case_cls="is-light",
+        pain_title="記事を書いても、|仕事に|つながらないとき", pain_lead="原因は、記事の数ではなく、選んだ言葉と、書いた中身にあります。",
+        pains=[("書いた記事が、|読まれない", "検索した人の知りたいことと、書いたことがずれている", "上に出ているページを調べ、何を知りたい検索かを確かめます"),
+               ("読まれても、|問い合わせがない", "依頼から遠い言葉で書いている", "依頼に近い言葉から、書く順番を決めます"),
+               ("記事が増えて、|まとまりがない", "同じ疑問に、いくつものページが答えている", "似たページをまとめ、今あるページから直します")],
+        lead="たくさん読まれる記事が、仕事につながるとは限りません。依頼に近い言葉から順に選び、御社の経験で答えます。記事を毎月1本つくり、今あるページも直します。",
+        secs=["words", "only", "case", "wall", "vs"], case_cls="is-light",
         case_title="毎月数件だった|直接の問い合わせが、|10数件に。",
         case_say="ホームページのつくり直しと、検索から見つけてもらう計画を合わせた結果です。",
         vs_title="検索で見つかるまで、|数か月かかります。",
@@ -77,13 +76,13 @@ WEB_SHORT = {
     ),
     "sns-ads": dict(
         fee_at="rb",
-        pain_title="地元で、まだ|知られていないとき",
-        pains=[("来てほしい人に|届いていない", "住んでいる地域と年代を絞って、知らせます"),
-               ("広告の画像を|つくれない", "いただいた写真や動画を、広告に仕立てます"),
-               ("SNSは、若い人の|ものだと思う", "当社が支援した整体院には、40代〜60代の方も来院されました")],
-        lead="来てほしい地域と年代に絞って、InstagramやFacebookで知らせます。つくるところから毎月の見直しまで引き受けます。",
-        ask_after=("make", "写真の撮影も、|承ります。"),
-        secs=["seitai", "kengakukai", "make", "vs"],
+        pain_title="広告は見られたのに、|予約が増えないとき", pain_lead="見られたあとに何が起きているかで、直す所が変わります。",
+        pains=[("「いいね」は付くのに、|予約がない", "反応を増やす設定で、広告を出している", "予約や問い合わせを目的にして、広告を出します"),
+               ("初めはよかったのに、|反応が落ちた", "同じ画像を、同じ人に何度も見せている", "切り口の違う画像をつくり、入れ替えます"),
+               ("若い人にしか|届かないと思う", "年代の思い込みで、SNSを外している", "来てほしい年代と地域に絞って、小さな予算で確かめます")],
+        lead="SNSを見ている人は、何かを買うために開いているわけではありません。誰に見せるかと同じくらい、何を見せて手を止めてもらうかで、結果が変わります。",
+        ask_after=("kengakukai", "写真の撮影も、|承ります。"),
+        secs=["seitai", "make", "kengakukai", "numbers", "vs"],
         vs_title="初めて知ってもらうか、|つながりを続けるか。",
         note="広告費は、SNSの運営会社に支払う実費です。撮影が必要な場合は、別に見積もりをお出しします。",
         steps=[("you", "相談"), ("we", "計画と|見積もり"), ("you", "広告の|確認"), ("we", "配信・|見直し")],
@@ -92,13 +91,13 @@ WEB_SHORT = {
     ),
     "sns": dict(
         fee_at="lb",
-        pain_title="投稿が、|止まっているとき",
-        pains=[("何を投稿するか|思いつかない", "年間の予定があるので、その日に題材を探さなくて済みます"),
-               ("画像と文章を|つくれない", "送っていただいた写真に、文章を付けて仕上げます"),
-               ("続ける人が|いない", "写真を送っていただければ、週2回の投稿は当社が続けます")],
-        lead="お願いするのは、写真を送ることと、内容の確認です。考えるのも、書くのも、週2回の投稿も引き受けます。",
+        pain_title="投稿しても、|反応がないとき", pain_lead="回数を増やす前に、何のための投稿かを分けて考えます。",
+        pains=[("投稿しても、|反応がない", "お知らせと宣伝が、続いている", "見る人の役に立つ題材を、投稿の柱にします"),
+               ("フォロワーは増えても、|来店につながらない", "投稿を見たあと、次にすることが分からない", "予約や道順へ進む言葉を、投稿に添えます"),
+               ("担当者が忙しくなると、|止まってしまう", "その日の思いつきで、題材を探している", "年間の予定を先につくり、当社が週2回投稿します")],
+        lead="宣伝ばかりのアカウントは、見続けてもらえません。誰の、どんなときに役立つ投稿かを決めてから、週2回の投稿を代わりに続けます。",
         ask_after=("calendar", ""),
-        secs=["calendar", "phone", "vs"],
+        secs=["pillars", "calendar", "vs"],
         vs_title="つながり続けるなら|SNS運用、|急いで知らせるなら|SNS広告。",
         price_title="週2回の投稿を、|続ける料金",
         works=[("年間の予定を|立てる", "o-calendar"), ("画像と文章を|つくる", "o-note"), ("週2回、|投稿する", "o-talk"), ("毎月、反応を|報告する", "o-letter")],
@@ -109,76 +108,60 @@ WEB_SHORT = {
     ),
     "strategy": dict(
         fee_at="rt",
-        pain_title="何から始めるか、|迷っているとき",
-        pains=[("広告もSNSも勧められて、|順番が分からない", "先にする1つと、今はしないことを決めます"),
-               ("いくらかければよいか|見当がつかない", "はじめの費用と毎月の費用を、計画書に書きます"),
-               ("決めたことが、|続くか不安", "月1回、結果を見て、次にすることを決め直します")],
-        lead="勧められたものを、全部やる必要はありません。先にすることと、今はしないことを、予算と一緒に決めます。", hero="wide",
+        pain_title="施策を増やしても、|成果が出ないとき", pain_lead="誰に、何を伝えるかが決まっていないと、施策は1つずつ空回りします。",
+        pains=[("広告もSNSもしたのに、|問い合わせが増えない", "誰に何を伝えるかが、施策ごとに違う", "来てほしい人と伝えることを決め、すべての施策をそろえます"),
+               ("いつも、価格で|比べられてしまう", "お客様から見た違いが、言葉になっていない", "選んだお客様の理由を確かめ、違いを言葉にします"),
+               ("何が効いているのか、|分からない", "数字を施策ごとに見て、売上とつなげていない", "売上から逆算して、毎月見る数字を決めます")],
+        lead="広告やSNSを増やしても成果が出ないとき、原因は施策の手前にあるのかもしれません。誰に来てほしいか、なぜ御社が選ばれるのか。そこを決めてから、施策と予算を組みます。", hero="wide",
         ask_after=("tree", ""),
-        secs=["stages", "env", "strong", "aim", "act", "tree", "meet", "keep"],
+        secs=["tree", "issue", "stages", "env", "strong", "aim", "act", "meet", "keep"],
         price_title="計画と、|月1回の|打ち合わせの料金",
         works=[("お客様を|決める", "o-lens"), ("強みを|言葉にする", "o-note"), ("順番と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
         note="別にかかるもの：ホームページの制作や、広告の運用などの作業。",
-        steps=[("you", "相談"), ("we", "聞き取りと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
+        steps=[("you", "相談"), ("we", "ヒアリングと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
         term="計画をお渡しするまでの期間は、お見積もりのときにお伝えします。",
         next="今していることと困りごとを伺います。計画より先にすることがあれば、そうお伝えします。",
     ),
     "recruit-plan": dict(
         fee_at="rt",
-        pain_title="辞める人が出てから、|慌てないために",
-        pains=[("求人を出すほかに、|何をすればよいか", "求人の前にすることを、順番に並べます"),
-               ("どんな人を採るか|決めきれない", "譲れない条件が決まり、面接で迷いにくくなります"),
-               ("いくらかかるか|分からない", "求人や広告にかかる額まで、計画に入れます")],
-        lead="欠員が出てから求人を急いで出すと、選ぶ時間がありません。採りたい人と、募集の時期・方法・予算を、先に決めておきます。", hero="wide",
+        pain_title="採用しても、|人が足りない|ままのとき", pain_lead="応募の数を増やす前に、人が続かない理由を確かめます。",
+        pains=[("採用しても、|すぐに辞めてしまう", "聞いていた仕事と、実際の仕事が違っている", "辞めた理由を伺い、求人の書き方と受け入れ方を直します"),
+               ("応募はあるのに、|合う人と|出会えない", "来てほしい人を、年齢と経験だけで決めている", "長く働く人の、仕事の選び方から考えます"),
+               ("いつも、急いで|募集している", "人が辞めてから、準備を始めている", "1年の予定を立て、募集の前に準備を終えます")],
+        lead="採用は、入社がゴールではありません。長く働いている人は、なぜ続けているのか。辞めた人は、何が違ったのか。その理由から、来てほしい人、伝えること、募集の時期と予算を決めます。", hero="wide",
         ask_after=("sort", ""),
-        secs=["three_r", "sort", "start", "budget"],
+        secs=["need", "who", "three_r", "sort", "numbers", "stay", "start", "budget"],
         price_title="計画と、|月1回の|打ち合わせの料金",
-        works=[("採りたい人を|決める", "o-badge"), ("働く魅力を|言葉にする", "o-note"), ("時期と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
-        note="別にかかるもの：求人原稿やホームページの制作、広告の運用。",
-        steps=[("you", "相談"), ("we", "聞き取りと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
+        works=[("来てほしい人を|決める", "o-badge"), ("働く魅力を|言葉にする", "o-note"), ("時期と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
+        note="別にかかるもの：採用ホームページの制作、広告の運用、採用代行。",
+        steps=[("you", "相談"), ("we", "ヒアリングと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
         term="計画をお渡しするまでの期間は、お見積もりのときにお伝えします。",
-        next="採りたい人と時期を伺います。求人票を直すだけで足りるときは、そうお伝えします。",
+        next="来てほしい人と時期を伺います。求人票を直すだけで足りるときは、そうお伝えします。",
     ),
     "recruit-site": dict(
         fee_at="lb",
-        pain_title="求人票だけでは、|伝わらないとき",
-        pains=[("会社のよさを|載せる場所がない", "仕事、働く人、条件を、6つのページで見せます"),
-               ("仕事の中身が|伝わっていない", "一日の流れが、時刻と写真で分かるようにします"),
-               ("文章を|書けない", "お話を伺って、文章は当社でつくります")],
-        lead="どんな人と、どう働くのか。応募の前に知りたいことを、6つのページで見せます。会社のホームページがなくても頼めます。",
-        ask_after=("when", "会社のホームページが|なくても頼めます。"),
-        secs=["case", "day", "when", "six"],
+        pain_title="応募はあるのに、|合う人と|出会えないとき", pain_lead="応募の数より先に、会社のどこを、誰に伝えるかを見直します。",
+        pains=[("応募はあっても、|会社に合う人が|少ない", "来てほしい人が、社内でも言葉になっていない", "活躍している方の様子を伺い、来てほしい人を決めます"),
+               ("面接や内定のあとに、|辞退される", "会社の中身が分からず、条件だけで比べられている", "仕事、人、目指すことを見せ、選ぶ理由をつくります"),
+               ("入社しても、|早く辞めてしまう", "入る前の期待と、実際の仕事がずれている", "大変なことも載せ、分かったうえで応募してもらいます")],
+        lead="求人票で伝わるのは、給与や勤務地などの条件です。条件だけで比べられると、御社で働く理由は伝わりません。誰に来てほしいかを決め、その人が応募を決めるまでの疑問に、6つのページで答えます。",
+        ask_after=("pages", "会社のホームページが|なくても頼めます。"),
+        secs=["first", "pages", "case", "real"],
         case_title="0件だった|直接の応募が、|毎月来るように|なりました。",
         price_title="つくる費用と、|毎月の管理",
         note="撮影と、ドメイン代などの実費は、別にかかります。",
         steps=[("you", "相談"), ("we", "無料の|見本"), ("you", "見本を見て|決める"), ("we", "制作・|公開")],
         next="職種と職場のことを伺い、無料の見本をつくります。頼むかどうかは、見てから決められます。",
     ),
-    "recruit-copy": dict(
-        fee_at="rt",
-        pain_title="求人票に、|何を書くか迷うとき",
-        pains=[("何を書けばよいか|分からない", "お話を伺って、書くことを当社が見つけます"),
-               ("給与は、すぐには|上げられない", "仕事の中身や帰る時間を、具体的に書きます"),
-               ("求人サイトごとに、|決まりが違う", "文字数などを合わせ、使える形でお渡しします")],
-        lead="給与を上げなくても、伝えられることはあります。経営者と現場の方にお話を伺い、仕事の中身が伝わる求人票にします。",
-        ask_after=("diff", ""),
-        secs=["diff", "hear", "why"],
-        price_title="1職種から、|1回ごとの料金",
-        works=[("お話を|伺う", "o-talk"), ("題と本文を|書く", "o-note"), ("写真の選び方を|伝える", "o-lens"), ("使える形で|渡す", "o-letter")],
-        note="別にかかるもの：求人サイトの掲載費、写真の撮影。毎月の費用はかかりません。",
-        steps=[("you", "求人票を|見せる"), ("we", "お話を|伺う"), ("you", "原稿の|確認"), ("we", "お渡し")],
-        term="原稿をお渡しするまでの期間は、お見積もりのときにお伝えします。",
-        next="今の求人票を見て、直す所をお伝えします。頼むかどうかは、聞いてから決められます。",
-    ),
     "recruit-ads": dict(
         fee_at="rt",
-        pain_title="求人が、|見られていないとき",
-        pains=[("載せたのに、|誰も見ていない", "求人サイトを見ていない人にも、SNSの広告で知らせます"),
-               ("広告の画像を|つくれない", "広告文と画像は、当社でつくります"),
-               ("広告が効いているか|分からない", "応募の数を毎月見て、続けるかを決められます")],
-        lead="よい求人票も、見られなければ応募は来ません。求人サイトやInstagramの広告を、毎月の見直しまで引き受けます。",
+        pain_title="広告費をかけても、|採用に|つながらないとき", pain_lead="応募の数だけを見ていると、直す所を間違えます。",
+        pains=[("載せたのに、|応募が来ない", "職種名が、仕事を探す人の使う言葉と違う", "検索される職種名にし、1つの求人に1つの職種で出します"),
+               ("応募はあっても、|採用に|つながらない", "良いことだけを書き、期待とのずれが起きている", "大変なところと、必要な条件をはっきり書きます"),
+               ("広告費だけが、|増えていく", "求人の中身を直す前に、予算を増やしている", "中身、応募の入り口、予算の順に直します")],
+        lead="応募が来ない理由は、見られていないからとは限りません。開かれていないのか、応募の手前でやめているのか。止まっている所を確かめてから、広告と予算を直します。",
         ask_after=("cost", ""),
-        secs=["cost", "age"],
+        secs=["numbers", "cost", "age"],
         works=[("出す場所を|決める", "o-lens"), ("広告文と画像を|つくる", "o-note"), ("地域と予算を|決める", "o-pin"), ("応募の数を|報告する", "o-letter")],
         note="広告費は、求人サイトやSNSの運営会社に支払う実費です。撮影が必要な場合は、別に見積もりをお出しします。",
         steps=[("you", "相談"), ("we", "計画と|見積もり"), ("you", "広告の|確認"), ("we", "配信・|見直し")],
@@ -187,23 +170,23 @@ WEB_SHORT = {
     ),
     "recruit-rpo": dict(
         fee_at="rt",
-        pain_title="応募への返事が、|遅れるとき",
-        pains=[("連絡する|時間がない", "応募のお礼も、質問への返事も引き受けます"),
-               ("面接の日が|決まらない", "空いている時間を伺い、応募した方との日程調整を引き受けます"),
-               ("応募を|待つだけに|なっている", "合いそうな人に、当社から声をかけます")],
-        lead="応募のお礼から面接の日程調整まで、当社の担当者が引き受けます。御社は、面接と採用の判断に集中できます。", hero="wide",
+        pain_title="現場の仕事と、|採用の仕事が|重なっているとき", pain_lead="忙しい時期ほど、返事が遅れ、来てくれるはずの人が離れていきます。",
+        pains=[("応募者への返事が、|遅れてしまう", "現場の仕事の合間に、1人で対応している", "お礼も日程の調整も、専任の担当者が引き受けます"),
+               ("スカウトを送っても、|返事が来ない", "全員に、同じ文面を送っている", "経歴のどこを見て声をかけたかを、文面に書きます"),
+               ("求人を出し直しても、|同じ結果になる", "辞退の理由が、どこにも残っていない", "段階ごとの人数と理由を記録し、求人票を直します")],
+        lead="求人票の作成、スカウト、応募者への返事、日程の調整。専任の担当者が毎日の実務を引き受け、どこで人が離れているかも報告します。御社は、応募した方と話すことに時間を使えます。", hero="wide",
         ask_after=("letter", ""),
-        secs=["letter", "days", "rule"],
+        secs=["days", "letter", "sheet", "numbers"],
         price_title="専任の担当者|1名の料金",
-        works=[("求人を|管理する", "o-note"), ("合いそうな人に|声をかける", "o-letter"), ("応募者に|返事をする", "o-talk"), ("面接の日を|決める", "o-calendar")],
+        works=[("求人票を|書く", "o-note"), ("合いそうな人に|声をかける", "o-letter"), ("応募者に|返事をする", "o-talk"), ("面接の日を|決める", "o-calendar")],
         note="一部だけなら、月20万円より安くお見積もりします。面接と採用の決定は、御社にお願いします。別にかかるもの：広告の配信と手数料。",
         steps=[("you", "相談"), ("we", "分担と|見積もり"), ("you", "文面を|確かめる"), ("we", "連絡を|始める")],
         term="連絡の代行を始めるまでの期間は、お見積もりのときにお伝えします。",
         next="任せたい仕事を伺い、分担と金額をお伝えします。一部の仕事だけでも構いません。",
     ),
     "marketing": dict(
-        lead="よい仕事をしていても、知られていなければ選ばれません。ホームページ、地図、検索、広告、SNSの中から、必要なところを直します。",
-        menu={"strategy": "何から始めるかを決める", "website": "会社の顔になる、6つのページ", "map": "近くで探す人に、地図で見つけてもらう", "seo": "検索で見つかる記事を、毎月1本",
+        lead="よい仕事をしていても、知られていなければ選ばれません。ホームページ、地図、検索、広告、SNSの中から、必要なところを改善します。",
+        menu={"strategy": "誰に、何を、どう届けるかを決める", "website": "頼む前の疑問に答える、6つのページ", "map": "近くで探す人に、地図で見つけてもらう", "seo": "検索で見つかる記事を、毎月1本",
               "search-ads": "今探している人に、広告を出す", "sns-ads": "まだ知らない地域の人に、知らせる", "sns": "週2回の投稿を、続ける"},
         cta="問い合わせが|増えない理由を、|一緒に確かめます。",
         spans=[(0, 25), (25, 25), (50, 50), (62, 38)],
@@ -212,8 +195,8 @@ WEB_SHORT = {
         next="今の様子を伺い、どこから直すとよいかをお伝えします。1つだけ頼んでも構いません。",
     ),
     "recruit": dict(
-        lead="よい職場でも、求人票の数行では伝わりません。採用ホームページ、求人原稿、広告、応募者への連絡の中から、必要なところを直します。",
-        menu={"plan": "誰を、いつ、どう採るかを決める", "site": "働く一日が見える、6つのページ", "copy": "応募する人が知りたい順に、書き直す", "jobads": "求人サイトやInstagramで、知らせる", "rpo": "応募者への返事と、面接の日程調整"},
+        lead="よい職場でも、求人票の数行では伝わりません。採用ホームページ、求人原稿、広告、応募者への連絡の中から、必要なところを改善します。",
+        menu={"plan": "来てほしい人の決め方から、入社したあとまで", "site": "会社に合う人と出会う、6つのページ", "jobads": "求人サイトやInstagramで、知らせる", "rpo": "求人票の作成から、応募者への返事まで"},
         cta="応募が来ない理由を、|一緒に確かめます。",
         spans=[(0, 25), (25, 50), (50, 50), (62, 38)],
         ease=[("見積もりが先", "追加の費用がかかるときは、先に金額をお伝えします。"),
@@ -222,11 +205,11 @@ WEB_SHORT = {
     ),
 }
 
-ROAD_PICS = {"marketing": ("know", "find", "check", "o-phone"), "recruit": ("j-know", "j-check", "j-decide", "o-talk")}
+ROAD_PICS = {"marketing": ("know", "find", "check", "o-phone"), "recruit": ("j-know", "j-decide", "o-talk", "o-badge")}
 
 
 def sv_css():
-    return "\n".join(f'    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service", "service-scenes", "service-analysis", "service-depth"))
+    return "\n".join(f'    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service", "service-scenes", "service-analysis", "service-depth", "service-think"))
 
 
 def sv_more(label, rows):
@@ -243,51 +226,64 @@ def sv_split(items):
     return f'<p class="sv-split" aria-hidden="true">{"".join(f"""<i style="flex: {v} 1 0"></i>""" for v in items)}</p>'
 
 
-# 一覧の例に添える写真（支援先の写真ではないので「写真はイメージです」と添える）と、当社がしたこと
+# 一覧の例に添える写真（支援先の写真ではないので「写真はイメージです」と添える）と、結果・依頼の前・当社がしたこと
 CASE_BIG = {
-    "koumuten": ("u-diy-tools", "木の板と電動の工具", "50% 50%", "6か月後、|見積もり依頼が|月平均9件に。", "広告を、車で40分以内の人に絞りました。"),
-    "seitai": ("u-folded-towels", "窓辺に重ねたタオル", "50% 60%", "初めての予約が、|約4倍に。", "35〜65歳の地域の人に、広告を見せました。"),
-    "kengakukai": ("b-kitchen-breakfast", "台所で朝食を用意する二人", "60% 50%", "見学会の予約が、|月平均15組に。", "子育て世代に、動画で知らせました。"),
-    "reform": ("u-washitsu-shoji", "障子から日が入る和室", "50% 60%", "直接の問い合わせが、|毎月10数件に。", "古いページを、すべてつくり直しました。"),
-    "ryokan": ("u-ryokan-room", "座卓に茶器を置いた旅館の客室", "50% 60%", "0件だった|直接の応募が、|毎月来るように。", "採用のページを、会社のものと分けました。"),
+    "koumuten": ("u-diy-tools", "木の板と電動の工具", "50% 50%", "6か月後、|見積もり依頼が|月平均9件に。", "紹介と折込チラシが頼りで、チラシの反応は年々減っていました。", "広告を車で40分以内の人に絞り、電話とLINEのボタンを画面の下に置きました。"),
+    "seitai": ("u-folded-towels", "窓辺に重ねたタオル", "50% 60%", "初めての予約が、|約4倍に。", "近くに競合が増え、口コミとチラシの反応が減っていました。", "35〜65歳の地域の人に広告を見せ、LINEで予約できるようにしました。"),
+    "kengakukai": ("b-kitchen-breakfast", "台所で朝食を用意する二人", "60% 50%", "見学会の予約が、|月平均15組に。", "折込チラシが、子育て世代に届きにくくなっていました。", "家事のしやすさや収納を見せる15秒の動画を、広告にしました。"),
+    "reform": ("u-washitsu-shoji", "障子から日が入る和室", "50% 60%", "直接の問い合わせが、|毎月10数件に。", "15年ほど前のホームページを、少しずつ直して使っていました。", "すべてつくり直し、検索で見つけてもらう計画も一緒に考えました。"),
+    "ryokan": ("u-ryokan-room", "座卓に茶器を置いた旅館の客室", "50% 60%", "0件だった|直接の応募が、|毎月来るように|なりました。", "", ""),
 }
 
 
 def sv_case_big(cid, href):
     """一覧の例：画面の端まで届く写真に、結果の札を重ねる。見出しは結果、したことは1行。前と後で数えたものが違う会社は、前の広告の件数と費用を、矢印で比べずに添える"""
     c = WEB_CASES[cid]
-    name, alt, pos, title, did = CASE_BIG[cid]
+    name, alt, pos, title, was, did = CASE_BIG[cid]
     cost = "" if len(c["num"]) > 1 else f'<p class="sv-cards__cost">{"".join(f"<span>{e(t)}　{e(x)}</span>" for t, x in c["cost"])}</p>'
     said = next((v for k, v in c["rows"] if "声" in k), "")
     said_html = e(said.strip("「」").split("」「")[-1]).replace("40代〜60代", "<n-b>40代〜60代</n-b>")
+    did = f'<dl class="sv-big__did"><div><dt>依頼の前</dt><dd>{e(was)}</dd></div><div><dt>当社がしたこと</dt><dd>{e(did)}</dd></div></dl>' if did else ""
     voice = f'<p class="sv-big__voice">「{said_html}」<small>担当者の声</small></p>' if said else ""
     return f"""<li><div class="sv-big__ph" style="--pos: {pos}">{photo(name, alt=alt, width=1920, height=1280, sizes="(max-width: 899px) 100vw, 64vw")}</div>
-          <a href="{href}#case"><p class="wcase__who">{e(c["who"])}</p><h3>{lines_html(title)}</h3>{sv_nums(c)}<p class="sv-big__did">{e(did)}</p>{cost}{voice}<span class="wmore">詳しく見る {ARROW}</span></a></li>"""
+          <a href="{href}#case"><p class="wcase__who">{e(c["who"])}</p><h3>{lines_html(title)}</h3>{sv_nums(c)}{did}{cost}{voice}<span class="wmore">詳しく見る {ARROW}</span></a></li>"""
+
+
+def sv_case_steps(cid):
+    """例が1社だけの一覧（採用）で、結果の札の下に、依頼の前・したこと・そのあとを画面の見本つきで順に見せる"""
+    c = WEB_CASES[cid]
+    pics = [shot("d-company", "会社のホームページの見本。採用情報は、一番下の小さなリンクだけ"), shot("minamo-top-pc", "採用専用のホームページの見本"), ""]
+    t, groups = c["voices"]
+    xs = [x for _, g in groups for x in g]
+    voice = f'<div class="sv-steps__said"><p>{e(t)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>'
+    items = "".join(f'<li><h4>{e(k)}</h4><p>{e(v)}</p>{p or voice}</li>' for (k, v), p in zip(c["rows"], pics))
+    return f'<div class="container"><ol class="sv-steps">{items}</ol></div>'
 
 
 def sv_case(cid, title, ask="", fig="", say="", sid="case", cls=""):
-    """支援した会社の例：数字が一番大きい。したことは見出しの1文、依頼の前にかかっていた費用と声は短く見せ、いきさつは開く欄。
+    """支援した会社の例：数字が一番大きい。したことは見出しの1文、依頼の前・したこと・そのあとを3段で順に見せ、費用と担当者の声を添える。
     声のない会社は、結果の読み方（say）を同じ場所に置く"""
-    c = WEB_CASES[cid]
-    side, rest = f'<p class="sv-case__say">{e(say)}</p>', ""
+    c, key_mock = WEB_CASES[cid], "sc-redo" in fig
+    side = f'<p class="sv-case__say">{e(say)}</p>' if say else ""
     for k, v in c["rows"]:
         if "担当者の声" in k:
             first, *tail = [x + "」" for x in v.split("」") if x]
-            side, rest = f'<blockquote class="wcase__voice"><p>{e(first).replace("ようになりました。」", "<wbr><n-b>ようになりました。」</n-b>")}</p><cite>{e(k)}</cite></blockquote>', "".join(tail)
-    rows = [(k, e(v)) for k, v in c["rows"] if "声" not in k] + ([("担当者の声", e(rest))] if rest else [])
+            said = "".join(f'<p>{e(x).replace("ようになりました。」", "<wbr><n-b>ようになりました。」</n-b>")}</p>' for x in (first, *tail))
+            side = f'<blockquote class="wcase__voice">{said}<cite>{e(k)}</cite></blockquote>'
+    rows = [(k, e(v)) for k, v in c["rows"] if "声" not in k]
     cost = "".join(f'<div><dt>{e(t)}</dt><dd>{money(x)}</dd></div>' for t, x in c.get("cost", []))
-    grid = f'<div class="sv-case__grid">{side}{f"""<dl class="sv-case__cost">{cost}</dl>""" if cost else ""}</div>'
+    grid = f'<div class="sv-case__grid">{side}{f"""<dl class="sv-case__cost">{cost}</dl>""" if cost else ""}</div>' if side or cost else ""
     if "voices" in c:
-        t, xs = c["voices"]
-        grid = f'<div class="sv-voices"><p>{e(t)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>'
+        t, groups = c["voices"]
+        grid = f'<div class="sv-voices"><p>{e(t)}</p><dl>{"".join(f"<div><dt>{e(k)}</dt>{chr(10).join(f'<dd>{e(x)}</dd>' for x in xs)}</div>" for k, xs in groups)}</dl></div>'
     return f"""    <section class="sv-sec sv-case{" " + cls if cls else ""}" id="{sid}">
       <div class="container reveal">
         <div class="sv-case__top{"" if fig else " sv-case__top--num"}"><div><p class="wcase__who">実際に支援した会社：{e(c["who"])}</p>
         <h2 class="sv-h">{lines_html(title)}</h2></div>
         {fig}<div class="sv-case__plate">{sv_nums(c)}</div>{"" if fig or cost or "voices" in c else side}</div>
+        <ol class="sv-story">{"".join(f"<li><h3>{e(k)}</h3><p>{x}</p></li>" for k, x in rows)}</ol>
         {grid if fig or cost or "voices" in c else ""}
-        {sv_more("この会社の、詳しいいきさつ", rows)}
-        <p class="wcase__note">結果は、業種や地域、時期によって変わります。</p>{ask}
+        <p class="wcase__note">{"画面はイメージです。" if key_mock else ""}結果は、業種や地域、時期によって変わります。</p>{ask}
       </div>
     </section>"""
 
@@ -319,7 +315,7 @@ def sv_term_bars():
 
 def sv_people(key):
     xs = WEB_DETAIL[key]["people"]
-    both = '<p class="sv-people sv-people--both"><b>代表は2人とも、リクルート出身です。</b></p>' if WEB_DETAIL[key]["parent"] == "recruit" else ""
+    both = f'<p class="sv-people sv-people--both"><b>{lines_html("採用は、入社で終わりではありません。|長く働いてもらえるかまで|一緒に考えます。")}</b></p>' if WEB_DETAIL[key]["parent"] == "recruit" else ""
     return both + "".join(f'<p class="sv-people"><b>代表社員 {e(n)}</b><span>{e(t)}</span>{"" if i < len(xs) - 1 else """<a href="about.html">代表の紹介</a>"""}</p>' for i, (n, t) in enumerate(xs))
 
 
@@ -356,13 +352,13 @@ def sp_ask(key):
 
 
 def sv_pains(key):
-    """お客様の目の前にある画面・紙（web_troubles.py）と、悩み → 当社がすること"""
+    """起きていること → よくある原因 → 当社がすること。右上に、お客様の目の前にある画面・紙（web_troubles.py）"""
     s = WEB_SHORT[key]
-    rows = "".join(f'<li><h3>{lines_html(p)}</h3><p>{e(a)}</p></li>' for p, a in s["pains"])
+    rows = "".join(f'<li><h3>{lines_html(p)}</h3><p class="is-why"><small>よくある原因</small>{e(w)}</p><p class="is-do"><small>当社がすること</small>{e(a)}</p></li>' for p, w, a in s["pains"])
     return f"""    <section class="sv-sec" id="pains">
-      <div class="container reveal sv-pains"><h2 class="sv-h">{lines_html(s["pain_title"])}</h2>
+      <div class="container reveal sv-pains"><div><h2 class="sv-h">{lines_html(s["pain_title"])}</h2><p class="sv-lead">{e(s["pain_lead"])}</p></div>
         {sv_trouble(key)}
-        <div><p class="sv-pains__h" aria-hidden="true"><span>お困りのこと</span><b>当社がすること</b></p><ol>{rows}</ol></div>{sp_ask(key)}</div>
+        <ol>{rows}</ol>{sp_ask(key)}</div>
     </section>"""
 
 
@@ -382,6 +378,7 @@ def sv_next(links, more=""):
     items = "".join(f'<li><a href="{h}"><span class="sv-next__pics">{"".join(sv_pic(p) for p in ps)}</span><b>{lines_html(sv_name(t))}</b>{ARROW}</a></li>' for h, t, ps in links)
     return f"""    <section class="sv-sec sv-sec--soft" id="next">
       <div class="container reveal sv-next"><div><h2 class="sv-h">ほかのサービス</h2>{more}</div><ul class="is-{len(links)}">{items}</ul></div>
+      <p class="container sv-made">見本の会社やお店の画面・書類・地図は、説明のためにつくったものです。</p>
     </section>"""
 
 
@@ -389,7 +386,7 @@ def sv_next(links, more=""):
 def sv_find():
     """検索した言葉・広告・開いたページ"""
     return fig("sv-find", shot("d-serp", "「給湯器 お湯が出ない」と検索して、修理会社の広告が一番上に出たところ", eager=True, cls="is-phone")
-               + shot("hoshimizu-top-sp", "広告から開くページ。「お湯が出ない。それ、直せます。」の見出しと電話番号", eager=True, cls="is-phone"), "架空の修理会社", "検索した人が、修理会社のページを開くまで")
+               + shot("hoshimizu-top-sp", "広告から開くページ。「お湯が出ない。直せます。」の見出しと電話番号", eager=True, cls="is-phone"), "検索した人が、修理会社のページを開くまで")
 
 
 def sv_words():
@@ -399,8 +396,7 @@ def sv_words():
     return f"""    <section class="sv-sec sv-sec--soft" id="words">
       <div class="container reveal">
         <h2 class="sv-h">{lines_html("頼みたい人が使う|言葉を選んで、|広告を出します。")}</h2>
-        <figure class="sv-words"><div><p>出す</p><ul>{li(on)}</ul></div><div class="is-off"><p>出さない</p><ul>{li(off)}</ul></div>
-          <figcaption>見本（架空の修理会社）</figcaption></figure>
+        <figure class="sv-words"><div><p>出す</p><ul>{li(on)}</ul></div><div class="is-off"><p>出さない</p><ul>{li(off)}</ul></div></figure>
       </div>
     </section>"""
 
@@ -412,7 +408,7 @@ def sv_works(items):
 
 
 SV_HERO = {"search-ads": sv_find, "website": website_hero, "map": map_hero, "seo": seo_hero, "sns-ads": sns_ads_hero, "sns": sns_hero, "strategy": strategy_hero,
-           "recruit-plan": recruit_plan_hero, "recruit-site": recruit_site_hero, "recruit-copy": recruit_copy_hero, "recruit-ads": recruit_ads_hero, "recruit-rpo": recruit_rpo_hero}
+           "recruit-plan": recruit_plan_hero, "recruit-site": recruit_site_hero, "recruit-ads": recruit_ads_hero, "recruit-rpo": recruit_rpo_hero}
 _CASE_FIG = {"search-ads": sv_area, "website": rebuild_fig, "seo": lambda: "", "recruit-site": divide_fig}
 
 
@@ -429,14 +425,16 @@ def _case(key):
 
 # 節の名前 → 組み立て（key を渡す）
 SV_SECS = {
-    "case": _case, "vs": _vs, "words": lambda k: sv_words(),
+    "case": _case, "vs": _vs, "words": lambda k: sv_words() if k == "search-ads" else seo_intent(WEB_DETAIL[k]),
+    "pages": lambda k: (website_design if k == "website" else recruit_site_design)(WEB_DETAIL[k]),
+    "numbers": lambda k: {"search-ads": search_numbers, "sns-ads": sns_ads_numbers, "recruit-plan": recruit_plan_numbers, "recruit-ads": recruit_ads_numbers, "recruit-rpo": recruit_rpo_numbers}[k](WEB_DETAIL[k]),
     "seitai": lambda k: sv_case("seitai", "3か月後、|初めての予約が|約4倍に|なりました。", ask_row(k, WEB_DETAIL[k]["ask"]), ages_fig()),
     "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組ほどから|月平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
     **{n: (lambda k, f=f: f(WEB_DETAIL[k])) for n, f in dict(
-        pages=website_pages, own=website_own, look=map_look, reply=map_reply, wall=seo_own, make=sns_ads_make, calendar=sns_calendar,
-        stages=strategy_flow, env=strategy_env, strong=strategy_strong, aim=strategy_aim, act=strategy_act, tree=strategy_tree, meet=strategy_meet, keep=strategy_keep, sort=recruit_plan_sort, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
-        day=recruit_site_day, when=recruit_site_when, six=recruit_site_pages, diff=recruit_copy_diff, hear=recruit_copy_hear, why=recruit_copy_why,
-        cost=recruit_ads_cost, age=recruit_ads_age, days=recruit_rpo_days, rule=recruit_rpo_rule, phone=sns_phone_photo, letter=recruit_rpo_reply).items()},
+        own=website_own, look=map_look, reply=map_reply, rank=map_rank, wall=seo_own, only=seo_only, make=sns_ads_angles, calendar=sns_calendar, pillars=sns_pillars,
+        stages=strategy_flow, env=strategy_env, strong=strategy_strong, aim=strategy_aim, act=strategy_act, tree=strategy_tree, meet=strategy_meet, keep=strategy_keep, issue=strategy_issue, need=recruit_plan_need, stay=recruit_plan_stay, who=recruit_plan_who, sort=recruit_plan_whw, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
+        first=recruit_site_first, real=recruit_site_real, sheet=recruit_rpo_sheet,
+        cost=recruit_ads_cost, age=recruit_ads_age, days=recruit_rpo_scope, letter=recruit_rpo_reply).items()},
 }
 
 
@@ -527,10 +525,10 @@ def _own_works(d):
 def _own_people(d):
     """採用：応募1件の広告費の実績（3職種）と、代表の2人の経歴"""
     rows = [x for x in WEB_AD_COST if x[0] in ("店舗スタッフ（アルバイト）", "介護", "施工管理")]
-    way = {"石原 佑真": ["リクルート", "人事のサービスの会社", "RIVIA&CO."], "片井 進太": ["静岡県庁", "メーカー", "リクルート", "人事のサービスの会社", "RIVIA&CO."]}
-    people = "".join(f'<li><p>代表社員</p><h3>{e(n)}</h3><ol>{"".join(f"<li>{e(x)}</li>" for x in way[n])}</ol></li>' for n, _ in WEB_PEOPLE)
-    return (sec("cost", "応募1件に、|広告費はいくらかかるか。", f'{ad_cost_bars(rows)}<p class="sc-cap">{e(AD_COST_NOTE)}</p><a href="service-recruit-ads.html#cost" class="wmore">ほかの職種も見る {ARROW}</a>', "sv-sec--soft", AD_COST_LEAD) + "\n\n"
-            + sec("project", d["own_title"], f'<ul class="sv-way">{people}</ul>'))
+    people = "".join(f'<li><p>代表社員</p><h3>{e(p["name"])}</h3><p class="sv-way__sum">{lines_html(p["sum"])}</p><dl>{"".join(f"<div><dt>{e(t)}</dt><dd>{e(x)}</dd></div>" for t, x in p["way"])}</dl></li>' for p in WEB_PEOPLE)
+    use = "".join(f"<li><b>{e(t)}</b><p>{e(x)}</p></li>" for t, x in WEB_PEOPLE_USE)
+    return (sec("cost", AD_COST_TITLE, f'{ad_cost_bars(rows, "")}{AD_COST_NOTE}<a href="service-recruit-ads.html#cost" class="wmore">ほかの職種も見る {ARROW}</a>', "sv-sec--soft", AD_COST_LEAD) + "\n\n"
+            + sec("project", d["own_title"], f'<ul class="sv-way">{people}</ul><div class="sv-use"><h3>だから、入社したあとまで考えます</h3><ol>{use}</ol></div><a href="about.html" class="wmore">代表の紹介 {ARROW}</a>', text=d["own_lead"]))
 
 
 def short_index_sections(key, name, steps, faq, extra):
@@ -566,15 +564,16 @@ def short_index_sections(key, name, steps, faq, extra):
     <section class="sv-sec sv-big" id="case">
       <div class="container reveal"><h2 class="sv-h">支援した会社の例</h2></div>
       <ol>{cases}</ol>
-      <div class="container"><p class="wcase__note">写真はイメージです。結果は、業種や地域、時期によって変わります。</p>{ask_row(key, d["ask"])}</div>
+      {sv_case_steps(xs[0][0]) if len(xs) == 1 else ""}
+      <div class="container"><p class="wcase__note">写真と画面はイメージです。結果は、業種や地域、時期によって変わります。</p>{ask_row(key, d["ask"])}</div>
     </section>
 
 {own}
 
     <section class="sv-sec sv-sec--soft" id="menu">
       <div class="container reveal">
-        <h2 class="sv-h">サービス一覧</h2><p class="sv-lead">料金は、それぞれのページに載せています。</p>
-        <ul class="sv-menu">{rows}</ul>{ask_row(key, "1つから頼めます。")}
+        <h2 class="sv-h">サービス一覧</h2><p class="sv-lead">1つのサービスから依頼ができます。<br>料金は、それぞれのページに載せています。</p>
+        <ul class="sv-menu">{rows}</ul>{ask_row(key, "どれを選ぶか迷ったら、|ご相談ください。")}
       </div>
     </section>
 

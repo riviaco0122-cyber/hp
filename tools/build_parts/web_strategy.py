@@ -10,27 +10,28 @@
 
 # 計画書に残るページ → 見本の画像（tools/samples/plan.html）
 SHEETS = {"市場の見通し": "market", "競合の比較": "rivals", "選ばれる理由の仮説": "reason", "伸ばす強み": "strong", "直す課題": "fix", "やめること": "stop",
-          "来てほしいお客様": "who", "お客様への約束": "promise", "後回しにする相手": "later", "施策の順番": "order", "予算の配分": "budget", "毎月見る数字": "watch"}
+          "お客様の9分類": "who", "お客様への約束": "promise", "相手ごとの伝え方": "later", "施策の順番": "order", "予算の配分": "budget", "毎月見る数字": "watch"}
 
 
-def chapter(sid, no, title, why, body, methods, doc, cls=""):
-    """段階1つ分。why＝なぜやるか（段落の列）、methods＝[(手法, 何をして何を決めるか)]、doc＝計画書に残るページ（SHEETS の名前。先頭の1枚を大きく見せる）"""
+def chapter(sid, no, title, why, body, methods, doc, cls="", fold=""):
+    """段階1つ分。why＝なぜやるか（段落の列）、methods＝[(手法, 何をして何を決めるか)]、doc＝計画書に残るページ（SHEETS の名前。先頭の1枚を大きく見せる）、fold＝手法を開く欄にまとめるときの見出し（図と表だけで文字が多い段階）"""
     ps = "".join(f"<p>{e(p)}</p>" for p in why)
     ms = "".join(f"<div><dt>{e(n)}</dt><dd>{e(x)}</dd></div>" for n, x in methods)
+    way = sv_more(fold, [(n, e(x)) for n, x in methods]) if fold else f'<dl class="sa-ms">{ms}</dl>'
     dd = "".join(f'<li><a href="images/samples/p-{SHEETS[x]}.webp" target="_blank" rel="noopener">{shot("p-" + SHEETS[x], f"計画書の「{x}」のページの見本")}<b>{e(x)}</b></a></li>' for x in doc)
     return f"""    <section class="sv-sec sa-ch{" " + cls if cls else ""}" id="{sid}">
       <div class="container reveal">
         <div class="sa-head"><div><p class="sa-no">段階<b>{no}</b></p><h2 class="sv-h">{lines_html(title)}</h2></div><div class="sa-why">{ps}</div></div>
         {body}
-        <dl class="sa-ms">{ms}</dl>
-        <div class="sa-doc"><h3>計画書に残るページ</h3><ul>{dd}</ul><p>見本（架空の工務店）。押すと、大きく見られます。</p></div>
+        {way}
+        <div class="sa-doc"><h3>計画書に残るページ</h3><ul>{dd}</ul><p>押すと、大きく見られます。</p></div>
       </div>
     </section>"""
 
 
 def strategy_flow(d):
     phases = [("env", "環境を|調べる", ["PEST分析", "5フォース分析", "3C分析"], "選ばれる理由の仮説"), ("strong", "強みを|見極める", ["SWOT分析", "バリューチェーン分析"], "伸ばす強みと、直す課題"),
-              ("aim", "狙いを|定める", ["STP分析"], "来てほしいお客様"), ("act", "施策に|落とす", ["4P・4C分析", "AIDMA・AISAS・SIPS"], "施策の順番と、予算")]
+              ("aim", "誰に、何を、|どう届けるか", ["顧客の9分類", "STP分析"], "来てほしい人と、伝えること"), ("act", "施策に|落とす", ["4P・4C分析", "AIDMA・AISAS・SIPS"], "施策の順番と、予算")]
     li = "".join(f'<li><a href="#{sid}"><b>{i}</b><h3>{lines_html(t)}</h3><ul>{"".join(f"<li>{e(m)}</li>" for m in ms)}</ul><p><span>決まること</span>{e(out)}</p></a></li>' for i, (sid, t, ms, out) in enumerate(phases, 1))
     body = f'<div class="sc-flow">{person("c-strategists")}<ol>{li}</ol><p class="sc-flow__back">毎月の結果を見て、仮説が外れていたら、前の段階へ戻って直します</p></div>'
     return sec("flow4", "施策は、|最後に決めます。", body, "sv-case", "先に広告やSNSを決めると、誰に何を伝えるかが、施策ごとにばらばらになります。だから、調べることから始めます。")
@@ -43,10 +44,27 @@ def three_c(sides):
     return f'<ol class="sc-c3">{li}</ol>'
 
 
+def sheet_fig(name, alt):
+    """計画書のページを1枚だけ、大きく見せる。押すと原寸"""
+    return f'<figure class="th-sheet"><a href="images/samples/p-{name}.webp" target="_blank" rel="noopener">{shot("p-" + name, alt)}</a></figure>'
+
+
 def lacks(title, rows):
     """選ばれる理由の3つの条件と、1つ欠けたときに起きること"""
     li = "".join(f"<li><h4>{e(a)}</h4><p>{e(b)}</p></li>" for a, b in rows)
     return f'<div class="sa-lack"><h3>{lines_html(title)}</h3><ul>{li}</ul></div>'
+
+
+def strategy_issue(d):
+    """解く問い：売上が止まった理由の仮説 → 本当なら数字はどう動くか → 解く問い。外れたと分かる形で仮説を立てる"""
+    rows = [("需要そのものが減った", "検索される回数も、同業の売上も減っている", "伸びている需要へ、どう移るか"),
+            ("競合に負けるようになった", "見積もりの数は同じで、契約だけが減っている", "誰に、何が理由で負けているか"),
+            ("見つけてもらえていない", "見積もりに進んだ人は、前と同じ割合で契約になる", "探し始めた人に、どこで出会うか"),
+            ("手が足りない", "断った仕事や、待たせた仕事が増えている", "どの仕事を減らし、何に手を回すか")]
+    tr = "".join(f'<tr><th scope="row">{e(a)}</th><td data-h="当てはまるなら、数字に表れること">{e(b)}</td><td data-h="解く問い" class="is-q">{e(c)}</td></tr>' for a, b, c in rows)
+    body = f"""<div class="th-issue"><table class="th-whw"><thead><tr><th scope="col"><span>理由の仮説</span></th><th scope="col"><span>当てはまるなら、数字に表れること</span></th><th scope="col"><span>解く問い</span></th></tr></thead><tbody>{tr}</tbody></table>
+          {sheet_fig("issue", "計画書の「解く問い」のページの見本。4つの仮説を数字で確かめ、見つけてもらえていないことに絞っている")}</div>"""
+    return sec("issue", "対策を考える前に、|解く問いを|1つに絞ります。", body, "sv-sec--soft", "「問い合わせを増やしたい」は、まだ願いです。同じ売上の減り方でも、理由が違えば、することは逆になります。仮説を並べ、数字で1つずつ消していきます。")
 
 
 def strategy_env(d):
@@ -65,16 +83,15 @@ def strategy_strong(d):
     li = "".join(f"<li><span>{e(a)}</span><h3>{e(b)}</h3><p>{e(c)}</p></li>" for a, b, c in cells)
     body = f'<div class="sa-swot"><p class="sa-x"><b>機会<small>追い風</small></b><b>脅威<small>向かい風</small></b></p><p class="sa-y"><b>強み</b><b>弱み</b></p><ul>{li}</ul></div>'
     return chapter("strong", 2, "強みを|見極める", ["社内で挙げた長所が、そのまま強みになるとは限りません。お客様が選んだ理由になっていて、競合が簡単に真似できないものだけを、強みと呼びます。", "見つけた強みは、市場の動きと掛け合わせて、打つ手に変えます。"], body,
-                   [("SWOT分析", "強みと弱み、機会と脅威を書き出して終わりにせず、掛け合わせて4つの打つ手に分けます。"), ("バリューチェーン分析", "仕入れから、納めたあとの対応までを工程に分けます。お客様が価値を感じる工程と、費用ばかりかかる工程を見分けます。")], ["伸ばす強み", "直す課題", "やめること"])
+                   [("SWOT分析", "強みと弱み、機会と脅威を書き出して終わりにせず、掛け合わせて4つの打つ手に分けます。"), ("バリューチェーン分析", "仕入れから、納めたあとの対応までを工程に分けます。お客様が価値を感じる工程と、費用ばかりかかる工程を見分けます。"), ("仕事ごとの採算", "お客様の満足と、残る利益の2つで仕事を分けます。喜ばれても利益が残らない仕事は、価格か頼み方を変えます。")], ["伸ばす強み", "直す課題", "やめること"])
 
 
 def strategy_aim(d):
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/><text x="{x}" y="{y + 6}">競合{n}</text>' for x, y, r, n in ((190, 330, 52, "A"), (310, 262, 44, "B"), (250, 128, 40, "C"), (590, 338, 46, "D")))
-    svg = f'<svg viewBox="0 0 760 460" role="img" aria-label="横に価格で選ばれるか中身で選ばれるか、縦に専門か幅広いかを取り、競合を並べた図。専門で、中身で選ばれる所が空いている"><rect class="m-bg" width="760" height="460"/><path class="m-ax" d="M60,230H700M380,40V420"/><g class="m-co">{dots}</g><ellipse class="m-me" cx="566" cy="112" rx="122" ry="62"/><text class="m-word" x="566" y="122">空いている所</text><g class="m-t"><text x="380" y="28">専門に絞る</text><text x="380" y="447">幅広く受ける</text><text class="is-l" x="24" y="216">価格で選ばれる</text><text class="is-r" x="736" y="216">中身で選ばれる</text></g></svg>'
-    crit = [("人数", "続けていけるだけの人がいるか"), ("強み", "その人の決め手に、強みが合うか"), ("届く方法", "検索・地図・広告・紹介で届くか"), ("利益", "かけた費用より、多く残るか")]
-    body = f'<div class="sa-aim"><figure class="sa-map">{svg}<figcaption>図は、考え方の見本です</figcaption></figure><div><h3>相手を選ぶ、4つの基準</h3><dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in crit)}</dl></div></div>'
-    return chapter("aim", 3, "狙いを|定める", ["「どなたでもどうぞ」では、自分に向けた話だと思ってもらえません。人も予算も限られる会社ほど、誰に来てほしいかを先に絞ります。", "絞っても、ほかのお客様を断るわけではありません。最初に伝える相手を決める、ということです。"], body,
-                   [("市場を分ける（S）", "年齢や地域だけで分けず、困りごとと、探し始めるきっかけで分けます。"), ("相手を選ぶ（T）", "分けた相手を、上の4つの基準で比べて選びます。"), ("立ち位置を決める（P）", "お客様が比べるときの軸を2つ選び、競合のいない所を探します。")], ["来てほしいお客様", "お客様への約束", "後回しにする相手"], "sv-sec--soft")
+    rows = [("いつも頼む人", "続けて頼むと、良くなること", "SNS運用、LINEでのお知らせ"), ("前に頼んだ人", "前と変わったこと、今頼めること", "はがき、メール"),
+            ("知っているが、頼んでいない人", "料金の目安、似た事例、頼み方", "ホームページ制作、Googleマップ対策"), ("御社を知らない人", "その困りごとに、答えられること", "検索広告、SEO対策、SNS広告")]
+    body = strategy_who() + f'<div class="th-next"><h3>相手が変われば、伝えることも、届け方も変わります</h3>{whw(rows, (("WHO", "誰に"), ("WHAT", "何を伝えるか"), ("HOW", "どう届けるか")))}</div>'
+    return chapter("aim", 3, "誰に、何を、|どう届けるか", ["「60代の男性」のような分け方では、何を伝えればよいかは決まりません。同じ人でも、雨漏りした夜と、老後の家を考える休日では、選ぶ会社が変わるからです。", "まず、困る場面とそのときの気持ちで需要を分けます。次に、御社との関係で9つに分け、誰に動いてもらうと利益が残るかを決めます。"], body,
+                   [("市場を分ける（S）", "困る場面と、そのときの気持ちで分けます。年代や性別は、広告を届けるときに使います。"), ("相手を選ぶ（T）", "需要の大きさ、勝てる見込み、残る利益の3つで選びます。大きな需要でも、勝てる理由がなければ追いません。"), ("立ち位置を決める（P）", "その場面で、何と比べられるかを先に決めます。比べる相手が変われば、伝える違いも変わります。")], ["お客様の9分類", "相手ごとの伝え方", "お客様への約束"], "sv-sec--soft", "STP分析で、確かめること")
 
 
 def strategy_act(d):
@@ -104,5 +121,5 @@ def recruit_plan_three(d):
     body = three_c([("r-seeker", "働く人", "Candidate", ["なぜ、今の仕事を辞めたいか", "何と比べて、何で決めるか", "求人を、どこで探しているか"]),
                     ("r-pair", "自社", "Company", ["長く働く人は、何が理由か", "入ってすぐ辞めた人は、何が理由か", "条件のうち、変えられるのは何か"]),
                     ("r-other", "ほかの求人", "Competitor", ["同じ人を、どの会社が募集しているか", "給与と休みは、どれだけ違うか", "求人票に、書いていないことは何か"])])
-    body += lacks("条件が1つ欠けると、|選ばれる理由に|なりません。", [("ほかの求人にもある", "違いが伝わらず、時給で比べられます"), ("働く人が望んでいない", "魅力として書いても、応募の理由になりません"), ("実際の職場と違う", "入ったあとに、すぐ辞める原因になります")])
-    return sec("three", "選ばれる理由を、|見つけます。", body, "sv-sec--soft", "3C分析：働く人が望み、ほかの求人にはなく、御社にあることを探します。給与で勝てないときほど、ここから始めます。")
+    body += lacks("条件が1つ欠けると、|働く理由に|なりません。", [("ほかの求人にもある", "違いが伝わらず、時給で比べられます"), ("働く人が望んでいない", "魅力として書いても、応募の理由になりません"), ("実際の職場と違う", "入ったあとに、すぐ辞める原因になります")])
+    return sec("three", "御社で働く理由を、|見つけます。", body, "sv-sec--soft", "3C分析：働く人が望み、ほかの求人にはなく、御社にあることを探します。給与で勝てないときほど、ここから始めます。")

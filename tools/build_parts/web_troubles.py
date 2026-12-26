@@ -16,7 +16,6 @@ TROUBLES = {
     "strategy": ("架空の見積書", "ホームページ制作の見積書。合計は税込で107万8,000円"),
     "recruit-plan": ("架空の会社の勤務表", "3月の勤務表。1人分が「未定」で、毎日1人足りない"),
     "recruit-site": ("架空の求人サイト", "「接客」の求人の一覧。時給も文面も同じ求人が並んでいる"),
-    "recruit-copy": ("架空の会社の入力画面", "求人の作成画面。仕事の内容の欄が、0文字のまま"),
     "recruit-ads": ("架空の会社の、求人管理の画面", "掲載から21日たっても、応募が0件の求人の管理画面"),
     "recruit-rpo": ("架空の応募者とのやり取り", "応募者から3通届いて、一度も返信していないやり取り"),
 }
@@ -24,7 +23,7 @@ TROUBLES = {
 
 # 人物の切り抜きの大きさ。絵柄はアキヤドのトップと同じ（輪郭線のない面の絵。docs/photo-credits.md）
 #   w- 困っている人（悩みの節）／g- うまくいった場面（相談の帯）／c-・r- 戦略の分析の図
-PEOPLE = {'c-carpenter': (288, 553), 'c-couple': (398, 546), 'c-customers': (473, 560), 'c-other': (271, 545), 'c-planners': (466, 560), 'c-strategists': (427, 560), 'g-map': (339, 405), 'g-marketing': (1149, 600), 'g-recruit-ads': (429, 481), 'g-recruit-copy': (455, 506), 'g-recruit-plan': (394, 407), 'g-recruit-rpo': (465, 504), 'g-recruit-site': (222, 381), 'g-recruit': (1080, 600), 'g-search-ads': (275, 397), 'g-seo': (379, 402), 'g-sns-ads': (450, 397), 'g-sns': (203, 379), 'g-strategy': (354, 560), 'g-website': (298, 403), 'r-other': (201, 560), 'r-pair': (403, 560), 'r-seeker': (225, 560), 'w-map': (284, 560), 'w-recruit-ads': (395, 560), 'w-recruit-copy': (329, 560), 'w-recruit-plan': (274, 560), 'w-recruit-rpo': (286, 560), 'w-recruit-site': (272, 560), 'w-search-ads': (244, 560), 'w-seo': (267, 560), 'w-sns-ads': (243, 560), 'w-sns': (290, 560), 'w-strategy': (280, 560), 'w-website': (267, 560)}
+PEOPLE = {'c-carpenter': (288, 553), 'c-couple': (398, 546), 'c-customers': (473, 560), 'c-other': (271, 545), 'c-planners': (466, 560), 'c-strategists': (427, 560), 'g-map': (339, 405), 'g-marketing': (1149, 600), 'g-recruit-ads': (429, 481), 'g-recruit-plan': (394, 407), 'g-recruit-rpo': (465, 504), 'g-recruit-site': (222, 381), 'g-recruit': (1080, 600), 'g-search-ads': (275, 397), 'g-seo': (379, 402), 'g-sns-ads': (450, 397), 'g-sns': (203, 379), 'g-strategy': (354, 560), 'g-website': (298, 403), 'r-other': (201, 560), 'r-pair': (403, 560), 'r-seeker': (225, 560), 'w-map': (284, 560), 'w-recruit-ads': (395, 560), 'w-recruit-plan': (274, 560), 'w-recruit-rpo': (286, 560), 'w-recruit-site': (272, 560), 'w-search-ads': (244, 560), 'w-seo': (267, 560), 'w-sns-ads': (243, 560), 'w-sns': (290, 560), 'w-strategy': (280, 560), 'w-website': (267, 560)}
 
 
 def person(name, cls=""):

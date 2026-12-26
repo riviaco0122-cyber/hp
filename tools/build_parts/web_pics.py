@@ -18,12 +18,12 @@ def _pin(x, y, k, c, dot="w"):
 SV_PIC = {
     # お客様の場面（知る・探す・確かめる）と、応募者の場面（知る・調べる・決める）
     "know": ("d-feed", "is-s", ""), "find": ("m-town", "is-f", "82% 60%"), "check": ("hirune-top-sp", "is-s", ""),
-    "j-know": ("d-ad-job", "is-s", ""), "j-check": ("minamo-top-pc", "is-d", ""), "j-decide": ("minamo-work-sp", "is-s", ""),
+    "j-know": ("d-jobs", "is-s", ""), "j-decide": ("d-job-before", "is-s", ""),
     # 集客のメニューで届くもの
     "strategy": ("p-sum", "is-d", ""), "website": ("nokiba-top-pc", "is-d", ""), "map": ("m-after", "is-s", ""), "seo": ("d-article", "is-s", ""),
     "search-ads": ("d-serp", "is-s", ""), "sns-ads": ("d-ad", "is-s", ""), "sns": ("d-feed", "is-f", "50% 78%"),
     # 採用のメニューで届くもの
-    "plan": ("d-back", "is-d", ""), "site": ("minamo-top-sp", "is-s", ""), "copy": ("d-job-after", "is-s", ""), "jobads": ("d-jobsite", "is-s", ""), "rpo": ("d-week", "is-d", ""),
+    "plan": ("d-back", "is-d", ""), "site": ("minamo-top-sp", "is-s", ""), "jobads": ("d-jobsite", "is-s", ""), "rpo": ("d-week", "is-d", ""),
 }
 
 
@@ -37,21 +37,22 @@ def sv_pic(name):
 
 
 def sv_nums(c):
-    """支援の前と後：言葉と大きな数字。前と後の両方が決まった数のときだけ、差が見える2本の棒を添える（数を点や印の個数で見せない。design-guide.md 2章）"""
+    """支援の前と後：言葉と大きな数字。前と後の両方が決まった数のときだけ、2本の棒と、差の印（約4倍）を添える（数を点や印の個数で見せない。design-guide.md 2章）"""
     num = lambda t: re.sub(r"[^0-9]+", lambda m: f"<small>{m.group(0)}</small>", e(t))
     one = lambda x, cls: f'<div class="{cls}"><dt>{lines_html(x[0])}</dt><dd>{e(x[1])}<b>{num(x[2])}</b>{e(x[3])}</dd></div>'
     vals = [x[2] for x in c["num"]]
     cls = ("" if re.search(r"\d", vals[-1]) else " is-word") + (" is-some" if "数" in vals[-1] else "")
     out = f'<dl class="wcase__nums{cls}">{"".join(one(x, k) for x, k in zip(c["num"], ("is-before", "is-after") if len(vals) > 1 else ("is-after is-only",)))}</dl>'
     if len(vals) > 1 and all(v.isdigit() and int(v) for v in vals):
-        out += f'<p class="sv-gain" aria-hidden="true"><span>前</span><i style="--w: {int(vals[0]) / int(vals[1]) * 100:.1f}%"></i><span>後</span><i style="--w: 100%"></i></p>'
+        a, b = map(int, vals)
+        out += f'<p class="sv-gain"><span>前</span><i style="--w: {a / b * 100:.1f}%"></i><span>後</span><i style="--w: 100%"></i><b>約{int(b / a * 10) / 10:g}倍</b></p>'
     return out
 
 
 def range_fig(name, alt, rows):
     """広告を見せる範囲：架空の町の地図に、配信の設定の札を重ねる"""
     dl = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in rows)
-    return f'<figure class="sv-area">{shot(name, alt)}<div class="sv-area__set"><p>広告の設定</p><dl>{dl}</dl></div><figcaption>地図は架空の町です</figcaption></figure>'
+    return f'<figure class="sv-area">{shot(name, alt)}<div class="sv-area__set"><p>広告の設定</p><dl>{dl}</dl></div></figure>'
 
 
 def sv_area():
