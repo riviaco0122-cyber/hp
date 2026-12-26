@@ -27,30 +27,33 @@ def case_age(a, b):
 
 def st_case(title, lead, cases, note):
     """支援の実績。cases は dict(id=WEB_CASES のキー, menu=(サービス名, 行き先), was=(時期, 数えたもの), now=(時期, 数えたもの), h=何を変えたか, issue=課題, change=(従来, 変更後), did=[実施内容],
-    map=(図の種類, 名前, 以前の配信地域), age=(下, 上), voice=何文目の声か)。前と後で数えたものが違うときは num に前の数字を渡し、矢印でつながない。切り替えはラジオボタンと CSS だけ"""
+    map=(図の種類, 名前, 以前の配信地域), age=(下, 上), fig=(図の題, HTML。map の代わりに置く図), voice=何文目の声か)。前と後で数えたものが違うときは num に前の数字を渡し、矢印でつながない。切り替えはラジオボタンと CSS だけ"""
     items = ""
     for i, x in enumerate(cases):
         c = WEB_CASES[x["id"]]
         after = c["num"][-1]
         before = x.get("num") or c["num"][0][1:]
-        voice = next(v for k, v in c["rows"] if "声" in k)
+        voice = next((v for k, v in c["rows"] if "声" in k), "")
         voice = "「" + voice.strip("「」").split("」「")[x["voice"]] + "」" if "voice" in x else voice
         num = lambda cls, lab, n: f'<span class="{cls}"><small>{e(lab[0])}<br>{e(lab[1])}</small><span>{e(n[0])}<b>{e(n[1])}</b>{e(n[2])}</span></span>'
         age = case_age(*x["age"]) if "age" in x else ""
+        head, body = x["fig"] if "fig" in x else ("広告の配信対象", case_map(*x["map"]))
+        quote = f'<blockquote><p>{e(voice).replace("40代〜60代", "<n-b>40代〜60代</n-b>").replace("ようになりました。」", "<wbr><n-b>ようになりました。」</n-b>")}</p><cite>担当者の声</cite></blockquote>' if voice else "<span></span>"
+        more = f'<a href="{x["menu"][1]}" class="wmore">{e(x["menu"][0])}の支援内容 {ARROW}</a>' if x["menu"][1] else ""
         items += f"""
           <label class="st-cs__tab"><input type="radio" name="case"{"" if i else " checked"}><span class="st-cs__who"><small>{e(x["menu"][0])}</small><b>{e(c["who"])}</b><i aria-hidden="true">詳細を見る</i></span>
             <span class="st-cs__num{" is-diff" if "num" in x else ""}">{num("is-was", x["was"], before)}{num("is-now", x["now"], after[1:])}</span></label>
           <article class="st-cs__body"><h3>{lines_html(x["h"])}</h3>
-            <div class="st-cs__map"><h4>広告の配信対象</h4>{case_map(*x["map"])}{age}</div>
+            <div class="st-cs__map"><h4>{e(head)}</h4>{body}{age}</div>
               <dl><div><dt>課題</dt><dd>{lines_html(x["issue"])}</dd></div>
                 <div class="st-cs__shift"><dt>見直した点</dt><dd><p><small>従来</small>{lines_html(x["change"][0])}</p><p><small>変更後</small>{lines_html(x["change"][1])}</p></dd></div>
                 <div><dt>実施内容</dt><dd><ul>{"".join(f"<li>{lines_html(t)}</li>" for t in x["did"])}</ul></dd></div></dl>
-            <div class="st-cs__foot"><blockquote><p>{e(voice).replace("40代〜60代", "<n-b>40代〜60代</n-b>").replace("ようになりました。」", "<wbr><n-b>ようになりました。」</n-b>")}</p><cite>担当者の声</cite></blockquote><a href="{x["menu"][1]}" class="wmore">{e(x["menu"][0])}の支援内容 {ARROW}</a></div></article>"""
+            <div class="st-cs__foot">{quote}{more}</div></article>"""
     return f"""    <section class="st-case" id="case">
       <svg class="visually-hidden" aria-hidden="true"><path id="case-map" d="{CASE_MAP[0]}"/></svg>
       <div class="container">
         <div class="st-case__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{lines_html(lead)}</p></div>
-        <div class="st-cs reveal" role="group" aria-label="3社の実績">{items}
+        <div class="st-cs is-{len(cases)} reveal" role="group" aria-label="支援の実績">{items}
         </div>
         <p class="st-case__note">{e(note)}</p>
       </div>

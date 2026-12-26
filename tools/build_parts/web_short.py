@@ -110,7 +110,7 @@ WEB_SHORT = {
         band=("b-dusk-talk-kitchen", "60% 45%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金と相談の帯だけ
         price_title="計画策定と|定例会議の料金",
         works=[("ターゲットの|選定", ("u-laptop-graph-pointing", "60% 50%")), ("強みと|提供価値の特定", ("u-notebook-writing", "60% 50%")), ("優先順位と|予算の策定", ("u-calculator-pen", "50% 50%")), ("月次の検証と|改善提案", ("u-two-papers", "50% 50%"))],
-        note="ホームページ制作や広告運用などの実務は、別途お見積もりいたします。",
+        note="顧客への聞き取り調査と、ホームページ制作や広告運用などの実務は、別途お見積もりいたします。",
         next="現在の施策と課題を伺い、|優先して取り組む|事項をご提案します。",
     ),
     "recruit-plan": dict(

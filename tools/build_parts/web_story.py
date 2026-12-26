@@ -9,18 +9,20 @@
 #   ・事例は web_index.py の WEB_CASES の数字と文だけを使う。別のメニューの支援なら、どのメニューかを書いてリンクする
 
 
-def st_hero(key, name, alt, w, h):
-    """冒頭：画面いっぱいの写真に、約束を1つだけ重ねる"""
+def st_hero(key, name="", alt="", w=0, h=0, fig="", term="税別・最低1か月"):
+    """冒頭：左に約束を1つ、右に写真（name）か、できあがるものの画面（fig の HTML）。文字の面と絵の面は重ねない"""
     d, s = WEB_DETAIL[key], STORY[key]
     pname = dict(SERVICES)[d["parent"]]
+    price = [d["plans"][0]["price"][0][:2] + ("万円〜",)] if "plans" in d else d["price"]
+    side = f'<div class="st-hero__fig">{fig}</div>' if fig else photo(name, cls="st-hero__ph", alt=alt, width=w, height=h, lazy=False, priority=True)
     sep = '<span class="crumbs__sep" aria-hidden="true">/</span>'
-    return f"""    <section class="st-hero">
-      {photo(name, cls="st-hero__ph", alt=alt, width=w, height=h, lazy=False, priority=True)}
+    return f"""    <section class="st-hero{" has-fig" if fig else ""}">
+      {side}
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a>{sep}<a href="service-{d["parent"]}.html">{e(pname)}</a>{sep}<span aria-current="page">{e(d["name"])}</span></nav>
         <h1><span class="st-hero__label">{e(d["name"])}</span><span class="st-hero__copy">{lines_html(d["message"])}</span></h1>
         <div class="st-hero__foot"><p class="st-hero__lead">{lines_html(s["lead"])}<small>静岡を拠点に、地域企業の事業成長を支援しています。</small></p>
-          <div class="st-hero__fee"><p class="wfee__price">{"".join(price_num(*p) for p in d["price"])}</p><p>税別・最低1か月</p></div>
+          <div class="st-hero__fee"><p class="wfee__price">{"".join(price_num(*p) for p in price)}</p><p>{e(term)}</p></div>
           <div class="whero__btn">{ask_btn(key)}</div></div>
       </div>
     </section>"""
@@ -34,23 +36,29 @@ def st_sum(title, rows):
     </section>"""
 
 
-def st_trouble(title, name, months, rows, last, pains, end):
-    """自分のことか：お客様側の記録の表を机の上に大きく置き、増えていく作業と、変わらない結果を見せる。pains は（課題, 主な要因, 打ち手）で、横に読むと話が通る3列の表。締めの一文は、余白だけの画面に置く"""
+def st_sheet(name, months, rows, last):
+    """お客様側の記録の表：増えていく作業と、変わらない結果"""
     n = len(months)
     tr = "".join(f'<tr><th scope="row">{lines_html(t)}</th>{"<td></td>" * a}{"".join(f"""<td class="is-on" style="--i: {i}">実施済み</td>""" for i in range(a, n))}</tr>' for t, a in rows)
     result = "".join(f"<td>{v}<small>件</small></td>" for v in last[1])
+    return f"""<div class="st-sheet st-play reveal"><p class="st-sheet__bar">{e(name)}</p>
+          <div class="tbl-x" tabindex="0" role="region" aria-label="{e(name)}"><table><thead><tr><th scope="col">施策</th>{"".join(f'<th scope="col">{e(m)}</th>' for m in months)}</tr></thead>
+          <tbody>{tr}<tr class="is-last"><th scope="row">{e(last[0])}</th>{result}</tr></tbody></table></div></div>"""
+
+
+def st_issue(title, fig, pains, end=""):
+    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（課題, 主な要因, 打ち手）を横に読む3列の表につなぐ。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
     heads = ("課題", "主な要因", "打ち手")
     li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td data-h="{heads[1]}"><p>{lines_html(why)}</p></td><td data-h="{heads[2]}"><p>{lines_html(a)}</p></td></tr>' for p, why, a in pains)
     th = "".join(f'<th scope="col">{h}</th>' for h in heads)
-    return f"""    <section class="st-desk" id="pains">
+    say = f'<p class="st-say reveal">{lines_html(end)}</p>' if end else ""
+    return f"""    <section class="st-desk{"" if end else " is-tight"}" id="pains">
       <div class="container">
         <h2 class="st-h reveal">{lines_html(title)}</h2>
-        <div class="st-sheet st-play reveal"><p class="st-sheet__bar">{e(name)}</p>
-          <div class="tbl-x" tabindex="0" role="region" aria-label="{e(name)}"><table><thead><tr><th scope="col">施策</th>{"".join(f'<th scope="col">{e(m)}</th>' for m in months)}</tr></thead>
-          <tbody>{tr}<tr class="is-last"><th scope="row">{e(last[0])}</th>{result}</tr></tbody></table></div></div>
+        {fig}
         <table class="st-pains reveal"><thead><tr>{th}</tr></thead><tbody>{li}</tbody></table>
       </div>
-      <p class="st-say reveal">{lines_html(end)}</p>
+      {say}
     </section>"""
 
 
@@ -127,7 +135,7 @@ def st_free(key, title, text, name, alt, w, h):
     </section>"""
 
 
-def st_steps(title, lead, steps, cards=""):
+def st_steps(title, lead, steps, cards="", sub="策定の手順"):
     """詳しい進め方：一覧で全体を見せ、段階ごとの中身は開いて読む。steps は dict(id, no, title, out, body)。cards は、一覧の上に置く分析手法の札。no が数字の段階を大きく、前後の作業は小さく置く"""
     li = ""
     for x in steps:
@@ -138,7 +146,7 @@ def st_steps(title, lead, steps, cards=""):
     return f"""    <section class="st-flow" id="how">
       <div class="container"><div class="st-flow__head reveal"><div><h2 class="st-h">{lines_html(title)}</h2><p>{e(lead)}</p></div></div>
         {cards}
-        <h3 class="st-flow__sub">策定の手順</h3>
+        <h3 class="st-flow__sub">{e(sub)}</h3>
         <div class="st-steps reveal">{li}
         </div></div>
     </section>"""
@@ -148,7 +156,7 @@ def story_sections(key):
     """この型のページの中身。冒頭からほかのサービスまで"""
     d = WEB_DETAIL[key]
     menus = {m["id"]: m for m in WEB_MENU[d["parent"]]["menus"]}
-    css = f'\n    <link rel="stylesheet" href="css/service-story.css?v={asset_version("css/service-story.css")}">'
+    css = "".join(f'\n    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service-story", *STORY[key].get("css", ())))
     more = f'<a href="service-{d["parent"]}.html#menu" class="wmore">サービス一覧 {ARROW}</a>'
     tail = [sv_price(key), st_process(**STORY[key]["flow"]), sv_band(key, d["cta"]), sv_faq(d["faq"]), sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], more)]
     return f"""{sv_css()}{css}

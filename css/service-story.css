@@ -23,6 +23,8 @@
 .st-hero__fee > p:last-child { margin-top: 8px; font-size: 15px; line-height: 1.5; }
 .st-hero .whero__btn { margin: 0; }
 
+.st-hero__fig { position: absolute; inset: 0 0 0 auto; width: 44vw; display: grid; place-items: center; overflow: hidden; background: radial-gradient(90% 70% at 60% 30%, #e9f0eb, #b9ccbf); }
+
 /* 支援の概要：左に結論、右に4行の表 */
 .st-sum { padding-block: 104px 112px; background: #fff; }
 .st-sum > .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
@@ -56,6 +58,7 @@
 .st-pains tbody :is(th, td) { width: 33.3%; padding: 26px 48px 26px 0; font-size: 17px; line-height: 1.8; text-align: left; vertical-align: middle; border-bottom: 1px solid #ccd5ce; }
 .st-pains tbody th { font-size: 20px; font-weight: 700; line-height: 1.6; }
 .st-pains tbody td:last-child { padding-right: 0; font-weight: 700; color: var(--c-forest); }
+.st-desk.is-tight { padding-bottom: 128px; }
 .st-say .ml-s { max-width: 17.5em; margin-inline: auto; text-align: center; }
 .st-say { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 460px; padding-inline: var(--gutter); font-family: var(--font-serif); font-size: clamp(44px, 4.3vw, 66px); line-height: 1.75; letter-spacing: 0.04em; }
 
@@ -64,6 +67,9 @@
 .st-case__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; }
 .st-case__head p { font-size: 17px; line-height: 1.9; }
 .st-cs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; align-items: end; margin-top: 64px; }
+.st-cs.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-cs.is-1 { grid-template-columns: minmax(0, 1fr); }
+.st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 32px 52px 34px; cursor: default; }
 .st-cs__tab { position: relative; order: 0; display: grid; align-content: space-between; gap: 22px; padding: 22px 28px 24px; cursor: pointer; border-radius: 6px 6px 0 0; background: rgba(255, 255, 255, 0.09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); transition: background .3s; }
 .st-cs__tab:hover { background: rgba(255, 255, 255, 0.16); }
 .st-cs__tab input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
