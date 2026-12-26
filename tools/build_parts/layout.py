@@ -167,7 +167,8 @@ def brand_footer(brand, copy, cta, cols, bottom, mark=""):
     cols は [(列の名前, [(URL, 文字, 付け足す属性)])]"""
     def col(label, links):
         items = "".join(f'<li><a href="{h}"{x}>{t}</a></li>' for h, t, x in links)
-        return f'<div class="footer__col"><p class="footer__label">{label}</p><ul>{items}</ul></div>'
+        long = " footer__col--long" if any(sum(c > "\u2fff" for c in t) > 11 for _, t, _ in links) else ""
+        return f'<div class="footer__col{long}"><p class="footer__label">{label}</p><ul>{items}</ul></div>'
     return f"""  <footer class="footer">
     <div class="container">
       <div class="footer__top">

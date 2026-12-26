@@ -52,14 +52,17 @@ def media_tabs(current=""):
 
 
 def media_nav(current=""):
-    """右上のメニューボタン（3本線。PC のナビが入らない幅だけ）で開くメニュー"""
-    groups = "".join(f'<div class="mnav__group"><p class="mnav__label">{e(label)}</p><ul class="mnav__list">{mmenu_items(links, current)}</ul></div>' for label, links in media_menu())
+    """右上のメニューボタン（3本線。PC のナビが入らない幅だけ）で開くメニュー。上に状況の写真つきの入口4つ、下にほかの行き先を1列。
+    見出しで細かく分けず、1行に1つずつ上から読める形にする（社長の指摘 2026-12-25「見づらい」）。相談は、いつも見えている下の帯とヘッダーにあるので置かない"""
+    cur = lambda k: ' aria-current="page"' if k == current else ""
+    ways = "".join(f"""<li><a href="media/guide-{g["key"]}.html"{cur(g["key"])}>{photo(g["photo"], alt="", width=800, height=533, sizes="200px")}<span>{e(g["label"])}</span></a></li>""" for g in MEDIA_GUIDES)
+    rows = "".join(f'<li><a href="{h}"{cur(k)}{x}>{e(n)}{ARROW}</a></li>' for h, n, k, x in [
+        *((h, n, k, "") for _, links in media_menu()[1:] for h, n, k in links),
+        ("contact.html?category=document&amp;from=akiyado-menu", "資料をもらう", "doc", ' data-cta="media-menu-doc"')])
     return f"""    <nav class="mnav" id="mnav" aria-label="アキヤドのすべてのメニュー">
-      <div class="container">{groups}
-        <div class="mnav__ctas">
-          <a href="contact.html?from=akiyado-menu" class="mbtn" data-cta="media-menu">無料で相談する</a>
-          <a href="contact.html?category=document&amp;from=akiyado-menu" class="mbtn mbtn--sub" data-cta="media-menu-doc">資料をもらう</a>
-        </div>
+      <div class="container"><p class="mnav__label">状況から選ぶ</p>
+        <ul class="mnav__ways">{ways}</ul>
+        <ul class="mnav__list">{rows}</ul>
         <a href="index.html" class="mnav__corp">運営会社：合同会社RIVIA&amp;CO.</a>
       </div>
     </nav>"""
@@ -193,11 +196,11 @@ def mcase_item(a, lead=False):
 
 
 # 「比べて読む」：3つの道 ×（手間・はじめの費用・収入）だけを、短い一言で。中身は診断の結果の表（media_check.py の CHECK_WAYS）と同じ意味にし、あちらを変えたらここも見直す。
-# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 面の上に立つ人の絵, 頼めるプランの key)
+# 記号・凡例・おすすめの印は付けない（どれか1つを勧めない）。(道の名前, 手間, はじめの費用, 収入, 記事, 面の上に立つ人の絵)。プランへのリンクは、すぐ下の「頼めること」にあるので置かない
 MWAYS = [
-    ("売る", "書類の用意", "査定は無料", "代金を一括で", "akiya-demolish-or-renovate", "key", "sell"),
-    ("任せる", "ほぼなし", "ほぼなし", "毎月の家賃", "akiya-lease-types", "rest", "use"),
-    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "linen", "side"),
+    ("売る", "書類の用意", "査定は無料", "代金を一括で", "akiya-demolish-or-renovate", "key"),
+    ("任せる", "ほぼなし", "ほぼなし", "毎月の家賃", "akiya-lease-types", "rest"),
+    ("自分で宿にする", "清掃と接客", "自分で用意", "季節で変わる", "minpaku-start-steps", "linen"),
 ]
 
 MWAY_ILL_W = {"key": 418, "rest": 391, "linen": 300}  # 絵の幅（高さは全部 686。人の大きさをそろえる）
@@ -210,8 +213,7 @@ def media_ways():
             <h3 class="mway__name">{name.replace("自分で", '自分で<wbr>')}</h3>
             <dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in zip(("手間", "はじめの費用", "収入"), vals))}</dl>
             <a href="media/{slug}.html" class="mbtn mbtn--sub" title="{e(ARTICLE_BY_SLUG[slug]["title"])}">記事を読む<span class="visually-hidden">（{name}）</span></a>
-            <a href="media/{MEDIA_SERVICE_BY_KEY[key]["slug"]}.html" class="mway__plan" data-cta="media-way-{key}">プランを見る<span class="visually-hidden">（{e(MEDIA_SERVICE_BY_KEY[key]["name"])}）</span></a>
-          </li>""" for name, *vals, slug, ill, key in MWAYS)
+          </li>""" for name, *vals, slug, ill in MWAYS)
 
 
 # 「アキヤドに頼めること」：3つのプランのページへの入口。(プランの key, 写真, ひとこと)。ひとことは MEDIA_SERVICE_CARDS の内容の言い換えだけにする
@@ -235,15 +237,15 @@ def media_service_cards():
     return "\n".join(out)
 
 
-MFV_PHOTO, MFV_SP_BOX = "u-washitsu-shoji-2x", (0.22, 0.0, 0.62, 1.0)  # 最初の画面の写真と、スマホで見せる縦長の範囲（左・上・右・下の割合）
+MFV_PHOTO, MFV_SP_BOX = "u-washitsu-shoji-2x", (0.03, 0.12, 0.6, 1.0)  # 最初の画面の写真と、スマホで見せる範囲（左・上・右・下の割合）。両側の障子が丸ごと入り、隣の窓が入らない所で切る
 
 
 def mfv_picture():
-    """最初の画面いっぱいの写真。高精細な画面でも粗くならないよう、PC は幅3200、スマホは縦長に切り取って幅1300まで用意する"""
+    """最初の画面いっぱいの写真。高精細な画面でも粗くならないよう、PC は幅3200、スマホは窓のまわりを切り取って幅1300まで用意する"""
     pc = [webp_cover(MFV_PHOTO, w, fine=True) for w in (1600, 2400, 3200)]
-    sp = [webp_cover(MFV_PHOTO, w, box=MFV_SP_BOX, tag=f"sp-{w}", fine=True) for w in (900, 1300)]
+    sp = [webp_cover(MFV_PHOTO, w, box=MFV_SP_BOX, tag=f"window-{w}", fine=True) for w in (900, 1300)]
     srcset = lambda xs: ", ".join(f"{u} {w}w" for u, w, _ in xs)
-    return (f'<picture><source media="(max-width: 899px)" srcset="{srcset(sp)}" sizes="max(100vw, 70vh)">'
+    return (f'<picture><source media="(max-width: 899px)" srcset="{srcset(sp)}" sizes="100vw">'
             f'<img src="{pc[0][0]}" srcset="{srcset(pc)}" sizes="max(100vw, 150vh)" alt="障子から朝の光が差す、畳の部屋" '
             f'width="{pc[0][1]}" height="{pc[0][2]}" fetchpriority="high" decoding="async"></picture>')
 
