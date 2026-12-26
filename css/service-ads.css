@@ -239,6 +239,7 @@
   .ad-fresh__fig h3 { padding-left: 6px; font-size: 15px; }
   .ad-fresh__line { height: 150px; }
   .ad-fresh__line i b { font-size: 21px; }
+  .ad-fresh__line i:nth-of-type(6) b { bottom: 22px; }
   .ad-fresh__bar { height: 104px; }
   .ad-fresh__bar li::after { height: calc(72px * var(--h)); }
   .ad-fresh__bar b { font-size: 15px; }
