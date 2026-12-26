@@ -107,17 +107,9 @@ WEB_SHORT = {
         next="今の投稿を見て、何を投稿できそうかを一緒に考えます。ほかの方法が合うときは、そうお伝えします。",
     ),
     "strategy": dict(
-        what=("計画は、|1枚にまとめて|お渡しします。", "古い家を直す工務店の例です。誰に、何を、どう届けるか。半年後の目標と、毎月すること、かかる金額まで載せます。"),
-        fee_at="rt",
-        pain_title="施策を増やしても、|成果が出ないとき", pain_lead="誰に、何を伝えるかが決まっていないと、施策は1つずつ空回りします。",
-        pains=[("広告もSNSもしたのに、|問い合わせが増えない", "誰に何を伝えるかが、施策ごとに違う", "来てほしい人と伝えることを決め、すべての施策をそろえます"),
-               ("いつも、価格で|比べられてしまう", "お客様から見た違いが、言葉になっていない", "選んだお客様の理由を確かめ、違いを言葉にします"),
-               ("何が効いているのか、|分からない", "数字を施策ごとに見て、売上とつなげていない", "売上から逆算して、毎月見る数字を決めます")],
-        lead="広告やSNSを増やしても成果が出ないとき、原因は施策の手前にあるのかもしれません。誰に来てほしいか、なぜ御社が選ばれるのか。そこを決めてから、施策と予算を組みます。", hero="wide",
-        ask_after=("tree", ""),
-        secs=["tree", "issue", "stages", "env", "strong", "aim", "act", "meet", "keep"],
+        band=("b-dusk-talk-kitchen", "60% 45%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金から下だけ
         price_title="計画と、|月1回の|打ち合わせの料金",
-        works=[("お客様を|決める", "o-lens"), ("強みを|言葉にする", "o-note"), ("順番と予算を|決める", "o-calendar"), ("月1回、|見直す", "o-talk")],
+        works=[("お客様を|決める", ("u-laptop-graph-pointing", "60% 50%")), ("強みを|言葉にする", ("u-notebook-writing", "60% 50%")), ("順番と予算を|決める", ("u-calculator-pen", "50% 50%")), ("月1回、|見直す", ("u-two-papers", "50% 50%"))],
         note="別にかかるもの：ホームページの制作や、広告の運用などの作業。",
         steps=[("you", "相談"), ("we", "ヒアリングと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
         term="計画をお渡しするまでの期間は、お見積もりのときにお伝えします。",
@@ -322,23 +314,24 @@ def sv_people(key):
     return both + "".join(f'<p class="sv-people"><b>代表社員 {e(n)}</b><span>{e(t)}</span>{"" if i < len(xs) - 1 else """<a href="about.html">代表の紹介</a>"""}</p>' for i, (n, t) in enumerate(xs))
 
 
-def sv_flow(key):
-    """進み方と担当：相談の帯の前に、小さく置く。SNS運用は投稿1本ができるまでの受け渡し、ホームページは公開までの期間も見せる"""
+def sv_flow(key, people=True):
+    """進み方と担当（別の節で紹介したページは people=False）：相談の帯の前に、小さく置く。SNS運用は投稿1本ができるまでの受け渡し、ホームページは公開までの期間も見せる"""
     s = WEB_SHORT[key]
     if key == "sns":
         return sns_relay(WEB_DETAIL[key], f'<p class="sv-flow__term">{e(s["term"])}</p>{sv_people(key)}')
     fig, term = (sv_term_bars(), "") if key in ("website", "recruit-site") else ("", f'<p class="sv-flow__term">{e(s["term"])}</p>')
     return f"""    <section class="sv-sec" id="flow">
       <div class="container reveal sv-flow"><div><h2 class="sv-h">始まるまで</h2>{term}</div>
-        <div>{sv_lanes(s["steps"])}{fig}{sv_people(key)}</div>
+        <div>{sv_lanes(s["steps"])}{fig}{sv_people(key) if people else ""}</div>
       </div>
     </section>"""
 
 
 def sv_band(key, title):
     """相談の帯。上の縁に、うまくいった場面の人物を立たせる。返事の目安は人の確認 2026-12-25（「必ず」とは書かない）"""
-    return f"""    <section class="sv-band" id="ask">
-      <div class="container sv-band__who">{person("g-" + key)}</div>
+    ph = WEB_SHORT[key].get("band")
+    return f"""    <section class="sv-band{" is-photo" if ph else ""}" id="ask">
+      {pic_at(ph, "100vw") if ph else f'<div class="container sv-band__who">{person("g-" + key)}</div>'}
       <div class="container reveal"><div><h2 class="sv-h">{lines_html(title)}</h2><p class="sv-band__next">{e(WEB_SHORT[key]["next"])}</p></div>
         <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談とお見積りは無料です。</span><span>基本は24時間以内にお返事します。</span></p></div></div>
     </section>"""
@@ -405,12 +398,12 @@ def sv_words():
 
 
 def sv_works(items):
-    """当社がすること：順に並べた4枚の札。絵は、画面・紙の重なりか、立体の物"""
-    li = "".join(f"<li>{sv_pic(p)}<b>{lines_html(t)}</b></li>" for t, p in items)
+    """当社がすること：順に並べた4枚の札。絵は、写真 (名前, 位置) か、画面・紙の重なり"""
+    li = "".join(f"<li>{pic_at(p) if isinstance(p, tuple) else sv_pic(p)}<b>{lines_html(t)}</b></li>" for t, p in items)
     return f'<div class="sv-works"><p>当社がすること</p><ol>{li}</ol></div>'
 
 
-SV_HERO = {"search-ads": sv_find, "website": website_hero, "map": map_hero, "seo": seo_hero, "sns-ads": sns_ads_hero, "sns": sns_hero, "strategy": strategy_hero,
+SV_HERO = {"search-ads": sv_find, "website": website_hero, "map": map_hero, "seo": seo_hero, "sns-ads": sns_ads_hero, "sns": sns_hero,
            "recruit-plan": recruit_plan_hero, "recruit-site": recruit_site_hero, "recruit-ads": recruit_ads_hero, "recruit-rpo": recruit_rpo_hero}
 _CASE_FIG = {"search-ads": sv_area, "website": rebuild_fig, "seo": lambda: "", "recruit-site": divide_fig}
 
@@ -435,7 +428,7 @@ SV_SECS = {
     "kengakukai": lambda k: sv_case("kengakukai", "見学会の予約が、|月4組ほどから|月平均15組に|増えました。", fig=reel_fig(), sid="case2", cls="is-light"),
     **{n: (lambda k, f=f: f(WEB_DETAIL[k])) for n, f in dict(
         look=map_look, reply=map_reply, rank=map_rank, wall=seo_own, only=seo_only, make=sns_ads_angles, calendar=sns_calendar, pillars=sns_pillars,
-        stages=strategy_flow, env=strategy_env, strong=strategy_strong, aim=strategy_aim, act=strategy_act, tree=strategy_tree, meet=strategy_meet, keep=strategy_keep, issue=strategy_issue, need=recruit_plan_need, stay=recruit_plan_stay, who=recruit_plan_who, sort=recruit_plan_whw, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
+        need=recruit_plan_need, stay=recruit_plan_stay, who=recruit_plan_who, sort=recruit_plan_whw, three_r=recruit_plan_three, start=recruit_plan_start, budget=recruit_plan_budget,
         first=recruit_site_first, real=recruit_site_real, sheet=recruit_rpo_sheet,
         cost=recruit_ads_cost, age=recruit_ads_age, days=recruit_rpo_scope, letter=recruit_rpo_reply).items()},
 }
@@ -470,6 +463,8 @@ def sv_price(key):
 # ---------------------------------------------------------------- 詳しいページ
 def short_detail_sections(key):
     """詳しいページの中身（冒頭から、よくあるご質問とほかの方法まで）"""
+    if key in STORY:
+        return story_sections(key)
     d, s = WEB_DETAIL[key], WEB_SHORT[key]
     menus = {m["id"]: m for m in WEB_MENU[d["parent"]]["menus"]}
     pname = dict(SERVICES)[d["parent"]]

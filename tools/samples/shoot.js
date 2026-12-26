@@ -11,7 +11,7 @@ const SHOTS = [
   ['minamo-work-pc', 'minamo', 'work', 1440, 1040, 1.25], ['minamo-work-sp', 'minamo', 'work', 390, 760, 2],
   ...['top', 'work', 'people', 'terms', 'faq', 'form'].map(p => [`minamo-${p}-card`, 'minamo', p, 1000, 760, 1]),
   // 困りごとの画面と書類
-  ...[['website', 560, 560], ['strategy', 520, 400], ['map', 360, 640], ['seo', 520, 520], ['search-ads', 360, 640], ['sns-ads', 400, 430], ['sns', 360, 514], ['recruit-plan', 460, 376], ['recruit-site', 360, 620], ['recruit-ads', 420, 470], ['recruit-rpo', 360, 560]].map(([p, w, h]) => [`t-${p}`, 'trouble', p, w, h, 720 / w]),
+  ...[['website', 560, 560], ['map', 360, 640], ['seo', 520, 520], ['search-ads', 360, 640], ['sns-ads', 400, 430], ['sns', 360, 514], ['recruit-plan', 460, 376], ['recruit-site', 360, 620], ['recruit-ads', 420, 470], ['recruit-rpo', 360, 560]].map(([p, w, h]) => [`t-${p}`, 'trouble', p, w, h, 720 / w]),
   // 戦略の計画書（1枚の要約と、段階ごとの3ページ）
   ...['sum', 'issue', 'lines', 'need', 'market', 'rivals', 'reason', 'strong', 'fix', 'stop', 'who', 'promise', 'later', 'order', 'budget', 'watch'].map(p => [`p-${p}`, 'plan', p, 960, 540, 2.2]), ['p-sum-sp', 'plan', 'sum-sp', 390, 588, 2],
   // 地図と、地図に出る店の情報

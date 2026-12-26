@@ -19,12 +19,70 @@ def diag(sid, title, lead, heads, rows, cls="sv-case sc-dark", foot=""):
     return sec(sid, title, f'<table class="th-diag"><thead><tr>{_th(heads)}</tr></thead><tbody>{li}</tbody></table>{foot}', cls, lead)
 
 
-def seg9(cols, tops, first, cells, note):
-    """相手を9つに分けた図。横＝今の関係、縦＝これからの気持ち。cols は左から4つの関係、cells は (上の段, 下の段)"""
-    head = "".join(f'<li style="--c: {i + 2}">{e(c)}</li>' for i, c in enumerate(cols))
-    body = "".join(f'<li class="is-{"up" if r == 0 else "low"}{" is-key" if r == 0 and i == len(cells) - 1 else ""}" style="--c: {i + 2}; --r: {r + 2}"><h4><span>{e(cols[i])}</span>{e(tops[r])}</h4><p>{e(pair[r])}</p></li>' for i, pair in enumerate(cells) for r in (0, 1))
-    return f"""<figure class="th-seg"><ol class="th-seg__h" aria-hidden="true"><li style="--c: 1">{e(first[0])}</li>{head}</ol>
-          <ul><li class="is-first" style="--c: 1"><h4>{e(first[0])}</h4><p>{e(first[1])}</p></li>{body}</ul><figcaption>{e(note)}</figcaption></figure>"""
+def seg9(cols, tops, first, cells, note, axis):
+    """相手を9つに分けた図。図には名前と番号だけを置き、解説は下の文章で読ませる（人の指示 2026-12-26）。横＝今の関係、縦＝これからの気持ち。
+    cols は左から4つの関係、cells は (上の段, 下の段)、axis は横の軸の名前。番号は、いちばん右上（手がかりになる人）を1にする"""
+    n = len(cols)
+    br2 = lambda t: "".join(f"<span>{e(x)}</span>" for x in t.split("|"))
+    num = lambda i, r: (n - 1 - i) * 2 + r + 1
+    head = "".join(f'<th scope="col">{br2(c)}</th>' for c in [first[0]] + cols)
+    cell = lambda i, r: f'<td class="{"is-key" if num(i, r) == 1 else "is-up" if r == 0 else "is-low"}">{num(i, r)}</td>'
+    up, low = ("".join(cell(i, r) for i in range(n)) for r in (0, 1))
+    fig = (f'<div class="sg-map"><table><thead><tr><td></td>{head}</tr></thead><tbody><tr><th scope="row">{br2(tops[0])}</th><td rowspan="2" class="is-first">{n * 2 + 1}</td>{up}</tr>'
+           f'<tr><th scope="row">{br2(tops[1])}</th>{low}</tr></tbody></table><p aria-hidden="true"><span>{e(axis)}</span></p></div>')
+    chip = lambda k: f'<b{" class=is-key" if k == 1 else ""}>{k}</b>'
+    li = "".join(f'<li><h4>{br2(cols[i])}</h4>' + "".join(f'<p>{chip(num(i, r))}<span><strong>{e(tops[r].replace("|", ""))}</strong>{e(cells[i][r])}</span></p>' for r in (0, 1)) + "</li>" for i in reversed(range(n)))
+    li += f'<li><h4>{br2(first[0])}</h4><p>{chip(n * 2 + 1)}<span>{e(first[1])}</span></p></li>'
+    return f'<figure class="sg">{fig}<ul class="sg-read">{li}</ul><figcaption>{e(note)}</figcaption></figure>'
+
+
+def mini_figs(items):
+    """分析の型を、小さな図とその下の解説で並べる。図の中には名前だけを置く。items は (図, 手法, 説明, 読み方[(名前, 1文)])"""
+    li = "".join(f'<li>{fig}<h3>{e(n)}</h3><p>{e(x)}</p>' + (f'<dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in ds)}</dl>' if ds else "") + "</li>" for fig, n, x, ds in items)
+    return f'<ul class="mf mf--{len(items)}">{li}</ul>'
+
+
+def mini_svg(name):
+    """小さな図の絵。正面を向けたまま、面の光と影、重なりで質感を出す。斜めの立体にすると縦横の関係が読みにくい（人の指示 2026-12-26「3Dを目的にしない」）。
+    濃い面（is-a）は、いちばん先に見る所だけ。色は css の mf-*"""
+    gid = lambda k: f"mf-{name}-{k}"
+    grad = lambda k, a, b: f'<linearGradient id="{gid(k)}" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+    defs = ("<defs>" + grad("a", "#2c6143", "#143a24") + grad("b", "#dce8d9", "#b9ccb8") + grad("c", "#fffdf8", "#efe9db") + grad("r", "#cf5a31", "#a03716")
+            + f'<filter id="{gid("s")}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#3a3420" flood-opacity=".18"/><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#3a3420" flood-opacity=".17"/></filter>'
+            + f'<marker id="{gid("m")}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 4L1 7" class="is-l"/></marker></defs>')
+    paint = lambda k: f'fill="url(#{gid(k)})" filter="url(#{gid("s")})"'
+
+    def t(x, y, s, c="", size=16):
+        return f'<text x="{x}" y="{y}" class="{c}" font-size="{size}">{e(s)}</text>'
+
+    def box(x, y, bw, bh, s, k="c", size=16):
+        return f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="3" {paint(k)}/>' + t(x + bw / 2, y + bh / 2 + size * 0.36, s, "on-a" if k == "a" else "", size)
+
+    disc = lambda x, y, r, k, c="": f'<circle cx="{x}" cy="{y}" r="{r}" {paint(k)}{f" class={chr(34)}{c}{chr(34)}" if c else ""}/>'
+    arrow = lambda x1, y1, x2, y2: f'<path d="M{x1} {y1}L{x2} {y2}" class="is-l" marker-end="url(#{gid("m")})"/>'
+    if name == "pest":
+        g = "".join(f'<rect x="{x}" y="{y}" width="158" height="102" rx="3" {paint("c")}/>' for x in (18, 184) for y in (14, 124))
+        g += t(82, 58, "法律") + t(278, 58, "景気") + t(82, 192, "人口") + t(278, 192, "技術") + disc(180, 120, 47, "a") + t(180, 126, "御社", "on-a", 17)
+    elif name == "force":
+        g = box(118, 92, 124, 58, "同業との競争", "a") + box(122, 10, 116, 44, "新しい競合") + box(122, 188, 116, 44, "代わりの商品") + box(10, 99, 78, 44, "仕入先") + box(272, 99, 78, 44, "お客様")
+        g += arrow(180, 60, 180, 84) + arrow(180, 182, 180, 158) + arrow(92, 121, 111, 121) + arrow(268, 121, 249, 121)
+    elif name == "c3":
+        g = '<circle cx="232" cy="154" r="74" class="is-o"/>' + disc(180, 84, 74, "b") + f'<circle cx="128" cy="154" r="74" {paint("a")} fill-opacity=".86"/>'
+        g += t(192, 50, "お客様") + t(98, 184, "自社", "on-a") + t(262, 184, "競合") + disc(146, 116, 13, "r")
+    elif name == "swot":
+        g = t(142, 17, "機会", "is-t", 15) + t(284, 17, "脅威", "is-t", 15) + t(34, 85, "強み", "is-t", 15) + t(34, 189, "弱み", "is-t", 15)
+        g += box(76, 134, 132, 92, "補う", "b", 18) + box(218, 134, 132, 92, "手を引く", "c", 18) + box(218, 30, 132, 92, "違いを出す", "b", 18) + box(76, 30, 132, 92, "攻める", "a", 20)
+    elif name == "chain":
+        # 帯の高さ＝お客様が感じる価値の大きさ
+        steps = (("仕入れ", 44, "c"), ("作る", 148, "a"), ("届ける", 56, "c"), ("売る", 72, "c"), ("納品後", 128, "b"))
+        g = "".join(f'<rect x="{12 + i * 68}" y="{196 - h}" width="60" height="{h}" rx="3" {paint(k)}/>' + t(42 + i * 68, 222, s, "", 15) for i, (s, h, k) in enumerate(steps))
+        g += '<path d="M6 196H354" class="is-l"/>' + t(180, 24, "お客様が感じる価値", "is-t", 15)
+    else:  # profit：仕事ごとの採算
+        g = '<path d="M46 14V202H350" class="is-l"/><path d="M198 22V194M54 108H342" class="is-g"/>'
+        g += disc(116, 62, 41, "b") + disc(110, 156, 32, "c") + disc(272, 156, 36, "c") + disc(274, 62, 47, "a")
+        g += t(116, 67, "価格を直す", "", 14) + t(110, 161, "やめる", "", 15) + t(272, 161, "工夫", "", 15) + t(274, 68, "伸ばす", "on-a", 18)
+        g += t(198, 226, "残る利益", "is-t", 15) + '<text transform="translate(28 108) rotate(-90)" class="is-t" font-size="15">満足</text>'
+    return f'<svg viewBox="0 0 360 240" aria-hidden="true">{defs}{g}</svg>'
 
 
 def whw(rows, heads=(("WHO", "誰に"), ("", "伺うこと"), ("WHAT", "何を伝えるか"), ("HOW", "どう届けるか"))):
@@ -52,21 +110,21 @@ SEG_NOTE = "相手を9つに分けて1人の声を深く聞く考え方は、西
 
 
 def strategy_who():
-    return seg9(["知っているが、頼んだことはない", "前に頼んだが、今は来ない", "ときどき頼む", "いつも頼む"], ["次も選びたい", "ほかでもよい"],
-                ("御社を知らない", "困ったときに、何を見て探し始めるかを調べます。"),
+    return seg9(["知って|いるが、|頼んで|いない", "前に|頼んだ", "ときどき|頼む", "いつも|頼む"], ["次も|選びたい", "ほか|でもよい"],
+                ("御社を|知らない", "困ったときに、何を見て探し始めるかを調べます。"),
                 [("何が不安で、頼むのを迷うのか。", "御社に頼む理由が、伝わっていません。"),
                  ("きっかけがあれば、戻ってきます。", "不満があったのか、忘れただけかを分けます。"),
                  ("頼める仕事を、ほかにも知ってもらいます。", "他社との違いが、伝わっていません。"),
-                 ("選ばれる理由の手がかりは、ここにあります。", "近いから、慣れているから。競合ができると離れます。")], SEG_NOTE)
+                 ("選ばれる理由の手がかりは、ここにあります。", "近いから、慣れているから。競合ができると離れます。")], SEG_NOTE, "右へ行くほど、関係が深い")
 
 
 def recruit_who():
-    return seg9(["知っているが、応募したことはない", "辞めた人", "入って間もない人", "長く働いている人"], ["ここで働きたい", "ほかでもよい"],
-                ("会社を知らない", "仕事を探し始める前に、知ってもらう方法を考えます。"),
+    return seg9(["知って|いるが、|応募して|いない", "辞めた人", "入って|間もない|人", "長く|働く人"], ["ここで|働きたい", "ほか|でもよい"],
+                ("会社を|知らない", "仕事を探し始める前に、知ってもらう方法を考えます。"),
                 [("何が不安で、応募を迷うのか。", "この会社で働く理由が、届いていません。"),
                  ("事情が変われば、また一緒に働けます。", "辞めた本当の理由を伺い、職場を見直します。"),
                  ("入る前の期待と、合っていたことを伺います。", "聞いていた話との違いに、早く気づきます。"),
-                 ("続けている理由が、求人で伝える魅力になります。", "声がかかれば移ります。先に話を聞きます。")], SEG_NOTE)
+                 ("続けている理由が、求人で伝える魅力になります。", "声がかかれば移ります。先に話を聞きます。")], SEG_NOTE, "右へ行くほど、関係が深い")
 
 
 def recruit_plan_need(d):

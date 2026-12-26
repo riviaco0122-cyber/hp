@@ -22,7 +22,7 @@
 | `u-old-wooden-row.jpg` | case-owner-castle-town-nagaya | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/DRr9Dlhxqwk |
 | `u-fire-extinguisher.jpg` | minpaku-fire-safety | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/GCmVg5lztwI |
 | `u-smart-lock.jpg` | minpaku-remote-operation | Sebastian Scholz (Nuki)（@sebastian_s） | https://unsplash.com/photos/IJkSskfEqrM |
-| `u-folded-towels.jpg` | minpaku-bihin-priority・集客支援の一覧（事例） | Sven Mieke（@sxoxm） | https://unsplash.com/photos/BB3dR-N5Npg |
+| `u-folded-towels.jpg` | minpaku-bihin-priority・集客支援の一覧（事例）・戦略のページ（事例の写真） | Sven Mieke（@sxoxm） | https://unsplash.com/photos/BB3dR-N5Npg |
 | `u-cleaning-gloves.jpg` | minpaku-seisou-kojin-kakunin | Towfiqu barbhuiya（@towfiqu999999） | https://unsplash.com/photos/-9gPKrsbGmc |
 | `u-camera-tripod.jpg` | listing-photo-tips | Seyed Amir Mohammad Tabatabaee（@itsseyed） | https://unsplash.com/photos/CWh9mMFirlc |
 | `u-diy-tools.jpg` | case-owner-diy-cottage・集客支援の一覧（事例） | benjamin lehman（@abject） | https://unsplash.com/photos/EJU7A__krX0 |
@@ -58,7 +58,7 @@
 | `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（2026-12-18 清掃代行の記事に使う案を外した。京都の寺院の丸窓に見え、場所が特定できるため） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | minpaku-setsuzei（2026-12-07。それまで未使用） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
-| `u-carpenter-mark.jpg` | ホームページ制作の見本（架空の工務店の会社紹介）（2026-12-26） | Craft Kitties（@craftkitties） | https://unsplash.com/photos/GfYA6q5ESLI |
+| `u-carpenter-mark.jpg` | ホームページ制作の見本（架空の工務店の会社紹介）・戦略のページの冒頭（2026-12-26） | Craft Kitties（@craftkitties） | https://unsplash.com/photos/GfYA6q5ESLI |
 | `u-kimono-garden.jpg` | 採用ホームページと求人広告の見本（架空の旅館。後ろ姿）（2026-12-26） | Yanhao Fang（@alamanga） | https://unsplash.com/photos/gRX3OisxKkw |
 | `u-grilled-ayu.jpg` | 採用ホームページの見本（架空の旅館の夕食）（2026-12-26） | Kouji Tsuru（@pafuxu） | https://unsplash.com/photos/tbKGFxkzK88 |
 | `u-lantern-tatami.jpg` | 採用ホームページの見本（架空の旅館の夜の部屋）（2026-12-26） | さいとう（@saitousai） | https://unsplash.com/photos/ma4crUDTQUQ |
@@ -70,7 +70,7 @@
 | `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
 | `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
 | `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
-| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
+| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援）・戦略のページ（計画だけでも頼める） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
 | `u-laptop-charts-woman.jpg` | airdna-revenue-simulation | Apex Virtual Education（@apexvirtualeducation） | https://unsplash.com/photos/KNQUEQwTCY4 |
 | `u-two-houses.jpg` | minpaku-vs-ryokan-law | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
 | `u-laptop-window-bed.jpg` | ota-vs-direct-booking | Dave Weatherall（@thattravelblog） | https://unsplash.com/photos/1gL8fn9eZcA |
@@ -91,6 +91,10 @@
 | `u-farmhouse-forest.jpg` | akiya-utilization-options | Matt Ketchum（@mkultraman） | https://unsplash.com/photos/xBJko3qhgWU |
 | `u-open-entrance.jpg` | akiyado-what-we-do | Se. Tsuchiya（@s_tsuchiya） | https://unsplash.com/photos/CqndW-gBY6U |
 | `u-fishing-port-town.jpg` | case-owner-fishing-port | ibuki shuto（@ivkky） | https://unsplash.com/photos/c7_FpZwEucM |
+
+### 当社が撮った写真
+
+- `terraced-fields.jpg`：海を望む棚田（社長提供。PR #265）。サービスページの「なぜ当社か」にも使う。場所は未確認なので、ページに地名を書かない（2026-12-26）
 
 ### 社長がアプリから取得した写真（2026-12-25。集客・採用のページ）
 Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元のページは不明。日本の会社や当社の支援先の写真に見える置き方・説明はしない。
@@ -131,7 +135,7 @@ Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元の�
 | `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
 | `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | WEB集客支援の一覧（相談の節） |
 | `b-chair-sunlit-forest.jpg` | 木漏れ日の入る部屋の椅子と、森の窓 | アキヤド：ガイド「空き家を任せたい方へ」の表紙 |
-| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙・SNS広告の詳しいページ（動画の見本） |
+| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙・SNS広告の詳しいページ（動画の見本）・戦略のページ（工務店の事例。イメージと明記） |
 | `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙・WEB採用支援の一覧（相談の節） |
 | `b-night-talk-table.jpg` | 夜の食卓で話す二人 | 未使用（予備） |
 

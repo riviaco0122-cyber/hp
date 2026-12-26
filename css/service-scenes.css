@@ -163,10 +163,6 @@
 .sc-relay mark { background: #ffe1d3; }
 
 /* 計画書 */
-.sc-keep { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 120px; align-items: center; margin-top: 32px; }
-.sc-keep li { position: relative; margin-block: 16px; padding: 24px 32px; font-family: var(--font-serif); font-size: 26px; background: var(--c-kinari); }
-.sc-keep .sv-pic { aspect-ratio: 1.6; }
-.sc-keep li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 90px; height: 2px; background: var(--c-shu); }
 
 /* 採用の計画：入社の日から逆に数える */
 .sc-budget { margin-top: 32px; }
@@ -290,10 +286,6 @@
   .sc-relay li { display: block; }
   .sc-relay__ph img { height: 170px; margin-top: 12px; }
   .sc-relay__say, .sc-relay__doc { margin-top: 10px; padding: 16px 18px; }
-  .sc-keep { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }
-  .sc-keep ul { margin-left: 24px; padding: 20px 0 0 24px; border-left: 2px solid var(--c-shu); }
-  .sc-keep li { margin-block: 12px; padding: 18px 20px; font-size: 20px; }
-  .sc-keep li::before { width: 24px; }
   .sc-budget > ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .sc-budget p b { font-size: 38px; }
   .sc-budget > ul > li > p:first-child { font-size: 18px; white-space: nowrap; }

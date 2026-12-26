@@ -84,13 +84,13 @@ def spec_detail(w, key):
     w("")
     w(f"* **メッセージ:** {d['message'].replace('|', '')} {d['whom']}。{d['lead']}")
     w(f"* **相談のボタン:** {WEB_ASK_NAMES[key]}を無料で相談する")
-    names = re.findall(r'<h2 class="sv-h[^"]*">(.*?)</h2>', short_detail_sections(key), re.S)
+    names = re.findall(r'<h2 class="(?:sv|st)-h[^"]*">(.*?)</h2>', short_detail_sections(key), re.S)
     w("* **節の並び:** " + " → ".join(re.sub(r"<[^>]+>", "", n).strip() for n in names))
     w(f"* {WEB_CONTRACT_NOTE}{WEB_PRICE_NOTE}")
     if "price" in d:
         w(f"* **料金:** {price_text(d['price'])}")
     w("")
-    w("* **並び:** 冒頭（一言・だれに向けたものか・料金・相談・お渡しするものの見本） → ページごとの場面（見本・図・調査・支援した会社の例。順番は web_short.py の WEB_SHORT） → 料金 → 相談と進み方 → よくあるご質問 → 近いメニュー")
+    w("* **並び:** 冒頭（一言・だれに向けたものか・料金・相談・お渡しするものの見本） → ページごとの場面（見本・図・調査・支援した会社の例。順番は web_short.py の WEB_SHORT） → 料金 → 相談と進み方 → よくあるご質問 → 近いメニュー" if key not in STORY else "* **並び:** 冒頭（全面の写真・約束の一言・料金・相談） → 困りごとの記録 → 支援した会社の数字と声 → 主役の図 → 計画書の閲覧枠 → なぜ当社か（代表の経験の数字・経歴・理由3つ） → 頼み先の比べ方 → 計画だけでも頼めること → 進め方（段階ごとに開く） → 料金 → 始まるまで → 相談 → よくあるご質問 → 近いメニュー（web_story.py）")
     w("* 見本の会社・店はすべて架空（正本は web_scenes.py と tools/samples/）")
     w("")
     if "claim" in d:

@@ -106,6 +106,7 @@ svg.sv-pic { height: auto; aspect-ratio: auto; background: none; }
 .sv-works ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
 .sv-works li { border-radius: 6px; overflow: hidden; background: #fff; box-shadow: var(--sh-1); }
 .sv-works :is(.sv-obj, .sv-pic) { aspect-ratio: 1.1; }
+.sv-works li > img { display: block; width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; }
 .sv-works b { display: block; padding: 14px 8px 16px 20px; font-family: var(--font-serif); font-weight: 500; font-size: 19px; line-height: 1.5; }
 
 /* 料金 */

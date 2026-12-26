@@ -72,7 +72,7 @@ main .btn:hover .arrow { transform: none; }
 .sc-reply > div { padding-bottom: 104px; }
 
 /* 1段浮く紙と札 */
-.sv-next li a, .sc-diff__rows > li > div, .sc-plans__stack li, .sc-look > li, .sv-voices dd, .sv-lanes li, .sc-relay__say, .sc-relay__doc, .sc-memo, .sc-keep li { box-shadow: var(--sh-1); }
+.sv-next li a, .sc-diff__rows > li > div, .sc-plans__stack li, .sc-look > li, .sv-voices dd, .sv-lanes li, .sc-relay__say, .sc-relay__doc, .sc-memo { box-shadow: var(--sh-1); }
 .sv-next li a { border-radius: 6px; overflow: hidden; }
 .sv-lanes li { border-radius: 4px; }
 .sv-vs .is-own { position: relative; z-index: 1; margin-block: -14px; padding-block: 54px 50px; border-radius: 8px; background: var(--face-green); box-shadow: var(--sh-2); }
@@ -88,7 +88,7 @@ main .btn:hover .arrow { transform: none; }
 .tr-set::before { content: ""; position: absolute; inset: 96px 0 0; border-radius: 8px; background: linear-gradient(168deg, #e6ece2, #cfdccd); }
 .tr-set .svc-p { position: absolute; left: 12px; bottom: 0; width: auto; height: 424px; }
 .tr-set > img:not(.svc-p) { position: relative; z-index: 2; width: 58%; height: auto; border-radius: 6px; box-shadow: var(--sh-3); }
-.sv-tr:is(.sv-tr--website, .sv-tr--strategy, .sv-tr--seo, .sv-tr--recruit-plan, .sv-tr--recruit-ads) .tr-set > img:not(.svc-p) { width: 66%; }
+.sv-tr:is(.sv-tr--website, .sv-tr--seo, .sv-tr--recruit-plan, .sv-tr--recruit-ads) .tr-set > img:not(.svc-p) { width: 66%; }
 
 @media (max-width: 899px) {
   main .btn .arrow { width: 28px; height: 28px; }

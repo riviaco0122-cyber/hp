@@ -13,7 +13,6 @@ TROUBLES = {
     "seo": ("架空の会社のお知らせ", "休業のお知らせばかりで、2年前に止まったお知らせの一覧"),
     "sns-ads": ("架空の工務店の予約表", "見学会の予約表。12組の枠のうち、予約は1組だけ"),
     "sns": ("架空の店のSNS", "最後の投稿が3か月前で止まった、茶房のアカウント"),
-    "strategy": ("お客様がつけている集客の記録", "4月から9月までの表。チラシ、SNS、検索広告と、することは毎月増えたのに、問い合わせは毎月5件か6件のまま"),
     "recruit-plan": ("架空の会社の勤務表", "3月の勤務表。1人分が「未定」で、毎日1人足りない"),
     "recruit-site": ("架空の求人サイト", "「接客」の求人の一覧。時給も文面も同じ求人が並んでいる"),
     "recruit-ads": ("架空の会社の、求人管理の画面", "掲載から21日たっても、応募が0件の求人の管理画面"),
@@ -23,7 +22,7 @@ TROUBLES = {
 
 # 人物の切り抜きの大きさ。絵柄はアキヤドのトップと同じ（輪郭線のない面の絵。docs/photo-credits.md）
 #   w- 困っている人（悩みの節）／g- うまくいった場面（相談の帯）／c-・r- 戦略の分析の図
-PEOPLE = {'c-carpenter': (288, 553), 'c-couple': (398, 546), 'c-customers': (473, 560), 'c-other': (271, 545), 'c-planners': (466, 560), 'c-strategists': (427, 560), 'g-map': (339, 405), 'g-marketing': (1149, 600), 'g-recruit-ads': (429, 481), 'g-recruit-plan': (394, 407), 'g-recruit-rpo': (465, 504), 'g-recruit-site': (222, 381), 'g-recruit': (1080, 600), 'g-search-ads': (275, 397), 'g-seo': (379, 402), 'g-sns-ads': (450, 397), 'g-sns': (203, 379), 'g-strategy': (354, 560), 'g-website': (298, 403), 'r-other': (201, 560), 'r-pair': (403, 560), 'r-seeker': (225, 560), 'w-map': (284, 560), 'w-recruit-ads': (395, 560), 'w-recruit-plan': (274, 560), 'w-recruit-rpo': (286, 560), 'w-recruit-site': (272, 560), 'w-search-ads': (244, 560), 'w-seo': (267, 560), 'w-sns-ads': (243, 560), 'w-sns': (290, 560), 'w-strategy': (280, 560), 'w-website': (267, 560)}
+PEOPLE = {'g-map': (339, 405), 'g-marketing': (1149, 600), 'g-recruit-ads': (429, 481), 'g-recruit-plan': (394, 407), 'g-recruit-rpo': (465, 504), 'g-recruit-site': (222, 381), 'g-recruit': (1080, 600), 'g-search-ads': (275, 397), 'g-seo': (379, 402), 'g-sns-ads': (450, 397), 'g-sns': (203, 379), 'g-website': (298, 403), 'w-map': (284, 560), 'w-recruit-ads': (395, 560), 'w-recruit-plan': (274, 560), 'w-recruit-rpo': (286, 560), 'w-recruit-site': (272, 560), 'w-search-ads': (244, 560), 'w-seo': (267, 560), 'w-sns-ads': (243, 560), 'w-sns': (290, 560), 'w-website': (267, 560)}
 
 
 def person(name, cls=""):
