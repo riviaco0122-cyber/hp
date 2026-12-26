@@ -164,9 +164,9 @@ def hp_jobs():
     """記録：求人サイトの検索結果。同じ職種・同じ条件が並び、違いが分からない（見本の画面）"""
     rows = [("旅館A", "1,200円〜", "週2日〜", "アットホームな職場です"), ("ホテルB", "1,200円〜", "週2日〜", "未経験の方も歓迎します"), ("貴社", "1,200円〜", "週2日〜", "明るく楽しい職場です"),
             ("旅館C", "1,220円〜", "週2日〜", "丁寧に指導します"), ("旅館D", "1,200円〜", "週3日〜", "やりがいのある仕事です")]
-    li = "".join(f'<tr{" class=is-own" if n == "貴社" else ""}><th scope="row"><b>接客スタッフ</b>{"<span>貴社の求人</span>" if n == "貴社" else f"<small>{n}</small>"}</th><td data-h="時給">{p}</td><td data-h="勤務">{d}</td><td data-h="紹介文">{t}</td></tr>' for n, p, d, t in rows)
-    return f"""<div class="hp-jobs reveal"><div class="hp-jobs__bar"><p>接客スタッフの求人</p><ul><li>みどり浜市</li><li>アルバイト・パート</li></ul></div>
-          <table><thead><tr><th scope="col">職種・勤務先</th><th scope="col">時給</th><th scope="col">勤務日数</th><th scope="col">紹介文</th></tr></thead><tbody>{li}</tbody></table>
+    li = "".join(f'<li{" class=is-own" if n == "貴社" else ""}><div><h3>接客スタッフ</h3><p>{"<b>貴社の求人</b>" if n == "貴社" else n}<span>みどり浜市</span></p></div><p class="hp-jobs__pay"><span>時給 {p}</span><span>{d}</span></p><p>{t}</p></li>' for n, p, d, t in rows)
+    return f"""<div class="hp-jobs reveal"><div class="hp-jobs__bar"><p><span>接客スタッフ</span><span>みどり浜市</span><b>検索</b></p><ul><li class="is-on">アルバイト・パート</li><li>給与</li><li>こだわり条件</li></ul></div>
+          <ul class="hp-jobs__list">{li}</ul>
           <p class="hp-jobs__none"><b>5件とも記載なし</b><span>任せる仕事の範囲</span><span>働いている人</span><span>忙しい時期</span></p></div>"""
 
 

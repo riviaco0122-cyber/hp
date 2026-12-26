@@ -493,6 +493,7 @@
   .st-cs__body > dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0 16px; }
   .st-cs__shift dd { margin-top: 4px; }
   .st-cs__foot { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 22px; }
+  .st-cs__foot > span:empty { display: none; }
   .st-cs__foot blockquote p { font-size: 17px; }
   .st-cs__foot .wmore { justify-self: start; }
 

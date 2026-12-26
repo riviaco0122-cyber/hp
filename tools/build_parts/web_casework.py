@@ -29,14 +29,23 @@ def case_age(a, b):
 CASE_LAYERS = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in (("興味関心", "関連する分野に関心のある人"), ("リターゲティング", "サイトを訪れた人に再配信"), ("拡張配信", "来訪・申込のデータに近い人")))
 
 
+def case_rows(x):
+    """事例の中身：課題 → 見直した点 → 実施内容。1社の事例でない実績は、rows の項目をそのまま並べる"""
+    if "rows" in x:
+        return "".join(f'<div><dt>{e(t)}</dt><dd>{lines_html(v) if isinstance(v, str) else "<ul>" + "".join(f"<li>{lines_html(y)}</li>" for y in v) + "</ul>"}</dd></div>' for t, v in x["rows"])
+    return f"""<div><dt>課題</dt><dd>{lines_html(x["issue"])}</dd></div>
+                <div class="st-cs__shift"><dt>見直した点</dt><dd><p><small>従来</small>{lines_html(x["change"][0])}</p><p><small>変更後</small>{lines_html(x["change"][1])}</p></dd></div>
+                <div><dt>実施内容</dt><dd><ul>{"".join(f"<li>{lines_html(t)}</li>" for t in x["did"])}</ul></dd></div>"""
+
+
 def st_case(title, lead, cases, note):
     """支援の実績。cases は dict(id=WEB_CASES のキー, menu=(サービス名, 行き先), was=(時期, 数えたもの), now=(時期, 数えたもの), h=何を変えたか, issue=課題, change=(従来, 変更後), did=[実施内容],
-    map=(図の種類, 名前, 以前の配信地域), age=(下, 上), fig=(図の題, HTML。map の代わりに置く図), voice=何文目の声か)。前と後で数えたものが違うときは num に前の数字を渡し、矢印でつながない。切り替えはラジオボタンと CSS だけ"""
+    map=(図の種類, 名前, 以前の配信地域), age=(下, 上), fig=(図の題, HTML。map の代わりに置く図), data=(1社の事例でない実績のとき、WEB_CASES の代わりに使う who・num・rows), rows=(課題・見直した点・実施内容の代わりに置く (項目, 中身)), voice=何文目の声か)。前と後で数えたものが違うときは num に前の数字を渡し、矢印でつながない。切り替えはラジオボタンと CSS だけ"""
     # 閉じている事例には、押せると分かる横いっぱいのボタンを置く（人の指摘 2026-12-26「クリックしたら展開される仕様なのが分かりづらい」）。1件だけの事例は、はじめから開いているので置かない
     more_bar = '<span class="st-cs__more" aria-hidden="true"><span>この事例の詳細を見る</span><span>詳細を表示中</span></span>' if len(cases) > 1 else ""
     items = ""
     for i, x in enumerate(cases):
-        c = WEB_CASES[x["id"]]
+        c = x.get("data") or WEB_CASES[x["id"]]
         after = c["num"][-1]
         before = x.get("num") or c["num"][0][1:]
         voice = next((v for k, v in c["rows"] if "声" in k), "")
@@ -51,9 +60,7 @@ def st_case(title, lead, cases, note):
             <span class="st-cs__num{" is-diff" if "num" in x else ""}">{num("is-was", x["was"], before)}{num("is-now", x["now"], after[1:])}</span>{more_bar}</label>
           <article class="st-cs__body"><h3>{lines_html(x["h"])}</h3>
             <div class="st-cs__map"><h4>{e(head)}</h4>{body}{age}{f"""<ul class="st-tg">{CASE_LAYERS}</ul>""" if "map" in x else ""}</div>
-              <dl><div><dt>課題</dt><dd>{lines_html(x["issue"])}</dd></div>
-                <div class="st-cs__shift"><dt>見直した点</dt><dd><p><small>従来</small>{lines_html(x["change"][0])}</p><p><small>変更後</small>{lines_html(x["change"][1])}</p></dd></div>
-                <div><dt>実施内容</dt><dd><ul>{"".join(f"<li>{lines_html(t)}</li>" for t in x["did"])}</ul></dd></div></dl>
+              <dl>{case_rows(x)}</dl>
             <div class="st-cs__foot">{quote}{more}</div></article>"""
     return f"""    <section class="st-case" id="case">
       <svg class="visually-hidden" aria-hidden="true"><path id="case-map" d="{CASE_MAP[0]}"/></svg>

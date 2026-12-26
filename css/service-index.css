@@ -40,6 +40,15 @@
 .ix-top .ix-card__get { padding-right: 44px; }
 .ix-top__text > :is(svg, .arrow) { align-self: flex-end; margin-top: -48px; }
 /* 数字の桁が多い会社があるので、3社の札では大きな数字を少し小さくする */
+/* SNS採用広告の実績：職種ごとの応募1件あたりの広告費 */
+.ix-cost { flex: 1; display: grid; align-content: center; padding: 60px 28px 26px; }
+.ix-cost li { display: grid; grid-template-columns: 11.6em minmax(0, 1fr) 2.4em; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; border-bottom: 1px solid #cddbd1; }
+.ix-cost li::before { content: ""; grid-area: 1 / 2; width: calc(100% * var(--v)); height: 16px; background: #9dbba9; }
+.ix-cost span { grid-area: 1 / 1; white-space: nowrap; }
+.ix-cost b { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1; text-align: right; }
+.ix-cost .is-on { font-weight: 700; }
+.ix-cost .is-on::before { background: var(--c-forest); }
+.ix-cost .is-on b { color: #b5431f; }
 @media (min-width: 1280px) { .st-cs .st-cs__num .is-now b { font-size: 68px; } }
 .ix-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 28px 0 0; padding: 0; list-style: none; }
 .ix-cards a { position: relative; display: flex; flex-direction: column; height: 100%; padding-bottom: 28px; background: #f4f6f4; transition: background .3s; }
@@ -49,7 +58,9 @@
 .ix-card__pic img { box-shadow: 0 14px 28px -10px rgba(18, 48, 29, 0.45); }
 .ix-card__pic.is-m-town { padding: 0; }
 .ix-card__pic.is-m-town img { box-shadow: none; }
-.ix-card__pic:is(.is-d-serp, .is-d-ad, .is-d-jobsite) { padding-inline: 72px; }
+.ix-card__pic:is(.is-d-serp, .is-d-ad) { padding-inline: 72px; }
+.ix-card__pic.is-d-jobsite { padding: 22px 32px 0; }
+.ix-card__pic.is-d-jobsite img { border-radius: 14px 14px 0 0; }
 .ix-cards h3, .ix-cards p { margin-inline: 28px; }
 .ix-cards h3 { font-size: 23px; font-weight: 700; line-height: 1.5; }
 .ix-cards p { margin-top: 10px; font-size: 16px; line-height: 1.8; }
@@ -89,6 +100,8 @@
   .ix-top__text > b { font-size: 28px; }
   .ix-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
   .ix-card__pic { height: 180px; margin-bottom: 20px; }
+  .ix-card__pic.is-d-jobsite { height: 250px; }
+  .ix-cost { padding: 48px 20px 18px; }
   .ix-cards h3, .ix-cards p { margin-inline: 20px; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .ix-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

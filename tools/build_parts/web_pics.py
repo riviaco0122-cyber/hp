@@ -10,7 +10,6 @@
 SV_PIC = {
     # お客様の場面（知る・探す・確かめる）と、応募者の場面（知る・調べる・決める）
     "know": ("d-feed", "is-s", ""), "find": ("m-town", "is-f", "82% 60%"), "check": ("hirune-top-sp", "is-s", ""),
-    "j-know": ("d-jobs", "is-s", ""), "j-decide": ("d-job-before", "is-s", ""),
     # 集客のメニューで届くもの
     "strategy": ("p-sum", "is-d", ""), "website": ("nokiba-top-pc", "is-d", ""), "map": ("m-after", "is-s", ""), "seo": ("d-article", "is-s", ""),
     "search-ads": ("d-serp", "is-s", ""), "sns-ads": ("d-ad", "is-s", ""), "sns": ("d-feed", "is-f", "50% 78%"),

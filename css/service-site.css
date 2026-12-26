@@ -103,19 +103,25 @@
 
 /* 採用の記録：求人サイトの検索結果 */
 .hp-jobs { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
-.hp-jobs__bar { display: flex; align-items: center; gap: 12px 24px; padding: 18px 32px; background: #f7f8f6; border-bottom: 1px solid #d5dbd4; }
-.hp-jobs__bar p { font-size: 18px; font-weight: 700; }
+/* 求人サイトの検索結果：検索欄・絞り込み・求人のカードという、実際の求人サイトの並びにする（人の指摘 2026-12-26） */
+.hp-jobs__bar { display: flex; align-items: center; gap: 12px 24px; padding: 20px 28px; border-bottom: 1px solid #dcdad7; }
+.hp-jobs__bar p { flex: 1; max-width: 620px; display: grid; grid-template-columns: 1fr 1fr 88px; height: 50px; border: 1.5px solid #767676; border-radius: 10px; overflow: hidden; font-size: 16px; font-weight: 700; line-height: 47px; white-space: nowrap; }
+.hp-jobs__bar p span { padding-left: 18px; }
+.hp-jobs__bar p span + span { border-left: 1px solid #d4d2d0; }
+.hp-jobs__bar p b { text-align: center; color: #fff; background: #1b57c2; }
 .hp-jobs__bar ul { display: flex; gap: 8px; }
-.hp-jobs__bar li { padding: 3px 14px; font-size: 15px; line-height: 1.7; background: #fff; border: 1px solid #ccd5ce; border-radius: 99px; }
-.hp-jobs table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.hp-jobs :is(th, td) { padding: 15px 20px; font-size: 17px; line-height: 1.6; text-align: left; border-bottom: 1px solid #dfe4de; }
-.hp-jobs thead th { padding-block: 10px; font-size: 15px; font-weight: 400; color: var(--c-sub); }
-.hp-jobs tr > :first-child { width: 36%; padding-left: 32px; }
-.hp-jobs tr > :last-child { width: 32%; }
-.hp-jobs tbody th b { margin-right: 18px; font-size: 18px; }
-.hp-jobs tbody th small { font-size: 16px; font-weight: 400; color: var(--c-sub); }
-.hp-jobs tbody th span { padding: 4px 14px 5px; font-size: 15px; color: #fff; background: #b5431f; border-radius: 3px; }
-.hp-jobs .is-own > * { background: #fdf1ee; }
+.hp-jobs__bar li { padding: 5px 15px 6px; font-size: 15px; line-height: 1.6; white-space: nowrap; background: #efedeb; border-radius: 99px; }
+.hp-jobs__bar .is-on { font-weight: 700; color: #1b57c2; background: #e3edfd; }
+.hp-jobs__list { display: grid; gap: 10px; padding: 20px 28px 24px; background: #f3f2f1; }
+.hp-jobs__list li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px 24px; padding: 14px 24px 15px; font-size: 16px; line-height: 1.6; background: #fff; border: 1px solid #d4d2d0; border-radius: 10px; }
+.hp-jobs__list > li > div { display: flex; align-items: baseline; gap: 4px 18px; }
+.hp-jobs__list h3 { font-size: 19px; font-weight: 700; }
+.hp-jobs__list div p { font-size: 15px; color: #595959; }
+.hp-jobs__list div p span { margin-left: 10px; }
+.hp-jobs__list div p b { padding: 3px 12px 4px; color: #fff; background: #b5431f; border-radius: 3px; }
+.hp-jobs__pay { display: flex; gap: 8px; }
+.hp-jobs__pay span { padding: 4px 12px 5px; font-size: 15px; font-weight: 700; line-height: 1.5; white-space: nowrap; background: #efedeb; border-radius: 5px; }
+.hp-jobs__list .is-own { outline: 3px solid #b5431f; outline-offset: -2px; }
 .hp-jobs__none { display: flex; align-items: center; gap: 12px; padding: 24px 32px 26px; font-size: 17px; color: #fff; background: var(--c-forest); }
 .hp-jobs__none b { margin-right: 20px; font-size: 20px; }
 .hp-jobs__none span { padding: 5px 18px 6px; border: 1px solid rgba(255, 255, 255, 0.6); }
@@ -191,8 +197,9 @@
   .hp-bp p { font-size: 15px; line-height: 1.6; }
   .hp-hero__back { top: 47%; }
   .st-hero:has(.hp-hero__pc, .hp-hero__front) .st-hero__foot { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .hp-jobs :is(th, td) { padding-inline: 14px; font-size: 16px; }
-  .hp-jobs tr > :first-child { padding-left: 20px; }
+  .hp-jobs__bar { flex-wrap: wrap; }
+  .hp-jobs__list li { gap: 8px 16px; padding-inline: 16px; }
+  .hp-jobs__list > li > div { display: block; }
   .hp-voices { padding-inline: 20px; }
   .hp-path, .hp-path ol { gap: 24px 18px; }
   .hp-path__when h3 { font-size: 18px; }
@@ -219,18 +226,16 @@
   .hp-hero__back { left: 45%; top: 34%; width: 66%; }
 
   .hp-jobs { margin-top: 32px; }
-  .hp-jobs__bar { flex-wrap: wrap; padding: 14px 16px; gap: 8px; }
-  .hp-jobs__bar p { width: 100%; font-size: 17px; }
-  .hp-jobs__bar li { font-size: 14px; }
-  .hp-jobs thead { display: none; }
-  .hp-jobs :is(table, tbody) { display: block; }
-  .hp-jobs tbody tr { display: grid; grid-template-columns: auto auto 1fr; gap: 2px 16px; padding: 14px 16px 15px; border-bottom: 1px solid #dfe4de; }
-  .hp-jobs tbody :is(th, td), .hp-jobs tr > :first-child { width: auto; padding: 0; font-size: 15px; border: 0; }
-  .hp-jobs tr > :is(:first-child, :last-child) { width: auto; grid-column: 1 / -1; }
-  .hp-jobs tbody th b { margin-right: 12px; font-size: 17px; }
-  .hp-jobs tbody th small { font-size: 15px; }
-  .hp-jobs tbody th span { font-size: 14px; }
-  .hp-jobs .is-own { background: #fdf1ee; }
+  .hp-jobs__bar { flex-wrap: wrap; padding: 14px 14px 12px; gap: 10px; }
+  .hp-jobs__bar p { flex: 1 0 100%; grid-template-columns: 1.15fr 1fr 60px; height: 46px; font-size: 15px; line-height: 43px; }
+  .hp-jobs__bar p span { padding-left: 12px; }
+  .hp-jobs__bar ul { gap: 6px; }
+  .hp-jobs__bar li { padding: 4px 11px 5px; font-size: 14px; letter-spacing: 0; }
+  .hp-jobs__list { gap: 8px; padding: 12px 12px 14px; }
+  .hp-jobs__list li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px 13px; font-size: 15px; }
+  .hp-jobs__list > li > div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .hp-jobs__list h3 { font-size: 17px; white-space: nowrap; }
+  .hp-jobs__list div p { font-size: 14px; white-space: nowrap; }
   .hp-jobs__none { flex-wrap: wrap; gap: 8px; padding: 18px 16px 20px; font-size: 16px; }
   .hp-jobs__none b { width: 100%; margin: 0; }
   .hp-jobs__none span { padding: 3px 14px 4px; }

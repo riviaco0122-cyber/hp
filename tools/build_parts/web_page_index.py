@@ -35,13 +35,13 @@ INDEX_STORY = {
                 ("応募", "閲覧されても、|応募に至らない", "仕事の内容と職場の実情が、求人票だけでは伝わっていない", ["site", "rpo"]),
                 ("選考", "選考の途中で、|辞退される", "返信や日程調整に、時間を要している", ["rpo"]),
                 ("定着", "入社しても、|長く続かない", "入社前の説明と、実際の仕事に違いがある", ["plan", "site"])],
-        multi="複数の段階に課題がある場合や、欠員のたびに募集している場合は、計画の策定から承ります。",
+        multi="複数の段階に課題がある場合や、生産性、教育の費用に課題がある場合は、計画の策定から承ります。",
         top=dict(id="plan", img="h-need", alt="採用計画書の人員計画のページ。時間帯ごとの必要人員と、現在の配置を比べている", what="事業に必要な人員から、募集の時期・方法・予算と、入社後の受け入れ方を決定します。", get="採用計画書、月1回の定例会議"),
         cards={"site": ("minamo-top-card", "応募前の疑問に答える6ページで、仕事の実像を伝えます。", "採用ホームページ、公開後の管理"),
                "jobads": ("d-jobsite", "職種と地域に合わせて、求人サイトとSNSに広告を配信します。", "広告の制作と運用、月次報告"),
                "rpo": ("d-week", "求人票の作成、スカウト、応募者への連絡、日程調整を代行します。", "専任の担当者1名による実務")},
-        case=("0件だった|直接の応募が、|毎月届くように。", "採用ホームページ制作で、|当社が支援した実績です。", "成果は、業種・地域・時期により異なります。画面は説明用の見本です。"),
-        why=("採用と地域行政の経験から、|定着までを見据えた|採用を提案します。", [WHY_REASONS[0], ("入社後の定着まで|計画に反映", "採用の成否を、入社した人数だけでは判断しません。入社後の受け入れ方も、採用計画の中で検討します。")]),
+        case=("SNS広告と|採用ホームページで、|応募を獲得しました。", "当社が支援した実績です。", "応募1件あたりの広告費は、4社以上の実績がある職種の中央値で、当社の手数料は含みません。成果は、業種・地域・時期により異なります。"),
+        why=("採用と地域行政の経験から、|事業の成長につながる|採用を提案します。", [WHY_REASONS[0], ("入社後の定着まで|計画に反映", "採用の成否を、入社した人数だけでは判断しません。入社後の受け入れ方も、採用計画の中で検討します。")]),
         people=WEB_DETAIL["recruit-plan"]["people"],
         start=("募集の状況と|課題を共有", "課題のある段階と、|適したサービスを|提案"),
         run=[("ご契約・|準備", "仕事内容や職場の|情報を共有", "原稿・ページ・|広告の準備", ""), ("募集開始", "内容を確認し、|面接を実施", "公開・配信・|応募者対応を開始", "制作物、|配信内容"), ("毎月の|見直し", "継続・変更を|判断", "実績を報告し、|改善策を提案", "月次報告")],
@@ -109,9 +109,18 @@ def ix_flow(key):
         dict(name="ご契約後", fee="料金は各サービスのページに記載", steps=s["run"], terms=[("最低契約期間", "1か月"), ("解約", "終了希望日の1週間前までに|ご連絡ください。")])])
 
 
+# SNS採用広告の実績。1社ごとの結果は社名の都合で出せないため、職種ごとの中央値（WEB_AD_COST）を1件の実績として見せる（人の指摘 2026-12-26「なんでホームページの事例に限定してるの？」）
+AD_COST_CASE = dict(
+    data=dict(who="SNS採用広告の配信実績", num=(("", "", str(len(WEB_AD_COST)), "職種"), ("", "約", str(dict(WEB_AD_COST)["介護"]), "万円")), rows=[]),
+    menu=("求人広告・SNS採用広告", "service-recruit-ads.html"), was=("当社の支援実績", "職種の数"), now=("介護の中央値", "応募1件の広告費"), num=("", str(len(WEB_AD_COST)), "職種"),
+    h="職種ごとの実績から、|採用予算を算出",
+    rows=[("配信先", "InstagramとFacebookの広告"), ("実施内容", ["職種と通勤範囲、関心に合わせた配信", "採用ページの来訪者へのリターゲティング", "来訪と応募のデータをもとにした拡張配信"]), ("実績の活用", "応募1件の広告費と、|必要な応募数から、|採用予算をご提示します。")],
+    fig=("応募1件あたりの広告費（万円）", f"""<ol class="ix-cost">{"".join(f'<li style="--v: {v / max(y for _, y in WEB_AD_COST):.3f}"{" class=is-on" if n == "介護" else ""}><span>{e(n)}</span><b>{v}</b></li>' for n, v in WEB_AD_COST)}</ol>"""))
+
+
 def index_story_sections(key, name, faq, extra):
     s = INDEX_STORY[key]
-    cases = [c for c in STRATEGY_CASES if c["id"] != "kengakukai"] + [SITE_CASES["website"]] if key == "marketing" else [SITE_CASES["recruit-site"]]
+    cases = [c for c in STRATEGY_CASES if c["id"] != "kengakukai"] + [SITE_CASES["website"]] if key == "marketing" else [AD_COST_CASE, SITE_CASES["recruit-site"]]
     other = s["other"]
     css = "".join(f'\n    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service-story", "service-site", "service-index"))
     parts = [ix_hero(key, name), ix_pick(key), ix_menu(key), st_case(*s["case"][:2], cases, s["case"][2]), web_why(key),
