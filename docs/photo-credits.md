@@ -106,7 +106,7 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `u-interview-window.jpg` | WEB採用支援の一覧の冒頭、採用ホームページの帯 | 明るい窓辺の席で、向かい合って話す二人 | https://www.pexels.com/photo/8547306/ （撮影者は未確認） |
 | `u-meeting-piechart.jpg` | WEB集客支援の一覧の冒頭 | 円グラフの資料を指さして話す二人 | https://www.pexels.com/photo/7845346/ （撮影者は未確認） |
 | `u-writing-laptop.jpg` | SEO対策の冒頭 | ノートパソコンに向かって文章を書く人 | https://www.pexels.com/photo/6077097/ （撮影者は未確認） |
-| `u-phone-dessert.jpg` | SNS運用の冒頭 | 菓子と飲み物をスマートフォンで撮影する手元 | https://www.pexels.com/photo/9501557/ （撮影者は未確認） |
+| `u-phone-dessert.jpg` | いまは使っていない | 菓子と飲み物をスマートフォンで撮影する手元 | https://www.pexels.com/photo/9501557/ （撮影者は未確認） |
 | `u-woman-phone-window.jpg` | SNS広告の冒頭、SNS運用の相談の帯 | 窓辺でスマートフォンの画面を見る人 | https://www.pexels.com/photo/6690784/ （撮影者は未確認） |
 | `u-woman-phone-desk.jpg` | 求人広告の冒頭、採用計画の 3C の図（求職者） | 席に座り、スマートフォンで情報を探す人 | https://www.pexels.com/photo/7643793/ （撮影者は未確認） |
 | `u-meeting-diagram.jpg` | 採用計画の冒頭、集客戦略の相談の帯 | 会議室で、図の資料を見せながら説明する人 | https://www.pexels.com/photo/7964184/ （撮影者は未確認） |
@@ -142,6 +142,10 @@ Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元の�
 | `u-izakaya-table.jpg` | SNS運用の動画の見本（Pexels 31459995） | 小皿が並ぶ卓 |
 | `u-grill-tongs.jpg` | SNS運用の動画の見本（Pexels 31459984） | 串を焼く手元 |
 | `u-lantern-alley.jpg` | SNS運用の動画の見本（Pexels 38994490） | 赤い提灯の路地 |
+| `u-beam-living.jpg` | SNS運用の動画の見本（Pexels 14196385） | 梁の見える居間 |
+| `u-shoulder-care.jpg` | SNS運用の動画の見本（Pexels 9336025） | 肩を施術する手元 |
+| `u-bright-floor.jpg` | SNS運用の動画の見本（Pexels 39383724） | 大きな窓と板の間 |
+| `u-phone-recording.jpg` | SNS運用のページの冒頭（Pexels 17094502） | 縦向きのスマートフォンでの動画撮影 |
 
 ## ブランドの写真（社長の提供 2026-12-04）
 社長が用意し、サイトでの使用を許可した写真（`b-` で始まる9枚）。使い方の決まりは `docs/brand/design-system.md` 2章。**RIVIA の実際の宿・物件の写真ではない**ので、当社の宿・実績・数字の宿と誤解される置き方をしない（表紙・コンセプト・写真の帯など、世界観を伝える場面に使う）。写っている人物は実在の人ではない前提で、社長の許可を得て使う。

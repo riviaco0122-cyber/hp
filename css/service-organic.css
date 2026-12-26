@@ -208,20 +208,30 @@
 .og-post .is-hit b { color: var(--c-forest); }
 .og-post .is-stop td { font-size: 20px; font-weight: 500; color: #b5301f; background: #fdf1ee; border-bottom: 0; }
 
-/* 主役の図（投稿の役割）：上の帯が1か月8回の割りつけ、下が役割ごとの投稿・題材・指標 */
-.og-share { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 36px; }
-.og-share p { font-size: 16px; line-height: 1.7; }
-.og-share p b { display: block; color: #a83f20; }
-.og-share ol { display: flex; gap: 4px; }
-.og-share li { flex: var(--n); display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 20px; color: #fff; background: var(--rc); }
-.og-share li b { font-size: 18px; }
-.og-share li span { font-family: var(--font-serif); font-size: 36px; line-height: 1; }
-.og-share li small { margin-left: 3px; font-size: 16px; }
-:is(.og-share, .og-role) .is-1 { --rc: #1c472c; }
-:is(.og-share, .og-role) .is-2 { --rc: #3b6a4c; }
-:is(.og-share, .og-role) .is-3 { --rc: #55705d; }
-:is(.og-share, .og-role) .is-4 { --rc: #a83f20; }
-.og-role { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
+/* 主役の図（見せ方の設計）：左が店の紹介から始める構成、右が見せたい場面から始める構成。下に、目的ごとの見せ方 */
+.og-cut { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); align-items: stretch; box-shadow: 0 26px 44px -28px rgba(18, 48, 29, 0.5); }
+.og-cut > div { padding: 32px; }
+.og-cut__a { color: var(--c-sub); background: #eef0ee; }
+.og-cut__b { color: #fff; background: var(--c-forest); }
+.og-cut h3 { font-size: 19px; font-weight: 500; line-height: 1.5; }
+.og-cut > div > p { display: flex; align-items: baseline; gap: 14px; margin: 6px 0 22px; font-size: 16px; }
+.og-cut > div > p b { font: 400 60px/1.1 var(--font-serif); }
+.og-cut > div > p small { margin-left: 4px; font-size: 20px; }
+.og-cut ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.og-cut__a ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.og-cut__a li { font-size: 15px; line-height: 1.5; }
+.og-cut li small { display: block; font-size: 14px; }
+.og-cut li > :is(img, p, picture) { display: block; width: 100%; aspect-ratio: 9 / 16; margin: 0 0 10px; border-radius: 6px; object-fit: cover; }
+.og-cut .og-cut__a li > :is(img, p) { aspect-ratio: 5 / 6; }
+.og-cut__a li > p { display: grid; place-content: center; font: 400 15px/1.6 var(--font-serif); text-align: center; color: #fff; background: #33302c; }
+.og-cut h4 { margin: 2px 0 4px; font: 400 23px/1.4 var(--font-serif); }
+.og-cut__b li div p { font-size: 15px; line-height: 1.6; }
+.og-role__t { margin-top: 72px; font: 400 30px/1.5 var(--font-serif); text-align: center; }
+.og-role .is-1 { --rc: #1c472c; }
+.og-role .is-2 { --rc: #3b6a4c; }
+.og-role .is-3 { --rc: #55705d; }
+.og-role .is-4 { --rc: #a83f20; }
+.og-role { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
 .og-role > li { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; }
 .og-role h3 { padding: 0 0 16px; font-size: 26px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.4; color: var(--rc); }
 .og-role h3 small { display: block; font-size: 17px; color: var(--c-text); }
@@ -240,12 +250,10 @@
 .og-role__d dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; line-height: 1.6; }
 
 /* 写真1枚が投稿になるまで：両端が貴社、中央の濃い面が当社 */
-.og-make__row { display: grid; grid-template-columns: 44fr 33fr 23fr; align-items: center; margin-top: 56px; }
+.og-make__row { display: grid; grid-template-columns: 36fr 28fr 36fr; align-items: center; margin-top: 56px; }
 .og-make__row > li > p { margin-bottom: 16px; font-size: 20px; font-weight: 500; }
 .og-make__row > li > p b { display: inline-block; margin-right: 12px; padding: 3px 14px; font-size: 16px; color: #fff; background: #a83f20; border-radius: 3px; }
 .og-make__row .is-we > p b { color: var(--c-forest-deep); background: #fff; }
-.og-make__row figure { margin: 0; }
-.og-make__row figure img { display: block; width: 100%; height: auto; }
 .og-mat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .og-mat img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 .og-mat span { display: block; margin-top: 10px; font-size: 15px; }
@@ -258,8 +266,7 @@
 .og-src dd { margin: 0; font-size: 16px; line-height: 1.75; }
 .og-src dd b { color: #a83f20; }
 .og-make__row > li:first-child { padding-right: 32px; }
-.og-make__row > li:last-child { padding-left: 44px; }
-.og-make__row > li:last-child figure { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 24px 40px -20px rgba(18, 48, 29, 0.45); }
+.og-make__row > li:last-child { padding-left: 48px; }
 .og-make__row small { display: block; margin-top: 14px; font-size: 15px; line-height: 1.75; color: var(--c-sub); }
 .og-make__row .is-we { position: relative; padding: 34px 40px 26px; color: #fff; background: var(--c-forest); }
 .og-make__row .is-we::after { content: ""; position: absolute; left: 100%; top: calc(50% - 17px); border: 17px solid transparent; border-left: 20px solid var(--c-forest); border-right: 0; }
@@ -284,8 +291,8 @@
   .og-post { grid-template-columns: 300px minmax(0, 1fr); gap: 32px; }
   .og-post thead th, .og-post tbody :is(th, td) { padding-inline: 10px; }
   .og-post tbody th { font-size: 17px; }
-  .og-share { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .og-share li { padding-inline: 16px; white-space: nowrap; }
+  .og-cut { grid-template-columns: minmax(0, 1fr); }
+  .og-cut__a ol { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 460px; }
   .og-post tbody td:first-child { width: 90px; }
   .og-post tbody th ~ td { width: 88px; }
   .og-post tbody th + td { width: 116px; }
@@ -443,12 +450,17 @@
   .og-post tbody tr.is-stop { grid-template-columns: minmax(0, 1fr); }
   .og-post tbody .is-stop td, .og-post tbody .is-stop td:first-child { grid-column: 1; grid-row: auto; }
   .og-post .is-stop td + td { font-size: 18px; }
-  .og-share { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .og-share p { font-size: 15px; }
-  .og-share li { flex-direction: column; justify-content: center; gap: 2px; height: 76px; padding: 0; }
-  .og-share li b { font-size: 15px; }
-  .og-share li span { font-size: 28px; }
-  .og-share li small { font-size: 14px; }
+  .og-cut { grid-template-columns: minmax(0, 1fr); }
+  .og-cut__a ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .og-cut > div { padding: 22px 16px 24px; }
+  .og-cut > div > p { margin-bottom: 16px; font-size: 15px; }
+  .og-cut > div > p b { font-size: 48px; }
+  .og-cut h3 { font-size: 17px; }
+  .og-cut__a li { font-size: 14px; }
+  .og-cut__b ol { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .og-cut__b li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 18px; }
+  .og-cut__b li > img { margin: 0; }
+  .og-role__t { margin-top: 48px; font-size: 24px; text-align: left; }
   .og-role { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 28px; }
   .og-role > li { display: grid; grid-template: auto auto / 122px minmax(0, 1fr); grid-row: auto; gap: 0 16px; padding: 14px; background: #f3f6f3; border-top: 3px solid var(--rc); }
   .og-role h3 { padding: 0 0 6px; font-size: 20px; }
@@ -472,7 +484,6 @@
   .og-src dt { font-size: 17px; }
   .og-src dd:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
   .og-src dd b { font-size: 15px; }
-  .og-make__row > li:last-child figure { max-width: 250px; margin-inline: auto; }
   .og-make__row > li > p { margin-bottom: 12px; font-size: 18px; }
   .og-make__row .is-we { padding: 22px 20px 12px; }
   .og-make__row .is-we::after { left: calc(50% - 17px); top: 100%; border: 17px solid transparent; border-top: 18px solid var(--c-forest); border-bottom: 0; }

@@ -159,13 +159,14 @@ def sv_price(key):
     if "year" in d:
         make, care, _ = first_year(d)
         body += f'<p class="sv-year">1年目の合計<b>{make + care}</b>万円{"から" if "〜" in d["price"][1][2] else ""}<small>{e(d["year"])}</small></p>'
-    rows = d.get("included", []) + [(t, d[k]) for k, t in (("please", "ご協力いただきたいこと"), ("without", "含まれない内容"), ("unfit", "個別サービスのご利用")) if k in d]
+    keep = [x for _, x in d.get("included", []) if "解約後" in x]  # 解約後も使えることは、料金の下に※で添える（折りたたみに隠さず、大きくも見せない。人の指摘 2026-12-27）
+    rows = [r for r in d.get("included", []) if r[1] not in keep] + [(t, d[k]) for k, t in (("please", "ご協力いただきたいこと"), ("without", "含まれない内容"), ("unfit", "個別サービスのご利用")) if k in d]
     return f"""    <section class="sv-sec sv-sec--soft" id="price">
       <div class="container reveal">
         <div class="sv-price__top"><div><h2 class="sv-h">{lines_html(s.get("price_title", d["fee_title"]))}</h2>{sv_terms() if monthly else sv_terms("税別｜1回ごとの料金")}</div>
           <div><p class="wfee__price">{"".join(price_num(*p) for p in d["price"])}</p>{ask_btn(key)}</div></div>
         {body}
-        <p class="sv-price__note">{FROM_ONE + "<br>" if any("〜" in u for *_, u in d["price"]) else ""}{e(s["note"])}</p>
+        <p class="sv-price__note">{FROM_ONE + "<br>" if any("〜" in u for *_, u in d["price"]) else ""}{e(s["note"])}{"".join(f"<br>※{e(x)}" for x in keep)}</p>
         {sv_more("支援範囲の詳細", [(t, menu_links(x, key)) for t, x in rows])}
       </div>
     </section>"""
