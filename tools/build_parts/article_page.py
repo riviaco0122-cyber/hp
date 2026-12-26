@@ -281,28 +281,15 @@ def article_page(a):
     for_html = f'<div class="article__for"><span>こんな方に</span><ul>{for_links}</ul></div>' if for_links else ""
     g = guide_of(a["slug"])
     cv_text = inline_cta_parts(a, g)[0]
-    guide_box = ""
+    guide_all = ""
     if g:
-        idx = g["slugs"].index(a["slug"])
-        def _gb_item(n_, s_):
-            x = ARTICLE_BY_SLUG[s_]
-            inner = (f'<span class="guide-box__no">{n_:02d}</span>'
-                     f'<span class="guide-box__text"><span class="guide-box__name">{e(list_name(x))}</span>'
-                     f'<span class="guide-box__blurb">{e(x["blurb"])}</span></span>')
-            if s_ == a["slug"]:
-                return (f'<li data-date="{x["date"]}" aria-current="page"><span class="guide-box__item">{inner}'
-                        f'<span class="guide-box__here">この記事</span></span></li>')
-            return (f'<li data-date="{x["date"]}"><a href="media/{s_}.html" class="guide-box__item" title="{e(x["title"])}">{inner}'
-                    f'<span class="guide-box__go" aria-hidden="true">›</span></a></li>')
-        lis = "".join(_gb_item(n_, s_) for n_, s_ in enumerate(g["slugs"], 1))
-        guide_box = f"""
-        <nav class="guide-box" aria-label="この記事を含むガイド">
-          <p class="guide-box__label">この記事を含むガイド</p>
-          <a href="media/guide-{g["key"]}.html" class="guide-box__title">{e(g["title"])}</a>
-          <ol class="guide-box__list">{lis}</ol>
-          <a href="media/guide-{g["key"]}.html" class="guide-box__all">ガイドを全部見る {ARROW}</a>
-        </nav>
-"""
+        # ガイドの順番で次に来る記事を（公開前なら js/main.js が隠す）、はじめに見える3枚に入れる（番号つきの一覧は「これ何？」となったのでやめた。社長の指摘 2026-12-26）
+        nxt = next((ARTICLE_BY_SLUG[s_] for s_ in g["slugs"][g["slugs"].index(a["slug"]) + 1:]), None)
+        if nxt and nxt not in related[:3]:
+            related = [x for x in related if x is not nxt]
+            related.insert(2, nxt)
+        guide_all = f"""
+        <a href="media/guide-{g["key"]}.html" class="arel__all">{e(g["title"])}の記事を、すべて見る {ARROW}</a>"""
     toc_rows = 3 + len(secs) + 1  # PC の右の目次が並ぶ範囲（リード・ポイント・目次・本文の節・相談の案内・よくある質問）。CSS の --toc-rows
     sup = SUPERVISOR
     body = f"""    <article class="article" data-publish="{a["date"]}">
@@ -424,7 +411,6 @@ def article_page(a):
           </div>
           </div>
         </aside>
-{guide_box}
       </div>
     </article>
 
@@ -433,7 +419,7 @@ def article_page(a):
         {msec_head("あわせて読みたい記事")}
         <div class="media-grid media-grid--scroll" data-limit="3">
 {chr(10).join(article_card(x) for x in related)}
-        </div>
+        </div>{guide_all}
       </div>
     </section>"""
 

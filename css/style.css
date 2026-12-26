@@ -1038,30 +1038,14 @@ body:has(.fixed-cta) { padding-bottom: 54px; }
 .msec__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: var(--m-head, 32px); }
 .msec__title { font-family: var(--font-serif); font-weight: 400; font-size: var(--m-fs-h2, 24px); line-height: 1.45; letter-spacing: 0.06em; } /* 記事のカードの題名と同じ明朝 */
 /* 「一覧へ」「もっと見る」「残りを開く」は1つの部品：会社の .more-link と同じ、下線つきの文字リンク＋矢印（枠線のピル・点線の箱にしない。2026-12-05 統一） */
-:is(.msec__more, .mfold__more, .media-more__btn, .guide-steps__more, .guide-box__all) { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--m-ink, var(--c-text)); font-family: var(--font-sans); font-weight: 400; font-size: 14px; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer; transition: color .3s; }
-:is(.msec__more, .mfold__more, .media-more__btn, .guide-steps__more, .guide-box__all):hover { background: none; color: var(--m-cta-h, var(--c-shu)); }
-:is(.mfold__more, .guide-steps__more, .guide-box__all) { display: flex; width: fit-content; margin: 20px auto 0; }
+:is(.msec__more, .mfold__more, .media-more__btn, .guide-steps__more, .arel__all) { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--m-ink, var(--c-text)); font-family: var(--font-sans); font-weight: 400; font-size: 14px; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer; transition: color .3s; }
+:is(.msec__more, .mfold__more, .media-more__btn, .guide-steps__more, .arel__all):hover { background: none; color: var(--m-cta-h, var(--c-shu)); }
+:is(.mfold__more, .guide-steps__more, .arel__all) { display: flex; width: fit-content; margin: 20px auto 0; }
 .msec__lead { max-width: 44em; margin: calc(var(--m-head, 32px) * -0.5) 0 var(--m-head, 32px); font-size: var(--m-fs-body, 14px); line-height: 2; color: var(--c-sub); }
-/* 記事ページ：ガイド内の位置・前後の記事・シェア */
-.guide-box { margin-top: 72px; padding: 28px 0 8px; border-top: 1px solid var(--c-line); }
-.guide-box__label { font-size: 12px; letter-spacing: 0.14em; color: var(--c-muted); }
-.guide-box__title { display: inline-block; margin: 6px 0 16px; font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: 18px; letter-spacing: 0.02em; }
-.guide-box__title:hover { text-decoration: underline; text-underline-offset: 4px; }
-.guide-box__list { display: grid; border-bottom: 1px solid var(--c-line); }
-.guide-box__list li[hidden] { display: none; }
-.guide-box__item { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 64px; padding: 12px 0; border-top: 1px solid var(--c-line); }
-a.guide-box__item:hover .guide-box__name { text-decoration: underline; text-underline-offset: 4px; }
-.guide-box__no { font-size: 13px; font-weight: 700; color: var(--m-num, var(--c-muted)); }
-.guide-box__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.guide-box__name { font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: 16px; line-height: 1.55; letter-spacing: 0.02em; }
-.guide-box__blurb { font-size: 12px; line-height: 1.6; color: var(--c-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.guide-box__go { font-size: 22px; line-height: 1; color: var(--m-ink, var(--c-text)); }
-.guide-box__here { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--m-label, var(--c-shu)); white-space: nowrap; }
 @media (max-width: 899px) {
   .msec--first { padding-top: 48px; }
   .msec__head { flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
   .msec__more { font-size: 13px; }
-  .guide-box { margin-top: 56px; padding: 22px 0 4px; }
 }
 /* 記事検索 */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -2106,7 +2090,6 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 112px;
   .article-cta .mcta__title { font-size: 20px; }
   .article-cta .mbtn { width: 100%; }
 }
-.article .guide-box { margin-top: 40px; }
 body.is-media .article__section > ul:not(.steps):not([class*="fig"]) li + li { margin-top: 10px; }
 body.is-media .article__section > ul:not(.steps), body.is-media .article__section > ol.steps { margin: var(--a-para) 0; } /* 箇条書きは文の続きなので段落と同じ間 */
 body.is-media .article__section > ol.steps li { padding: 20px 0 20px 48px; }

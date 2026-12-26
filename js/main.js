@@ -340,29 +340,6 @@
     });
     list.after(btn);
   });
-  // 記事ページのガイド欄：公開前の記事は出さない
-  // 前後の記事は、公開済みの記事の中で決める
-  document.querySelectorAll('.guide-box').forEach(function (box) {
-    var items = Array.prototype.slice.call(box.querySelectorAll('.guide-box__list li'));
-    items.forEach(function (li) { if (li.getAttribute('data-date') > today) li.hidden = true; });
-    var shown = items.filter(function (li) { return !li.hidden; });
-    var i = shown.findIndex(function (li) { return li.hasAttribute('aria-current'); });
-    // 5件を超えるときは、この記事とその前後の3件だけ見せ、残りは「ほかの◯本を見る」で開く
-    if (shown.length <= 5 || i < 0) return;
-    var rest = shown.filter(function (li, k) { return Math.abs(k - i) > 1; });
-    if (rest.length < 2) return;
-    rest.forEach(function (li) { li.hidden = true; });
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'guide-steps__more guide-box__more';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = 'ほかの' + rest.length + '本を見る ＋';
-    btn.addEventListener('click', function () {
-      rest.forEach(function (li) { li.hidden = false; });
-      btn.remove();
-    });
-    box.querySelector('.guide-box__list').after(btn);
-  });
   // シェア：リンクをコピー
   document.querySelectorAll('.share__copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
