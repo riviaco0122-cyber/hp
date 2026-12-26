@@ -1,0 +1,144 @@
+/* 広告の3ページ（tools/build_parts/web_page_ads.py）。service-story.css のあとに読む。クラスは .ad- で始める */
+
+/* 料金：手数料の割合を主役に、下限の額を小さく並べる */
+.st-hero__fee .wfee__price { display: flex; align-items: end; gap: 0 28px; }
+.st-hero__fee .wprice + .wprice { display: flex; align-items: baseline; gap: 6px; }
+.st-hero__fee .wprice + .wprice .wprice__label { display: inline; font-size: 16px; color: #fff; }
+.st-hero__fee .wprice + .wprice .wprice__num { font-size: 40px; }
+.st #price .wfee__price { display: flex; align-items: end; gap: 0 36px; }
+.st #price .wprice + .wprice { gap: 6px; padding: 0 0 6px 30px; border-left: 1px solid rgba(255, 255, 255, 0.4); }
+.st #price .wprice + .wprice .wprice__num { font-size: 104px; }
+.st #price .wprice + .wprice .wprice__val { font-size: 20px; }
+.st #price .sv-fee { margin-top: 72px; }
+.st #price .sv-split i:nth-child(2), .st #price .sv-fee__key b::before { background: #e27a56; }
+.st-proc__terms > div:not(:last-child) { flex: none; }
+
+/* 料金が2つあるので、相談ボタンは次の行に置く */
+.st-hero__foot { grid-template-columns: minmax(0, 1fr); }
+
+/* 見出しは区切りで折る。納品物の見出しは、数が少ないので左に寄せる */
+.st-why .st-h .ml-s { max-width: 14em; }
+.st-hero__ph { object-position: 58% 50%; }
+.st-plan .st-book__tabs > div { justify-content: start; gap: 0 44px; }
+
+/* 管理画面の見本：記録の位置に、画面の幅で置く */
+.ad-screen { margin: 56px 0 0; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.ad-screen img { display: block; width: 100%; height: auto; }
+
+/* 許容獲得単価：上段の計算の答えから線を下ろし、下段の「継続」と「停止」の境目にする。--cut は境目の位置 */
+.ad-cpa { --cut: 70%; max-width: 1200px; margin-inline: auto; }
+.ad-cpa__eq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) calc(100% - var(--cut)); }
+.ad-cpa__eq li { position: relative; padding: 30px 20px 34px 34px; border: solid #c9d3cc; border-width: 1px 0; }
+.ad-cpa__eq li > p:first-child { font-size: 18px; font-weight: 700; }
+.ad-cpa__n { margin: 10px 0 12px; font-size: 20px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.ad-cpa__n b { margin-right: 4px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(64px, 6.2vw, 88px); line-height: 0.95; letter-spacing: -0.03em; }
+.ad-cpa__eq small { display: block; font-size: 15px; line-height: 1.7; color: var(--c-sub); }
+.ad-cpa__eq li:first-child { padding-left: 0; }
+.ad-cpa__eq li + li::before { content: "×"; position: absolute; left: -16px; top: 78px; width: 32px; font-size: 30px; line-height: 1; text-align: center; color: var(--c-sub); }
+.ad-cpa__eq .is-sum { padding-left: 40px; color: #fff; background: #b5431f; border-color: #b5431f; }
+.ad-cpa__eq .is-sum small { color: #fff; }
+.ad-cpa__eq li.is-sum::before { content: "="; left: -30px; top: 80px; width: 24px; }
+.ad-cpa__line { position: relative; padding: 52px 0 0; }
+.ad-cpa__line::after { content: ""; position: absolute; left: var(--cut); top: 0; bottom: 0; width: 2px; background: #b5431f; }
+.ad-cpa__line h3 { font-size: 22px; font-weight: 700; }
+.ad-cpa__axis { position: relative; height: 36px; margin-top: 4px; font-size: 16px; font-weight: 700; }
+.ad-cpa__axis span { position: absolute; bottom: 4px; }
+.ad-cpa__axis span:nth-child(2) { left: 46.667%; translate: -50%; }
+.ad-cpa__axis span:nth-child(3) { left: calc(var(--cut) - 14px); translate: -100%; color: #b5431f; }
+.ad-cpa__zone { display: grid; grid-template-columns: 46.667% 23.333% 30%; }
+.ad-cpa__zone li { --pr: 24px; padding: 0 var(--pr) 34px 28px; background: #eef4ef; }
+.ad-cpa__zone li::before { content: ""; display: block; height: 14px; margin: 0 calc(-1 * var(--pr)) 26px -28px; background: var(--c-forest); }
+.ad-cpa__zone .is-keep { background: #f4f6f4; }
+.ad-cpa__zone .is-keep::before { background: #9dbfae; }
+.ad-cpa__zone .is-stop { padding-left: 40px; background: #fcefea; border-left: 2px solid #b5431f; }
+.ad-cpa__zone .is-stop::before { margin-left: -40px; background: #b5431f; }
+.ad-cpa__cond { font-size: 16px; font-weight: 700; color: var(--c-sub); }
+.ad-cpa__zone h4 { margin: 2px 0 8px; font-family: var(--font-serif); font-weight: 400; font-size: 40px; line-height: 1.35; color: var(--c-forest); }
+.ad-cpa__zone .is-stop h4 { color: #a83f20; }
+.ad-cpa__zone li > p:last-child { font-size: 16px; line-height: 1.8; }
+.ad-cpa__note { margin-top: 24px; font-size: 14px; line-height: 1.9; color: var(--c-sub); }
+
+/* 止まっている段階の診断：淡い緑の面に、段階の見出しを矢羽根でつなぐ。指標・要因・改善策の行をそろえる */
+.ad-diag { padding-block: 128px 136px; background: linear-gradient(#e9efea, #dfe8e1); }
+.ad-diag__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; }
+.ad-diag__head p { max-width: 21em; font-size: 17px; line-height: 1.9; }
+.ad-stages { display: grid; grid-template: repeat(4, auto) / repeat(var(--n), minmax(0, 1fr)); margin-top: 64px; background: #fff; box-shadow: var(--sh-3); }
+.ad-stages li { grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; }
+.ad-stages h3 { display: flex; align-items: center; gap: 14px; min-height: 84px; margin-right: -14px; padding: 12px 28px 12px 42px; font-size: 21px; font-weight: 700; line-height: 1.4; color: #fff; background: linear-gradient(100deg, #2d6245, #173c26); clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%); }
+.ad-stages li:first-child h3 { padding-left: 28px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
+.ad-stages li:last-child h3 { margin-right: 0; }
+.ad-stages h3 b { font-family: var(--font-serif); font-weight: 400; font-size: 36px; line-height: 1; }
+.ad-stages .is-end h3 { background: #b5431f; }
+.ad-stages dl { grid-row: 2 / 5; display: grid; grid-template-rows: subgrid; margin: 0; }
+.ad-stages dl > div { padding: 24px 14px 26px 28px; border-bottom: 1px solid #d3dad5; }
+.ad-stages li + li dl > div { border-left: 1px solid #e3e8e4; }
+.ad-stages dt { font-size: 14px; font-weight: 700; color: #a83f20; }
+.ad-stages dd { margin: 4px 0 0; font-size: 17px; line-height: 1.75; }
+.ad-stages dl > div:last-child { border-bottom: 0; background: #f1f6f2; }
+.ad-stages dl > div:last-child dd { font-weight: 700; color: var(--c-forest); }
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .ad-diag__head { grid-template-columns: minmax(0, 1fr); }
+  .ad-stages h3 { padding-left: 30px; font-size: 17px; gap: 8px; }
+  .ad-stages h3 b { font-size: 28px; }
+  .ad-stages dl > div { padding-inline: 14px 8px; }
+  .ad-stages dd { font-size: 15px; }
+  .ad-cpa__zone li { --pr: 12px; }
+  .st-sum .sv-h { font-size: 34px; }
+}
+
+@media (max-width: 899px) {
+  .st-hero__fee { flex-wrap: wrap; gap: 2px 20px; }
+  .st-hero__fee .wfee__price { gap: 0 20px; }
+  .st-hero__fee .wprice + .wprice .wprice__num { font-size: 34px; }
+  .st #price .wfee__price { gap: 0 18px; }
+  .st #price .wprice__num { font-size: 112px; }
+  .st #price .wprice__val { font-size: 16px; }
+  .st #price .wprice + .wprice { padding-left: 18px; }
+  .st #price .wprice + .wprice .wprice__num { font-size: 60px; }
+  .st #price .wprice + .wprice .wprice__val { font-size: 16px; }
+  .st #price .sv-fee { margin-top: 48px; }
+  .st-plan .st-book__tabs > div { gap: 0 22px; }
+  /* 事例が1社のとき：スマホでは名前と数字を上下に置く */
+  .st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 22px; }
+  .ad-screen { margin-top: 28px; border-radius: 6px; }
+  .ad-cpa__eq { grid-template-columns: minmax(0, 1fr); }
+  .ad-cpa__eq li, .ad-cpa__eq li:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 18px 0 20px; border-width: 1px 0 0; }
+  .ad-cpa__eq li > p:first-child { font-size: 17px; }
+  .ad-cpa__n { grid-area: 1 / 2 / 3 / 3; margin: 0; font-size: 17px; }
+  .ad-cpa__n b { font-size: 54px; }
+  .ad-cpa__eq small { grid-column: 1; font-size: 14px; }
+  .ad-cpa__eq li + li::before, .ad-cpa__eq li.is-sum::before { left: 50%; top: -17px; width: 34px; height: 34px; translate: -50%; font-size: 24px; line-height: 32px; color: var(--c-text); background: #fff; }
+  .ad-cpa__eq li.is-sum { padding: 26px 18px 22px; }
+  .ad-cpa__eq li.is-sum::before { top: -16px; border-radius: 50%; }
+  .ad-cpa__line { padding-top: 36px; }
+  .ad-cpa__line::after { left: 50%; bottom: auto; height: 26px; }
+  .ad-cpa__line h3 { font-size: 19px; line-height: 1.6; }
+  .ad-cpa__axis { display: none; }
+  .ad-cpa__zone { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+  .ad-cpa__zone li, .ad-cpa__zone li.is-stop { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 0 14px; padding: 16px 14px 18px 18px; border: 0; border-left: 8px solid var(--c-forest); }
+  .ad-cpa__zone li.is-keep { border-color: #9dbfae; }
+  .ad-cpa__zone li.is-stop { border-color: #b5431f; }
+  .ad-cpa__zone li::before { display: none; }
+  .ad-cpa__cond { grid-area: 1 / 1; font-size: 15px; }
+  .ad-cpa__zone h4 { grid-area: 2 / 1; margin: 0; font-size: 30px; }
+  .ad-cpa__zone li > p:last-child { grid-area: 1 / 2 / 3 / 3; font-size: 15px; line-height: 1.7; }
+
+  .ad-diag { padding-block: 76px 72px; }
+  .ad-diag__head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ad-diag__head p { font-size: 16px; }
+  .ad-stages { display: block; margin-top: 32px; padding: 0 0 8px; }
+  .ad-stages li { display: block; }
+  .ad-stages h3, .ad-stages li:first-child h3 { min-height: 56px; margin: 0; padding: 6px 18px 14px; font-size: 18px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 50% 100%, 0 calc(100% - 10px)); }
+  .ad-stages h3 b { font-size: 28px; }
+  .ad-stages dl { display: block; }
+  .ad-stages dl > div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); padding: 12px 14px 12px 18px; }
+  .ad-stages li + li dl > div { border-left: 0; }
+  .ad-stages dt { line-height: 1.9; }
+  .ad-stages dd { margin: 0; font-size: 15px; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .ad-screen { max-width: 520px; margin-inline: auto; }
+  .st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr) auto; }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- 見本：広告の3ページ（service-search-ads・sns-ads・recruit-ads）の、管理画面・広告・設計書・月次レポート。会社・数字はすべて架空。shoot.js で撮る。?p=名前（末尾 -sp はスマホ用）
+     管理画面＝実在の広告管理画面と同じ並び（期間 → 指標 → 絞り込み → 表 → 合計）にする。ロゴ・名前・配色は写さない。合計・割合・単価は、行の数字から計算して出す
+     書類＝結論の一文（題）→ 根拠 → 決定事項。plan.html と同じ紙面の決まり -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：広告の管理画面と書類（すべて架空）</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}table{border-collapse:collapse;width:100%}img{display:block;width:100%;height:100%;object-fit:cover}
+body{--d:#143a2b;--g:#23614a;--m:#7daa95;--k:#b4cbc0;--l:#e6eeea;--p:#f5f7f6;--r:#dce2df;--t:#56615c;--s:#b5431f;--sl:#fcefea;
+ overflow:hidden;font:400 14px/1.55 Inter,"Noto Sans JP",sans-serif;color:#1b2623;background:#fff;word-break:auto-phrase;font-feature-settings:"palt","tnum";letter-spacing:.02em}
+b{font-weight:600}small{font-size:13px;color:var(--t)}.s{color:var(--s)}
+/* 管理画面 */
+.top{display:flex;align-items:center;gap:14px;height:56px;padding:0 28px;font-size:14px;color:var(--t);border-bottom:1px solid var(--r)}.top b{font-size:16px;color:#1b2623}.top i{font-style:normal;color:#9aa5a0}.top .dt{margin-left:auto;padding:6px 14px;color:#1b2623;border:1px solid #c3ccc7;border-radius:4px}
+.tabs{display:flex;gap:32px;padding:0 28px;font-size:15px;color:var(--t);border-bottom:1px solid var(--r)}.tabs li{padding:12px 2px 11px}.tabs .on{font-weight:600;color:var(--g);box-shadow:inset 0 -3px var(--g)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--r)}.kpi li{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:end;padding:18px 28px 16px}.kpi li+li{border-left:1px solid var(--r)}.kpi span{grid-column:1/-1;font-size:14px;color:var(--t)}.kpi b{font-size:30px;font-weight:500;line-height:1.3;letter-spacing:-.01em}.kpi em{font-style:normal;font-size:14px;color:var(--t)}.kpi em.s{font-weight:600;color:var(--s)}.kpi svg{grid-row:2/4;grid-column:2}
+.flt{display:flex;align-items:center;gap:10px;height:54px;padding:0 28px;font-size:14px}.flt span{padding:3px 12px;border:1px solid #c3ccc7;border-radius:14px}.flt p{margin-left:auto;color:var(--s);font-weight:600}
+.tb th{padding:9px 12px;font-size:14px;font-weight:500;line-height:1.4;text-align:right;color:var(--t);background:var(--p);border:solid var(--r);border-width:1px 0}.tb td{height:46px;padding:0 12px;font-size:15px;text-align:right;white-space:nowrap;border-bottom:1px solid #e8ecea}.tb :is(th,td):first-child{padding-left:28px;text-align:left}.tb :is(th,td):last-child{padding-right:28px}.tb .lt{text-align:left}
+.tb .z td{background:var(--sl)}.tb .z .hit{font-weight:600;color:var(--s)}.tb .sum td{height:52px;font-weight:600;background:#fff;border-top:1px solid #9fb0a8;border-bottom:0}
+.st{display:inline-flex;align-items:center;gap:7px}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}.st.off::before{background:#aab4af}
+.sp .top{height:46px;padding:0 14px;font-size:13px}.sp .top b{font-size:15px}.sp .top .dt{padding:3px 9px}.sp .kpi{grid-template-columns:1fr 1fr}.sp .kpi li{padding:12px 14px;gap:0 6px}.sp .kpi b{font-size:26px}.sp .kpi span{font-size:13px}.sp .kpi em{font-size:13px}.sp .kpi svg{width:54px;height:30px}.sp .kpi em{white-space:nowrap}
+.sp .tb th{padding:7px 5px;font-size:13px}.sp .tb td{height:44px;padding:4px 5px;font-size:14px;line-height:1.35}.sp .tb td:first-child{white-space:normal}.sp .tb :is(th,td):first-child{padding-left:14px}.sp .tb :is(th,td):last-child{padding-right:14px}.sp .note{padding:11px 14px;font-size:14px;font-weight:600;color:var(--s)}
+.ad{display:flex;align-items:center;gap:12px}.ad img{width:42px;height:42px;border-radius:3px}.sp .ad{gap:9px}.sp .ad img{width:34px;height:34px;flex:none}
+/* 広告 */
+.cr{height:100vh;display:grid;color:#fff}.cr>img{min-height:0}.cr h1{font:500 38px/1.45 "Noto Serif JP";letter-spacing:.02em}.cr p{font-size:18px;line-height:1.6}.cr small{font-size:16px;color:inherit}.cr .bt{display:inline-block;padding:7px 20px 8px;font-size:17px;font-weight:600}
+/* 書類の紙面 */
+.pos{position:absolute;left:40px;top:17px;font-size:13px;color:var(--t)}.pos b{margin-right:10px;padding-right:11px;border-right:1px solid #b9c3be;font-weight:500;color:var(--g)}
+.doc>h1{position:absolute;left:40px;right:40px;top:44px;height:46px;font-size:26px;font-weight:600;line-height:38px;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8;white-space:nowrap}
+.doc>main{position:absolute;inset:106px 40px 84px;display:grid;gap:36px}
+.dec{position:absolute;left:40px;right:40px;bottom:34px;height:38px;display:flex;align-items:center;gap:20px;border:solid var(--r);border-width:1px 0;font-size:14.5px;font-weight:500}.dec small{font-weight:600;color:var(--g)}
+.src{position:absolute;left:40px;right:40px;bottom:9px;display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:#5d6863}
+h2{display:flex;align-items:baseline;gap:9px;margin-bottom:9px;font-size:15px;font-weight:600;line-height:20px;color:var(--d)}h2 small{font-weight:400}
+.t th{padding:0 8px 7px;text-align:left;font-size:13px;font-weight:500;line-height:1.4;vertical-align:bottom;color:var(--t);border-bottom:1px solid #9fb0a8}.t td{padding:7px 8px;font-size:14px;line-height:1.4;border-bottom:1px solid var(--r)}.t :is(td,th):first-child{padding-left:0}.t .r{text-align:right;white-space:nowrap}.t tr.on td{background:var(--l)}.t tr.on td:first-child{box-shadow:-8px 0 var(--l)}
+.tag{display:inline-block;padding:1px 9px;font-size:13px;font-weight:600;line-height:21px;white-space:nowrap;border-radius:3px;color:var(--g);background:var(--l)}.tag.up{color:#fff;background:var(--g)}.tag.no{color:#fff;background:var(--s)}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--r);border-radius:4px}.k4 li{padding:9px 16px 10px}.k4 li+li{border-left:1px solid var(--r)}.k4 b{display:block;font-size:23px;font-weight:500;line-height:1.25}.k4 span{font-size:13px;color:var(--t)}.k4 em{font-style:normal;font-size:13px;color:var(--t)}
+svg{display:block;overflow:visible}svg text{font-family:Inter,"Noto Sans JP"}
+</style></head><body><script>
+const n=x=>Math.round(x).toLocaleString('ja-JP'),pc=(a,b,d=1)=>(a/b*100).toFixed(d)+'%',sum=(a,i)=>a.reduce((s,r)=>s+r[i],0);
+/* 6か月の推移：棒。今月だけ濃くする */
+const bars=(v,c='#b4cbc0',on='#23614a')=>`<svg width="92" height="40" viewBox="0 0 92 40">${v.map((x,i)=>{const h=x/Math.max(...v)*40;return `<rect x="${i*16}" y="${40-h}" width="12" height="${h}" fill="${i==5?on:c}"/>`}).join('')}</svg>`;
+const kpi=a=>`<ul class="kpi">${a.map(([t,v,d,b,s])=>`<li><span>${t}</span><b>${v}</b><em${s?' class="s"':''}>${d}</em>${bars(b,s?'#ecc9bb':undefined,s?'#b5431f':undefined)}</li>`).join('')}</ul>`;
+const head=(a,b,d)=>`<div class="top"><b>${a}</b><i>/</i>${b}<span class="dt">${d}</span></div>`;
+const tabs=(a,on)=>`<ul class="tabs">${a.map(t=>`<li${t==on?' class="on"':''}>${t}</li>`).join('')}</ul>`;
+const doc=(a,b,h,m,cols,dec,src,no)=>`<div class="doc"><p class="pos"><b>${a}</b>${b}</p><h1>${h}</h1><main style="grid-template-columns:${cols}">${m}</main><p class="dec"><small>決定事項</small>${dec}</p><p class="src"><span>${src}</span><span>RIVIA&amp;CO.　${no}</span></p></div>`;
+const PH='../../images/photos/',P={};
+
+/* ---------- 検索広告：検索語句レポート */
+const TERM=[['給湯器 中古','部分一致',1940,88,35200,0],['水道 修理 自分で','部分一致',2210,74,24420,0],['給湯器 お湯が出ない みどり浜市','フレーズ一致',498,42,21840,5],['水道 求人','部分一致',1760,61,17080,0],['トイレ つまり 直し方','部分一致',1890,58,15660,0],['トイレ 水漏れ 修理','フレーズ一致',402,28,14560,3],['給湯器 メーカー 比較','部分一致',1530,46,12420,0],['排水管 つまり 業者','完全一致',251,19,10260,2]];
+const TS=[2,3,4,5].map(i=>sum(TERM,i)),Z=TERM.filter(r=>!r[5]),CLK=[188,214,243,271,301,416];
+P.terms=()=>head('ほしみず水道','検索広告｜水回りの修理','2027年4月1日〜30日')+tabs(['キャンペーン','広告グループ','広告','キーワード','検索語句','地域','曜日・時間'],'検索語句')
+ +kpi([['クリック数',n(TS[1]),'前月比 +38%',CLK],['費用','¥'+n(TS[2]),'前月比 +35%',[78,88,97,104,112,151]],['問い合わせ',TS[3]+' 件','前月比 ±0件',[9,11,10,9,10,10],1],['問い合わせ単価','¥'+n(TS[2]/TS[3]),'前月比 +35%',[87,80,97,115,112,151]]])
+ +`<div class="flt"><span>費用が多い順</span><span>費用 ¥10,000以上</span><p>問い合わせ0件の${Z.length}語句に、費用の${pc(sum(Z,4),TS[2],0)}</p></div>
+ <table class="tb"><tr><th>検索語句</th><th class="lt">一致の種類</th><th>表示回数</th><th>クリック数</th><th>クリック率</th><th>平均クリック単価</th><th>費用</th><th>問い合わせ</th><th>問い合わせ単価</th></tr>${TERM.map(r=>`<tr${r[5]?'':' class="z"'}><td>${r[0]}</td><td class="lt">${r[1]}</td><td>${n(r[2])}</td><td>${r[3]}</td><td>${pc(r[3],r[2])}</td><td>¥${n(r[4]/r[3])}</td><td class="hit">¥${n(r[4])}</td><td class="hit">${r[5]}</td><td>${r[5]?'¥'+n(r[4]/r[5]):'―'}</td></tr>`).join('')}
+ <tr class="sum"><td>合計（表示中の8語句）</td><td></td><td>${n(TS[0])}</td><td>${TS[1]}</td><td>${pc(TS[1],TS[0])}</td><td>¥${n(TS[2]/TS[1])}</td><td>¥${n(TS[2])}</td><td>${TS[3]}</td><td>¥${n(TS[2]/TS[3])}</td></tr></table>`;
+P['terms-sp']=()=>`<div class="sp">${head('検索語句','','2027年4月').replace('<i>/</i>','')}`+kpi([['クリック数',n(TS[1]),'前月比 +38%',CLK],['問い合わせ',TS[3]+' 件','前月比 ±0件',[9,11,10,9,10,10],1]])
+ +`<p class="note">問い合わせ0件の${Z.length}語句に、費用の${pc(sum(Z,4),TS[2],0)}</p><table class="tb"><tr><th>検索語句</th><th>クリック</th><th>費用</th><th>問い合わせ</th></tr>${TERM.map(r=>`<tr${r[5]?'':' class="z"'}><td>${r[0]}</td><td>${r[3]}</td><td class="hit">¥${n(r[4])}</td><td class="hit">${r[5]}</td></tr>`).join('')}<tr class="sum"><td>合計</td><td>${TS[1]}</td><td>¥${n(TS[2])}</td><td>${TS[3]}</td></tr></table></div>`;
+
+/* ---------- 検索広告：設計書と月次レポート */
+P.kw=()=>'<style>.t td{padding-block:12px}</style>'+doc('検索広告 設計書','配信する語句','依頼の直前に使われる語句へ、予算の8割を配分する',
+ `<div><h2>配信する語句</h2><table class="t"><tr><th>検索の意図</th><th>語句の例</th><th>開くページ</th><th class="r">月予算</th></tr>
+ <tr class="on"><td><b>すぐに直したい</b></td><td>給湯器 お湯が出ない<br>トイレ 水漏れ 修理</td><td>緊急修理<br>（電話を最上部に）</td><td class="r"><b>80,000円</b></td></tr>
+ <tr class="on"><td><b>業者を探している</b></td><td>排水管 つまり 業者<br>水道 修理 みどり浜市</td><td>対応地域と料金</td><td class="r"><b>40,000円</b></td></tr>
+ <tr><td><b>交換を検討している</b></td><td>給湯器 交換 費用</td><td>交換の費用と工期</td><td class="r"><b>30,000円</b></td></tr>
+ <tr><td>合計</td><td></td><td></td><td class="r"><b>150,000円</b></td></tr></table></div>
+ <div><h2>除外する語句</h2><table class="t"><tr><th>除外する理由</th><th>語句の例</th></tr><tr><td>自分で直す</td><td>自分で、直し方、やり方</td></tr><tr><td>購入が目的</td><td>中古、通販、メーカー 比較</td></tr><tr><td>働き口を探す</td><td>求人、転職、資格</td></tr><tr><td>対応地域の外</td><td>車で40分を超える市町村名</td></tr></table>
+ <p style="margin-top:16px"><b>追加の手順</b><br>検索語句レポートを確認し、問い合わせ0件の語句を除外に加える。</p></div>`,
+ '1.62fr 1fr','配信する語句3分類、除外する語句4分類、月予算150,000円','金額は税別','2');
+/* 地域（3段階）と曜日・時間。濃いほど配信を強める */
+P.area=()=>{const rs=['みどり浜市','浜名原市','川瀬町','北山村','東港市'],dt=[[12,'8',1],[25,'6',1],[34,'3',.6],[52,'0',0],[58,'1',0]];
+ const hr=['8–10時','10–12時','12–15時','15–18時','18–21時','21–24時'];
+ const g=[[2,2,2,2,2],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[2,2,2,2,2],[0,0,0,0,0]],day=['月','火','水','木','金','土','日'];
+ return doc('検索広告 設計書','配信する地域と時間帯','車で40分以内と、電話を受けられる時間帯に限定する',
+ `<div><h2>配信する地域<small>拠点からの移動時間と、過去の受注件数</small></h2><table class="t"><tr><th>市町村</th><th class="r">移動時間</th><th class="r">受注（1年）</th><th>判断</th></tr>${rs.map((r,i)=>`<tr${dt[i][2]==1?' class="on"':''}><td><b>${r}</b></td><td class="r">${dt[i][0]}分</td><td class="r">${[31,18,7,1,2][i]}件</td><td><span class="tag ${dt[i][2]==1?'up':dt[i][2]?'':'no'}">${dt[i][2]==1?'強めて配信':dt[i][2]?'配信':'配信しない'}</span></td></tr>`).join('')}</table><p style="margin-top:14px"><b>判断の基準</b>　移動40分以内、かつ受注の実績があること</p></div>
+ <div><h2>配信する曜日・時間帯</h2><svg width="396" height="270" viewBox="0 0 396 270">${day.map((d,j)=>`<text x="${86+j*45}" y="14" font-size="14" text-anchor="middle" fill="${j>4?'#b5431f':'#1b2623'}">${d}</text>`).join('')}${hr.map((h,i)=>`<text x="0" y="${46+i*38}" font-size="13.5" fill="#56615c">${h}</text>`+day.map((_,j)=>{const v=i==5?0:j==6?(i<4?1:0):j==5?(i<4?2:1):g[i][j];return `<rect x="${65+j*45}" y="${24+i*38}" width="42" height="34" rx="2" fill="${['#eef1ef','#9dbfae','#23614a'][v]}"/>`}).join('')).join('')}<g font-size="13.5" fill="#1b2623"><rect x="65" y="256" width="14" height="14" fill="#23614a"/><text x="85" y="268">強める</text><rect x="150" y="256" width="14" height="14" fill="#9dbfae"/><text x="170" y="268">通常</text><rect x="222" y="256" width="14" height="14" fill="#e3e8e5"/><text x="242" y="268">停止</text></g></svg></div>`,
+ '1.18fr 1fr','配信は3市町村。受付時間外の21時以降と、日曜の18時以降は停止','注：移動時間は拠点からの車での目安','3')};
+P.rep=()=>{const m=['11月','12月','1月','2月','3月','4月'],c=[16800,15900,15100,13900,12600,9931],X=i=>34+i*64,Y=v=>172-v/20000*150;
+ return doc('検索広告 月次レポート','2027年4月','除外の追加で、問い合わせ単価は上限の1万2,000円を下回った',
+ `<div><ul class="k4">${[['広告費','148,960円','予算 150,000円'],['問い合わせ','15.2件'.replace('15.2','15'),'前月 13件'],['問い合わせ単価','9,931円','上限 12,000円'],['受注','5件','成約率 33%']].map(([a,b,d])=>`<li><span>${a}</span><b>${b}</b><em>${d}</em></li>`).join('')}</ul>
+ <div style="display:grid;grid-template-columns:1fr 1.12fr;gap:36px;margin-top:20px"><div><h2>問い合わせ単価の推移<small>円</small></h2><svg width="400" height="200" viewBox="0 0 400 200">${[0,10000,20000].map(v=>`<path d="M34 ${Y(v)}H396" stroke="#e3e8e5"/><text x="26" y="${Y(v)+5}" font-size="13" text-anchor="end" fill="#56615c">${v/10000}万</text>`).join('')}<path d="M34 ${Y(12000)}H396" stroke="#b5431f" stroke-dasharray="4 4"/><text x="396" y="${Y(12000)-7}" font-size="13" text-anchor="end" fill="#b5431f" font-weight="600">上限 12,000円</text>${c.map((v,i)=>`<rect x="${X(i)+6}" y="${Y(v)}" width="36" height="${172-Y(v)}" fill="${v<=12000?'#23614a':'#b4cbc0'}"/><text x="${X(i)+24}" y="192" font-size="13" text-anchor="middle" fill="#56615c">${m[i]}</text>`).join('')}</svg></div>
+ <div><h2>語句ごとの判断</h2><table class="t"><tr><th>検索の意図</th><th class="r">費用</th><th class="r">問い合わせ</th><th class="r">単価</th><th>5月の対応</th></tr><tr class="on"><td><b>すぐに直したい</b></td><td class="r">79,200円</td><td class="r">10件</td><td class="r">7,920円</td><td><span class="tag up">増額</span></td></tr><tr><td><b>業者を探している</b></td><td class="r">41,360円</td><td class="r">4件</td><td class="r">10,340円</td><td><span class="tag">継続</span></td></tr><tr><td><b>交換を検討</b></td><td class="r">28,400円</td><td class="r">1件</td><td class="r s">28,400円</td><td><span class="tag no">停止</span></td></tr></table></div></div></div>`,
+ '1fr','「交換を検討」の配信を停止し、月30,000円を「すぐに直したい」へ移す','注：問い合わせは、電話・フォーム・LINEの合計。金額は税別','1')};
+
+/* ---------- SNS広告：3つの広告（同じ相談会で、訴求だけを変える）。文字は写真に重ねず、無地の面に置く */
+const cr=(im,pos,bg,h,p,b,bc,rows='1fr auto')=>`<div class="cr" style="grid-template-rows:${rows};background:${bg}"><img src="${PH+im}.jpg" style="object-position:${pos}"><div style="padding:26px 32px 30px"><h1>${h}</h1><p style="margin-top:10px">${p}</p><p style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><small>のき葉工務店</small><span class="bt" style="${bc}">${b}</span></p></div></div>`;
+P.ad1=()=>cr('u-old-house-hall','40% 60%','#3a2f25','縁側のある家を、<br>残して暮らす。','祖父母の家のリノベーション<br>無料相談会','予約する','color:#3a2f25;background:#f3e9d8');
+P.ad2=()=>cr('u-calc-notebook','62% 50%','#f3efe6','<span style="color:#22302a">直す費用を、<br>先に知る。</span>','<span style="color:#22302a">広さと築年数から、概算をご提示<br>リノベーション無料相談会</span>','予約する','color:#fff;background:#b5431f').replace('<small>','<small style="color:#22302a">');
+P.ad3=()=>cr('u-old-wooden-row','30% 40%','#1f4a38','築50年。直せるか、<br>先に確かめる。','床下と柱の状態を、その場で説明<br>リノベーション無料相談会','予約する','color:#1f4a38;background:#fff');
+
+/* ---------- SNS広告：配信結果。反応の多い広告ほど、予約が少ない */
+const SN=[['u-old-house-hall','施工事例の写真 01',24800,486,212,1,42000],['b-kitchen-breakfast','暮らしの写真 02',21600,412,187,1,38500],['u-old-wooden-row','現場のようす 03',18900,238,121,2,29800],['riverside-town','社長のひとこと 04',11200,164,46,0,18700]];
+const SS=[2,3,4,5,6].map(i=>sum(SN,i));
+P.sns=()=>head('のき葉工務店','SNS広告｜無料相談会','2027年4月1日〜30日')+tabs(['キャンペーン','広告セット','広告'],'広告')
+ +kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['リーチ',n(SS[0]),'前月比 +28%',[31,38,45,52,60,76]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1],['予約1件の費用','¥'+n(SS[4]/SS[3]),'前月比 +36%',[15,14,18,21,23.7,32.25]]])
+ +`<div class="flt"><span>配信中</span><span>最適化の目標：エンゲージメント（いいね・コメント）</span><p>「いいね」を増やす設定で配信中</p></div>
+ <table class="tb"><tr><th>広告</th><th class="lt">配信</th><th>リーチ</th><th>いいね</th><th>リンクのクリック</th><th>クリック率</th><th>消化金額</th><th>予約</th><th>予約1件の費用</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td class="lt"><span class="st">配信中</span></td><td>${n(r[2])}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td>${pc(r[4],r[2],2)}</td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td><td>${r[5]?'¥'+n(r[6]/r[5]):'―'}</td></tr>`).join('')}
+ <tr class="sum"><td>4件の広告の合計</td><td></td><td>${n(SS[0])}</td><td>${n(SS[1])}</td><td>${SS[2]}</td><td>${pc(SS[2],SS[0],2)}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td><td>¥${n(SS[4]/SS[3])}</td></tr></table><style>.tb td{height:62px}</style>`;
+P['sns-sp']=()=>`<div class="sp">${head('広告の配信結果','','2027年4月').replace('<i>/</i>','')}`+kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1]])
+ +`<p class="note">「いいね」を増やす設定で配信中</p><table class="tb"><tr><th>広告</th><th>いいね</th><th>金額</th><th>予約</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td><b>${r[3]}</b></td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td></tr>`).join('')}<tr class="sum"><td>合計</td><td>${n(SS[1])}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td></tr></table><style>.sp .tb td{height:56px}</style></div>`;
+
+/* ---------- SNS広告：設計書と月次レポート */
+P.splan=()=>doc('SNS広告 設計書','配信の設計','住まいの悩みを持つ地元の50代へ、3つの訴求で相談会を案内する',
+ `<div><h2>1　届ける相手</h2><table class="t"><tr><td style="width:5.5em;color:var(--t)">地域</td><td><b>みどり浜市と隣接3市町</b></td></tr><tr><td style="color:var(--t)">年齢</td><td><b>45〜64歳</b></td></tr><tr><td style="color:var(--t)">関心</td><td>住まい、園芸、リフォーム</td></tr><tr><td style="color:var(--t)">除外</td><td>予約済みの方、遠方の方</td></tr><tr><td style="color:var(--t)">推定人数</td><td>約21,000人</td></tr></table>
+ <h2 style="margin-top:22px">3　次の行動</h2><p>広告 → 相談会のページ → 日時を選んで予約<br><small>入力は、氏名・電話番号・希望日時の3項目</small></p></div>
+ <div><h2>2　訴求の検証<small>画像と見出しだけを変え、ほかの条件はそろえる</small></h2><table class="t"><tr><th>案</th><th>仮説：相談をためらう理由</th><th>見出し</th><th class="r">広告費</th></tr>
+ ${[['ad1','A','家への愛着があり、壊したくない','縁側のある家を、残して暮らす。'],['ad2','B','総額が分からず、相談しにくい','直す費用を、先に知る。'],['ad3','C','傷みがひどく、直せるか不安','築50年。直せるか、先に確かめる。']].map(([i,a,h,t])=>`<tr><td style="width:88px"><span style="display:flex;align-items:center;gap:10px"><b>${a}</b><img src="../../images/samples/a-${i}.webp" style="width:52px;height:65px"></span></td><td><b>${h}</b></td><td>${t}</td><td class="r">50,000円</td></tr>`).join('')}</table>
+ <p style="margin-top:14px"><b>判定の基準</b>　予約1件の費用が、上限の12,000円以内であること</p></div>`,
+ '1fr 1.75fr','3案を同じ条件で配信し、予約1件の費用で継続・停止を決める','注：推定人数は、配信設定の画面に表示された人数','2');
+P.srep=()=>{const w=['1週','2週','3週','4週'],X=i=>44+i*92;
+ return doc('SNS広告 月次レポート','2027年5月','「直せるか不安」への訴求が、予約の5割を占めた',
+ `<div><ul class="k4">${[['広告費','150,000円','予算どおり'],['相談会の予約','15件','前月 4件'],['予約1件の費用','10,000円','上限 12,000円'],['来場','12組','予約の80%']].map(([a,b,d])=>`<li><span>${a}</span><b>${b}</b><em>${d}</em></li>`).join('')}</ul>
+ <div style="display:grid;grid-template-columns:1.28fr 1fr;gap:36px;margin-top:20px"><div><h2>訴求ごとの結果</h2><table class="t"><tr><th>案</th><th class="r">いいね</th><th class="r">クリック率</th><th class="r">予約</th><th class="r">1件の費用</th><th>6月の対応</th></tr>${[['A　愛着',186,'0.9%',2,'25,000円','no','停止'],['B　費用',64,'1.2%',5,'10,000円','','継続'],['C　不安',41,'1.8%',8,'6,250円','up','増額']].map((r,i)=>`<tr${i==2?' class="on"':''}><td><b>${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r"><b>${r[3]}件</b></td><td class="r${i?'':' s'}">${r[4]}</td><td><span class="tag ${r[5]}">${r[6]}</span></td></tr>`).join('')}</table>
+ <p style="margin-top:14px">「いいね」が最も多いA案は、予約が最も少ない。</p></div>
+ <div><h2>予約した方の年代<small>15件の内訳</small></h2><svg width="360" height="170" viewBox="0 0 360 170">${[['45〜49歳',3],['50代',9],['60〜64歳',3]].map(([t,v],i)=>`<text x="0" y="${24+i*40}" font-size="14" fill="#1b2623">${t}</text><rect x="74" y="${8+i*40}" width="${v*26}" height="24" fill="${i==1?'#23614a':'#b4cbc0'}"/><text x="${82+v*26}" y="${25+i*40}" font-size="14" font-weight="600" fill="#1b2623">${v}件</text>`).join('')}</svg></div></div></div>`,
+ '1fr','A案の50,000円をC案へ移し、「点検の様子」を見せる新しい画像を2案追加','注：来場は、予約した方のうち当日お越しになった組数。金額は税別','1')};
+
+
+document.body.innerHTML=P[new URLSearchParams(location.search).get('p')]();
+</script></body></html>
