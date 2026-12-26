@@ -10,14 +10,14 @@
 /* 記録：アクセス解析の画面。棒の高さは人数どおり */
 .hp-ga { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
 .hp-ga__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 30px; background: #f7f8f6; border-bottom: 1px solid #d5dbd4; }
-.hp-ga__bar p { font-size: 17px; font-weight: 700; }
+.hp-ga__bar p { font-size: 17px; font-weight: 500; }
 .hp-ga__bar small { margin-left: 16px; font-size: 15px; font-weight: 400; color: var(--c-sub); }
 .hp-ga__bar ul { display: flex; gap: 8px; }
 .hp-ga__bar li { padding: 4px 14px; font-size: 14px; line-height: 1.7; background: #fff; border: 1px solid #ccd5ce; border-radius: 4px; }
 .hp-ga ol { display: grid; grid-template: auto auto 216px auto / repeat(5, minmax(0, 1fr)); }
 .hp-ga ol > li { grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; border-left: 1px solid #dfe4de; }
 .hp-ga ol > li:first-child { border-left: 0; }
-.hp-ga h3 { display: flex; align-items: center; gap: 10px; padding: 24px 24px 0; font-size: 17px; font-weight: 700; }
+.hp-ga h3 { display: flex; align-items: center; gap: 10px; padding: 24px 24px 0; font-size: 17px; font-weight: 500; }
 .hp-ga h3 span { display: grid; place-items: center; width: 26px; height: 26px; font-size: 14px; color: #fff; background: var(--c-forest); border-radius: 50%; }
 .hp-ga__num { padding: 6px 24px 14px; font-size: 16px; }
 .hp-ga__num b { margin-right: 3px; font-family: var(--font-serif); font-weight: 400; font-size: 50px; line-height: 1.1; }
@@ -26,20 +26,20 @@
 .hp-ga__lost { padding: 14px 24px 20px; font-size: 16px; }
 .hp-ga__lost small { display: block; font-size: 15px; color: var(--c-sub); }
 .hp-ga__lost b { margin-right: 2px; font-size: 22px; }
-.hp-ga .is-worst .hp-ga__lost { font-weight: 700; color: #b5301f; background: #fdf1ee; }
+.hp-ga .is-worst .hp-ga__lost { font-weight: 500; color: #b5301f; background: #fdf1ee; }
 .hp-ga .is-worst small { color: inherit; }
 .hp-ga .is-worst b { font-family: var(--font-serif); font-weight: 400; font-size: 46px; line-height: 1.15; }
 .hp-ga li:last-child i::after { background: #b5431f; }
 
 /* 事例の図：構成の順番の比較 */
 .hp-order { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 28px; padding: 72px 28px 36px; }
-.hp-order p { margin-bottom: 12px; font-size: 17px; font-weight: 700; line-height: 1.5; text-align: center; }
+.hp-order p { margin-bottom: 12px; font-size: 17px; font-weight: 500; line-height: 1.5; text-align: center; }
 .hp-order ol { padding: 14px; background: #fff; border-top: 16px solid #9db0a4; box-shadow: var(--sh-2); }
 .hp-order li { display: grid; place-items: center; min-height: 58px; padding: 6px; font-size: 16px; line-height: 1.4; text-align: center; background: #eef2ef; }
 .hp-order li + li { margin-top: 8px; }
 .hp-order .is-old { color: #4d5a51; }
 .hp-order .is-new ol { border-color: var(--c-forest); box-shadow: var(--sh-3); }
-.hp-order .is-new li { font-weight: 700; color: var(--c-forest); background: #dbe7de; }
+.hp-order .is-new li { font-weight: 500; color: var(--c-forest); background: #dbe7de; }
 .hp-order .is-new li:last-child { color: #fff; background: #b5431f; }
 .st-cs__foot:not(:has(blockquote, a)) { display: none; }
 
@@ -53,7 +53,7 @@
 .hp-bp > li:last-child > div { border-bottom: 1px solid #d3dad5; }
 .hp-bp > li > div::before { content: ""; position: absolute; left: 0; top: 50%; width: 40px; border-top: 1px solid var(--c-forest); }
 .hp-bp b { position: absolute; left: 36px; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; translate: 0 -50%; font-family: var(--font-serif); font-weight: 400; font-size: 22px; color: #fff; background: var(--c-forest); border-radius: 50%; }
-.hp-bp h3 { font-size: 20px; font-weight: 700; line-height: 1.5; }
+.hp-bp h3 { font-size: 20px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
 .hp-bp p { margin-top: 2px; font-size: 16px; line-height: 1.7; }
 .hp-bp > li:last-child b { background: #b5431f; }
 
@@ -62,7 +62,7 @@
 .hp-plan .tbl-x { box-shadow: none; }
 .hp-plan table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .hp-plan :is(th, td) { padding: 18px 20px; font-size: 16px; line-height: 1.7; text-align: center; vertical-align: middle; border-bottom: 1px solid #dfe3de; }
-.hp-plan tr > :first-child { width: 16%; padding-left: 28px; font-weight: 700; text-align: left; color: var(--c-forest); background: #fff; }
+.hp-plan tr > :first-child { width: 16%; padding-left: 28px; font-weight: 500; text-align: left; color: var(--c-forest); background: #fff; }
 .hp-plan thead th { position: relative; padding-block: 30px 20px; font-size: 20px; }
 .hp-plan thead th small { position: absolute; left: 0; right: 0; top: 8px; font-size: 14px; font-weight: 400; }
 .hp-plan .is-own { background: #edf4ee; border-inline: 2px solid var(--c-forest); }
@@ -81,7 +81,7 @@
 .st #price .hp-plan__foot .btn { background: var(--brand-shu); }
 .st #price .hp-plan__foot .btn .arrow { color: #b5431f; }
 .hp-other { display: flex; align-items: center; gap: 12px 32px; margin-top: 28px; padding: 18px 0; font-size: 17px; }
-.hp-other span:first-child { font-weight: 700; }
+.hp-other span:first-child { font-weight: 500; }
 .hp-other small { font-size: 15px; }
 .hp-other .arrow { margin-left: auto; }
 
@@ -105,22 +105,22 @@
 .hp-jobs { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
 /* 求人サイトの検索結果：検索欄・絞り込み・求人のカードという、実際の求人サイトの並びにする（人の指摘 2026-12-26） */
 .hp-jobs__bar { display: flex; align-items: center; gap: 12px 24px; padding: 20px 28px; border-bottom: 1px solid #dcdad7; }
-.hp-jobs__bar p { flex: 1; max-width: 620px; display: grid; grid-template-columns: 1fr 1fr 88px; height: 50px; border: 1.5px solid #767676; border-radius: 10px; overflow: hidden; font-size: 16px; font-weight: 700; line-height: 47px; white-space: nowrap; }
+.hp-jobs__bar p { flex: 1; max-width: 620px; display: grid; grid-template-columns: 1fr 1fr 88px; height: 50px; border: 1.5px solid #767676; border-radius: 10px; overflow: hidden; font-size: 16px; font-weight: 500; line-height: 47px; white-space: nowrap; }
 .hp-jobs__bar p span { padding-left: 18px; }
 .hp-jobs__bar p span + span { border-left: 1px solid #d4d2d0; }
 .hp-jobs__bar p b { text-align: center; color: #fff; background: #1b57c2; }
 .hp-jobs__bar ul { display: flex; gap: 8px; }
 .hp-jobs__bar li { padding: 5px 15px 6px; font-size: 15px; line-height: 1.6; white-space: nowrap; background: #efedeb; border-radius: 99px; }
-.hp-jobs__bar .is-on { font-weight: 700; color: #1b57c2; background: #e3edfd; }
+.hp-jobs__bar .is-on { font-weight: 500; color: #1b57c2; background: #e3edfd; }
 .hp-jobs__list { display: grid; gap: 10px; padding: 20px 28px 24px; background: #f3f2f1; }
 .hp-jobs__list li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px 24px; padding: 14px 24px 15px; font-size: 16px; line-height: 1.6; background: #fff; border: 1px solid #d4d2d0; border-radius: 10px; }
 .hp-jobs__list > li > div { display: flex; align-items: baseline; gap: 4px 18px; }
-.hp-jobs__list h3 { font-size: 19px; font-weight: 700; }
+.hp-jobs__list h3 { font-size: 19px; font-weight: 500; }
 .hp-jobs__list div p { font-size: 15px; color: #595959; }
 .hp-jobs__list div p span { margin-left: 10px; }
 .hp-jobs__list div p b { padding: 3px 12px 4px; color: #fff; background: #b5431f; border-radius: 3px; }
 .hp-jobs__pay { display: flex; gap: 8px; }
-.hp-jobs__pay span { padding: 4px 12px 5px; font-size: 15px; font-weight: 700; line-height: 1.5; white-space: nowrap; background: #efedeb; border-radius: 5px; }
+.hp-jobs__pay span { padding: 4px 12px 5px; font-size: 15px; font-weight: 500; line-height: 1.5; white-space: nowrap; background: #efedeb; border-radius: 5px; }
 .hp-jobs__list .is-own { outline: 3px solid #b5431f; outline-offset: -2px; }
 .hp-jobs__none { display: flex; align-items: center; gap: 12px; padding: 24px 32px 26px; font-size: 17px; color: #fff; background: var(--c-forest); }
 .hp-jobs__none b { margin-right: 20px; font-size: 20px; }
@@ -131,7 +131,7 @@
 .hp-voices li { position: relative; padding-left: 30px; }
 .hp-voices li::before { content: ""; position: absolute; left: 0; top: 7px; width: 13px; height: 13px; background: var(--c-forest); border-radius: 50%; }
 .hp-voices li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 20px; bottom: -29px; border-left: 1px solid var(--c-forest); }
-.hp-voices h5 { font-size: 16px; font-weight: 700; line-height: 1.7; color: var(--c-forest); }
+.hp-voices h5 { font-size: 16px; font-weight: 500; line-height: 1.7; color: var(--c-forest); }
 .hp-voices p { margin-top: 8px; padding: 11px 18px 12px; font-size: 17px; line-height: 1.6; background: #fff; box-shadow: var(--sh-1, 0 1px 3px rgba(15, 38, 24, 0.12)); }
 
 /* 採用の主役の図：3つの時期と、疑問に答えるページ */
@@ -139,14 +139,14 @@
 .hp-path > li { display: grid; grid-template-rows: auto 1fr; border-top: 2px solid var(--c-forest); padding-top: 20px; }
 .hp-path > li:first-child { grid-column: span 2; }
 .hp-path__when { padding-bottom: 26px; }
-.hp-path__when h3 { font-size: 20px; font-weight: 700; line-height: 1.5; }
+.hp-path__when h3 { font-size: 20px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
 .hp-path__when p { margin-top: 8px; font-family: var(--font-serif); font-size: 24px; line-height: 1.1; color: var(--c-forest); }
 .hp-path__when b { font-weight: 300; font-size: 76px; letter-spacing: -0.02em; }
 .hp-path__when i { display: block; width: 240px; max-width: 100%; height: 8px; margin-top: 14px; background: linear-gradient(90deg, var(--c-forest) var(--w), #dfe7e1 var(--w)); }
 .hp-path ol { display: grid; gap: 28px; align-content: start; }
 .hp-path > li:first-child ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hp-path ol li { display: grid; grid-template: "q" auto "i" auto "n" auto / minmax(0, 1fr); align-content: start; }
-.hp-path ol p { grid-area: q; margin-bottom: 10px; font-size: 18px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.hp-path ol p { grid-area: q; margin-bottom: 10px; font-size: 18px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
 .hp-path ol img { grid-area: i; width: 100%; height: auto; aspect-ratio: 1200 / 690; object-fit: cover; object-position: 50% 0; box-shadow: var(--sh-2), 0 0 0 1px #dcd8cc; }
 .hp-path ol h4 { grid-area: n; margin-top: 10px; font-size: 16px; font-weight: 400; line-height: 1.5; color: #a83f20; }
 .hp-path ~ * { max-width: 1320px; margin: 22px auto 0; }
@@ -164,20 +164,20 @@
 .hp-real td { position: relative; padding-left: 60px; padding-right: 196px; background: #fff; box-shadow: var(--sh-2); }
 .hp-real td small { color: var(--c-forest); }
 .hp-real td b { display: block; font-size: 19px; line-height: 1.7; }
-.hp-real td > span { position: absolute; right: 32px; top: 50%; translate: 0 -50%; padding: 5px 16px 6px; font-size: 16px; font-weight: 700; color: var(--c-forest); border: 1px solid var(--c-forest); }
+.hp-real td > span { position: absolute; right: 32px; top: 50%; translate: 0 -50%; padding: 5px 16px 6px; font-size: 16px; font-weight: 500; color: var(--c-forest); border: 1px solid var(--c-forest); }
 
 /* 採用の料金：制作費と、毎月の費用 */
 .hp-fee { margin-top: 64px; color: var(--c-text); background: #fff; box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.5); }
 .hp-fee > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hp-fee > ul > li { padding: 40px 56px 44px; }
 .hp-fee > ul > li + li { border-left: 1px solid #d3dad5; }
-.hp-fee h3 { font-size: 20px; font-weight: 700; color: var(--c-forest); }
+.hp-fee h3 { font-size: 20px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; color: var(--c-forest); }
 .hp-fee__num { margin: 14px 0 24px; padding-bottom: 26px; font-size: 20px; border-bottom: 2px solid var(--c-forest); }
 .hp-fee__num b { margin-inline: 4px; font-family: var(--font-serif); font-weight: 300; font-size: 108px; line-height: 0.95; letter-spacing: -0.03em; }
 .hp-fee__num small { font-size: 20px; }
 .hp-fee ul ul li { position: relative; padding: 5px 0 5px 1.2em; font-size: 17px; line-height: 1.7; }
 .hp-fee ul ul li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 9px; height: 1px; background: currentColor; }
-.hp-fee__year { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 56px 24px; font-size: 19px; font-weight: 700; background: #e3ece5; }
+.hp-fee__year { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 56px 24px; font-size: 19px; font-weight: 500; background: #e3ece5; }
 .hp-fee__year span:last-child { flex: none; }
 .hp-fee__year small { margin-left: 20px; font-size: 16px; font-weight: 400; }
 .hp-fee__year b { margin-right: 4px; font-family: var(--font-serif); font-weight: 400; font-size: 52px; line-height: 1; }

@@ -13,7 +13,7 @@ SV_TERMS = "税別｜最低契約期間1か月｜解約は1週間前までに通
 # what＝横いっぱいの書類を置く冒頭で、書類の上に書く題と説明（何の書類か）。secs＝冒頭のあとの節の並び（SV_SECS の名前）。fee_at＝冒頭で料金の札を絵のどの角に重ねるか（rt・lb・rb）。works＝当社がすること（言葉, 絵。絵は web_pics.py の sv_pic の名前）。ask_after＝（どの節のあとに相談のボタンを足すか, 添える言葉）。pains＝冒頭のすぐ下に置く、悩みと当社がすること（悩み, すること。悩みは docs/service-pages/briefs.md 4章の仮の言葉なので、お客様の声のように見せない）。works＝料金に含む作業。next＝相談のあとに当社がすること（最後の相談の帯に出す）。note＝料金のすぐ下に、開かなくても見える形で置く条件
 WEB_SHORT = {
     "search-ads": dict(
-        band=("u-laptop-night", "50% 50%"),
+        band=("u-calc-notebook", "50% 50%"),
         price_title="手数料は、|広告費の20%です。",
         note="広告費は、検索エンジンの運営会社へお支払いいただく実費です。広告から遷移するページの制作は、別途お見積もりいたします。",
         next="対象の事業と地域を伺い、|広告費の目安を|ご提示します。",
@@ -29,39 +29,39 @@ WEB_SHORT = {
         next="貴社が地図でどう表示されているかを確認し、|優先して整備する|項目をお伝えします。",
     ),
     "seo": dict(  # 冒頭から進め方までは web_page_organic.py。ここは、料金と相談の帯だけ
-        band=("u-shoji-light", "60% 50%"),
+        band=("u-notes-laptop", "50% 50%"),
         price_title="調査から報告までの|月額料金",
         note="2本目以降の記事、写真の撮影、ホームページの作り直しは、別途お見積もりいたします。",
         next="現在のホームページと、|顧客からの質問をもとに、|優先して制作する|記事をご提案します。",
     ),
     "sns-ads": dict(
-        band=("u-house-in-palm", "50% 50%"),
+        band=("u-laptop-charts-woman", "50% 50%"),
         price_title="手数料は、|広告費の20%です。",
         note="広告費は、SNSの運営会社へお支払いいただく実費です。撮影が必要な場合は、別途お見積もりいたします。",
         next="対象の顧客層と地域を伺い、|広告費の目安を|ご提示します。",
     ),
     "sns": dict(  # 冒頭から進め方までは web_page_organic.py。ここは、料金と相談の帯だけ
-        band=("autumn-garden", "50% 60%"),
+        band=("u-woman-phone-window", "85% 60%"),
         price_title="企画から報告までの|月額料金",
         note="現地での撮影と、広告の配信は、別途お見積もりいたします。",
         next="現在のアカウントと、|季節の予定をもとに、|優先して投稿する|題材をご提案します。",
     ),
     "strategy": dict(
-        band=("b-dusk-talk-kitchen", "60% 45%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金と相談の帯だけ
+        band=("u-meeting-diagram", "50% 60%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金と相談の帯だけ
         price_title="計画策定と|定例会議の料金",
         works=[("ターゲットの|選定", ("u-laptop-graph-pointing", "60% 50%")), ("強みと|提供価値の特定", ("u-notebook-writing", "60% 50%")), ("優先順位と|予算の策定", ("u-calculator-pen", "50% 50%")), ("月次の検証と|改善提案", ("u-two-papers", "50% 50%"))],
         note="顧客への聞き取り調査と、ホームページ制作や広告運用などの実務は、別途お見積もりいたします。",
         next="現在の施策と課題を伺い、|優先して取り組む|事項をご提案します。",
     ),
     "recruit-plan": dict(  # 冒頭から進め方までは web_page_hire.py
-        band=("b-night-talk-table", "50% 45%"),
+        band=("u-meeting-window", "50% 60%"),
         price_title="計画策定と|定例会議の料金",
-        works=[("必要な人員の|算出", ("u-calendar-pins", "50% 80%")), ("来てほしい人と|魅力の特定", ("u-lit-tatami", "50% 60%")), ("募集方法と|予算の策定", ("u-calculator-red", "60% 50%")), ("入社後の|受け入れの設計", ("u-room-key", "50% 40%"))],
+        works=[("必要な人員の|算出", ("u-calendar-pins", "50% 80%")), ("来てほしい人と|魅力の特定", ("u-interview-clipboard", "60% 50%")), ("募集方法と|予算の策定", ("u-calculator-red", "60% 50%")), ("入社後の|受け入れの設計", ("u-office-welcome", "50% 40%"))],
         note="在籍者・退職者への聞き取り調査と、採用ホームページ制作、求人広告の運用、採用代行は、別途お見積もりいたします。",
         next="現在の採用状況を伺い、|優先して見直す|事項をご提案します。",
     ),
     "recruit-site": dict(
-        band=("u-ryokan-corridor", "60% 60%"),  # 中身は web_page_site.py
+        band=("u-wireframe-laptop", "50% 50%"),  # 中身は web_page_site.py
         next="職種と採用の課題を伺い、|無料の見本を制作します。",
     ),
     "recruit-ads": dict(
@@ -71,7 +71,7 @@ WEB_SHORT = {
         next="職種と地域を伺い、|広告費の目安を|ご提示します。",
     ),
     "recruit-rpo": dict(  # 冒頭から比較表までは web_page_hire.py
-        band=("b-woman-tea-sea", "30% 50%"),
+        band=("u-office-welcome", "50% 40%"),
         price_title="専任の担当者|1名の料金",
         works=[("求人票の|作成と見直し", "r-job"), ("スカウトの|送信", "r-scout"), ("応募者への|連絡", "r-mail"), ("面接の|日程調整", "rpo")],
         note="一部の業務のみの場合は、月20万円より低い金額でお見積もりいたします。求人広告の配信と手数料は含まれません。",
@@ -107,7 +107,7 @@ def sv_fee(examples):
 def sv_band(key, title):
     """相談の帯。写真の横に、相談で伝えることを置く。返事の目安は人の確認 2026-12-25（「必ず」とは書かない）"""
     return f"""    <section class="sv-band is-photo" id="ask">
-      {pic_at(WEB_SHORT[key]["band"], "100vw")}
+      {pic_at(WEB_SHORT[key]["band"], "100vw", big=True)}
       <div class="container reveal"><div><h2 class="sv-h">{lines_html(title)}</h2><p class="sv-band__next">{lines_html(WEB_SHORT[key]["next"])}</p></div>
         <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談・お見積もりは無料です。</span><span>原則24時間以内にご返信します。</span></p></div></div>
     </section>"""
