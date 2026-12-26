@@ -7,8 +7,8 @@
 # WEB_SHORT にキーがあるページだけ、この型で組む。見た目は css/service.css（このページだけで読む）。
 
 # 「〜」のつく料金の意味（人の確認 2026-12-25。docs/service-pages/briefs.md 7章）
-FROM_ONE = "基本の内容の料金です。<wbr><n-b>ほかに足したいことがあれば、</n-b><wbr><n-b>別にお見積もりします。</n-b>"  # 詳しいページ用
-SV_TERMS = "税別｜1か月から｜解約は1週間前まで"
+FROM_ONE = "表示価格は、基本プランの料金です。<wbr><n-b>追加のご要望は、</n-b><wbr><n-b>別途お見積もりいたします。</n-b>"  # 詳しいページ用
+SV_TERMS = "税別｜最低契約期間1か月｜解約は1週間前までに通知"
 
 # what＝横いっぱいの書類を置く冒頭で、書類の上に書く題と説明（何の書類か）。secs＝冒頭のあとの節の並び（SV_SECS の名前）。fee_at＝冒頭で料金の札を絵のどの角に重ねるか（rt・lb・rb）。works＝当社がすること（言葉, 絵。絵は web_pics.py の sv_pic の名前）。ask_after＝（どの節のあとに相談のボタンを足すか, 添える言葉）。pains＝冒頭のすぐ下に置く、悩みと当社がすること（悩み, すること。悩みは docs/service-pages/briefs.md 4章の仮の言葉なので、お客様の声のように見せない）。works＝料金に含む作業。next＝相談のあとに当社がすること（最後の相談の帯に出す）。note＝料金のすぐ下に、開かなくても見える形で置く条件
 WEB_SHORT = {
@@ -108,12 +108,12 @@ WEB_SHORT = {
     ),
     "strategy": dict(
         band=("b-dusk-talk-kitchen", "60% 45%"),  # 冒頭から進め方までは web_strategy.py の strategy_secs。ここは、料金から下だけ
-        price_title="計画と、|月1回の|打ち合わせの料金",
-        works=[("お客様を|決める", ("u-laptop-graph-pointing", "60% 50%")), ("強みを|言葉にする", ("u-notebook-writing", "60% 50%")), ("順番と予算を|決める", ("u-calculator-pen", "50% 50%")), ("月1回、|見直す", ("u-two-papers", "50% 50%"))],
-        note="別にかかるもの：ホームページの制作や、広告の運用などの作業。",
-        steps=[("you", "相談"), ("we", "ヒアリングと|整理"), ("you", "計画を|確かめる"), ("we", "毎月の|見直し")],
-        term="計画をお渡しするまでの期間は、お見積もりのときにお伝えします。",
-        next="今していることと困りごとを伺います。計画より先にすることがあれば、そうお伝えします。",
+        price_title="計画策定と|定例会議の料金",
+        works=[("ターゲットの|選定", ("u-laptop-graph-pointing", "60% 50%")), ("強みと|提供価値の特定", ("u-notebook-writing", "60% 50%")), ("優先順位と|予算の策定", ("u-calculator-pen", "50% 50%")), ("月次の検証と|改善提案", ("u-two-papers", "50% 50%"))],
+        note="ホームページ制作や広告運用などの実務は、別途お見積もりいたします。",
+        steps=[("you", "ご相談"), ("we", "ヒアリングと|分析"), ("you", "計画の|ご確認"), ("we", "月次の|検証・改善")],
+        term="計画書のご提出時期は、お見積もり時にご案内します。",
+        next="現在の施策と課題を伺い、|優先して取り組む|事項をご提案します。",
     ),
     "recruit-plan": dict(
         what=("募集の予定を、|1枚の工程表に|します。", "旅館が、4月に客室係を2人迎える例です。来てほしい人を決める11月から、入社して3か月後の見直しまでを載せます。"),
@@ -321,7 +321,7 @@ def sv_flow(key, people=True):
         return sns_relay(WEB_DETAIL[key], f'<p class="sv-flow__term">{e(s["term"])}</p>{sv_people(key)}')
     fig, term = (sv_term_bars(), "") if key in ("website", "recruit-site") else ("", f'<p class="sv-flow__term">{e(s["term"])}</p>')
     return f"""    <section class="sv-sec" id="flow">
-      <div class="container reveal sv-flow"><div><h2 class="sv-h">始まるまで</h2>{term}</div>
+      <div class="container reveal sv-flow"><div><h2 class="sv-h">ご支援の流れ</h2>{term}</div>
         <div>{sv_lanes(s["steps"])}{fig}{sv_people(key) if people else ""}</div>
       </div>
     </section>"""
@@ -332,8 +332,8 @@ def sv_band(key, title):
     ph = WEB_SHORT[key].get("band")
     return f"""    <section class="sv-band{" is-photo" if ph else ""}" id="ask">
       {pic_at(ph, "100vw") if ph else f'<div class="container sv-band__who">{person("g-" + key)}</div>'}
-      <div class="container reveal"><div><h2 class="sv-h">{lines_html(title)}</h2><p class="sv-band__next">{e(WEB_SHORT[key]["next"])}</p></div>
-        <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談とお見積りは無料です。</span><span>基本は24時間以内にお返事します。</span></p></div></div>
+      <div class="container reveal"><div><h2 class="sv-h">{lines_html(title)}</h2><p class="sv-band__next">{lines_html(WEB_SHORT[key]["next"])}</p></div>
+        <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談・お見積もりは無料です。</span><span>原則24時間以内にご返信します。</span></p></div></div>
     </section>"""
 
 
@@ -374,7 +374,7 @@ def sv_next(links, more=""):
     items = "".join(f'<li><a href="{h}"><span class="sv-next__pics">{"".join(sv_pic(p) for p in ps)}</span><b>{lines_html(sv_name(t))}</b>{ARROW}</a></li>' for h, t, ps in links)
     return f"""    <section class="sv-sec sv-sec--soft" id="next">
       <div class="container reveal sv-next"><div><h2 class="sv-h">ほかのサービス</h2>{more}</div><ul class="is-{len(links)}">{items}</ul></div>
-      <p class="container sv-made">見本の会社やお店の画面・書類・地図は、説明のためにつくったものです。</p>
+      <p class="container sv-made">掲載している画面・書類・地図は、説明用に制作したものです。</p>
     </section>"""
 
 
@@ -400,7 +400,7 @@ def sv_words():
 def sv_works(items):
     """当社がすること：順に並べた4枚の札。絵は、写真 (名前, 位置) か、画面・紙の重なり"""
     li = "".join(f"<li>{pic_at(p) if isinstance(p, tuple) else sv_pic(p)}<b>{lines_html(t)}</b></li>" for t, p in items)
-    return f'<div class="sv-works"><p>当社がすること</p><ol>{li}</ol></div>'
+    return f'<div class="sv-works"><p>支援内容</p><ol>{li}</ol></div>'
 
 
 SV_HERO = {"search-ads": sv_find, "website": website_hero, "map": map_hero, "seo": seo_hero, "sns-ads": sns_ads_hero, "sns": sns_hero,
@@ -448,14 +448,14 @@ def sv_price(key):
     if "year" in d:
         make, care, _ = first_year(d)
         body += f'<p class="sv-year">1年目の合計<b>{make + care}</b>万円{"から" if "〜" in d["price"][1][2] else ""}<small>{e(d["year"])}</small></p>'
-    rows = d.get("included", []) + [(t, d[k]) for k, t in (("please", "お願いすること"), ("without", "含まないもの"), ("unfit", "ほかの方法が合うとき")) if k in d]
+    rows = d.get("included", []) + [(t, d[k]) for k, t in (("please", "ご協力いただきたいこと"), ("without", "含まれない内容"), ("unfit", "個別サービスのご利用")) if k in d]
     return f"""    <section class="sv-sec sv-sec--soft" id="price">
       <div class="container reveal">
         <div class="sv-price__top"><div><h2 class="sv-h">{lines_html(s.get("price_title", d["fee_title"]))}</h2>{sv_terms() if monthly else sv_terms("税別｜1回ごとの料金")}</div>
           <div><p class="wfee__price">{"".join(price_num(*p) for p in d["price"])}</p>{ask_btn(key)}</div></div>
         {body}
         <p class="sv-price__note">{FROM_ONE + "<br>" if any("〜" in u for *_, u in d["price"]) else ""}{e(s["note"])}</p>
-        {sv_more("含むもの・お願いすること", [(t, menu_links(x, key)) for t, x in rows])}
+        {sv_more("支援範囲の詳細", [(t, menu_links(x, key)) for t, x in rows])}
       </div>
     </section>"""
 

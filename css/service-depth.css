@@ -4,7 +4,7 @@
   --sh-1: 1px 2px 3px rgba(15, 38, 24, 0.08), 3px 6px 14px rgba(15, 38, 24, 0.08);
   --sh-2: 2px 3px 6px rgba(15, 38, 24, 0.08), 8px 18px 38px -6px rgba(15, 38, 24, 0.2);
   --sh-3: 3px 5px 10px rgba(15, 38, 24, 0.12), 16px 34px 64px -10px rgba(15, 38, 24, 0.36);
-  --face-soft: linear-gradient(168deg, #f8f5ed, #ece5d5);
+  --face-soft: linear-gradient(168deg, #ffffff, #e6ebe7);
   --face-deep: radial-gradient(110% 120% at 12% 0, #1d3f2b, var(--c-forest-deep) 62%);
   --face-green: linear-gradient(150deg, #235438, #173c26);
 }
@@ -147,7 +147,7 @@ main .btn:hover .arrow { transform: none; }
 .sv-big > ol > li:nth-child(even) .sv-big__ph { margin-left: auto; }
 .sv-big > ol a { display: block; grid-area: 1 / 2; position: relative; z-index: 2; justify-self: end; width: min(540px, 48vw); margin-right: var(--gutter); padding: 40px 44px 32px; box-shadow: var(--sh-3); }
 .sv-big > ol > li:nth-child(even) a { justify-self: start; margin: 0 0 0 var(--gutter); }
-.sv-big h3 { margin: 10px 0 22px; font-family: var(--font-serif); font-weight: 500; font-size: 30px; line-height: 1.55; }
+.sv-big h3 { margin: 10px 0 22px; font-weight: 700; font-size: 30px; line-height: 1.55; }
 .sv-big h3 .ml-s > span { display: inline-block; }
 .sv-case.sv-big .wcase__nums, .sv-big .wcase__nums { grid-template-columns: 130px auto; gap: 0 60px; }
 .sv-big .wcase__nums:has(.is-only) { grid-template-columns: auto; }

@@ -13,7 +13,7 @@ WEB_CONTRACT_NOTE = "毎月の料金がかかるメニューは、1か月から�
 
 # 相談のボタンと、お問い合わせのページの見出しに使う名前（「〜を無料で相談する」「〜のご相談」）
 WEB_ASK_NAMES = {
-    "marketing": "集客", "strategy": "集客の計画", "website": "ホームページ", "map": "Googleマップ", "seo": "SEO対策", "search-ads": "検索広告", "sns-ads": "SNS広告", "sns": "SNS運用",
+    "marketing": "集客", "strategy": "集客戦略", "website": "ホームページ", "map": "Googleマップ", "seo": "SEO対策", "search-ads": "検索広告", "sns-ads": "SNS広告", "sns": "SNS運用",
     "recruit": "採用", "recruit-plan": "採用の計画", "recruit-site": "採用ホームページ", "recruit-ads": "求人広告", "recruit-rpo": "採用代行",
 }
 
@@ -23,7 +23,7 @@ WEB_ASK_NAMES = {
 WEB_MENU = {
     "marketing": dict(
         menus=[
-            dict(id="strategy", name="戦略・ブランドづくり", price=[("計画と打ち合わせ", "月5", "万円〜")],
+            dict(id="strategy", name="戦略・ブランド構築", price=[("計画策定と定例会議", "月5", "万円〜")],
                  href="service-strategy.html"),
             dict(id="website", name="ホームページ制作", price=[("新規制作", "5", "万円〜"), ("保守・運用", "月5,000", "円〜")], href="service-website.html"),
             dict(id="map", name="Googleマップ対策", price=[("初期設定", "3", "万円"), ("運用", "月1", "万円〜")], href="service-map.html"),
