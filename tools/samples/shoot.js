@@ -22,8 +22,10 @@ const SHOTS = [
   // 採用計画書（8枚で1つの計画）と、採用代行で届くもの3枚
   ...['sum', 'need', 'who', 'reason', 'budget', 'select', 'days', 'watch', 'job', 'letter', 'report'].map(p => [`h-${p}`, 'hire', p, 960, 540, 2.2]), ['h-sum-sp', 'hire', 'sum-sp', 390, 588, 2],
   // 地図と、地図に出る店の情報
-  ['m-town', 'map', 'town', 900, 980, 1.6], ['m-wide', 'map', 'wide', 720, 540, 2], ['m-clinic', 'map', 'clinic', 720, 540, 2],
+  ['m-town', 'map', 'town', 900, 980, 1.6], ['m-trio', 'map', 'trio', 760, 900, 1.6], ['m-dist', 'map', 'dist', 500, 300, 2], ['m-wide', 'map', 'wide', 720, 540, 2], ['m-clinic', 'map', 'clinic', 720, 540, 2],
   ['m-before', 'map', 'before', 340, 474, 2], ['m-after', 'map', 'after', 380, 700, 2], ['m-reply', 'map', 'reply', 480, 452, 2.2],
+  // SEO対策・SNS運用でお渡しする資料
+  ...[['words', 960, 540, 2.2], ['words-sp', 390, 606, 2], ['outline', 960, 540, 2.2], ['outline-sp', 390, 640, 2], ['seo-report', 960, 540, 2.2], ['seo-report-sp', 390, 556, 2], ['promo', 390, 520, 2], ['post', 390, 508, 2], ['year', 960, 540, 2.2], ['year-sp', 390, 600, 2], ['draft', 960, 540, 2.2], ['draft-sp', 390, 872, 2], ['sns-report', 960, 540, 2.2], ['sns-report-sp', 390, 610, 2]].map(([p, w, h, k]) => [`g-${p}`, 'organic', p, w, h, k]),
   // 仕事で使う・できあがる画面と書類
   ...[['cal', 1120, 676, 2.15], ['cal-sp', 390, 736, 2], ['back', 900, 480, 2.4], ['back-sp', 390, 456, 2], ['week', 900, 538, 2.4], ['week-sp', 390, 672, 2], ['mail', 620, 560, 1.9],
     ['job-before', 420, 520, 2], ['jobs', 380, 640, 2], ['jobsite', 380, 606, 2], ['serp', 390, 536, 2], ['serp-seo', 390, 330, 2], ['article', 680, 836, 1.5], ['ad', 380, 612, 2], ['ad-job', 380, 612, 2],

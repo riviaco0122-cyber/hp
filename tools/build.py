@@ -36,6 +36,7 @@ BUILD_PARTS = [
     "web_page_ads.py",  # 広告の3ページ（検索広告・SNS広告・求人広告）の中身。見た目は css/service-ads.css
     "web_page_site.py",  # ホームページ制作・採用ホームページ制作のページ
     "web_page_hire.py",  # 採用戦略・計画づくりと、採用代行のページの中身
+    "web_page_organic.py",  # Googleマップ・SEO・SNS運用のページの中身
     "web_short.py",  # 集客・採用の、文字を減らした型（WEB_SHORT にキーがあるページだけ）
     "services.py",  # コーポレート：しくみの図・対応エリア・かんたんフォームと、サービス一覧・サービスごとのページ
     "corporate.py",  # コーポレート：トップ・会社概要・採用・お問い合わせ・プライバシー・送信完了のページ

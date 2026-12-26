@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- 見本：架空の町の地図と、地図に出る店の情報（service-map.html ほか）。町・道・店はすべて架空で、実在の地図は使わない。shoot.js で撮る。
-     ?p=town（町の地図）／wide・clinic（車で行ける範囲）／before・after（店の情報）／reply（口コミと返信文） -->
+     ?p=town（町の地図）／trio（検索結果に並ぶ3店）／dist（検索した場所と店の距離）／wide・clinic（車で行ける範囲）／before・after（店の情報）／reply（口コミと返信文） -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：地図（架空の町）</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,7 @@ body{overflow:hidden;font:400 14px/1.6 Roboto,"Noto Sans JP",sans-serif;color:#2
 .rp{padding:22px 24px}.rp .w{display:flex;gap:12px;align-items:center;line-height:1.4}.rp .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;background:#8e44ad;font-weight:500;font-size:17px}.rp small{display:block;font-size:12.5px;color:#5f6368}.rp .t{margin:9px 0 5px;font-size:13px;color:#5f6368}.rp .x{font-size:15.5px;line-height:1.75}
 .rp .a{margin-top:18px;border:1px solid #dadce0;border-radius:10px;overflow:hidden}.rp .a h2{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:500 14px/1.6 "Noto Sans JP";background:#f3f7f4;border-bottom:1px solid #dadce0}.rp .a h2 i{padding:1px 10px;border-radius:10px;font-style:normal;font-size:12px;color:#8a4b00;background:#fdecc8}.rp .a p{padding:14px 16px;font-size:15.5px;line-height:1.75}.rp .a div{display:flex;justify-content:flex-end;gap:10px;padding:0 16px 14px;font-size:13.5px;font-weight:500;line-height:36px}.rp .a div span{padding:0 18px;border-radius:18px;border:1px solid #c4c9ce;color:#00677d}.rp .a div b{padding:0 20px;border-radius:18px;font-weight:500;color:#fff;background:#00677d}
 </style></head><body><script>
-const p=new URLSearchParams(location.search).get('p'),P='../../images/photos/w/',W=innerWidth,H=innerHeight;
+const p=new URLSearchParams(location.search).get('p'),P='../../images/photos/w/';let W=innerWidth,H=innerHeight;
 const F='"Noto Sans JP"';
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a);
 function board(){const c=document.createElement('canvas'),d=devicePixelRatio;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';document.body.append(c);const g=c.getContext('2d');g.scale(d,d);g.lineCap=g.lineJoin='round';return g}
@@ -59,6 +59,8 @@ function town(){const g=board(),A=-.2,cx=W*.5,cy=H*.5;
  [['港町1丁目',.56,.67],['港町2丁目',.75,.47],['本町',.2,.7],['駅前通り',.4,.33],['松原',.78,.2],['月見台',.1,.46]].forEach(([t,x,y])=>text(g,t,W*x,H*y,15,'#80868b',500));
  g.save();g.translate(W*.25,H*.565);g.rotate(-.03);g.fillStyle='#2f6db5';g.beginPath();g.roundRect(-15,-10,30,20,5);g.fill();g.fillStyle='#fff';g.font='700 12px Roboto';g.textAlign='center';g.fillText('136',0,4.5);g.restore();
  [[.12,.2,'civic','みどり浜小学校'],[.54,.37,'shop','スーパーまるや'],[.17,.84,'med','本町クリニック'],[.7,.66,'hotel','民宿 はまかぜ'],[.29,.45,'food','そば処 つきみ'],[.68,.31,'food','ベーカリー麦'],[.36,.8,'park','港公園'],[.86,.36,'shop','道の駅 みどり浜'],[.5,.15,'civic','市立図書館'],[.08,.57,'shop','ホームセンター']].forEach(([x,y,k,t])=>poi(g,W*x,H*y,k,t));
+ if(p=='trio'){[[.6,.6,'ひるね舟'],[.36,.45,'喫茶 なぎさ'],[.56,.32,'港町珈琲']].forEach(([x,y,t])=>{pin(g,W*x,H*y,1.8);text(g,t,W*x,H*y+24,19,'#c5221f',700)});return}
+ if(p=='dist'){const a=[W*.345,H*.63],b=[W*.6,H*.58];curve(g,[a,[W*.41,H*.6],[W*.47,H*.555],[W*.53,H*.55],b]);g.setLineDash([2,12]);g.lineWidth=7;g.strokeStyle='#1a73e8';g.stroke();g.setLineDash([]);g.beginPath();g.arc(...a,26,0,7);g.fillStyle='rgba(26,115,232,.18)';g.fill();g.beginPath();g.arc(...a,11,0,7);g.fillStyle='#1a73e8';g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();pin(g,...b,1.8);text(g,'検索した場所',a[0],a[1]+48,20,'#1558b0',700);text(g,'ひるね舟',b[0],b[1]+28,20,'#c5221f',700);return}
  pin(g,W*.6,H*.58,2.1);text(g,'ひるね舟',W*.6+34,H*.58-44,19,'#c5221f',700,'left');text(g,'喫茶店',W*.6+34,H*.58-24,13,'#5f6368',400,'left')}
 /* 車で行ける範囲：広い範囲の地図 */
 function wide(lab,name){const g=board(),cx=W*.5,cy=H*.5,k=Math.min(W,H)/500;seed=lab=='30'?77:23;
@@ -88,5 +90,5 @@ const html={
 before:`<div class="pl"><div class="none">${ic('txt').replace('<svg','<svg width="30" style="display:none"')}写真がありません</div><div class="b"><h1>ひるね舟</h1><p class="m">3.9 <span class="star">★★★★<i>★</i></span>（27）</p><p class="m">喫茶店</p></div>${act}<ul>${li('at','みどり浜市港町1丁目')}${li('time','営業時間を追加','no')}${li('tel','電話番号を追加','no')}${li('web','ウェブサイトを追加','no')}</ul></div>`,
 after:`<div class="pl"><div class="ph"><img src="${P}b-breakfast-table-forest-800.webp" alt=""><img src="${P}b-woman-tea-sea-800.webp" alt="" style="object-position:40% 50%"><img src="${P}u-cafe-counter-800.webp" alt=""><span>写真 10枚</span></div><div class="b"><h1>ひるね舟</h1><p class="m">3.9 <span class="star">★★★★<i>★</i></span>（27）</p><p class="m">喫茶店・朝ごはん</p><p class="open"><b>営業中</b>・17:00 に閉店</p></div>${act}<ul>${li('txt','海の見える喫茶店です。朝7時半から、焼きたてのパンと卵の朝ごはんを出しています。')}${li('at','みどり浜市港町1丁目4-2<br>駐車場 5台（店の裏）')}${li('time','<table><tr><td>月〜水・金</td><td>7:30〜17:00</td></tr><tr><td>土・日</td><td>7:30〜17:00</td></tr><tr><td>木曜日</td><td>定休日</td></tr></table>')}${li('tel','000-000-0000')}${li('web','hirunebune.example')}</ul></div>`,
 reply:`<div class="rp"><div class="w"><span class="av">M</span><p>M.K<small>6 件のクチコミ</small></p></div><p class="t"><span class="star">★★★<i>★★</i></span>　2 か月前</p><p class="x">朝ごはんがおいしかったです。ただ、日曜の9時は混んでいて、席に着くまで30分ほど待ちました。</p><div class="a"><h2>オーナーからの返信<i>下書き</i></h2><p>朝ごはんを召し上がっていただき、ありがとうございます。日曜の朝は、長くお待たせして申し訳ありませんでした。8時ごろまでにお越しいただくと、比較的すぐにご案内できます。またお待ちしております。</p><div><span>書き直す</span><b>返信する</b></div></div></div>`};
-Promise.all([400,500,700].map(w=>document.fonts.load(`${w} 14px ${F}`,document.scripts[0].textContent))).then(()=>{p=='town'?town():p=='wide'?wide('40','会社'):p=='clinic'?wide('30','整体院'):document.body.insertAdjacentHTML('beforeend',html[p]);document.body.dataset.ok=1});
+Promise.all([400,500,700].map(w=>document.fonts.load(`${w} 14px ${F}`,document.scripts[0].textContent))).then(()=>{p=='town'||p=='trio'?town():p=='dist'?(W=900,H=980,document.body.style.cssText='zoom:1',town(),document.querySelector('canvas').style.cssText+=';position:absolute;left:-195px;top:-455px'):p=='wide'?wide('40','会社'):p=='clinic'?wide('30','整体院'):document.body.insertAdjacentHTML('beforeend',html[p]);document.body.dataset.ok=1});
 </script></body></html>
