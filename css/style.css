@@ -122,32 +122,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .section-head--center .section-lead { margin-left: auto; margin-right: auto; }
 @media (max-width: 899px) { .section-head { margin-bottom: 48px; } }
 
-/* ボタン（会社とアキヤドで1つ。design-system.md 6章）：丸い角、森の緑の地。乗ると朱が下から満ちる。
-   写真の上・最後の相談・画面下の固定の主なボタンは朱 */
-.btn {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-  padding: 18px 40px;
-  border: 1px solid var(--brand-forest); border-radius: 999px;
-  background: var(--brand-forest); color: #fff;
-  font-size: 14px; letter-spacing: 0.12em;
-  transition: color .3s, border-color .3s;
-}
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brand-shu); border-radius: inherit; transform: translateY(101%); transition: transform .5s var(--ease); }
-.btn:hover { color: #fff; border-color: var(--brand-shu); }
-.btn:hover::before { transform: none; }
-.btn--ghost { background: transparent; color: var(--brand-ink); border-color: currentColor; }
-.btn--on-photo { color: #fff; border-color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-.btn--on-photo::before { background: #fff; }
-.btn--on-photo:hover { color: var(--brand-ink); border-color: #fff; }
-:is(.hero--photo, .cta--side, .fixed-cta, .whero__btn) .btn:not(.btn--ghost) { background: var(--brand-shu); border-color: var(--brand-shu); color: #fff; }
-.hero--photo .btn:not(.btn--ghost)::before { background: #fff; }
-.hero--photo .btn:not(.btn--ghost):hover { color: var(--brand-ink); border-color: #fff; }
-:is(.fixed-cta, .cta--side, .whero__btn) .btn::before { background: var(--brand-forest); }
-.btn--lg { padding: 24px 64px; font-size: 15px; }
+/* ボタンの骨組み。色・立体・大きさは css/buttons.css */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .arrow { display: inline-block; width: 28px; height: 1px; background: currentColor; position: relative; transition: transform .4s var(--ease); }
 .arrow::after { content: ""; position: absolute; right: 0; top: 0; width: 7px; height: 1px; background: currentColor; transform: rotate(35deg); transform-origin: right center; }
-a:hover > .arrow, .btn:hover .arrow, a:hover .arrow { transform: translateX(6px); }
+a:hover .arrow { transform: translateX(6px); }
 
 /* ==========================================================================
    Header
@@ -1026,8 +1005,7 @@ body:has(.header.is-menu-open) .fixed-cta { display: none; }
 html { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 /* 画面下の相談ボタンは控えめなサイズに */
 .fixed-cta { padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
-.fixed-cta .btn { width: min(280px, 100%); padding: 8px 18px; font-size: 12.5px; gap: 12px; box-shadow: none; }
-.fixed-cta .btn .arrow { width: 24px; }
+.fixed-cta .btn { width: min(280px, 100%); padding: 8px 18px; font-size: 12.5px; gap: 12px; }
 body:has(.fixed-cta) { padding-bottom: 54px; }
 
 /* ===== アキヤド（メディアトップ・カテゴリ・ガイド） ===== */
@@ -1106,7 +1084,7 @@ picture { display: contents; }
 }
 /* ナビは日本語。和文に合わせて字体・字間を調整（英語ページは英字体のまま） */
 html[lang="ja"] .gnav__link { font-family: var(--font-sans); font-size: 13.5px; letter-spacing: 0.1em; } /* アキヤドのナビ（.mtabs）と同じ大きさ */
-html[lang="ja"] .gnav__list { gap: 40px; }
+@media (min-width: 900px) { html[lang="ja"] .gnav__list { gap: 40px; } } /* スマホは縦の並び。間隔は行の余白で取る */
 @media (max-width: 899px) {
   html[lang="ja"] .gnav__link { font-size: 16px; }
 }
@@ -1661,8 +1639,6 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .qform--media .qform__title { font-family: var(--m-font-head); font-weight: var(--m-fw-head); }
 .qform--media .qform__field em { border-radius: 4px; background: var(--m-green); }
 .qform--media input, .qform--media textarea { border-color: var(--m-line); border-radius: 10px; }
-.qform--media .qform__submit { border: 0; border-radius: 999px; background: var(--m-cta); color: #fff; font-family: var(--font-round); font-weight: 700; box-shadow: 0 8px 20px rgba(200, 80, 44, 0.24); }
-.qform--media .qform__submit:hover { background: var(--m-cta-h); }
 #msv-form { scroll-margin-top: calc(var(--header-h) + 16px); }
 .msv-record__lead { font-size: 15px; line-height: 2; }
 .msv-record__lead a { color: var(--m-ink); font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
@@ -2429,8 +2405,6 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
 .footer__mlogo .amark { width: 34px; height: 34px; }
 .footer__mlogo .mlogo__ja { font-size: 21px; }
 .footer__copy { margin-top: 18px; font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.75); }
-.footer__cta { display: inline-flex; align-items: center; justify-content: center; gap: 20px; height: 56px; padding: 0 32px; border-radius: 999px; background: var(--brand-shu); color: #fff; font-size: 14px; letter-spacing: 0.12em; transition: background .3s, color .3s; }
-.footer__cta:hover { background: #fff; color: var(--brand-ink); }
 .footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 48px; padding: 48px 0 8px; }
 .footer__label { margin-bottom: 14px; font-family: var(--font-serif); font-size: 17px; line-height: 1.6; letter-spacing: 0.06em; color: #fff; }
 .footer__col a { display: inline-block; padding: 5px 0; font-size: 13px; line-height: 1.7; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.86); transition: color .2s; }
@@ -3544,9 +3518,7 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
 .form--steps .file:hover, .form--steps .file:focus-within { border-color: var(--c-forest); background: #f3f7f2; }
 .form--steps .file svg { stroke: var(--c-forest); }
 .form--steps .form__consent { padding: 8px 0 0; }
-.form--steps .form__submit .btn { min-width: 360px; padding: 22px 48px; font-size: 16px; background: var(--c-shu); border-color: var(--c-shu); box-shadow: none; }
-.form--steps .form__submit .btn::before { background: var(--c-forest); }
-.form--steps .form__submit .btn:hover { border-color: var(--c-forest); }
+.form--steps .form__submit .btn { min-width: 360px; }
 /* 協業のページの「物件の情報を送る」（お問い合わせと同じ、左に見出しと安心材料・右に白いフォーム。services.py の property_send_section） */
 .psend { scroll-margin-top: var(--header-h); }
 .psend__title { margin-top: 12px; font-family: var(--font-serif); font-weight: 400; font-size: 28px; line-height: 1.6; letter-spacing: 0.06em; }
@@ -3721,7 +3693,6 @@ body.is-media .article__section :is(h3, h4).compare__head { margin: 0 0 8px; pad
 @media (max-width: 899px) {
   .hero--x .hero__actions { grid-template-columns: 1fr 1fr; gap: 10px; }
   .hero--x .hero__actions .btn { width: 100%; padding: 15px 8px; font-size: 13px; letter-spacing: 0.06em; gap: 8px; }
-  .hero--x .hero__actions .btn .arrow { width: 18px; }
 }
 
 /* スマホ：狭い幅で見出しが変な位置で折れないように */
