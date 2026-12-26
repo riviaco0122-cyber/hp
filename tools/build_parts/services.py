@@ -426,7 +426,7 @@ def service_body(key, name):
 
 def service_page(key, name):
     d = SERVICE_DATA[key]
-    body = short_index_sections(key, name, d["steps"], d["faq"], web_yado() if key == "marketing" else "") if key in WEB_MENU else service_body(key, name)
+    body = index_story_sections(key, name, d["faq"], web_yado() if key == "marketing" else "") if key in WEB_MENU else service_body(key, name)
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",

@@ -99,13 +99,13 @@ WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、地�
 WHY_AI = ("AI活用の|推進", "導入経験がない場合も、効果を見込める業務から段階的な活用をご提案します。")
 
 
-def st_why(key, title="集客と採用の|支援経験をもとに、|実行できる計画を|策定します。", reasons=WHY_REASONS):
+def st_why(key, title="集客と採用の|支援経験をもとに、|実行できる計画を|策定します。", reasons=WHY_REASONS, sid="why", people=()):
     """なぜ当社か：地方の風景（社長提供の写真。場所は確かめるまで書かない）の空に見出しを置き、代表の経験の数字2つ・理由3つ・経歴を続ける。集客のページは集客の数字が先、採用のページは採用が先"""
-    first = WEB_DETAIL[key]["parent"]
+    first = key if key in WEB_MENU else WEB_DETAIL[key]["parent"]
     reasons = reasons + ([WHY_AI] if key in ("strategy", "recruit-plan") else [])
     nums = "".join(f'<li><p class="st-why__num"><b>{n}</b>社以上</p><h3>{e(t)}</h3><p>{lines_html(x)}</p></li>' for n, t, x in (WHY_NUMS[k] for k in sorted(WHY_NUMS, key=lambda k: k != first)))
-    people = "".join(f"<li><h3>代表社員 {e(n)}</h3><p>{e(t)}</p></li>" for n, t in WEB_DETAIL[key]["people"])
-    return f"""    <section class="st-why" id="why">
+    people = "".join(f"<li><h3>代表社員 {e(n)}</h3><p>{e(t)}</p></li>" for n, t in people or WEB_DETAIL[key]["people"])
+    return f"""    <section class="st-why" id="{sid}">
       <div class="st-why__ph">{photo("terraced-fields", alt="海へ続く谷の棚田と、かやぶきの小屋", width=1620, height=1080)}<div class="container"><h2 class="st-h">{lines_html(title)}</h2></div></div>
       <div class="container">
         <ul class="st-why__nums reveal">{nums}</ul>

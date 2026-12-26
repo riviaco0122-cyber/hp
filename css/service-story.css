@@ -310,6 +310,7 @@
 .st-why__nums h3 { margin-top: 28px; font-weight: 700; font-size: 22px; line-height: 1.5; }
 .st-why__nums h3 + p { margin-top: 4px; font-size: 16px; line-height: 1.8; }
 .st-why__reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin-top: 88px; }
+.st-why__reasons:not(:has(> :nth-child(3))) { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .st-why__reasons li { padding-top: 28px; border-top: 3px solid var(--c-forest); }
 .st-why__reasons h3 { font-weight: 700; font-size: 23px; line-height: 1.6; }
 .st-why__reasons p { margin-top: 14px; font-size: 17px; line-height: 1.95; }
