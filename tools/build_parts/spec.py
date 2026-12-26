@@ -99,11 +99,12 @@ def spec_detail(w, key):
         rows("ほかの方法が合うとき", [("案内", d["unfit"])])
     if "pages" in d:
         rows(d["pages_title"], [(t, x) for t, x, *_ in d["pages"]])
+    if "spec" in d:
         rows(d["spec_title"] + "（折りたたみ）", [(t.replace("|", ""), x) for t, x in d["spec"]])
     if "does" in d:
         rows(d["does_title"], [(t, x) for t, x, *_ in d["does"]])
     for p in d.get("plans", []):
-        rows(f"{p['name']}（{price_text(p['price'])}{'・おすすめ' if p.get('rec') else ''}）{p['catch']}", [(t, x.replace("|", "")) for t, x in p["spec"]] + [("向いている会社", p["fit"])])
+        rows(f"{p['name']}（{price_text(p['price'])}{'・おすすめ' if p.get('rec') else ''}）{p['catch']}", [(t, x.replace("|", "")) for t, x in p["spec"]] + [("向いている会社", p["fit"].replace("|", ""))])
     if "plans" in d:
         rows("1年目にかかる費用（制作費と、保守・運用12か月分の合計。税別。プランの表の中）",
              [(p["name"], "制作費{0}万円{2}、保守・運用{1}万円{2}、合計{3}万円{2}".format(*first_year(p), sum(first_year(p)[:2]))) for p in d["plans"]])

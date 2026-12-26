@@ -2,9 +2,12 @@
 // 1枚＝[ファイル名, 元の HTML, ページ, 幅, 高さ, 倍率]。変えたら web_samples.py の画像の大きさも合わせる
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const NOKIBA = ['top', 'service', 'company', 'contact', 'faq', 'privacy'];
+const BANDS = [[308, 540], [84, 128], [128, 204], [164, 208], [80, 150], [76, 134]]; // トップページの設計図の6つの帯の高さ（PC・スマホ）
 const SHOTS = [
-  ['nokiba-top-pc', 'nokiba', 'top', 1440, 900, 1.25],
-  ...NOKIBA.map(p => [`nokiba-${p}-card`, 'nokiba', p, 1200, 800, 1]),
+  // ホームページ制作（site.html）：6つのページ（PC・スマホ）と、トップページの設計図の帯
+  ['nokiba-top-pc', 'site', 'top', 1440, 900, 1.25],
+  ...NOKIBA.flatMap(p => [[`s-${p}`, 'site', p, 1200, 800, 1.7], [`s-${p}-sp`, 'site', p, 390, 620, 2]]),
+  ...BANDS.flatMap(([h, sp], i) => [[`s-b${i + 1}`, 'site', `b${i + 1}`, 800, h, 2], [`s-b${i + 1}-sp`, 'site', `b${i + 1}`, 390, sp, 2]]),
   ['hirune-top-sp', 'shops', 'cafe', 390, 620, 2],
   ['hoshimizu-top-sp', 'shops', 'mizu', 390, 620, 2],
   ['minamo-top-pc', 'minamo', 'top', 1440, 900, 1.25], ['minamo-top-sp', 'minamo', 'top', 390, 760, 2],

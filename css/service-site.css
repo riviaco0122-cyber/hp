@@ -1,0 +1,188 @@
+/* ホームページ制作・採用ホームページ制作のページ（tools/build_parts/web_page_site.py）。service-story.css のあとに読む。
+   事例の図（.hp-order）は、集客・採用の一覧のページでも使う */
+
+/* 冒頭：できあがる画面。パソコンの画面は右へはみ出させ、手前にスマートフォンの画面を置く */
+.st-hero__fig:has(.hp-hero__pc) { display: block; }
+.hp-hero__pc, .hp-hero__sp { position: absolute; height: auto; }
+.hp-hero__pc { left: 9%; top: 50%; width: 112%; max-width: none; translate: 0 -56%; border-radius: 8px 0 0 8px; box-shadow: var(--sh-3); }
+.hp-hero__sp { left: 4%; bottom: 7%; width: 27%; border: 6px solid #1d1d1b; border-radius: 22px; box-shadow: 0 24px 44px -12px rgba(12, 34, 20, 0.6); }
+
+/* 記録：アクセス解析の画面。棒の高さは人数どおり */
+.hp-ga { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.hp-ga__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 30px; background: #f7f8f6; border-bottom: 1px solid #d5dbd4; }
+.hp-ga__bar p { font-size: 17px; font-weight: 700; }
+.hp-ga__bar small { margin-left: 16px; font-size: 15px; font-weight: 400; color: var(--c-sub); }
+.hp-ga__bar ul { display: flex; gap: 8px; }
+.hp-ga__bar li { padding: 4px 14px; font-size: 14px; line-height: 1.7; background: #fff; border: 1px solid #ccd5ce; border-radius: 4px; }
+.hp-ga ol { display: grid; grid-template: auto auto 216px auto / repeat(5, minmax(0, 1fr)); }
+.hp-ga ol > li { grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; border-left: 1px solid #dfe4de; }
+.hp-ga ol > li:first-child { border-left: 0; }
+.hp-ga h3 { display: flex; align-items: center; gap: 10px; padding: 24px 24px 0; font-size: 17px; font-weight: 700; }
+.hp-ga h3 span { display: grid; place-items: center; width: 26px; height: 26px; font-size: 14px; color: #fff; background: var(--c-forest); border-radius: 50%; }
+.hp-ga__num { padding: 6px 24px 14px; font-size: 16px; }
+.hp-ga__num b { margin-right: 3px; font-family: var(--font-serif); font-weight: 400; font-size: 50px; line-height: 1.1; }
+.hp-ga i { position: relative; border-bottom: 1px solid #aebcb2; background: repeating-linear-gradient(#e6ebe7 0 1px, transparent 1px 54px); }
+.hp-ga i::after { content: ""; position: absolute; inset: auto 24px 0; height: var(--v); background: linear-gradient(180deg, #4a7d61, #2d6245); }
+.hp-ga__lost { padding: 14px 24px 20px; font-size: 16px; }
+.hp-ga__lost small { display: block; font-size: 15px; color: var(--c-sub); }
+.hp-ga__lost b { margin-right: 2px; font-size: 22px; }
+.hp-ga .is-worst .hp-ga__lost { font-weight: 700; color: #b5301f; background: #fdf1ee; }
+.hp-ga .is-worst small { color: inherit; }
+.hp-ga .is-worst b { font-family: var(--font-serif); font-weight: 400; font-size: 46px; line-height: 1.15; }
+.hp-ga li:last-child i::after { background: #b5431f; }
+
+/* 事例の図：構成の順番の比較 */
+.hp-order { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 28px; padding: 72px 28px 36px; }
+.hp-order p { margin-bottom: 12px; font-size: 17px; font-weight: 700; line-height: 1.5; text-align: center; }
+.hp-order ol { padding: 14px; background: #fff; border-top: 16px solid #9db0a4; box-shadow: var(--sh-2); }
+.hp-order li { display: grid; place-items: center; min-height: 58px; padding: 6px; font-size: 16px; line-height: 1.4; text-align: center; background: #eef2ef; }
+.hp-order li + li { margin-top: 8px; }
+.hp-order .is-old { color: #4d5a51; }
+.hp-order .is-new ol { border-color: var(--c-forest); box-shadow: var(--sh-3); }
+.hp-order .is-new li { font-weight: 700; color: var(--c-forest); background: #dbe7de; }
+.hp-order .is-new li:last-child { color: #fff; background: #b5431f; }
+/* 1社だけの事例：下の行がないぶん、紙の高さを中身に合わせる */
+.st-cs.is-1 .st-cs__body { min-height: 0; }
+.st-cs.is-1 .st-cs__body > dl { padding-bottom: 36px; }
+.st-cs__foot:not(:has(blockquote, a)) { display: none; }
+
+/* 主役の図：1枚の画面と、配置の理由 */
+.hp-bp { max-width: 1320px; margin-inline: auto; }
+.hp-bp > li { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
+.hp-bp picture, .hp-bp img { display: block; width: 100%; height: auto; }
+.hp-bp picture { position: relative; box-shadow: 0 34px 50px -20px rgba(12, 34, 20, 0.4), 0 0 0 1px #d9ddd6; clip-path: inset(0 -60px 0 -60px); }
+.hp-bp > li:last-child picture { clip-path: inset(0 -60px -80px -60px); }
+.hp-bp > li > div { position: relative; align-self: stretch; display: grid; align-content: center; padding: 0 0 0 96px; border-top: 1px solid #d3dad5; }
+.hp-bp > li:last-child > div { border-bottom: 1px solid #d3dad5; }
+.hp-bp > li > div::before { content: ""; position: absolute; left: 0; top: 50%; width: 40px; border-top: 1px solid var(--c-forest); }
+.hp-bp b { position: absolute; left: 36px; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; translate: 0 -50%; font-family: var(--font-serif); font-weight: 400; font-size: 22px; color: #fff; background: var(--c-forest); border-radius: 50%; }
+.hp-bp h3 { font-size: 20px; font-weight: 700; line-height: 1.5; }
+.hp-bp p { margin-top: 2px; font-size: 16px; line-height: 1.7; }
+.hp-bp > li:last-child b { background: #b5431f; }
+
+/* 料金：3つのプランの比較表 */
+.hp-plan { margin-top: 64px; color: var(--c-text); background: #fff; box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.5); }
+.hp-plan .tbl-x { box-shadow: none; }
+.hp-plan table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.hp-plan :is(th, td) { padding: 18px 20px; font-size: 16px; line-height: 1.7; text-align: center; vertical-align: middle; border-bottom: 1px solid #dfe3de; }
+.hp-plan tr > :first-child { width: 16%; padding-left: 28px; font-weight: 700; text-align: left; color: var(--c-forest); background: #fff; }
+.hp-plan thead th { position: relative; padding-block: 30px 20px; font-size: 20px; }
+.hp-plan thead th small { position: absolute; left: 0; right: 0; top: 8px; font-size: 14px; font-weight: 400; }
+.hp-plan .is-own { background: #edf4ee; border-inline: 2px solid var(--c-forest); }
+.hp-plan thead .is-own { color: #fff; background: var(--c-forest); }
+.hp-plan tbody tr:last-child > * { border-bottom: 0; }
+.hp-plan td small { font-size: 16px; }
+.hp-plan td b { margin-inline: 3px; font-family: var(--font-serif); font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.hp-plan .is-make b { font-size: 72px; }
+.hp-plan .is-care b { font-size: 32px; }
+.hp-plan .is-year :is(th, td) { background: #f4f6f4; border-bottom: 2px solid var(--c-forest); }
+.hp-plan .is-year .is-own { background: #dfeae1; }
+.hp-plan .is-year b { font-size: 36px; }
+.hp-plan .is-make > *, .hp-plan .is-care > * { border-bottom-color: #e8ebe7; }
+.hp-plan__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 64px; margin: 36px 0 40px; }
+.hp-plan__foot p { font-size: 16px; line-height: 1.9; }
+.st #price .hp-plan__foot .btn { background: var(--brand-shu); }
+.st #price .hp-plan__foot .btn .arrow { color: #b5431f; }
+.hp-other { display: flex; align-items: center; gap: 12px 32px; margin-top: 28px; padding: 18px 0; font-size: 17px; }
+.hp-other span:first-child { font-weight: 700; }
+.hp-other small { font-size: 15px; }
+.hp-other .arrow { margin-left: auto; }
+
+/* 流れ：契約前の面を手前に浮かせる（契約前に note があるときだけ） */
+.st-procs:has(.is-pre > small) .is-pre { position: relative; z-index: 2; margin: -24px 0; padding: 24px 0; background: #fff; border: 3px solid var(--c-forest); box-shadow: var(--sh-3); }
+.is-pre > small { background: var(--c-forest); }
+.st-procs:has(.is-pre > small) .is-pre h3 b { font-size: 40px; line-height: 1; }
+.st-procs:has(.is-pre > small) .is-pre h4 { background: linear-gradient(100deg, #e6eee8, #c4d6c9); }
+.st-procs:has(.is-pre > small) .is-pre li:last-child h4 { margin-right: 14px; }
+.st-procs:has(.is-pre > small) .is-post { margin-left: 16px; border-left: 0; box-shadow: none; background: rgba(255, 255, 255, 0.6); }
+.st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 190px; padding-top: 128px; background: #fff url("../images/samples/s-top.webp") top / 100% auto no-repeat; border: 1px solid #cdd6cf; }
+.st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b::after { display: none; }
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .hp-ga h3 { padding-inline: 14px; font-size: 15px; gap: 6px; }
+  .hp-ga__num, .hp-ga__lost { padding-inline: 14px; }
+  .hp-ga i::after { inset-inline: 14px; }
+  .hp-order { gap: 14px; padding-inline: 16px; }
+  .hp-order ol { padding: 8px; }
+  .hp-order li { font-size: 15px; }
+  .hp-bp > li > div { padding-left: 64px; }
+  .hp-bp > li > div::before { width: 16px; }
+  .hp-bp b { left: 14px; width: 36px; height: 36px; font-size: 19px; }
+  .hp-bp h3 { font-size: 17px; }
+  .hp-bp p { font-size: 15px; line-height: 1.6; }
+  .hp-plan :is(th, td) { padding-inline: 12px; font-size: 15px; }
+  .hp-plan tr > :first-child { padding-left: 16px; }
+  .hp-plan .is-make b { font-size: 58px; }
+  .st-procs:has(.is-pre > small) .st-procs__head { grid-template-columns: minmax(0, 1fr); }
+  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 150px; padding-top: 102px; }
+}
+
+@media (max-width: 899px) {
+  .st-hero__fig:has(.hp-hero__pc) { position: relative; width: 100%; height: 63vw; max-height: 480px; }
+  .st-cs.is-1 .st-cs__tab { padding: 24px 20px 22px; }
+  .hp-hero__pc { left: 6%; top: 24px; width: 82%; translate: none; border-radius: 6px; }
+  .hp-hero__sp { left: auto; right: 6%; bottom: auto; top: 17%; width: 28%; border-width: 4px; border-radius: 14px; }
+
+  .hp-ga { margin-top: 32px; }
+  .hp-ga__bar { flex-wrap: wrap; padding: 14px 16px; }
+  .hp-ga__bar small { display: block; margin: 0; }
+  .hp-ga ol { display: block; }
+  .hp-ga ol > li { grid-template: "h n" auto "bar bar" 14px "lost lost" auto / minmax(0, 1fr) auto; align-items: center; padding: 14px 16px 0; border-left: 0; border-top: 1px solid #dfe4de; }
+  .hp-ga ol > li:first-child { border-top: 0; }
+  .hp-ga h3 { padding: 0; font-size: 16px; }
+  .hp-ga__num { padding: 0; }
+  .hp-ga__num b { font-size: 34px; }
+  .hp-ga i { grid-area: bar; height: 14px; border: 0; background: #edf0ed; }
+  .hp-ga i::after { inset: 0 auto 0 0; width: var(--v); height: auto; background: #2d6245; }
+  .hp-ga__lost { grid-area: lost; display: flex; justify-content: flex-end; align-items: baseline; gap: 2px; margin-inline: -16px; padding: 8px 16px 12px; font-size: 15px; }
+  .hp-ga__lost small { margin-right: 8px; }
+  .hp-ga__lost b { font-size: 18px; }
+  .hp-ga .is-worst b { font-size: 30px; }
+  .hp-ga__lost.is-end { display: none; }
+  .hp-ga li:last-child { padding-bottom: 18px; }
+
+  .hp-order { gap: 12px; padding: 48px 16px 24px; }
+  .hp-order ol { padding: 8px; border-top-width: 12px; }
+  .hp-order p { font-size: 16px; }
+  .hp-order li { min-height: 46px; font-size: 15px; }
+  .hp-order li + li { margin-top: 6px; }
+
+  .hp-bp > li { display: block; }
+  .hp-bp > li + li { margin-top: 28px; }
+  .hp-bp picture, .hp-bp > li:last-child picture { clip-path: none; box-shadow: 0 14px 24px -14px rgba(12, 34, 20, 0.45), 0 0 0 1px #d9ddd6; }
+  .hp-bp > li > div, .hp-bp > li:last-child > div { padding: 16px 0 0 50px; border: 0; }
+  .hp-bp > li > div::before { left: 18px; top: 0; width: 0; height: 20px; border: 0; border-left: 1px solid var(--c-forest); }
+  .hp-bp b { left: 0; top: 16px; width: 36px; height: 36px; translate: none; font-size: 19px; }
+  .hp-bp h3 { font-size: 18px; line-height: 36px; }
+
+  .hp-plan { margin: 36px calc(-1 * var(--gutter)) 0 0; }
+  .hp-plan table { width: 660px; }
+  .hp-plan :is(th, td) { padding: 14px 10px; font-size: 15px; }
+  .hp-plan tr > :first-child { position: sticky; left: 0; z-index: 2; width: 100px; padding-left: 14px; box-shadow: 1px 0 0 #dfe3de; }
+  .hp-plan thead th { font-size: 17px; }
+  .hp-plan .is-make b { font-size: 50px; }
+  .hp-plan .is-care b { font-size: 26px; }
+  .hp-plan .is-year b { font-size: 30px; }
+  .hp-plan td small { font-size: 14px; }
+  .hp-plan__foot { grid-template-columns: minmax(0, 1fr); margin: 24px 0 28px; }
+  .hp-plan__foot .btn { width: 100%; justify-content: center; }
+  .hp-other { flex-wrap: wrap; gap: 0 20px; position: relative; padding-right: 48px; }
+  .hp-other small { font-size: 14px; }
+  .hp-other .arrow { position: absolute; right: 0; top: calc(50% - 6px); }
+
+  .st-procs:has(.is-pre > small) .is-pre { margin: 76px calc(-1 * var(--gutter)) 0; padding: 26px var(--gutter) 10px; border-width: 3px 0 0; }
+  .is-pre > small { left: 0; }
+  .st-procs:has(.is-pre > small) .is-pre li:last-child h4 { margin-right: 0; }
+  .st-procs:has(.is-pre > small) .is-post { margin: 40px 0 0; padding: 0; border: 0; background: none; }
+  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 200px; padding: 134px 14px 12px 16px; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .hp-bp > li + li { margin-top: 36px; }
+  .st-book:not(.is-small) figure:not(:first-child):has(picture) figcaption { float: left; width: calc(100% - 520px); }
+  .st-book:not(.is-small) figure:not(:first-child):has(picture) .st-page { width: 480px; margin-left: auto; }
+}
+
+@media (max-width: 599px) {
+  .st-cs.is-1 .st-cs__tab { grid-template-columns: minmax(0, 1fr); }
+}
