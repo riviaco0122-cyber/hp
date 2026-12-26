@@ -55,13 +55,14 @@ def st_case(title, lead, cases, note):
         head, body = x["fig"] if "fig" in x else ("配信する商圏", case_map(*x["map"]))
         quote = f'<blockquote><p>{e(voice).replace("40代〜60代", "<n-b>40代〜60代</n-b>").replace("ようになりました。」", "<wbr><n-b>ようになりました。」</n-b>")}</p><cite>担当者の声</cite></blockquote>' if voice else "<span></span>"
         more = f'<a href="{x["menu"][1]}" class="wmore">{e(x["menu"][0])}の支援内容 {ARROW}</a>' if x["menu"][1] else ""
+        foot = f'<div class="st-cs__foot">{quote}{more}</div>' if voice or more else ""
         items += f"""
           <label class="st-cs__tab"><input type="radio" name="case"{"" if i else " checked"}><span class="st-cs__who"><small>{e(x["menu"][0])}</small><b>{e(c["who"])}</b></span>
             <span class="st-cs__num{" is-diff" if "num" in x else ""}">{num("is-was", x["was"], before)}{num("is-now", x["now"], after[1:])}</span>{more_bar}</label>
           <article class="st-cs__body"><h3>{lines_html(x["h"])}</h3>
             <div class="st-cs__map"><h4>{e(head)}</h4>{body}{age}{f"""<ul class="st-tg">{CASE_LAYERS}</ul>""" if "map" in x else ""}</div>
               <dl>{case_rows(x)}</dl>
-            <div class="st-cs__foot">{quote}{more}</div></article>"""
+            {foot}</article>"""
     return f"""    <section class="st-case" id="case">
       <svg class="visually-hidden" aria-hidden="true"><path id="case-map" d="{CASE_MAP[0]}"/></svg>
       <div class="container">

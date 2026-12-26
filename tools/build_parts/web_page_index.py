@@ -40,7 +40,7 @@ INDEX_STORY = {
         cards={"site": ("minamo-top-card", "応募前の疑問に答える6ページで、仕事の実像を伝えます。", "採用ホームページ、公開後の管理"),
                "jobads": ("d-jobsite", "職種と地域に合わせて、求人サイトとSNSに広告を配信します。", "広告の制作と運用、月次報告"),
                "rpo": ("d-week", "求人票の作成、スカウト、応募者への連絡、日程調整を代行します。", "専任の担当者1名による実務")},
-        case=("SNS広告と|採用ホームページで、|応募を獲得しました。", "当社が支援した実績です。", "応募1件あたりの広告費は、4社以上の実績がある職種の中央値で、当社の手数料は含みません。成果は、業種・地域・時期により異なります。"),
+        case=("SNS広告と|採用ホームページで、|応募を獲得しました。", "当社が支援した実績です。", "応募率と応募1件あたりの広告費は、4社以上の実績がある職種の中央値で、当社の手数料は含みません。表示・閲覧・応募の件数は、この中央値から算出した目安です。成果は、業種・地域・時期により異なります。"),
         why=("採用と地域行政の経験から、|事業の成長につながる|採用を提案します。", [WHY_REASONS[0], ("入社後の定着まで|計画に反映", "採用の成否を、入社した人数だけでは判断しません。入社後の受け入れ方も、採用計画の中で検討します。")]),
         people=WEB_DETAIL["recruit-plan"]["people"],
         start=("募集の状況と|課題を共有", "課題のある段階と、|適したサービスを|提案"),
@@ -118,9 +118,34 @@ AD_COST_CASE = dict(
     fig=("応募1件あたりの広告費（万円）", f"""<ol class="ix-cost">{"".join(f'<li style="--v: {v / max(y for _, y in WEB_AD_COST):.3f}"{" class=is-on" if n == "介護" else ""}><span>{e(n)}</span><b>{v}</b></li>' for n, v in WEB_AD_COST)}</ol>"""))
 
 
+# 業界ごとの配信実績（クリック率・応募率・応募1件の広告費は、4社以上ある職種の会社単位の中央値）。件数は、広告費30万円をその中央値で割った目安。出どころの記録は docs/brand/experience.md
+AD_TRENDS = {
+    "care": dict(who="介護・福祉", job="介護", case="介護職の中途採用", funnel=("約85,000", "0.8%", "約660", "1.1%", "約7"),
+                 h="広告への反応は良好。|応募率の改善を優先", trend="広告を見て求人を開く割合は、|3業界の中で最も高い水準です。|応募に至る割合は約1%です。", did=["1日の流れと夜勤の回数の明記", "来訪者へのリターゲティング"]),
+    "shop": dict(who="小売・飲食", job="店舗スタッフ（アルバイト）", case="店舗スタッフのアルバイト採用", funnel=("約180,000", "0.6%", "約1,000", "3%", "約30"),
+                 h="応募が集まりやすい職種。|面接までの早さを優先", trend="求人を開いた人のうち、|約3%が応募に至ります。|応募1件の広告費は、|10職種で最も低い水準です。", did=["店舗から通える範囲への配信", "応募当日の、面接日の調整"]),
+    "build": dict(who="建設", job="施工管理", case="施工管理の中途採用", funnel=("約165,000", "0.3%", "約540", "0.7%", "約4"),
+                  h="経験者が限られる職種。|対象者を絞り込んで配信", trend="求人を開く割合も応募率も低く、|応募1件の広告費は、|10職種で最も高い水準です。", did=["関心と来訪データによる配信対象の設計", "必要な資格と、担当する現場の明記"]),
+}
+
+
+def ad_trend_figure(f):
+    """事例の図：広告費30万円で、表示・閲覧・応募が何件になるか。段の間に、次へ進む割合を置く"""
+    li = "".join(f'<li><span>{t}</span><p><b>{n}</b>{u}</p></li>{f"""<li class="is-rate"><span>{r}</span><b>{v}</b></li>""" if r else ""}'
+                 for t, n, u, r, v in (("広告の表示", f[0], "回", "クリック率", f[1]), ("求人の閲覧", f[2], "回", "応募率", f[3]), ("応募", f[4], "件", "", "")))
+    return f'<ol class="st-fn">{li}</ol>'
+
+
+def ad_trend_case(key, link=False):
+    x = AD_TRENDS[key]
+    return dict(data=dict(who=x["who"], num=(("", "", "", ""), ("", "約", str(dict(WEB_AD_COST)[x["job"]]), "万円")), rows=[]),
+                menu=("求人広告・SNS採用広告", "service-recruit-ads.html" if link else ""), was=("応募率", "閲覧から応募"), now=("応募1件あたり", "広告費"), num=("", x["funnel"][3].rstrip("%"), "%"),
+                h=x["h"], rows=[("対象", x["case"]), ("実績の傾向", x["trend"]), ("改善の重点", x["did"])], fig=("広告費30万円あたりの目安", ad_trend_figure(x["funnel"])))
+
+
 def index_story_sections(key, name, faq, extra):
     s = INDEX_STORY[key]
-    cases = [c for c in STRATEGY_CASES if c["id"] != "kengakukai"] + [SITE_CASES["website"]] if key == "marketing" else [AD_COST_CASE, SITE_CASES["recruit-site"]]
+    cases = [c for c in STRATEGY_CASES if c["id"] != "kengakukai"] + [SITE_CASES["website"]] if key == "marketing" else [AD_COST_CASE, ad_trend_case("shop", link=True), SITE_CASES["recruit-site"]]
     other = s["other"]
     css = "".join(f'\n    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service-story", "service-site", "service-index"))
     parts = [ix_hero(key, name), ix_pick(key), ix_menu(key), st_case(*s["case"][:2], cases, s["case"][2]), web_why(key),
