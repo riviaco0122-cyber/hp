@@ -95,7 +95,7 @@
 .st-procs:has(.is-pre > small) .is-pre h4 { background: linear-gradient(100deg, #e6eee8, #c4d6c9); }
 .st-procs:has(.is-pre > small) .is-pre li:last-child h4 { margin-right: 14px; }
 .st-procs:has(.is-pre > small) .is-post { margin-left: 16px; border-left: 0; box-shadow: none; background: rgba(255, 255, 255, 0.6); }
-.st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 190px; padding-top: 128px; background: #fff url("../images/samples/s-top.webp") top / 100% auto no-repeat; border: 1px solid #cdd6cf; }
+.st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 172px; padding-top: 124px; background: #fff url("../images/samples/s-top.webp") top / 100% auto no-repeat; border: 1px solid #cdd6cf; }
 .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b::after { display: none; }
 
 /* 採用：冒頭。2枚のページを前後にずらして見せる */
@@ -178,7 +178,7 @@
 .hp-fee__year span:last-child { flex: none; }
 .hp-fee__year small { margin-left: 20px; font-size: 16px; font-weight: 400; }
 .hp-fee__year b { margin-right: 4px; font-family: var(--font-serif); font-weight: 400; font-size: 52px; line-height: 1; }
-.st:has(#path) .st-procs .is-pre li:last-child .is-get dd > b { background-image: url("../images/samples/s-r-top.webp"); }
+.st:has(#path) .st-procs .is-pre li:last-child .is-get dd > b { padding-top: 140px; background-image: url("../images/samples/s-r-top.webp"); }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   .hp-ga h3 { padding-inline: 14px; font-size: 15px; gap: 6px; }
@@ -208,7 +208,8 @@
   .hp-plan tr > :first-child { padding-left: 16px; }
   .hp-plan .is-make b { font-size: 58px; }
   .st-procs:has(.is-pre > small) .st-procs__head { grid-template-columns: minmax(0, 1fr); }
-  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 132px; padding: 90px 8px 10px 10px; }
+  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 134px; padding: 112px 8px 12px 10px; }
+  .st-procs:has(.is-pre > small) .is-pre h4 { letter-spacing: 0; white-space: nowrap; }
 }
 
 @media (max-width: 899px) {
@@ -327,7 +328,8 @@
   .is-pre > small { left: 0; }
   .st-procs:has(.is-pre > small) .is-pre li:last-child h4 { margin-right: 0; }
   .st-procs:has(.is-pre > small) .is-post { margin: 40px 0 0; padding: 0; border: 0; background: none; }
-  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 200px; padding: 134px 14px 12px 16px; }
+  .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: 200px; padding: 162px 14px 12px 16px; }
+  .st:has(#path) .st-procs .is-pre li:last-child .is-get dd > b { padding-top: 162px; }
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
