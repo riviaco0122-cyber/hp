@@ -49,6 +49,11 @@
   ],
   "redirects": [
     {
+      "source": "/service-recruit-copy.html",
+      "destination": "/service-recruit-rpo.html",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

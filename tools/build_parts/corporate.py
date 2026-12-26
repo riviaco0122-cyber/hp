@@ -4,7 +4,7 @@
 # （ほかの部分の関数・定数はそのまま使える。import は不要）。
 
 # ---------------------------------------------------------------- メディア（アキヤド）の紹介
-# 入り口（状況別のガイド）は「だれ向けか」の1行だけにする（中身の説明は各ページに任せる。言葉は1節1メッセージ：docs/brand/design-system.md 7章）
+# 入り口（状況別のガイド）は「誰向けか」の1行だけにする（中身の説明は各ページに任せる。言葉は1節1メッセージ：docs/brand/design-system.md 7章）
 def akiyado_section():
     """画面の見本を左、名前・ひとこと・状況別の入り口・ボタンを右に置く（スマホは縦）"""
     entries = "".join(
@@ -661,7 +661,7 @@ def contact_page():
         f'<button type="button" class="catpick__tab" role="tab" data-who="{who_keys[i]}" aria-selected="{"true" if i == 0 else "false"}">'
         f'<span class="catpick__tab-en">{"Personal" if i == 0 else "Business"}</span>{e(aud)}</button>'
         for i, (aud, _its) in enumerate(NAV_INTENTS))
-    # 物件をどうするか決まっていない相談がいちばん多いので、どちらの立場にも先頭に置く（値は「物件の相談」）
+    # 物件をどうするか決まっていない相談が一番多いので、どちらの立場にも先頭に置く（値は「物件の相談」）
     property_card = {"personal": ("持っている物件について相談したい", "売る・貸す・宿にする、どれが良いかから一緒に考えます"),
                      "corporate": ("保有物件について相談したい", "活かし方・売り方・運営の任せ方から一緒に考えます")}
     def card(value, key, intent, sub, extra=""):
@@ -689,7 +689,7 @@ def contact_page():
       <div class="container cpage__grid">
         <div class="cpage__head">
           <p class="eyebrow page-hero__en reveal">Contact</p>
-          <h1 class="page-hero__ja reveal" data-delay="1">お問い合わせ</h1>
+          <h1 class="page-hero__ja reveal" data-delay="1" id="contact-title" data-asks="{e(json.dumps(WEB_ASK_NAMES, ensure_ascii=False))}">お問い合わせ</h1>
           <p class="page-hero__lead reveal" data-delay="2">観光地でなくても、収益物件になり得ます。<br>お気軽にお問い合わせください。</p>
           <ul class="assure reveal" data-delay="2">
             <li>ご相談・お見積りは無料</li>

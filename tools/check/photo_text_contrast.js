@@ -3,7 +3,7 @@
 // 箱の中で明るい側から 5%・暗い側から 5% の明るさのうち、文字の色と差の小さいほうとのコントラスト比を出す。
 // 決まり（design-guide 3章）：大きい文字（24px 以上、または 19px 以上の太字）は 3.0 以上、それ以外は 4.5 以上。届かない所を数える（0件にする）。
 // 表紙の写真が何枚もあるとき（ホームの四季）は、1枚ずつ表示して全部を測る。
-// 使い方: node tools/check/photo_text_contrast.js [--widths 390,1280] [--only index,media]
+// 使い方: node tools/check/photo_text_contrast.js [--widths 390,1280] [--only ページ名の一部,...]
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -12,7 +12,8 @@ const only = (arg('--only', '') || '').split(',').filter(Boolean);
 const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.avif': 'image/avif' };
 const list = d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f);
 let pages = list('pages').concat(list('pages/media'));
-if (only.length) pages = pages.filter(p => only.some(o => p.endsWith('/' + o + '.html') || p.endsWith('/' + o)));
+if (only.length) pages = pages.filter(p => only.some(o => p.includes(o)));
+if (!pages.length) { console.error('点検するページがありません（--only の名前を確かめる）'); process.exit(2); }
 // 記事は同じ作りなので1本だけ見る（表紙は記事ごとに写真が違わない作り）
 const isArticle = p => /^pages\/media\/(?!guide-|category-|learn|plans|service-|search|contact|thanks|about|minpaku-check)/.test(p);
 let firstArticle = true;

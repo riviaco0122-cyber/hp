@@ -20,6 +20,7 @@ python3 tools/build.py
 | --- | --- |
 | `build.py` | サイトを作り直す入口。本体の `build_parts/*.py` を決まった順番で読み込み、1つのファイルとして実行する |
 | `build_parts/*.py` | 全ページの文言・構成・プラン・アキヤドの設定（テーマ、ガイド、よくある悩みなど）。役割ごとのファイル（一覧と中身は `build.py` の `BUILD_PARTS`）。ほかのファイルの関数・定数は import なしで使える |
+| `samples/` | 集客・採用の詳しいページに出す、画面と書類の見本（架空の会社の HTML。会社のページ・`plan.html` 計画書・`map.html` 地図・`desk.html` 予定表や求人票）と撮影のスクリプト（`shoot.js`。`images/samples/*.webp` を作る）。撮った画面は `build_parts/web_page_*.py`・`web_strategy.py` で使う。計画書・求人票などの見本も同じファイルに HTML で書き、見た目は `doc.css` |
 | `articles_base.py` | アキヤドの初期の記事（以前は build.py の中にあったもの） |
 | `articles_sched1.py`・`articles_sched2.py`・`articles_case.py` | アキヤドの記事（公開日は各記事の `date`） |
 | `articles_auto.py` | AI社員チーム（毎朝の日次サイクル）が追加する記事 |
@@ -86,10 +87,10 @@ python3 tools/build.py
 | `node tools/check/linebreak_samples.js [--only id] [--shots フォルダ] [--update id]` | **改行の見本の回帰テスト**。人が確かめた改行（`tools/check/linebreak_samples.json`）が崩れていないかを、Web フォントを読み込んだ実際の表示で行ごとに比べる（approved が崩れたら NG。`docs/design-guide.md` 8章） |
 | `node tools/check/line_quality.js [--widths 360,375,390,414] [--only ページ名] [--out ファイル]` | 改行の質の点検。全ページをスマホ幅で開き、文字のはみ出しと、行末に残った開きかっこを数える（どちらも0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/badge_center.js [--widths 390,1280] [--only ページ名]` | 丸い印（円の中の数字・「Q」など）の文字が円の真ん中にあるかを、画面を撮って測る（1px を超えるずれを出す。`docs/design-guide.md` 3章） |
-| `node tools/check/gutters.js [--widths 375,390] [--only ページ名] [--min 16]` | 文字の左右の余白の点検。スマホ幅で全ページを開き、端からの余白が決まりより狭い所と、左右がそろっていない所を数える（0件にする。`docs/design-guide.md`） |
+| `node tools/check/gutters.js [--widths 375,390] [--only ページ名の一部] [--min 16]` | 文字の左右の余白の点検。スマホ幅で全ページを開き、端からの余白が決まりより狭い所（文字そのものの位置で測る）と、左右がそろっていない所を数える（0件にする。`docs/design-guide.md`） |
 | `node tools/check/column_center.js [--widths 390,1280] [--only ページ名]` | 縦の線で区切った同じ幅の列（数字＋短い説明の並び）で、文字が列の中央にない所を数える。文章が入る列（1つでも31文字以上）は左揃えでよいので数えない（社長の指摘 2026-12-25） |
 | `node tools/check/punct_center.js [--widths 390,1280] [--only ページ名]` | 中央揃え・右揃えの行で、行末の句読点のせいで見た目の中心がずれていないかを測る（0件にする。`docs/design-guide.md` 3章） |
-| `node tools/check/photo_text_contrast.js [--widths 390,1280] [--only ページ名]` | 写真の上の文字の読みやすさの点検。文字を消した画面で文字の下の写真の明るさを測り、コントラスト比が足りない所を数える（大きい文字 3・それ以外 4.5。0件にする。`docs/design-guide.md` 3章） |
+| `node tools/check/photo_text_contrast.js [--widths 390,1280] [--only ページ名の一部]` | 写真の上の文字の読みやすさの点検。文字を消した画面で文字の下の写真の明るさを測り、コントラスト比が足りない所を数える（大きい文字 3・それ以外 4.5。0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/short_lines.js [--all] [--widths 375,390] [--only ページ名]` | 最後の行が3文字以下の文が、続けて起きている所をスマホ幅で数える（2〜3文字の最後の行そのものは許す。`--all` で全部。`docs/design-guide.md` 3章） |
 | `python3 tools/gen_diff.py [基準]` | 生成物（`pages/`・`404.html`・`js/media-index.js`・`seo/`）の変化を、同じ変化をまとめて短く出す（生成物は `git diff` に本文が出ない設定） |
 | `python3 tools/page_text.py <HTML...>` | 生成された HTML を本文だけのテキストにする（見出し・段落・表・画像の alt）。記事 HTML は1ファイル10万字を超えるので、中身の確認・採点はこれで読む |

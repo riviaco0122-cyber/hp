@@ -183,9 +183,22 @@
   var corpFill = function (key) {
     if (!corpMsg) return;
     var tpl = CORP_TEMPLATES[key] || '';
+    if (askName && key === askCat) tpl = tpl.replace(/^【.*】/, '【' + askName + 'について】');
     if (corpMsg.value && corpMsg.value !== corpLast) return;
     corpMsg.value = corpLast = tpl;
   };
+  // 集客・採用のページから来た場合は、見出しと書き出しを、押したボタン（「検索広告を無料で相談する」など）に合わせる
+  var askTitle = document.getElementById('contact-title'), askName = '', askCat = '';
+  if (askTitle && window.URLSearchParams) {
+    var askQuery = new URLSearchParams(location.search), asks = JSON.parse(askTitle.getAttribute('data-asks'));
+    askCat = askQuery.get('category') || '';
+    var askKey = askQuery.get('menu') || askCat;
+    if (Object.prototype.hasOwnProperty.call(asks, askKey)) {
+      askName = asks[askKey];
+      askTitle.textContent = askName + 'のご相談';
+      askTitle.nextElementSibling.textContent = '分かる範囲で、いまの様子をお聞かせください。';
+    }
+  }
   if (picker) {
     var tabs = picker.querySelectorAll('.catpick__tab'), panels = picker.querySelectorAll('.catpick__panel');
     var showWho = function (who) {
@@ -417,8 +430,8 @@
     }, { passive: true });
     toToc.addEventListener('click', function () { if (tocDetails) tocDetails.open = true; toToc.hidden = true; });
   }
-  // 会社のサービスページ：かんたんフォームが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
-  var fixedCta = document.querySelector('.fixed-cta'), qforms = document.querySelectorAll('.qform');
+  // 会社のページ：かんたんフォームと、本文の相談ボタンが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
+  var fixedCta = document.querySelector('.fixed-cta'), qforms = document.querySelectorAll('.qform, .whero__btn, .cta__btn');
   if (qforms.length && fixedCta && 'IntersectionObserver' in window) {
     var visible = new Set();
     var io = new IntersectionObserver(function (en) {
@@ -771,7 +784,7 @@
   var NUM = /アキヤド|RIVIA&CO\.|RIVIA|NODE Shimoda|約?\d[\d,.]*(?:万|億|兆)?(?:人泊|営業日|時間|か月|円|人|泊|年|月|日|倍|件|戸|棟|回|歳|㎡|室|%|％)?/g;
   var keepNums = function (b) { // b の中の数字と単位を、改行しないまとまり（n-b.nu）で包む
     var tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, nodes = [];
-    while ((t = tw.nextNode())) if (!(t.parentElement && t.parentElement.closest('n-b.nu'))) nodes.push(t);
+    while ((t = tw.nextNode())) if (!(t.parentElement && t.parentElement.closest('n-b.nu, svg'))) nodes.push(t);
     nodes.forEach(function (node) {
       var m, hits = [];
       NUM.lastIndex = 0;
@@ -1212,3 +1225,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(shape);
 })();
 
+/**
+ * 支援の実績（.st-cs）：スマホで下の会社を開くと、上の会社が閉じて画面がずれるので、選んだ見出しまで戻す
+ */
+(function () {
+  'use strict';
+  document.querySelectorAll('.st-cs__tab input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var tab = input.closest('.st-cs__tab');
+      requestAnimationFrame(function () {
+        if (tab.getBoundingClientRect().top < 56) tab.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    });
+  });
+})();

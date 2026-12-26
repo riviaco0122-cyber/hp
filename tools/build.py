@@ -2,6 +2,7 @@
 """RIVIA&CO. サイトの静的HTMLを生成する（作業用スクリプト）"""
 from html import escape as e, unescape
 import collections
+import functools
 import math
 import os
 import re
@@ -22,8 +23,21 @@ BUILD_PARTS = [
     "web_menu.py",  # WEB集客・採用支援のメニューと料金のデータ・共通の部品
     "web_survey.py",  # 集客・採用のページで、主張の根拠に使う調査の数字と、料金から計算する費用
     "web_index.py",  # WEB集客・採用支援の一覧のページ：お客様がたどる道の図・順番・料金・始め方の例
-    "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）
+    "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）と描画
     "web_detail_menus.py",  # 同じく、残り9つのメニューの中身
+    "web_pics.py",  # 集客・採用の、文字を減らした型の絵（web_short.py が使う）
+    "web_scenes.py",  # 集客・採用の詳しいページの、ページごとの場面（見本・図・調査の見せ方）
+    "web_think.py",  # 集客・採用の詳しいページの、当社の考え方（原因の見分け方・相手の決め方・直す順番）
+    "web_story.py",  # サービスページの、読み物のように組む型（全面の写真・巨大な数字・閲覧枠・開く段階。戦略・ブランド構築が手本）
+    "web_casework.py",  # その型の、事例（3社を比べて1社を読む）と、ご支援の流れの工程表
+    "web_strategy.py",  # 戦略・採用戦略のページの、分析の進め方（段階ごとの図と説明）
+    "web_ops.py",  # サービスごとの「実務の工程」と、起こりうる問題への対応（9ページ）
+    "web_page_index.py",  # 一覧の2ページ（どのサービスを選ぶか）
+    "web_page_ads.py",  # 広告の3ページ（検索広告・SNS広告・求人広告）の中身。見た目は css/service-ads.css
+    "web_page_site.py",  # ホームページ制作・採用ホームページ制作のページ
+    "web_page_hire.py",  # 採用戦略・計画づくりと、採用代行のページの中身
+    "web_page_organic.py",  # Googleマップ・SEO・SNS運用のページの中身
+    "web_short.py",  # 集客・採用の、文字を減らした型（WEB_SHORT にキーがあるページだけ）
     "services.py",  # コーポレート：しくみの図・対応エリア・かんたんフォームと、サービス一覧・サービスごとのページ
     "corporate.py",  # コーポレート：トップ・会社概要・採用・お問い合わせ・プライバシー・送信完了のページ
     "spec.py",  # 仕様書 docs/site-spec.md の生成

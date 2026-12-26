@@ -4,7 +4,7 @@
 //   ②左右の余白が大きく違う（中央揃えの文や、横幅いっぱいのボタン・入力欄で、差が 6px を超える。
 //     左揃えの文は数えない：手順の線・番号の分だけ左を下げた文は、意図した字下げのため。端からの余白は①で見る）
 // を数える。横にスクロールする並び（カルーセル）の中や、見えない要素は数えない。
-// 使い方: node tools/check/gutters.js [--widths 375,390] [--only media,index] [--min 16]
+// 使い方: node tools/check/gutters.js [--widths 375,390] [--only ページ名の一部,...] [--min 16]
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -14,7 +14,8 @@ const MIN = +arg('--min', '16');
 const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.avif': 'image/avif' };
 const list = d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f);
 let pages = list('pages').concat(list('pages/media'));
-if (only.length) pages = pages.filter(p => only.some(o => p.endsWith('/' + o + '.html') || p.endsWith('/' + o)));
+if (only.length) pages = pages.filter(p => only.some(o => p.includes(o)));
+if (!pages.length) { console.error('点検するページがありません（--only の名前を確かめる）'); process.exit(2); }
 (async () => {
   const b = await chromium.launch(); let total = 0; const out = [];
   for (const w of widths) {
@@ -37,7 +38,18 @@ if (only.length) pages = pages.filter(p => only.some(o => p.endsWith('/' + o + '
           const L = Math.round(r.left), R = Math.round(W - r.right);
           const name = (el.className && String(el.className).split(' ')[0]) || el.tagName.toLowerCase();
           const txt = (el.textContent || el.placeholder || '').trim().slice(0, 18);
-          if (L < MIN - 0.5 || R < MIN - 0.5) res.push(`余白が狭い 左${L}px・右${R}px ${name}「${txt}」`);
+          // 端まで敷いた帯や写真の枠は数えず、文字そのものの位置で測る。色の付いた枠・ボタンが端のすぐ近くで止まっているものは枠で数える
+          const rc = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n; (n = tw.nextNode());) {
+            if (!n.textContent.trim() || n.parentElement.closest('.visually-hidden') || getComputedStyle(n.parentElement).visibility === 'hidden' || (n.parentElement !== el && inScroller(n.parentElement))) continue;
+            const g = document.createRange(); g.selectNodeContents(n);
+            rc.push(...[...g.getClientRects()].filter(q => q.width > 1 && q.height > 1 && q.left < W && q.right > 0));
+          }
+          const ctl = el.matches('input, button, .btn, a[class*="btn"]'), solid = ctl || !/rgba\(\d+, \d+, \d+, 0\)|transparent/.test(s.backgroundColor);
+          const tL = rc.length ? Math.round(Math.min(...rc.map(q => q.left))) : MIN, tR = rc.length ? Math.round(W - Math.max(...rc.map(q => q.right))) : MIN;
+          const near = v => v < MIN - 0.5 && (ctl || v > 0);
+          if (tL < MIN - 0.5 || tR < MIN - 0.5) res.push(`余白が狭い 文字の左${tL}px・右${tR}px ${name}「${txt}」`);
+          else if (solid && (near(L) || near(R))) res.push(`余白が狭い 枠の左${L}px・右${R}px ${name}「${txt}」`);
           else if (((s.textAlign === 'center' && r.width > W * 0.6) || (r.width > W * 0.8 && el.matches('input, button, .btn, a[class*="btn"]'))) && Math.abs(L - R) > 6) res.push(`左右がそろっていない 左${L}px・右${R}px ${name}「${txt}」`);
         });
         return res;
