@@ -113,5 +113,30 @@ P.srep=()=>{const w=['1週','2週','3週','4週'],X=i=>44+i*92;
  '1fr','A案の50,000円をC案へ移し、「点検の様子」を見せる新しい画像を2案追加','注：来場は、予約した方のうち当日お越しになった組数。金額は税別','1')};
 
 
+/* ---------- 求人広告：求人の管理画面。止まっている段階が、求人ごとに違う */
+const JB=[['介護職（正社員）',42,8420,126,1,48000,'閲覧'],['看護師（正社員）',36,640,38,0,22000,'表示'],['送迎ドライバー（パート）',42,5180,311,0,36500,'応募'],['生活相談員（正社員）',28,2960,157,1,18000,'応募'],['調理補助（パート）',42,1240,52,0,0,'表示']];
+const JS=[2,3,4,5].map(i=>sum(JB,i)),hot=(r,k,v)=>`<td${r[6]==k?' class="hot"':''}>${v}</td>`;
+const HOT='<style>.tb td{height:54px}.tb .hot{font-weight:600;color:var(--s);background:var(--sl)}.sp .tb td{height:52px}</style>',ap=[[9.8,11.2,12.6,13.4,14.9,18.44],[360,410,450,500,560,684],[3,2,2,1,2,2],[70,82,90,96,104,124.5]];
+P.jobs=()=>head('しおかぜ介護センター','求人の管理','2027年4月1日〜30日')+tabs(['求人','応募者','面接の予定','利用額'],'求人')
+ +kpi([['表示回数',n(JS[0]),'前月比 +24%',ap[0]],['求人の閲覧',n(JS[1]),'前月比 +22%',ap[1]],['応募',JS[2]+' 件','前月比 ±0件',ap[2],1],['利用額','¥'+n(JS[3]),'前月比 +20%',ap[3]]])
+ +`<div class="flt"><span>掲載中 ${JB.length}件</span><span>掲載28日以上</span><p>応募が0件の求人が、${JB.filter(r=>!r[4]).length}件</p></div>
+ <table class="tb"><tr><th>求人</th><th class="lt">状態</th><th>掲載日数</th><th>表示回数</th><th>閲覧</th><th>閲覧率</th><th>応募</th><th>応募率</th><th>利用額</th><th>止まっている段階</th></tr>${JB.map(r=>`<tr><td>${r[0]}</td><td class="lt"><span class="st">掲載中</span></td><td>${r[1]}日</td>${hot(r,'表示',n(r[2]))}<td>${r[3]}</td>${hot(r,'閲覧',pc(r[3],r[2]))}<td>${r[4]}</td>${hot(r,'応募',pc(r[4],r[3]))}<td>${r[5]?'¥'+n(r[5]):'無料掲載'}</td><td class="s"><b>${r[6]}</b></td></tr>`).join('')}
+ <tr class="sum"><td>合計</td><td></td><td></td><td>${n(JS[0])}</td><td>${JS[1]}</td><td>${pc(JS[1],JS[0])}</td><td>${JS[2]}</td><td>${pc(JS[2],JS[1])}</td><td>¥${n(JS[3])}</td><td></td></tr></table>`+HOT;
+P['jobs-sp']=()=>`<div class="sp">${head('掲載中の求人','','2027年4月').replace('<i>/</i>','')}`+kpi([['表示回数',n(JS[0]),'前月比 +24%',ap[0]],['応募',JS[2]+' 件','前月比 ±0件',ap[2],1]])
+ +`<p class="note">応募が0件の求人が、${JB.filter(r=>!r[4]).length}件</p><table class="tb"><tr><th>求人</th><th>表示</th><th>閲覧率</th><th>応募率</th></tr>${JB.map(r=>`<tr><td>${r[0].replace('（','<br><small>（').replace('）','）</small>')}</td>${hot(r,'表示',n(r[2]))}${hot(r,'閲覧',pc(r[3],r[2]))}${hot(r,'応募',pc(r[4],r[3]))}</tr>`).join('')}<tr class="sum"><td>合計</td><td>${n(JS[0])}</td><td>${pc(JS[1],JS[0])}</td><td>${pc(JS[2],JS[1])}</td></tr></table>${HOT}</div>`;
+
+P.jplan=()=>doc('求人広告 設計書','職種・地域・媒体の配分','看護師は、転職を考える前の人へSNSで先に知らせる',
+ `<div><h2>職種ごとの配分<small>月額、税別</small></h2><table class="t"><tr><th>職種</th><th>来てほしい人</th><th>配信する地域</th><th>最初に伝えること</th><th class="r">求人サイト</th><th class="r">SNS採用広告</th><th class="r">計</th></tr>
+ <tr><td><b>介護職</b>（正社員）</td><td>日勤で長く働きたい人</td><td>隣接する2市</td><td>日勤のみ、1日の流れ</td><td class="r">50,000円</td><td class="r">50,000円</td><td class="r"><b>100,000円</b></td></tr>
+ <tr class="on"><td><b>看護師</b>（正社員）</td><td>夜勤のない職場に移りたい人</td><td>車で30分以内</td><td>夜勤なし、職員の声</td><td class="r">20,000円</td><td class="r"><b>60,000円</b></td><td class="r"><b>80,000円</b></td></tr>
+ <tr><td><b>送迎ドライバー</b>（パート）</td><td>短い時間で働きたい人</td><td>みどり浜市</td><td>送迎の範囲と時間帯</td><td class="r">20,000円</td><td class="r">―</td><td class="r"><b>20,000円</b></td></tr></table>
+ <h2 style="margin-top:22px">配信の前に直す、求人の内容</h2><table class="t"><tr><th>止まっている段階</th><th>現在</th><th>修正後</th></tr><tr><td><b>介護職</b>　閲覧</td><td>職種名「ケアスタッフ」</td><td><b>「介護職（日勤のみ・正社員）」</b></td></tr><tr><td><b>送迎ドライバー</b>　応募</td><td>勤務時間「応相談」</td><td><b>「朝7時半〜10時、夕方15時半〜18時」</b></td></tr></table></div>`,
+ '1fr','月200,000円を3職種に配分し、求人2件の内容を修正してから配信する','注：配分は、毎月の応募と面接の結果で見直す','2');
+P.jrep=()=>doc('求人広告 月次レポート','2027年5月','応募は4件に増加。看護師の面接前の辞退を、次の改善対象にする',
+ `<div><ul class="k4">${[['広告費','198,000円','予算 200,000円'],['応募','4件','前月 2件'],['応募1件の費用','49,500円','前月 62,250円'],['入社','1名','介護職']].map(([a,b,d])=>`<li><span>${a}</span><b>${b}</b><em>${d}</em></li>`).join('')}</ul>
+ <h2 style="margin-top:18px">段階ごとの人数</h2><table class="t"><tr><th>職種</th><th class="r">表示</th><th class="r">閲覧</th><th class="r">応募</th><th class="r">面接</th><th class="r">入社</th><th style="padding-left:24px">6月の対応</th></tr>
+ ${[['介護職','9,100回','364回','2件','2名','1名','','継続','予算を維持し、募集を続ける'],['看護師','14,200回','398回','2件','1名','0名','no','改善','応募の当日に、面接の候補日を連絡する'],['送迎ドライバー','3,400回','170回','0件','―','―','no','改善','時給の幅と、送迎の範囲を追記する']].map(r=>`<tr${r[0]=='看護師'?' class="on"':''}><td><b>${r[0]}</b></td>${r.slice(1,6).map((x,i)=>`<td class="r${r[0]=='看護師'&&i==3||r[0]=='送迎ドライバー'&&i==2?' s':''}">${x}</td>`).join('')}<td style="padding-left:24px"><span class="tag ${r[6]}">${r[7]}</span>　${r[8]}</td></tr>`).join('')}</table>
+ <h2 style="margin-top:18px">入社後の確認<small>4月に入社した介護職1名への、入社1か月の面談から</small></h2><p>「送迎の同乗が、求人で読んだ印象より多かった」 → <b>求人の「1日の流れ」に、送迎の同乗を追記する</b></p></div>`,
+ '1fr','看護師の応募者へ、当日中に候補日を連絡する。介護職の求人に送迎の同乗を追記する','注：面談の内容は、貴社からの共有による。金額は税別','1');
 document.body.innerHTML=P[new URLSearchParams(location.search).get('p')]();
 </script></body></html>
