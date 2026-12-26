@@ -19,7 +19,6 @@
 /* 見出しは区切りで折る。納品物の見出しは、数が少ないので左に寄せる */
 .st-why .st-h .ml-s { max-width: 14em; }
 .st-hero__ph { object-position: 58% 50%; }
-.st-plan .st-book__tabs > div { justify-content: start; gap: 0 44px; }
 
 /* 管理画面の見本：記録の位置に、画面の幅で置く */
 .ad-screen { margin: 56px 0 0; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
@@ -184,7 +183,6 @@
   .st #price .wprice + .wprice .wprice__num { font-size: 60px; }
   .st #price .wprice + .wprice .wprice__val { font-size: 16px; }
   .st #price .sv-fee { margin-top: 48px; }
-  .st-plan .st-book__tabs > div { gap: 0 22px; }
   .ad-screen { margin-top: 28px; border-radius: 6px; }
   .ad-cpa__eq { grid-template-columns: minmax(0, 1fr); }
   .ad-cpa__eq li, .ad-cpa__eq li:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 18px 0 20px; border-width: 1px 0 0; }
