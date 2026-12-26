@@ -2,7 +2,7 @@
 # 並び：最初の画面（言葉とボタン・右端まで届く写真・写真の下端に重ねた検索の帯）→ 状況から選ぶ → 事例 → 3つの道 → 頼めること → 基礎から学ぶ → よくある悩み → 新着 → 当事者 → 相談。地は白と生成りを交互に。
 # 見た目の質感の決まりは docs/design-guide.md 9章（生成り・白・深い緑の地、大きな写真、写真に重ねる白い面）。CSS は css/media-top.css
 # 記事の出し方（状況の写真4枚・事例の大小・悩みの行・新着のカード）は、2026-12-25 に公開中だった形を引き継いでいる（社長の指摘「今の記事の出し方が一番見やすい」）。
-# トップだけの見た目は css/media-top.css。ヘッダー・下の帯・カードの骨組みなどの共通の部品は css/style.css
+# トップだけの見た目は css/media-top.css。ヘッダー・カードの骨組みなどの共通の部品は css/style.css
 
 # 当事者の記録：数字は全部、私たちが運営する下田の宿のもの。どの宿の・いつの数字かを、数字の下に必ず書く
 # （イメージ写真の宿の数字に見せない。写真はこの宿の実物だけを使う）
@@ -53,7 +53,7 @@ def media_tabs(current=""):
 
 def media_nav(current=""):
     """右上のメニューボタン（3本線。PC のナビが入らない幅だけ）で開くメニュー。上に状況の写真つきの入口4つ、下にほかの行き先を1列。
-    見出しで細かく分けず、1行に1つずつ上から読める形にする（社長の指摘 2026-12-25「見づらい」）。相談は、いつも見えている下の帯とヘッダーにあるので置かない"""
+    見出しで細かく分けず、1行に1つずつ上から読める形にする（社長の指摘 2026-12-25「見づらい」）。スマホの下に固定の帯は置かない（同 2026-12-26）ので、相談のボタンはここに置く"""
     cur = lambda k: ' aria-current="page"' if k == current else ""
     ways = "".join(f"""<li><a href="media/guide-{g["key"]}.html"{cur(g["key"])}>{photo(g["photo"], alt="", width=800, height=533, sizes="200px")}<span>{e(g["label"])}</span></a></li>""" for g in MEDIA_GUIDES)
     rows = "".join(f'<li><a href="{h}"{cur(k)}{x}>{e(n)}{ARROW}</a></li>' for h, n, k, x in [
@@ -63,29 +63,10 @@ def media_nav(current=""):
       <div class="container"><p class="mnav__label">状況から選ぶ</p>
         <ul class="mnav__ways">{ways}</ul>
         <ul class="mnav__list">{rows}</ul>
+        <a href="contact.html?from=akiyado-menu" class="mbtn mnav__cta" data-cta="media-menu">無料で相談する</a>
         <a href="index.html" class="mnav__corp">運営会社：合同会社RIVIA&amp;CO.</a>
       </div>
     </nav>"""
-
-
-# スマホの下の帯のアイコン（線だけ・同じ太さ）
-MBAR_ICONS = {
-    "top": '<path d="M4 11 12 4.5l8 6.5M6.5 9.5v10h11v-10"/>',
-    "guide": '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/>',
-    "search": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
-    "check": '<path d="M6 4.5h12v15H6zM9 11.5l2 2 4-4.5"/>',
-    "talk": '<path d="M4.5 5.5h15V16h-8l-4 3.5V16h-3z"/>',
-}
-
-
-def media_bar(current="", cv_category="operation"):
-    """スマホの下の帯：ホーム・状況・さがす・診断・相談（どのページでも、調べる・確かめる・頼むへ1回で行ける）。朱は相談だけ"""
-    items = [("top", "media.html", "ホーム", current == "top", "bar-home"), ("guide", "media.html#questions", "状況", current in [g["key"] for g in MEDIA_GUIDES], "bar-guide"),
-             ("search", "media/search.html", "さがす", current == "search", "bar-search"), ("check", CHECK_URL, "診断", current in ("check", "yado"), "check-bar"),
-             ("talk", f"contact.html?category={cv_category}&amp;from=akiyado", "相談", False, "media-fixed")]
-    svg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    lis = "".join(f"""<li><a href="{h}" class="mbar__item mbar__item--{k}" data-cta="{cta}"{' aria-current="page"' if on else ""}>{svg}{MBAR_ICONS[k]}</svg>{n}</a></li>""" for k, h, n, on, cta in items)
-    return f'  <nav class="mbar" aria-label="よく使うメニュー"><ul>{lis}</ul></nav>'
 
 
 SUPERVISOR = dict(

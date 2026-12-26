@@ -7,30 +7,8 @@ body.is-media {
   --t-field: #fff;
   --t-green: #1c3f2c;
   --t-deep: #16291e; /* 深い緑の地 */
-  /* 丸の中に矢印を抜いた形（ボタンの右端。色は background で変える） */
-  --t-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm.9 6.7 5.3 5.3-5.3 5.3-1.3-1.3 3.1-3.1H6.2v-1.8h8.5l-3.1-3.1z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ボタン：主（朱）・副（線）・診断（緑）で作りは1つ。面はベタの1色、影は1段だけ。乗せると少し浮く */
-body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, .mheader__cta:not(:where(.mheader__cta--sub))) {
-  --bg: #c04a26; --bs: rgba(120, 44, 18, 0.45); --edge: inset 0 0 0 1px transparent;
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-height: 56px; padding: 8px 16px 8px 28px; border: 0; border-radius: 999px;
-  background: var(--bg); color: #fff; font-family: var(--font-sans); font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: 0.06em; white-space: nowrap;
-  box-shadow: var(--edge), 0 10px 22px -12px var(--bs);
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s;
-}
-body.is-media :is(main .mbtn, main .mstart__btn, .mheader__cta:not(:where(.mheader__cta--sub)))::after { content: ""; flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--t-go); mask: var(--t-go); transition: transform .2s var(--ease); }
-body.is-media main .mbtn .arrow { display: none; }
-body.is-media main :is(.mstart__btn, .msearch__btn) { --bg: #1c3f2c; --bs: rgba(18, 50, 32, 0.5); }
-body.is-media main :is(.mbtn--sub, .media-more__btn) { --bg: #fff; --bs: rgba(28, 32, 24, 0.2); --edge: inset 0 0 0 1px #cfc9ba; color: var(--m-ink); }
-body.is-media main .mbtn--sub::after { background: var(--m-green); }
-body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, .mheader__cta:not(:where(.mheader__cta--sub))):hover { background: var(--bg); transform: translateY(-2px); box-shadow: var(--edge), 0 18px 28px -14px var(--bs); }
-body.is-media main :is(.mbtn--sub, .media-more__btn):hover { color: var(--m-green); }
-body.is-media :is(main .mbtn, main .mstart__btn, .mheader__cta:not(:where(.mheader__cta--sub))):hover::after { transform: translateX(3px); }
-body.is-media :is(main .mbtn, main .mstart__btn, main .msearch__btn, main .media-more__btn, .mheader__cta:not(:where(.mheader__cta--sub))):active { transform: none; box-shadow: var(--edge); }
-body.is-media main :is(.mbtn, .mstart__btn, .msearch__btn, .media-more__btn):focus-visible { outline: 2px solid var(--m-green); outline-offset: 3px; }
-body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { min-height: 42px; padding: 6px 10px 6px 20px; gap: 9px; font-size: 14px; }
-body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub))::after { width: 20px; height: 20px; }
 
 /* 窓から差す光（共通は css/media-depth.css）の当たる場所 */
 .mcompare { --lx: 50%; --lw: 1700px; }
@@ -212,12 +190,9 @@ main .mcta__plans { margin-top: 22px; }
   body.is-media main .mcta__title { font-size: 2.35vw; }
 }
 @media (max-width: 899px) {
-  body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub)) { display: none; } /* 相談は下の帯にある */
   main .msec__title { font-size: 24px; }
   main .msec__head { margin-bottom: 22px; }
-  body.is-media main :is(.mbtn, .mstart__btn, .media-more__btn) { min-height: 50px; padding: 6px 13px 6px 20px; font-size: 15px; gap: 10px; }
-  body.is-media main :is(.mbtn, .mstart__btn)::after { width: 21px; height: 21px; }
-  .mfv { min-height: max(600px, calc(100svh - 57px - env(safe-area-inset-bottom))); }
+  .mfv { min-height: max(600px, 100svh); }
   /* 写真は幅いっぱいで上に置き、下は地の色に溶かす（画面の縦横比が変わっても、窓と両側の障子が左右で切れない） */
   .mfv__photo img { height: auto; -webkit-mask: linear-gradient(180deg, #000 60%, transparent); mask: linear-gradient(180deg, #000 60%, transparent); }
   .mfv__photo::before { -webkit-mask: linear-gradient(0deg, #000 270px, transparent 390px); mask: linear-gradient(0deg, #000 270px, transparent 390px); }

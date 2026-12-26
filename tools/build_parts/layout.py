@@ -255,7 +255,7 @@ def with_breadcrumbs(filename, title, jsonld, noindex):
     return jsonld
 
 
-def page(filename, title, description, body, current="", jsonld=None, og_type=None, og_image="images/ogp.jpg", noindex=False, mnav="", cv_category="operation"):
+def page(filename, title, description, body, current="", jsonld=None, og_type=None, og_image="images/ogp.jpg", noindex=False, mnav=""):
     # サービスページは、画面下に常に「無料で相談する」を表示する
     category = service_category(current)
     fixed_cta = (f'  <div class="fixed-cta"><a href="contact.html?category={category}" class="btn">無料で相談する {ARROW}</a></div>'
@@ -263,8 +263,6 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     is_media = current == "media"
     # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
     fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700").replace("Noto+Serif+JP:wght@200;300;400", "Noto+Serif+JP:wght@400;500") if is_media else FONTS_CSS
-    if is_media and filename not in ("media/contact.html", "media/thanks.html"):
-        fixed_cta = media_bar(mnav, cv_category)
     # コーポレートページは英語版（/en/）があるため、言語の対応を検索エンジンに伝え、ヘッダーに切り替えを置く
     has_en = not is_media and filename in EN_PAGES
     en_url = f"{SITE}/en/" + ("" if filename == "index.html" else filename)

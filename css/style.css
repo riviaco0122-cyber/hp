@@ -1389,9 +1389,10 @@ body.is-media .msec--first { padding-top: 32px; }
 .mnav__list li + li { border-top: 1px solid var(--m-line); }
 .mnav__list a { display: flex; align-items: center; justify-content: space-between; min-height: 45px; font-size: 15px; line-height: 1.5; color: var(--m-ink); }
 .mnav__list a:is(:hover, [aria-current]) { color: var(--m-green); }
+.mnav .mnav__cta { width: 100%; margin-top: 18px; }
 .mnav__corp { display: block; margin-top: 16px; text-align: center; font-size: 12px; color: var(--c-muted); }
 @media (max-width: 899px) {
-  .mnav { left: 0; width: auto; max-height: none; height: calc(100svh - var(--header-h) - 57px - env(safe-area-inset-bottom)); border-width: 1px 0 0; }
+  .mnav { left: 0; width: auto; max-height: none; height: calc(100svh - var(--header-h)); border-width: 1px 0 0; }
 }
 /* ===== アキヤド：記事の図解（部品は tools/figures.py。決まりは playbook 15-4・design-guide 2章） =====
    図ごとの書き方を1か所にまとめる（後ろに上書きを足さない）。
@@ -1993,7 +1994,7 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 112px;
 }
 .to-toc { position: fixed; right: 16px; bottom: 24px; z-index: 89; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 16px rgba(38, 42, 39, 0.16); font-size: 13px; font-weight: 700; color: var(--m-green); white-space: nowrap; }
 .to-toc[hidden] { display: none; }
-@media (max-width: 899px) { .to-toc { bottom: calc(66px + env(safe-area-inset-bottom)); } } /* 下に固定した相談ボタンの上に出す */
+@media (max-width: 899px) { .to-toc { bottom: calc(16px + env(safe-area-inset-bottom)); } }
 @media (min-width: 1100px) { .to-toc { display: none; } } /* PC は目次が右についてくる */
 
 /* 本文：章の始まりだけに墨の太い線を引き、太い見出しを大きく置く（流し読みで章の切れ目が分かるように。図・表・囲みには墨の線を使わない）。
@@ -2126,17 +2127,8 @@ body.is-media .article__section .table--c3 tr > :first-child { width: 26%; }
 body.is-media .article__section .table--c2.table--long tr > :first-child { width: 46%; }
 body.is-media .article__section .table--c2.table--lead tr > :first-child { width: 64%; }
 body.is-media .article__section .table--c3.table--long tr > :first-child { width: 36%; }
-/* スマホの下の帯（media_bar）：ホーム・状況・さがす・診断・相談。いつも同じ場所に出す（朱は相談だけ、緑はいまのページ） */
-.mbar { display: none; }
-@media (max-width: 899px) {
-  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: block; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--m-line); background: #fff; }
-  .mbar ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .mbar__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 56px; font-size: 11px; line-height: 1; letter-spacing: 0.04em; color: var(--m-sub); }
-  .mbar__item[aria-current] { color: var(--m-green); font-weight: 700; }
-  .mbar__item--talk { background: var(--m-cta); color: #fff; font-weight: 500; }
-  .is-media .footer__cta { display: none; } /* 相談は、いつも出ている下の帯にある */
-  body.is-media:has(.mbar) { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
-}
+/* スマホのフッターの相談ボタンは、すぐ上に相談の節かフォームがあるページでは出さない（同じ画面に2つ並べない） */
+@media (max-width: 899px) { body.is-media:has(main :is(.mcta, .mlp-final, .qform, .mform__submit)) .footer__cta { display: none; } }
 
 /* ===== 記事の部品（使い方は docs/seo/components.md） ===== */
 /* 横スクロールのカルーセルカード：スナップ付き・右端が少し見える */
