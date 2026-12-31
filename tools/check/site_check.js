@@ -395,7 +395,10 @@ function layoutProbe() {
       if (!c) continue;
       const r = c.getBoundingClientRect();
       const len = (c.textContent || '').trim().length;
-      if (len > 10 && r.width < 110 && r.height > 120) { out.push(`表の1列目が細く縦に伸びている（${Math.round(r.width)}px・${Math.round(r.height)}px・「${(c.textContent || '').trim().slice(0, 14)}…」）。項目名を短くするか、table--wide にする`); break; }
+      // 隣の列に合わせて高くなっただけのマスは数えない（文字そのものの高さで見る）
+      const rg = document.createRange(); rg.selectNodeContents(c);
+      const th = rg.getBoundingClientRect().height;
+      if (len > 10 && r.width < 110 && th > 100) { out.push(`表の1列目が細く縦に伸びている（${Math.round(r.width)}px・${Math.round(th)}px・「${(c.textContent || '').trim().slice(0, 14)}…」）。項目名を短くするか、table--wide にする`); break; }
     }
   }
   return out;

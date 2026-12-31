@@ -112,7 +112,8 @@ def article_page(a):
     def table_kinds(html):
         """スマホでも表のまま読めるように、表を2種類に分ける（項目ごとの縦積みにすると、本文と同じ文字の列に見えて「ぱんぱん」になる。社長の指摘 2026-12-24）。
         - table--fit：2列の表と、マスの文が短い（34字まで）3列の表。画面の幅に収める
-        - table--wide：4列以上の表と、文の長い3列の表。1列目を止めて左右にスライドする（右の列が少し見える幅にして、続きがあると分かるようにする。
+        - table--fit＋table--short2／--short3：1列だけ文が長い3列の表。短い列（16字まで）を狭くして画面に収める
+        - table--wide：4列以上の表と、2列とも文の長い3列の表。1列目を止めて左右にスライドする（右の列が少し見える幅にして、続きがあると分かるようにする。
           画面に収まるときは js/main.js がスライドの案内を隠す）
         1列目に17字以上の項目がある表は table--long を付けて1列目を広くする（狭い列で何行にも折れるのを防ぐ）。
         記事データで手書きした種類（table--stack など）と data-label は外し、ここで1つの決まりにそろえる"""
@@ -126,6 +127,11 @@ def article_page(a):
             long_1st = " table--long" if first > 16 else ""  # 1列目が長い表は、1列目を広くする
             if cols == 2 and first > 16 and first > longest * 2:
                 long_1st += " table--lead"  # 1列目が本文で2列目が短い添え書きの表（口コミの原文など）
+            if cols == 3 and longest > 34 and first <= 16:  # 1列だけ文が長い3列の表は、短い列（16字まで）を狭くして画面に収める（スライドしないと金額が見えないのを防ぐ）
+                lens = [max((len(r[i]) for r in rows if len(r) > i), default=0) for i in (1, 2)]
+                if min(lens) <= 16 and max(lens) <= 64:
+                    tiny = " table--tiny1" if first <= 3 else ""
+                    return f'<div class="table-scroll"><table class="table table--fit table--c3 table--short{3 if lens[1] < lens[0] else 2}{tiny}">{t}</div>'
             if cols >= 4 or (cols == 3 and longest > 34):
                 return ('<p class="table-hint" aria-hidden="true">表は左右にスライドできます →</p>'
                         f'<div class="table-scroll table-scroll--wide"><table class="table table--wide{long_1st}">{t}</div>')
@@ -225,6 +231,7 @@ def article_page(a):
             if n in (1, 2) and "stats--" not in cls:
                 cls = cls.replace('class="stats"', f'class="stats stats--{n}"')
             return cls + m.group(2)
+        html = html.replace('class="stat__num"><small>', 'class="stat__num"><small class="stat__pre">')  # 数字の前の「約」（スマホで数字の列をそろえる目印）
         return re.sub(r'(<div class="stats"[^>]*>)(.*?\n</div>)', stats_cols, html, flags=re.S)
     def card_headings(html):
         """カルーセル／比較カードの見出し（<p class="carousel__title"|"compare__head">）を本物の見出しにする。
