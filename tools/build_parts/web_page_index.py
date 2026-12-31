@@ -25,7 +25,7 @@ INDEX_STORY = {
                "seo": ("d-article", "検索回数よりも受注への近さで題材を選び、取材をもとに執筆します。", "記事 月1本、既存ページの改善"),
                "search-ads": ("d-serp", "GoogleとYahoo!で依頼先を探す人に、広告費を集中させます。", "広告の設計と運用、月次報告"),
                "sns-ads": ("d-ad", "貴社を知らない層に訴求を試し、成果の出た広告に絞ります。", "広告の制作と運用、月次報告"),
-               "sns": ("d-cal", "冒頭の見せ方まで設計した動画で、予約や相談につなげます。", "週2回の投稿、月次報告")},
+               "sns": ("d-cal", "見る人が離れる場所を数字で特定し、冒頭、構成、案内を直します。", "週2回の投稿、月次報告")},
         case=("予約、見積もり依頼、|問い合わせが|増加しました。", "ホームページ制作と広告運用で、|当社が支援した実績です。", "成果は、業種・地域・時期により異なります。工務店の以前の件数は、別のWeb広告による問い合わせです。"),
         why=("代表の実務経験をもとに、|実行できる施策を|提案します。", WHY_REASONS),
         people=WEB_DETAIL["strategy"]["people"],
@@ -99,7 +99,7 @@ def ix_map(key):
     title, who, stages, whole = s["road"]
     menus = ix_menus(key)
     row = lambda c, h, cells: f'<tr class="is-{c}"><th scope="row">{h}</th>{"".join(f"<td>{x}</td>" for x in cells)}</tr>'
-    link = lambda m: f'<a href="{menus[m]["href"]}">{lines_html(sv_name(menus[m]["name"]).replace("ホームページ|制作", "ホーム|ページ制作"))}</a>'
+    link = lambda m: f'<p><a href="{menus[m]["href"]}">{lines_html(sv_name(menus[m]["name"]).replace("ホームページ|制作", "ホーム|ページ制作"))}</a></p>'
     top = menus[s["top"]["id"]]
     return f"""    <section class="ix-map" id="road">
       <div class="container"><h2 class="st-h reveal">{lines_html(title)}</h2>

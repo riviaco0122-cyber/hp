@@ -51,6 +51,11 @@ def st_sum(title, rows):
     </section>"""
 
 
+def brand_logo(name, label):
+    """SNS・広告の媒体のロゴ（images/media/）。形も色も変えず、名前と並べる。扱うと人が確認した媒体だけに使う"""
+    return f'<span class="blogo"><img src="images/media/{name}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">{lines_html(label)}</span>'
+
+
 # この支援が必要な理由：（お客様か求職者の行動, 対策をしないと起きること, 当社が行うこと）。効果の約束は書かない
 NEED = {
     "strategy": ("選ぶ理由は、|目的や状況によって|異なる", "全員に同じ内容を伝え、|費用をかけても選ばれない", "誰に、何を、どう伝えるかを|先に決める"),
@@ -59,7 +64,7 @@ NEED = {
     "seo": ("依頼先を決める前に、|費用や選び方を検索する", "答えるページがなく、|競合の記事が先に読まれる", "受注に近い疑問から、|記事で答える"),
     "search-ads": ("困ったときに、|依頼先を検索する", "依頼につながらない検索にも、|広告費がかかる", "受注につながる検索に、|予算を集める"),
     "sns-ads": ("必要性に気づくまで、|検索をしない", "検索の対策だけでは、|まだ探していない人に届かない", "関心と来訪データをもとに、|こちらから知らせる"),
-    "sns": ("依頼や購入の前に、|SNSで実績や雰囲気を見る", "内容が伝わる前に、|次の投稿へ移られる", "冒頭の見せ方から、|予約までの流れを設計する"),
+    "sns": ("依頼や購入の前に、|SNSで実績や雰囲気を見る", "内容が伝わる前に、|次の投稿へ移られる", "離れる場所を特定し、|問い合わせまでを設計する"),
     "recruit-plan": ("条件だけでなく、仕事内容と|将来を見比べて応募する", "必要な人材が曖昧なままで、|費用が成果につながらない", "必要な人員と役割を、|事業計画から決める"),
     "recruit-site": ("応募の前に、|仕事の実情を調べる", "求人票だけでは疑問が残り、|応募を見送られる", "応募前の疑問に、|6つのページで答える"),
     "recruit-ads": ("職種名と勤務地で検索し、|条件を見比べる", "表示されない求人は、|比較の対象にならない", "職種ごとに、届ける相手と|伝える内容を変える"),
@@ -80,7 +85,7 @@ SEC_NAMES = {
     "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
     "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
     "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
-    "test": ("Test", "広告の比較"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
+    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "対応する広告媒体"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
     "cost": ("Budget", "採用予算の計算"), "reply": ("Reply", "返信の早さ"), "week": ("Weekly", "1週間の業務"), "find": ("Issue", ""), "road": ("Journey", ""), "menu": ("Service", ""), "team": ("Why RIVIA", ""),
 }
 
@@ -157,8 +162,16 @@ ZOOM_ICON = _ICON.format('<circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5
 DL_ICON = _ICON.format('<path d="M10 2.5v10M6 9l4 4 4-4M3 17h14"/>')
 
 
+# 1冊にまとめた書類（tools/samples/books.js の8冊。tools/samples/pdf.js が PDF を作る）。先頭に見せるページ名 → 冊の名前
+BOOK_OF = {"p-sum": "strategy", "h-sum": "hire", "a-kw": "search", "a-splan": "snsad", "a-jplan": "jobad", "g-words": "seo", "g-diag": "sns", "h-job": "rpo"}
+
+
 def book_pdf(pages):
-    """見本の書類を、1つの PDF にまとめる（docs/ ではなく images/samples/ に置く）。中身が変わったときだけ作り直す"""
+    """見本の書類の PDF と、そのページ数。書類の8冊は文字を選べる PDF、ホームページの画面は画像を1つにまとめる"""
+    if pages[0][2] in BOOK_OF:
+        src = open(os.path.join(OUT, "tools/samples/books.js"), encoding="utf-8").read()
+        book = json.loads(src[src.index("var BOOKS = ") + 12:].rstrip().rstrip(";"))[BOOK_OF[pages[0][2]]]
+        return f'images/samples/{book["file"]}.pdf', len(book["pages"])
     import hashlib
     from PIL import Image
     src = [os.path.join(OUT, "images/samples", f"{n}.webp") for _, _, n, _ in pages]
@@ -171,7 +184,7 @@ def book_pdf(pages):
         ims[0].save(out, save_all=True, append_images=ims[1:], quality=82, resolution=150)
         with open(out, "ab") as f:
             f.write(b"\n%" + mark.encode() + b"\n")
-    return path
+    return path, len(pages)
 
 
 def st_book(sid, pages, small=False):
@@ -180,7 +193,8 @@ def st_book(sid, pages, small=False):
     押せること・保存できることは、書類のすぐ上のボタンで伝える（人の指摘 2027-01-01）。保存は、全部のページを1つにした PDF。小さい枠（small）は拡大だけ"""
     tabs = "".join(f'<label><input type="radio" name="book-{sid}"{"" if i else " checked"}><span>{e(t)}</span></label>' for i, (t, *_) in enumerate(pages)) if len(pages) > 1 else ""
     tall = lambda n: os.path.exists(os.path.join(OUT, "images/samples", n + "-sp.webp"))
-    save = "" if small or not pages else f'<a class="is-save" href="{book_pdf(pages)}" download="RIVIA_@@NAME@@_サンプル.pdf">{DL_ICON}サンプルを保存<small>PDF・{len(pages)}ページ</small></a>'
+    pdf, n_pages = ("", 0) if small or not pages else book_pdf(pages)
+    save = f'<a class="is-save" href="{pdf}" download="RIVIA_@@NAME@@_サンプル.pdf">{DL_ICON}サンプルを保存<small>PDF・全{n_pages}ページ</small></a>' if pdf else ""
     act = lambda n: f'<span class="st-book__act"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{ZOOM_ICON}拡大して見る</a>{save}</span>'
     li = "".join(f'<figure><figcaption><span>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}</span>{act(n)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{(shot2 if tall(n) else shot)(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
     head = f'<fieldset class="st-book__tabs"><legend class="visually-hidden">見るページ</legend><div>{tabs}</div></fieldset>' if tabs else ""

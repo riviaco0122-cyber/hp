@@ -29,10 +29,12 @@
 .ix-map tbody th { padding-left: 0; font-size: var(--t-note); color: var(--c-forest); }
 .ix-map tbody td { padding-left: 24px; background: #fff; }
 .ix-map .is-act td { font-size: var(--t-h4); font-family: var(--font-serif); }
-.ix-map tbody a { display: block; width: fit-content; margin-bottom: 8px; border-bottom: 1px solid #c04a26; }
+.ix-map tbody p { margin-bottom: 8px; }
+.ix-map tbody a { border-bottom: 1px solid #c04a26; } /* 文字と同じ inline にして、折り返しても、すべての行に線を引く */
+.ix-map tbody a :is(.ml-s, .ml-s > span) { display: inline; }
 .ix-map tbody a:hover { color: #a83f20; }
 .ix-map .is-all td { display: table-cell; color: #fff; background: var(--c-forest); }
-.ix-map .is-all a { display: inline; margin-right: 24px; }
+.ix-map .is-all a { margin-right: 24px; }
 .ix-map .is-all a:hover { color: #ffc4ae; }
 
 /* サービス一覧：同じ大きさ・同じ色の札を、成果物の画面で見分ける */
@@ -81,7 +83,7 @@
   .ix-map thead span { height: 38px; margin-right: -7px; padding-left: 7px; font-size: var(--t-sm); letter-spacing: 0; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
   .ix-map tbody th { grid-column: 1 / -1; padding: 9px 4px 3px; font-size: 11.5px; line-height: 1.5; border: 0; }
   .ix-map tbody td, .ix-map .is-act td { padding: 8px 4px 9px 7px; font-size: 11.5px; line-height: 1.55; letter-spacing: 0; border: 0; border-left: 1px solid #dfe6e0; }
-  .ix-map tbody a { margin-bottom: 7px; }
+  .ix-map tbody p { margin-bottom: 7px; }
   .ix-map .is-all td { grid-column: 1 / -1; padding: 9px 10px; font-size: var(--t-sm); }
   .ix-map .is-all span { display: block; margin-top: 3px; }
   /* サービス一覧：小さな写真・名前・内容の行にして、1画面で見渡せるようにする */

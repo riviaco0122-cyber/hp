@@ -33,7 +33,7 @@ h2{display:flex;align-items:baseline;gap:9px;margin-bottom:9px;font-size:15px;fo
 .tag{display:inline-block;padding:1px 9px;font-size:13px;font-weight:600;line-height:21px;white-space:nowrap;border-radius:3px;color:var(--g);background:var(--l)}.tag.up{color:#fff;background:var(--g)}.tag.no{color:#fff;background:var(--s)}
 .k4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--r);border-radius:4px}.k4 li{padding:9px 16px 10px}.k4 li+li{border-left:1px solid var(--r)}.k4 b{display:block;font-size:23px;font-weight:500;line-height:1.25}.k4 span{font-size:13px;color:var(--t)}.k4 em{font-style:normal;font-size:13px;color:var(--t)}
 svg{display:block;overflow:visible}svg text{font-family:Inter,"Noto Sans JP"}
-</style></head><body><script>
+</style><link rel="stylesheet" href="frame.css"></head><body><script>
 const n=x=>Math.round(x).toLocaleString('ja-JP'),pc=(a,b,d=1)=>(a/b*100).toFixed(d)+'%',sum=(a,i)=>a.reduce((s,r)=>s+r[i],0);
 /* 6か月の推移：棒。今月だけ濃くする */
 const bars=(v,c='#b4cbc0',on='#23614a')=>`<svg width="92" height="40" viewBox="0 0 92 40">${v.map((x,i)=>{const h=x/Math.max(...v)*40;return `<rect x="${i*16}" y="${40-h}" width="12" height="${h}" fill="${i==5?on:c}"/>`}).join('')}</svg>`;
@@ -108,7 +108,7 @@ P.srep=()=>{const w=['1週','2週','3週','4週'],X=i=>44+i*92;
  return doc('SNS広告 月次レポート','2027年5月','「直せるか不安」への訴求が、予約の5割を占めた',
  `<div><ul class="k4">${[['広告費','150,000円','予算どおり'],['相談会の予約','15件','前月 4件'],['予約1件の費用','10,000円','上限 12,000円'],['来場','12組','予約の80%']].map(([a,b,d])=>`<li><span>${a}</span><b>${b}</b><em>${d}</em></li>`).join('')}</ul>
  <div style="display:grid;grid-template-columns:1.28fr 1fr;gap:36px;margin-top:20px"><div><h2>訴求ごとの結果</h2><table class="t"><tr><th>案</th><th class="r">いいね</th><th class="r">クリック率</th><th class="r">予約</th><th class="r">1件の費用</th><th>6月の対応</th></tr>${[['A　愛着',186,'0.9%',2,'25,000円','no','停止'],['B　費用',64,'1.2%',5,'10,000円','','継続'],['C　不安',41,'1.8%',8,'6,250円','up','増額']].map((r,i)=>`<tr${i==2?' class="on"':''}><td><b>${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r"><b>${r[3]}件</b></td><td class="r${i?'':' s'}">${r[4]}</td><td><span class="tag ${r[5]}">${r[6]}</span></td></tr>`).join('')}</table>
- <p style="margin-top:14px">「いいね」が最も多いA案は、予約が最も少ない。</p></div>
+ <p style="margin-top:14px">C案の予約1件の費用は、A案の4分の1。</p></div>
  <div><h2>配信対象ごとの予約<small>15件の内訳</small></h2><svg width="360" height="170" viewBox="0 0 360 170">${[['興味関心',4],['リターゲティング',6],['拡張配信',5]].map(([t,v],i)=>`<text x="0" y="${24+i*40}" font-size="14" fill="#1b2623">${t}</text><rect x="122" y="${8+i*40}" width="${v*26}" height="24" fill="${i==1?'#23614a':'#b4cbc0'}"/><text x="${130+v*26}" y="${25+i*40}" font-size="14" font-weight="600" fill="#1b2623">${v}件</text>`).join('')}</svg></div></div></div>`,
  '1fr','A案の50,000円をC案へ移し、「点検の様子」を見せる新しい画像を2案追加','注：来場は、予約した方のうち当日お越しになった組数。金額は税別','1')};
 
@@ -139,4 +139,4 @@ P.jrep=()=>doc('求人広告 月次レポート','2027年5月','応募は4件に
  <h2 style="margin-top:18px">入社後の確認<small>4月に入社した介護職1名への、入社1か月の面談から</small></h2><p>「送迎の同乗が、求人で読んだ印象より多かった」 → <b>求人の「1日の流れ」に、送迎の同乗を追記する</b></p></div>`,
  '1fr','看護師の応募者へ、当日中に候補日を連絡する。介護職の求人に送迎の同乗を追記する','注：面談の内容は、貴社からの共有による。金額は税別','1');
 document.body.innerHTML=P[new URLSearchParams(location.search).get('p')]();
-</script></body></html>
+</script><script src="books.js"></script><script src="frame.js"></script></body></html>

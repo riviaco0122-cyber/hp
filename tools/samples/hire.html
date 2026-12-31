@@ -9,7 +9,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：採用計画書（架空の旅館）</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="doc.css">
-</head><body><script src="doc.js"></script><script>
+<link rel="stylesheet" href="frame.css"></head><body><script src="doc.js"></script><script>
 const CH=['人員計画','採用の設計','選考・受け入れ','指標管理'],MS=[12,1,2,3,4,5,6];
 const key=s=>`<p style="display:flex;gap:20px;font-size:13px;color:var(--t)">${s.map(([v,t,w=14])=>`<span style="display:flex;gap:7px;align-items:center;height:20px">${svg(w,12,v)}${t}</span>`).join('')}</p>`;
 /* 下段の3つの要点 */
@@ -81,4 +81,4 @@ else{ // スマホ用の要旨（390×588）
  <dl style="margin:8px 0 8px;font-size:13.5px">${[['来てほしい人','接客の経験があり、<br>昼から夜の勤務を希望する方'],['選ばれる理由','2人1組で3部屋まで。90日間の教育計画'],['募集方法','採用ホームページと、求人広告'],['ご承認事項','12月からの制作（期限 11月30日）']].map(([a,b])=>`<div style="display:grid;grid-template-columns:92px 1fr;padding:4px 0;line-height:1.5;border-bottom:1px solid var(--r)"><dt style="font-size:13px;font-weight:600;color:var(--g)">${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${gantt([['ホームページ',[[1,1,'制作',G],[2,7,'公開',K]]],['求人広告',[[2,3,'配信',G]]],['受け入れ',[[5,7,'教育・面談',G]]]],350,86,34,[],20,MS)}
  <p style="position:absolute;left:20px;right:20px;bottom:8px;display:flex;justify-content:space-between;font-size:11px;line-height:14px;color:#626e69"><span>注：金額は税別</span><span>RIVIA&amp;CO.　2</span></p>`}
-</script></body></html>
+</script><script src="books.js"></script><script src="frame.js"></script></body></html>

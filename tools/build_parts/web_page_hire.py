@@ -40,17 +40,18 @@ def hire_matrix():
 
 
 def hire_nine():
-    """主役の図：働く人の9分類。横＝会社との関係、縦＝働き続けたい気持ち。狭い画面では、縦に組み替えず、横に送って見比べる（人の指摘 2026-12-26「横で並べられないと分かりづらい」）"""
-    cols = [("認知・未応募", ("応募の不安を解消", "ためらう要因に、求人票で回答"), ("働く理由を提示", "条件以外の違いを、事実で説明")),
-            ("退職者", ("再入社を案内", "見直した条件を、直接連絡"), ("退職の要因を分析", "時期と理由を、記録から整理")),
-            ("入社1年未満", ("任せる業務を拡大", "教育計画に沿って、担当を拡大"), ("早期に面談", "入社前の説明との違いを確認")),
-            ("長期勤続者", ("続けている理由を分析", "求人で伝える魅力の根拠に"), ("勤務条件を見直し", "離職につながる負担を軽減"))]
-    tops = ("勤務意向 あり", "勤務意向 なし")
-    cell = lambda c, r, k="": f'<div class="{"is-up" if r == 0 else "is-low"}{k}"><dt>{tops[r]}</dt><dd><b>{e(c[0])}</b>{e(c[1])}</dd></div>'
-    li = "".join(f'<li><h3>{e(n)}</h3><dl>{cell(a, 0, " is-key" if i == 3 else "")}{cell(b, 1)}</dl></li>' for i, (n, a, b) in enumerate(cols))
-    return f"""<p class="hi-swipe">横にスクロールして比較できます</p><div class="hi-nine__x" tabindex="0" role="region" aria-label="働く人の9分類"><div class="hi-nine"><p class="hi-nine__side" aria-hidden="true"><span>{tops[0]}</span><span>{tops[1]}</span></p>
-        <ol><li class="is-first"><h3>未認知</h3><dl><div><dt>意向は未確認</dt><dd><b>接点を創出</b>仕事を探し始める前に、会社を知る機会を提供</dd></div></dl></li>{li}</ol>
-        <p class="hi-nine__axis" aria-hidden="true"><span>右に進むほど、会社との関係が深い</span></p></div></div>"""
+    """主役の図：働く人の9分類。横＝会社との関係、縦＝働きたい気持ち。各マスは「気持ちの例」→「当社の施策」の組で、相手の言葉から読めるようにする（人の指摘 2026-12-31「分かりにくい内容」）。狭い画面では、横に送って見比べる"""
+    cols = [("応募していない人", ("条件は合うが、|続けられるか不安", "求人票に、教育体制と|1日の流れを記載"), ("ほかの会社との|違いが分からない", "業務量や休日を、|数字で明示")),
+            ("退職した人", ("条件が合えば、|また働きたい", "見直した勤務条件を、|直接ご案内"), ("入社前の説明と、|実際の仕事が違った", "退職の理由を分析し、|求人の内容を修正")),
+            ("入社1年未満の人", ("もっと仕事を|任せてほしい", "教育計画に沿って、|担当業務を拡大"), ("想像していた|仕事と違う", "1か月以内に面談し、|業務量や配置を調整")),
+            ("長く働いている人", ("これからも、|ここで働きたい", "続けている理由を、|求人で伝える"), ("以前より、|仕事の負担が重い", "勤務条件を見直し、|退職を防止"))]
+    tops = ("働きたい", "迷っている")
+    cell = lambda c, r: f'<div class="{("is-up", "is-low")[r]}"><dt>{lines_html(tops[r])}</dt><dd><q>{lines_html(c[0])}</q><b>{lines_html(c[1])}</b></dd></div>'
+    li = "".join(f'<li><h3>{e(n)}</h3><dl>{cell(a, 0)}{cell(b, 1)}</dl></li>' for n, a, b in cols)
+    return f"""<p class="hi-swipe">横にスクロールして比較できます</p><div class="hi-nine__x" tabindex="0" role="region" aria-label="働く人の9分類"><div class="hi-nine"><p class="hi-nine__group is-hire">採用につなげる</p><p class="hi-nine__group is-stay">定着につなげる</p>
+        <p class="hi-nine__side" aria-hidden="true"><span>{lines_html(tops[0])}</span><span>{lines_html(tops[1])}</span></p>
+        <ol><li class="is-first"><h3>会社を知らない人</h3><dl><div><dt>気持ちは未確認</dt><dd><q>{lines_html("会社の存在を|知らない")}</q><b>{lines_html("SNSや求人広告で、|知る機会を増やす")}</b></dd></div></dl></li>{li}</ol></div></div>
+        <p class="hi-nine__key"><span>上段は気持ちの例、下段は当社の施策です。</span>{lines_html("応募が不足している会社は左から、|早期の退職が多い会社は右から着手します。")}</p>"""
 
 
 def hire_step_need():
@@ -118,7 +119,7 @@ def hire_plan_secs(key):
                  ("誰に、|何を伝えるか", "長く在籍している方の共通点、近隣の求人との違い", "来てほしい人と、|求人で伝える事実"),
                  ("いくらで、|どう受け入れるか", "1年後に必要な在籍者数、教育を担当する人員", "募集方法と予算、|入社後90日の教育")],
                 "計画書の構成", "旅館が、4月に客室係を2名迎える策定例です。", HIRE_PAGES),
-        st_figure("nine", "働く人の9分類", "続けている理由を、|募集に活かします。", "在籍者と退職者も含めて、会社との関係と勤務意向で分類し、対象ごとの施策を定めます。", hire_nine()),
+        st_figure("nine", "働く人の9分類", "相手の気持ちに合わせて、|伝える内容を|変えます。", "応募を迷う人と、退職を考える人では、必要な施策が異なります。", hire_nine()),
         st_steps("採用以外の方法から、|検討を始めます。", "人員の過不足を特定し、入社後の受け入れまでを順に設計します。", [
             dict(id="need", no=1, title="必要な人員の算出", out="採用する人数と勤務時間帯", body=hire_step_need()),
             dict(id="who", no=2, title="来てほしい人と|魅力の特定", out="募集の対象と、伝える事実", body=hire_step_who()),

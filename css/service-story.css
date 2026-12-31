@@ -57,6 +57,19 @@
 .st-toc a { display: block; padding: 8px 0; font-size: var(--t-note); line-height: 1.6; border-bottom: 1px solid #b9c7bd; }
 .st-toc a:hover { color: #a83f20; border-color: currentColor; }
 
+/* 料金の、支援範囲の表（深い緑の地） */
+.st #price .wscope { margin-top: 56px; border-top: 1px solid rgba(255, 255, 255, 0.55); }
+.st #price .wscope :is(th, td) { padding: 17px 16px; font-size: var(--t-body); border-color: rgba(255, 255, 255, 0.24); }
+.st #price .wscope thead th { padding-block: 20px; font-family: var(--font-sans); font-size: var(--t-h4); font-weight: 400; color: #fff; }
+.st #price .wscope thead small { margin-top: 2px; font-size: var(--t-sm); color: #d5e0d8; }
+.st #price .wscope i { width: 14px; height: 14px; background: none; border: 3px solid #fff; }
+.st #price .wscope .is-none { color: #a9bbaf; }
+.st #price .wscope td:not(.is-none) { font-weight: 400; }
+
+/* 媒体のロゴと名前（SNS運用・広告の3ページ） */
+.blogo { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-h4); white-space: nowrap; }
+.blogo img { width: 28px; height: 28px; object-fit: contain; }
+
 /* 2 記録の表：窓からの光が落ちた机に、少し傾けて置く。作業は階段のように増え、下の行だけが変わらない */
 .st-desk { position: relative; padding-top: 112px; background: #f4f6f4; }
 .st-desk > .container { position: relative; }
@@ -356,6 +369,12 @@
 
 
 @media (max-width: 899px) {
+  .st #price .wscope { margin-top: 36px; }
+  .st #price .wscope :is(th, td) { padding: 14px 4px; font-size: var(--t-note); }
+  .st #price .wscope thead th { font-size: var(--t-body); }
+  .st #price .wscope thead small { font-size: var(--t-sm); }
+  .blogo { gap: 8px; font-size: var(--t-h4); }
+  .blogo img { width: 22px; height: 22px; }
   .sv-band.is-photo { display: block; min-height: 0; }
   .sv-band.is-photo > img { display: block; height: 170px; }
   .sv-band.is-photo > .reveal { padding: 36px var(--gutter) 52px; }
