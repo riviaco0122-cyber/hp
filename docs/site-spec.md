@@ -454,13 +454,13 @@ rivia-hp/
 
 **サービス一覧**（1メニュー＝1つのリンク。料金は載せず、それぞれの詳しいページで見せる）
 
-* **戦略・ブランド構築**： 優先する施策と予算を決定します。 → service-strategy.html
-* **ホームページ制作**： 6ページの制作と更新を代行します。 → service-website.html
-* **Googleマップ対策**： 地図に掲載する情報を整備します。 → service-map.html
-* **SEO対策・記事づくり**： 受注につながる記事を制作します。 → service-seo.html
-* **検索広告**： GoogleとYahoo!で配信します。 → service-search-ads.html
-* **SNS広告**： Instagramなどで配信します。 → service-sns-ads.html
-* **SNS運用**： 動画の企画から投稿まで代行します。 → service-sns.html
+* **戦略・ブランド構築**： 選ばれる理由を特定し、続ける施策とやめる施策を決めます。 → service-strategy.html
+* **ホームページ制作**： 料金、事例、他社との違いを検討の順に並べ、問い合わせへ導きます。 → service-website.html
+* **Googleマップ対策**： 地図で比べる人に、写真と口コミへの返信で、選ぶ理由を伝えます。 → service-map.html
+* **SEO対策・記事づくり**： 検索回数よりも受注への近さで題材を選び、取材をもとに執筆します。 → service-seo.html
+* **検索広告**： GoogleとYahoo!で依頼先を探す人に、広告費を集中させます。 → service-search-ads.html
+* **SNS広告**： 貴社を知らない層に訴求を試し、成果の出た広告に絞ります。 → service-sns-ads.html
+* **SNS運用**： 冒頭の見せ方まで設計した動画で、予約や相談につなげます。 → service-sns.html
 
 **世界と戦えるものは、地方にある。**（事業を始めた理由。実績のあと、体制の前）
 
@@ -934,10 +934,10 @@ rivia-hp/
 
 **サービス一覧**（1メニュー＝1つのリンク。料金は載せず、それぞれの詳しいページで見せる）
 
-* **採用戦略・計画づくり**： 必要な人員と予算を決定します。 → service-recruit-plan.html
-* **採用ホームページ制作**： 仕事の実像を、6ページで伝えます。 → service-recruit-site.html
-* **求人広告・SNS採用広告**： 求人サイトとSNSに配信します。 → service-recruit-ads.html
-* **採用代行**： 採用の実務を代行します。 → service-recruit-rpo.html
+* **採用戦略・計画づくり**： 業務量から必要な人数を算出し、入社後の教育まで設計します。 → service-recruit-plan.html
+* **採用ホームページ制作**： 仕事の大変さや働く人まで伝え、自社に合う人材の応募を促します。 → service-recruit-site.html
+* **求人広告・SNS採用広告**： 応募が止まる段階を特定し、求人の内容と媒体ごとの予算を見直します。 → service-recruit-ads.html
+* **採用代行**： 応募者への返信と日程調整を担い、面接前の辞退を減らします。 → service-recruit-rpo.html
 
 **いい仕事は、地方にある。**（事業を始めた理由。実績のあと、体制の前）
 
