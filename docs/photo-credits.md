@@ -213,7 +213,7 @@ Figma の `generate_image`（ファイル「アキヤド 図解リデザイン�
 
 # イラスト（アキヤドのトップと記事。2026-12-25）
 
-記事では、この4枚と、同じ作り方で足した12枚（`top-plan`・`calc`・`papers`・`laptop`・`travel`・`think`・`broom`・`camera`・`welcome`・`family`・`phone`・`deal`。Figma の画像生成、2026-12-25）を「この記事のポイント」・途中の相談の案内・「よくある質問」に使う（割り当ては `tools/build_parts/article_ills.py`）。
+記事では、途中の相談の案内の上に `top-people` だけを使う。`top-plan`・`travel`・`think`・`family` は、アキヤドのトップの「状況から選ぶ」で使う（同じ作り方。Figma の画像生成、2026-12-25）。
 
 Figma の `generate_image`（ファイル「アキヤド 図解リデザイン」）で作り、マゼンタの地を抜いて WebP にした。飾りなので alt は空。画風：輪郭線のない面だけの絵。色は深い緑・くすんだ緑・生成り・黄土。人と場面が主役の目の高さの絵にし、パース的な模型・文字・ロゴは入れない。特定の人に似せていない。
 

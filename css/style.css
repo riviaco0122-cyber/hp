@@ -1917,22 +1917,14 @@ body.is-media { --a-main: 720px; --a-rail: 240px; --a-gap: 72px; --a-sec: 112px;
 .article__lead { font-size: var(--a-lead); line-height: 2; letter-spacing: 0.02em; color: var(--m-ink); }
 .article__lead + .article__lead { margin-top: var(--a-para, 1.5em); } /* リードは約100字ごとに段落を分ける。段落の間は本文と同じ（design-guide 3章・5章） */
 
-/* この記事のポイント：生成りの面に、要点の一文だけを並べる。文が答えの節へのリンク（右の下向きの印で示す） */
-/* 記事の共通の部品に立つ人の絵：枠に入れず、面や太い線の上の縁に立たせる */
-.article__body :is(.keypoints, .inline-cta, .article__section--faq) { position: relative; }
-.aill { position: absolute; bottom: 100%; width: auto; max-width: none; pointer-events: none; }
-.aill--points { right: 28px; height: 148px; }
-.aill--faq { right: 12px; height: 112px; }
-.aill--talk { left: 50%; width: 340px; height: auto; transform: translateX(-50%); }
-.article__body .keypoints { margin-top: 172px; }
-.article__body .inline-cta { margin-top: calc(var(--a-sec) + 150px); }
+/* 途中の相談の案内に立つ人の絵：枠に入れず、面の上の縁に立たせる（記事の絵はここだけ） */
+.article__body .inline-cta { position: relative; margin-top: calc(var(--a-sec) + 150px); }
+.inline-cta__ill { position: absolute; left: 50%; bottom: 100%; width: 340px; max-width: none; height: auto; transform: translateX(-50%); pointer-events: none; }
 @media (max-width: 899px) {
-  .aill--points { right: 18px; height: 116px; }
-  .aill--faq { right: 6px; height: 76px; }
-  .aill--talk { width: 270px; }
-  .article__body .keypoints { margin-top: 134px; }
   .article__body .inline-cta { margin-top: calc(var(--a-sec) + 116px); }
+  .inline-cta__ill { width: 270px; }
 }
+/* この記事のポイント：生成りの面に、要点の一文だけを並べる。文が答えの節へのリンク（右の下向きの印で示す） */
 .keypoints { margin-top: 40px; padding: 26px 32px 16px; border-radius: var(--m-r); background: var(--m-sand); }
 .keypoints__title { font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: 18px; line-height: 1.5; color: var(--m-ink); }
 .keypoints ol { margin-top: 8px; }
