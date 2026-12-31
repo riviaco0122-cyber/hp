@@ -327,7 +327,6 @@ def article_page(a):
         {"".join(f'<p class="article__lead">{lines_html(x)}</p>' for x in lead_paras(a.get("lead") or a["description"]))}
 
         <section class="keypoints" aria-labelledby="keypoints-title">
-          {ill(ill_names(a)[0], "points")}
           <h2 id="keypoints-title" class="keypoints__title">この記事のポイント</h2>
           <ol>{keypoints}</ol>
         </section>
@@ -343,7 +342,7 @@ def article_page(a):
 {sections}
 
         <aside class="inline-cta">
-          {ill("people", "talk")}
+          <img class="inline-cta__ill" src="images/illust/top-people.webp" alt="" width="1240" height="647" loading="lazy" decoding="async">
           <div class="inline-cta__talk">
             <p class="inline-cta__text">{e(cv_text)}</p>
             <a href="contact.html?category={a["services"][0]}&amp;from=akiyado" class="mbtn" data-cta="media-inline">無料で相談する {ARROW}</a>
@@ -354,7 +353,6 @@ def article_page(a):
 {sections_after}
 
         <section class="article__section article__section--faq" id="faq">
-          {ill(ill_names(a)[1], "faq")}
           <h2>よくある質問</h2>
           <div class="faq">
 {faq_html(a["faq"])}

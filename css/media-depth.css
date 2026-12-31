@@ -21,7 +21,7 @@ body.is-media main :is(.mpl__photo, .mlp-worry__photo img, .mscheme__photo img, 
 body.is-media main :is(.mcta__flow, .mplan:not(.is-rec), .dflow__body, .mform) { box-shadow: var(--e2); }
 body.is-media main .mform2 { box-shadow: var(--e3); }
 /* 人の絵 */
-.aill { filter: var(--e-ill-s); }
+.inline-cta__ill { filter: var(--e-ill-s); }
 @media (min-width: 900px) {
   body.is-media main :is(.article__photo, .mhead__photo, .mlp-hero__photo) { box-shadow: var(--e3); }
 }
