@@ -82,11 +82,11 @@ P.rep=()=>{const m=['11月','12月','1月','2月','3月','4月'],c=[16800,15900,
 /* ---------- SNS広告：3つの広告（同じ相談会で、訴求だけを変える）。文字は写真に重ねず、無地の面に置く */
 const cr=(im,pos,bg,h,p,b,bc,rows='1fr auto')=>`<div class="cr" style="grid-template-rows:${rows};background:${bg}"><img src="${PH+im}.jpg" style="object-position:${pos}"><div style="padding:26px 32px 30px"><h1>${h}</h1><p style="margin-top:10px">${p}</p><p style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><small>のき葉工務店</small><span class="bt" style="${bc}">${b}</span></p></div></div>`;
 P.ad1=()=>cr('u-old-house-hall','40% 60%','#3a2f25','縁側のある家を、<br>残して暮らす。','祖父母の家のリノベーション<br>無料相談会','予約する','color:#3a2f25;background:#f3e9d8');
-P.ad2=()=>cr('u-calc-notebook','62% 50%','#f3efe6','<span style="color:#22302a">直す費用を、<br>先に知る。</span>','<span style="color:#22302a">広さと築年数から、概算をご提示<br>リノベーション無料相談会</span>','予約する','color:#fff;background:#b5431f').replace('<small>','<small style="color:#22302a">');
+P.ad2=()=>cr('u-calculator-pen','50% 60%','#f3efe6','<span style="color:#22302a">直す費用を、<br>先に知る。</span>','<span style="color:#22302a">広さと築年数から、概算をご提示<br>リノベーション無料相談会</span>','予約する','color:#fff;background:#b5431f').replace('<small>','<small style="color:#22302a">');
 P.ad3=()=>cr('u-old-wooden-row','30% 40%','#1f4a38','築50年。直せるか、<br>先に確かめる。','床下と柱の状態を、その場で説明<br>リノベーション無料相談会','予約する','color:#1f4a38;background:#fff');
 
 /* ---------- SNS広告：配信結果。反応の多い広告ほど、予約が少ない */
-const SN=[['u-old-house-hall','施工事例の写真 01',24800,486,212,1,42000],['b-kitchen-breakfast','暮らしの写真 02',21600,412,187,1,38500],['u-old-wooden-row','現場のようす 03',18900,238,121,2,29800],['riverside-town','社長のひとこと 04',11200,164,46,0,18700]];
+const SN=[['u-old-house-hall','施工事例の写真 01',24800,486,212,1,42000],['b-rain-garden-living','暮らしの写真 02',21600,412,187,1,38500],['u-old-wooden-row','現場のようす 03',18900,238,121,2,29800],['riverside-town','社長のひとこと 04',11200,164,46,0,18700]];
 const SS=[2,3,4,5,6].map(i=>sum(SN,i));
 P.sns=()=>head('のき葉工務店','SNS広告｜無料相談会','2027年4月1日〜30日')+tabs(['キャンペーン','広告セット','広告'],'広告')
  +kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['リーチ',n(SS[0]),'前月比 +28%',[31,38,45,52,60,76]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1],['予約1件の費用','¥'+n(SS[4]/SS[3]),'前月比 +36%',[15,14,18,21,23.7,32.25]]])

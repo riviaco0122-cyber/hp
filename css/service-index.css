@@ -2,45 +2,43 @@
 .ix-hero .st-hero__foot { grid-template-columns: minmax(0, 1fr); }
 .ix-hero .whero__btn { justify-self: start; }
 .ix-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24em); align-items: end; gap: 20px 56px; }
-.ix-head p { font-size: 17px; line-height: 1.9; }
-.ix-pick b, .ix-card__get small { font-size: 14px; }
+.ix-head p { font-size: var(--t-body); line-height: 1.9; }
+.ix-card__get small { font-size: var(--t-sm); }
 
-/* 離脱する段階から選ぶ図：矢羽の見出しの下に、状況・要因・サービスを縦に読む */
-.ix-pick { padding-block: 128px; background: #f4f6f4; }
-.ix-pick ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; gap: 0 6px; margin: 64px 0 0; padding: 0; list-style: none; filter: drop-shadow(0 24px 32px rgba(18, 48, 29, 0.14)); }
-.ix-pick li { min-width: 0; }
-.ix-pick ol > li { display: grid; grid-row: 1 / 5; grid-template-rows: subgrid; }
-.ix-pick h3 { display: flex; align-items: center; gap: 14px; height: 92px; padding: 0 20px 0 42px; font-size: 22px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; color: #fff; background: #4f7a62; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%); margin-right: -20px; }
-.ix-pick h3 small { font-family: var(--font-serif); font-size: 30px; font-weight: 400; }
-.ix-pick ol > li:first-child h3 { padding-left: 30px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
-.ix-pick ol > li:nth-child(2) h3 { background: #3a664d; }
-.ix-pick ol > li:nth-child(3) h3 { background: #26523a; }
-.ix-pick ol > li:nth-child(4) h3 { margin-right: 0; background: var(--c-forest-deep); }
-.ix-pick__now, .ix-pick__why, .ix-pick ol > li > div { padding-inline: 30px 22px; background: #fff; }
-.ix-pick__now { padding-block: 32px 22px; font-size: 20px; font-weight: 500; line-height: 1.65; }
-.ix-pick__why { padding-bottom: 28px; font-size: 16px; line-height: 1.8; }
-.ix-pick b { display: block; margin-bottom: 6px; color: #a83f20; }
-.ix-pick ol > li > div { padding-block: 24px 30px; background: #e6eee8; }
-.ix-pick div b { color: var(--c-forest); }
-.ix-pick ul { margin: 0; padding: 0; list-style: none; }
-.ix-pick ul a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 58px; font-size: 17px; font-weight: 500; line-height: 1.5; border-bottom: 1px solid #b9ccbf; }
-.ix-pick ul a:hover { color: #a83f20; }
-.ix-pick__multi { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; margin-top: 28px; padding: 26px 30px; font-size: 17px; line-height: 1.8; background: #fff; border-left: 4px solid #c04a26; }
-.ix-pick__multi a { flex: none; font-weight: 500; border-bottom: 1px solid #c04a26; }
+/* 状況から選ぶ表：1行が1つのリンク */
+.ix-find { padding-block: 112px; background: #fff; }
+.ix-find__th, .ix-find a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr) 28px; gap: 0 40px; }
+.ix-find__th { margin-top: 48px; padding-bottom: 10px; font-size: var(--t-sm); color: var(--c-sub); border-bottom: 1px solid var(--c-forest); }
+.ix-find li { border-bottom: 1px solid #ccd5ce; }
+.ix-find a { align-items: center; padding: 17px 0; font-size: var(--t-body); line-height: 1.7; transition: background .3s; }
+.ix-find a:hover { background: #eef2ee; }
+.ix-find b { font-size: var(--t-h4); font-family: var(--font-serif); letter-spacing: 0.04em; line-height: 1.6; }
+.ix-find__why { color: var(--c-sub); }
+.ix-find__do small { display: block; font-size: var(--t-sm); color: #a83f20; }
+.ix-find__any { margin-top: 24px; font-size: var(--t-note); color: var(--c-sub); }
+
+/* 全体像の表：段階の矢羽 × 行動・離れる理由・数字・支援 */
+.ix-map { padding-block: 112px; background: #eef2ee; }
+.ix-map table { width: 100%; margin-top: 48px; table-layout: fixed; border-collapse: collapse; }
+.ix-map thead td { width: 9em; }
+.ix-map thead th { padding: 0 0 0 4px; }
+.ix-map thead span { display: grid; place-items: center; height: 64px; margin-right: -14px; padding-left: 12px; font-size: var(--t-h3); font-family: var(--font-serif); letter-spacing: 0.04em; color: #fff; background: #4f7a62; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
+.ix-map thead th:nth-child(3) span { background: #3a664d; }
+.ix-map thead th:nth-child(4) span { background: #26523a; }
+.ix-map thead th:nth-child(5) span { margin-right: 0; background: var(--c-forest-deep); }
+.ix-map tbody :is(th, td) { padding: 18px 14px; font-size: var(--t-body); line-height: 1.7; text-align: left; vertical-align: top; border-bottom: 1px solid #c6d2c9; }
+.ix-map tbody th { padding-left: 0; font-size: var(--t-note); color: var(--c-forest); }
+.ix-map tbody td { padding-left: 24px; background: #fff; }
+.ix-map .is-lose td { color: #a83f20; }
+.ix-map .is-act td { font-size: var(--t-h4); font-family: var(--font-serif); }
+.ix-map tbody a { display: block; width: fit-content; margin-bottom: 8px; border-bottom: 1px solid #c04a26; }
+.ix-map tbody a:hover { color: #a83f20; }
+.ix-map .is-all td { display: table-cell; color: #fff; background: var(--c-forest); }
+.ix-map .is-all a { display: inline; margin-right: 24px; }
+.ix-map .is-all a:hover { color: #ffc4ae; }
 
 /* サービス一覧：同じ大きさ・同じ色の札を、成果物の画面で見分ける */
-.ix-menu { padding-block: 128px; background: #fff; }
-/* 数字の桁が多い会社があるので、3社の札では大きな数字を少し小さくする */
-/* SNS採用広告の実績：職種ごとの応募1件あたりの広告費 */
-.ix-cost { flex: 1; display: grid; align-content: center; padding: 60px 28px 26px; }
-/* 名前と数字を上、棒を下の段に置く。同じ段に並べると、端末の文字幅によって名前が棒に重なる */
-.ix-cost li { display: grid; grid-template: auto 10px / minmax(0, 1fr) auto; align-items: end; gap: 4px 12px; padding: 7px 0 9px; font-size: 15px; line-height: 1.5; border-bottom: 1px solid #cddbd1; }
-.ix-cost li::before { content: ""; grid-area: 2 / 1 / 3 / 3; width: calc(100% * var(--v)); height: 10px; background: #9dbba9; }
-.ix-cost b { font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1; text-align: right; }
-.ix-cost .is-on { font-weight: 500; }
-.ix-cost .is-on::before { background: var(--c-forest); }
-.ix-cost .is-on b { color: #b5431f; }
-@media (min-width: 1280px) { .st-cs .st-cs__num .is-now b { font-size: 68px; } }
+.ix-menu { padding-block: 112px; background: #fff; }
 .ix-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 64px 0 0; padding: 0; list-style: none; }
 .ix-cards a { position: relative; display: flex; flex-direction: column; height: 100%; padding-bottom: 28px; background: #f4f6f4; transition: background .3s; }
 .ix-cards a:hover { background: #e6eee8; }
@@ -53,39 +51,52 @@
 .ix-card__pic.is-d-jobsite { padding: 20px 24px 0; }
 .ix-card__pic.is-d-jobsite img { border-radius: 14px 14px 0 0; }
 .ix-cards h3, .ix-cards p { margin-inline: 24px; }
-.ix-cards h3 { font-size: 23px; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
-.ix-cards p { margin-top: 10px; font-size: 16px; line-height: 1.8; }
-.ix-cards .ix-card__get { margin-top: auto; padding-right: 48px; padding-top: 18px; font-weight: 500; }
+.ix-cards h3 { font-size: var(--t-h3); font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
+.ix-cards p { margin-top: 10px; font-size: var(--t-body); line-height: 1.8; }
+.ix-cards .ix-card__get { margin-top: auto; padding-right: 48px; padding-top: 18px; font-weight: 400; }
 .ix-card__get small { display: block; font-weight: 400; }
 .ix-cards a > svg, .ix-cards a > .arrow { position: absolute; right: 24px; bottom: 34px; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
-  .ix-pick h3 { padding-left: 34px; font-size: 18px; gap: 10px; }
-  .ix-pick__now, .ix-pick__why, .ix-pick ol > li > div { padding-inline: 20px 14px; }
-  .ix-pick__now { font-size: 17px; }
-  .ix-pick ul a { font-size: 16px; }
   .ix-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .ix-cards h3, .ix-cards p { margin-inline: 20px; }
 }
 @media (max-width: 899px) {
-  .ix-pick, .ix-menu { padding-block: 72px; }
+  .ix-find, .ix-map, .ix-menu { padding-block: 60px; }
   .ix-head { grid-template-columns: minmax(0, 1fr); }
-  .ix-head p { font-size: 16px; }
-  .ix-pick ol { grid-template: none / minmax(0, 1fr); gap: 12px; margin-top: 32px; }
-  .ix-pick ol > li { grid-row: auto; grid-template-rows: none; }
-  .ix-pick ol > li h3, .ix-pick ol > li:first-child h3 { height: 64px; margin: 0; padding: 0 20px 10px; font-size: 20px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px)); }
-  .ix-pick h3 small { font-size: 24px; }
-  .ix-pick__now, .ix-pick__why, .ix-pick ol > li > div { padding-inline: 20px; }
-  .ix-pick__now { margin-top: -12px; padding-block: 30px 12px; font-size: 19px; }
-  .ix-pick__why { padding-bottom: 20px; }
-  .ix-pick ol > li > div { padding-block: 16px 14px; }
-  .ix-pick ul li:last-child a { border: 0; }
-  .ix-pick__multi { display: block; padding: 20px; font-size: 16px; }
-  .ix-pick__multi a { display: inline-block; margin-top: 12px; }
-  .ix-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
-  .ix-card__pic { height: 180px; margin-bottom: 20px; }
-  .ix-card__pic.is-d-jobsite { height: 250px; }
-  .ix-cost { padding: 48px 20px 18px; }
-  .ix-cards h3, .ix-cards p { margin-inline: 20px; }
+  .ix-head p { font-size: var(--t-body); }
+  .ix-head { gap: 10px; }
+  /* 状況の表：1行に、状況・原因・サービス名を重ねる */
+  .ix-find__th { display: none; }
+  .ix-find ol { margin-top: 18px; border-top: 1px solid var(--c-forest); }
+  .ix-find a { grid-template-columns: minmax(0, 1fr) 28px; gap: 0 10px; padding: 9px 0 10px; font-size: var(--t-sm); line-height: 1.6; }
+  .ix-find b { font-size: var(--t-h4); letter-spacing: 0; }
+  .ix-find :is(.ix-find__why, .ix-find__do) { grid-column: 1; }
+  .ix-find__do { font-size: 0; }
+  .ix-find__do small { font-size: var(--t-sm); }
+  .ix-find a > :is(svg, .arrow) { grid-area: 1 / 2 / 4; }
+  .ix-find__any { margin-top: 14px; }
+  /* 全体像：4列のまま1画面に収める。行の名前は、行の上の細い帯に置く */
+  .ix-map table { margin: 20px -8px 0; width: calc(100% + 16px); }
+  .ix-map :is(thead, tbody) { display: block; }
+  .ix-map tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ix-map thead td { display: none; }
+  .ix-map thead th { padding: 0 0 0 2px; }
+  .ix-map thead span { height: 38px; margin-right: -7px; padding-left: 7px; font-size: var(--t-sm); letter-spacing: 0; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+  .ix-map tbody th { grid-column: 1 / -1; padding: 9px 4px 3px; font-size: 11.5px; line-height: 1.5; border: 0; }
+  .ix-map tbody td, .ix-map .is-act td { padding: 8px 4px 9px 7px; font-size: 11.5px; line-height: 1.55; letter-spacing: 0; border: 0; border-left: 1px solid #dfe6e0; }
+  .ix-map tbody a { margin-bottom: 7px; }
+  .ix-map .is-all td { grid-column: 1 / -1; padding: 9px 10px; font-size: var(--t-sm); }
+  .ix-map .is-all span { display: block; margin-top: 3px; }
+  /* サービス一覧：小さな写真・名前・内容の行にして、1画面で見渡せるようにする */
+  .ix-cards { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 20px; border-top: 1px solid var(--c-forest); }
+  .ix-cards a { display: grid; grid-template-columns: 84px minmax(0, 1fr) 28px; align-items: center; gap: 0 12px; padding: 10px 0; background: none; border-bottom: 1px solid #ccd5ce; }
+  .ix-cards .ix-card__pic { grid-row: 1 / 3; width: 84px; height: 64px; margin: 0; padding: 6px 8px 0; }
+  .ix-cards :is(.is-d-serp, .is-d-ad, .is-d-jobsite) { padding-inline: 18px; }
+  .ix-cards .is-m-town { padding: 0; }
+  .ix-cards h3 { align-self: end; font-size: var(--t-h4); line-height: 1.5; }
+  .ix-cards p { align-self: start; margin-top: 2px; font-size: var(--t-sm); line-height: 1.6; }
+  .ix-cards .ix-card__get { display: none; }
+  .ix-cards a > :is(svg, .arrow) { position: relative; right: auto; bottom: auto; grid-area: 1 / 3 / 3; }
+  .ix-cards h3, .ix-cards p { margin-inline: 0; }
 }
-@media (min-width: 600px) and (max-width: 899px) { .ix-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
