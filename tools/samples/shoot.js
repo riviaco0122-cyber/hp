@@ -1,3 +1,4 @@
+// 小さく並べる見本（動画のコマ g-cut・表紙 g-cv）は、表示の3倍の幅まで縮めて置く（SNS運用のページが重くなるため）
 // 見本の画面を撮って images/samples/ に webp で置く。使い方: node tools/samples/shoot.js [名前の先頭]
 // 1枚＝[ファイル名, 元の HTML, ページ, 幅, 高さ, 倍率]。変えたら web_samples.py の画像の大きさも合わせる
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
@@ -40,7 +41,7 @@ const SHOTS = [
     // 文字と線だけの書類は劣化のない形式（lossless）で、写真の入った画面は高い品質（90）で保存する
     const png = path.join(os.tmpdir(), name + '.png');
     await page.screenshot({ path: png }); await page.close();
-    execFileSync('python3', ['-c', 'import sys,os;from PIL import Image;i=Image.open(sys.argv[1]).convert("RGB");o=sys.argv[2];i.save(o,quality=90,method=6);n=os.path.getsize(o);i.save(o+".l",format="WEBP",lossless=True,method=6);os.replace(o+".l",o) if os.path.getsize(o+".l")<n*1.7 else os.remove(o+".l")', png, path.join(out, name + '.webp')]);
+    execFileSync('python3', ['-c', 'import sys,os;from PIL import Image;i=Image.open(sys.argv[1]).convert("RGB");o=sys.argv[2];b=os.path.basename(o);W=660 if b.startswith("g-cut") else 960 if b.startswith("g-cv") else i.width;i=i.resize((W,round(i.height*W/i.width)),Image.LANCZOS) if W<i.width else i;i.save(o,quality=90,method=6);n=os.path.getsize(o);i.save(o+".l",format="WEBP",lossless=True,method=6);os.replace(o+".l",o) if os.path.getsize(o+".l")<n*1.7 else os.remove(o+".l")', png, path.join(out, name + '.webp')]);
     fs.unlinkSync(png);
   } };
   await Promise.all([1, 2, 3, 4].map(run));
