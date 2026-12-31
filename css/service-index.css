@@ -7,14 +7,13 @@
 
 /* 状況から選ぶ表：1行が1つのリンク */
 .ix-find { padding-block: 112px; background: #fff; }
-.ix-find__th, .ix-find a { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr) 28px; gap: 0 40px; }
+.ix-find__th, .ix-find a { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 28px; gap: 0 40px; }
 .ix-find__th { margin-top: 48px; padding-bottom: 10px; font-size: var(--t-sm); color: var(--c-sub); border-bottom: 1px solid var(--c-forest); }
 .ix-find li { border-bottom: 1px solid #ccd5ce; }
 .ix-find a { align-items: center; padding: 17px 0; font-size: var(--t-body); line-height: 1.7; transition: background .3s; }
 .ix-find a:hover { background: #eef2ee; }
 .ix-find b { font-size: var(--t-h4); font-family: var(--font-serif); letter-spacing: 0.04em; line-height: 1.6; }
-.ix-find__why { color: var(--c-sub); }
-.ix-find__do small { display: block; font-size: var(--t-sm); color: #a83f20; }
+.ix-find a > span:not(.arrow) { color: #a83f20; }
 .ix-find__any { margin-top: 24px; font-size: var(--t-note); color: var(--c-sub); }
 
 /* 全体像の表：段階の矢羽 × 行動・離れる理由・数字・支援 */
@@ -29,12 +28,13 @@
 .ix-map tbody :is(th, td) { padding: 18px 14px; font-size: var(--t-body); line-height: 1.7; text-align: left; vertical-align: top; border-bottom: 1px solid #c6d2c9; }
 .ix-map tbody th { padding-left: 0; font-size: var(--t-note); color: var(--c-forest); }
 .ix-map tbody td { padding-left: 24px; background: #fff; }
-.ix-map .is-lose td { color: #a83f20; }
 .ix-map .is-act td { font-size: var(--t-h4); font-family: var(--font-serif); }
-.ix-map tbody a { display: block; width: fit-content; margin-bottom: 8px; border-bottom: 1px solid #c04a26; }
+.ix-map tbody p { margin-bottom: 8px; }
+.ix-map tbody a { border-bottom: 1px solid #c04a26; } /* 文字と同じ inline にして、折り返しても、すべての行に線を引く */
+.ix-map tbody a :is(.ml-s, .ml-s > span) { display: inline; }
 .ix-map tbody a:hover { color: #a83f20; }
 .ix-map .is-all td { display: table-cell; color: #fff; background: var(--c-forest); }
-.ix-map .is-all a { display: inline; margin-right: 24px; }
+.ix-map .is-all a { margin-right: 24px; }
 .ix-map .is-all a:hover { color: #ffc4ae; }
 
 /* サービス一覧：同じ大きさ・同じ色の札を、成果物の画面で見分ける */
@@ -71,10 +71,8 @@
   .ix-find ol { margin-top: 18px; border-top: 1px solid var(--c-forest); }
   .ix-find a { grid-template-columns: minmax(0, 1fr) 28px; gap: 0 10px; padding: 9px 0 10px; font-size: var(--t-sm); line-height: 1.6; }
   .ix-find b { font-size: var(--t-h4); letter-spacing: 0; }
-  .ix-find :is(.ix-find__why, .ix-find__do) { grid-column: 1; }
-  .ix-find__do { font-size: 0; }
-  .ix-find__do small { font-size: var(--t-sm); }
-  .ix-find a > :is(svg, .arrow) { grid-area: 1 / 2 / 4; }
+  .ix-find a > span:not(.arrow) { grid-column: 1; }
+  .ix-find a > :is(svg, .arrow) { grid-area: 1 / 2 / 3; }
   .ix-find__any { margin-top: 14px; }
   /* 全体像：4列のまま1画面に収める。行の名前は、行の上の細い帯に置く */
   .ix-map table { margin: 20px -8px 0; width: calc(100% + 16px); }
@@ -85,7 +83,7 @@
   .ix-map thead span { height: 38px; margin-right: -7px; padding-left: 7px; font-size: var(--t-sm); letter-spacing: 0; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
   .ix-map tbody th { grid-column: 1 / -1; padding: 9px 4px 3px; font-size: 11.5px; line-height: 1.5; border: 0; }
   .ix-map tbody td, .ix-map .is-act td { padding: 8px 4px 9px 7px; font-size: 11.5px; line-height: 1.55; letter-spacing: 0; border: 0; border-left: 1px solid #dfe6e0; }
-  .ix-map tbody a { margin-bottom: 7px; }
+  .ix-map tbody p { margin-bottom: 7px; }
   .ix-map .is-all td { grid-column: 1 / -1; padding: 9px 10px; font-size: var(--t-sm); }
   .ix-map .is-all span { display: block; margin-top: 3px; }
   /* サービス一覧：小さな写真・名前・内容の行にして、1画面で見渡せるようにする */

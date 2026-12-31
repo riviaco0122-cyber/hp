@@ -42,6 +42,9 @@ body:not(.is-media) .btn.btn--ghost.btn--ghost.btn--ghost:hover { --ring: var(--
 body:not(.is-media) .btn.btn--ghost.btn--on-photo.btn--on-photo.btn--on-photo { --bg: rgba(16, 22, 18, 0.28); --ring: #fff; color: #fff; }
 body:not(.is-media) .btn.btn--ghost.btn--on-photo.btn--on-photo.btn--on-photo:hover { --bg: #fff; color: var(--brand-ink); }
 body:not(.is-media) .btn--lg.btn--lg.btn--lg { min-height: 68px; padding-left: 40px; padding-right: 24px; gap: 20px; font-size: 16px; }
+/* 長い名前のボタンも、スマホで1行に収める（「採用ホームページを無料で相談する」） */
+@media (max-width: 899px) { body:not(.is-media) .sv-band .btn--lg.btn--lg.btn--lg { min-height: 60px; padding: 8px 16px 8px 28px; gap: 12px; font-size: 15px; } }
+@media (max-width: 379px) { body:not(.is-media) :is(.st-hero, .st-free, #price, .sv-band) .btn.btn.btn.btn { padding-inline: 18px 12px; gap: 8px; font-size: 14px; letter-spacing: 0.02em; } }
 body:not(.is-media) .gnav__link--cta.gnav__link--cta { min-height: 40px; padding: 6px 20px; font-size: 13px; }
 body:not(.is-media) .gnav__link--cta.gnav__link--cta::after { content: none; }
 body:not(.is-media) .fixed-cta.fixed-cta .btn { min-height: 42px; padding: 6px 10px 6px 18px; font-size: 14px; }

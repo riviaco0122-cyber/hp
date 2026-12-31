@@ -4,7 +4,8 @@
 #
 # 決まり
 #   ・最初に全体を見せる：支援の概要・必要な理由・このページの内容を、冒頭のすぐ次に小さくまとめる。課題の場所が分からない人でも、読む所を選べるようにする（人の指摘 2026-12-31「スクロールしないと全容が分からない」）
-#   ・施策と作業には「なぜ必要か」を必ず添える（NEED・web_ops.py の行う理由）。何をするかだけでは、初めての人には要るかどうかが分からない
+#   ・施策と作業には「なぜ必要か」を短く添える（NEED・web_ops.py の行う理由）。お客様の課題の原因は、1つに決めて書かない
+#   ・同じ意味なら短い方にする。補足は、なくても判断できるなら置かない（人の指摘 2027-01-01「足し算ではなく引き算」）
 #   ・節ごとに画面の組み方を変える：全面の写真 → 机の上の記録 → 余白だけの一文 → 3社の実績（web_casework.py） → 画面を占める図 → 閲覧枠 → 比べる3行 → 写真の帯 → 開く段階 → 工程表（web_casework.py）
 #   ・1ページの約束は1つ。主役の図も1つ。細かい分析は、開く段階（st_steps）に入れる
 #   ・動きは CSS だけ。js/main.js の .reveal が付ける .is-visible をきっかけにし、JS がないとき・動きを減らす設定では、はじめから全部見せる
@@ -50,6 +51,11 @@ def st_sum(title, rows):
     </section>"""
 
 
+def brand_logo(name, label):
+    """SNS・広告の媒体のロゴ（images/media/）。形も色も変えず、名前と並べる。扱うと人が確認した媒体だけに使う"""
+    return f'<span class="blogo"><img src="images/media/{name}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">{lines_html(label)}</span>'
+
+
 # この支援が必要な理由：（お客様か求職者の行動, 対策をしないと起きること, 当社が行うこと）。効果の約束は書かない
 NEED = {
     "strategy": ("選ぶ理由は、|目的や状況によって|異なる", "全員に同じ内容を伝え、|費用をかけても選ばれない", "誰に、何を、どう伝えるかを|先に決める"),
@@ -58,7 +64,7 @@ NEED = {
     "seo": ("依頼先を決める前に、|費用や選び方を検索する", "答えるページがなく、|競合の記事が先に読まれる", "受注に近い疑問から、|記事で答える"),
     "search-ads": ("困ったときに、|依頼先を検索する", "依頼につながらない検索にも、|広告費がかかる", "受注につながる検索に、|予算を集める"),
     "sns-ads": ("必要性に気づくまで、|検索をしない", "検索の対策だけでは、|まだ探していない人に届かない", "関心と来訪データをもとに、|こちらから知らせる"),
-    "sns": ("依頼や購入の前に、|SNSで実績や雰囲気を見る", "内容が伝わる前に、|次の投稿へ移られる", "冒頭の見せ方から、|予約までの流れを設計する"),
+    "sns": ("依頼や購入の前に、|SNSで実績や雰囲気を見る", "内容が伝わる前に、|次の投稿へ移られる", "離れる場所を特定し、|問い合わせまでを設計する"),
     "recruit-plan": ("条件だけでなく、仕事内容と|将来を見比べて応募する", "必要な人材が曖昧なままで、|費用が成果につながらない", "必要な人員と役割を、|事業計画から決める"),
     "recruit-site": ("応募の前に、|仕事の実情を調べる", "求人票だけでは疑問が残り、|応募を見送られる", "応募前の疑問に、|6つのページで答える"),
     "recruit-ads": ("職種名と勤務地で検索し、|条件を見比べる", "表示されない求人は、|比較の対象にならない", "職種ごとに、届ける相手と|伝える内容を変える"),
@@ -75,13 +81,31 @@ def st_need(key):
 
 # 節の名前：id →（見出しの上の小さな英字。ホームページの .eyebrow と同じ役目, 「このページの内容」での呼び名。空なら出さない）
 SEC_NAMES = {
-    "summary": ("Overview", ""), "pains": ("Issue", "課題と原因"), "case": ("Results", "支援実績"), "plan": ("Plan", "最初に決めること"), "docs": ("Documents", "お渡しする資料"),
+    "summary": ("Overview", ""), "pains": ("Issue", "よくある課題"), "case": ("Results", "支援実績"), "plan": ("Plan", "最初に決めること"), "docs": ("Documents", "お渡しする資料"),
     "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
     "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
     "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
-    "test": ("Test", "広告の比較"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
+    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "対応する広告媒体"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
     "cost": ("Budget", "採用予算の計算"), "reply": ("Reply", "返信の早さ"), "week": ("Weekly", "1週間の業務"), "find": ("Issue", ""), "road": ("Journey", ""), "menu": ("Service", ""), "team": ("Why RIVIA", ""),
 }
+
+
+# 表のせまい欄に入りきらない長い語の、折ってよい位置
+_CELL_WORDS = ("ホーム|ページ", "リターゲ|ティング", "営業|時間", "折込|チラシ", "サイト|改修", "されなく|なる", "ご契約|期間中")
+_CELL_SKIP = re.compile(r"st-cs|og-see__v|is-on|hi-log")  # 欄の中を grid・flex で組む表は、そのまま
+
+
+def fine_tables(html):
+    """表のせまい欄で、言葉の途中で改行しない（「契約前の確／認」。人の指摘 2027-01-01）。文節の切れ目に <wbr> を入れ、css/service-story.css の keep-all と組にする"""
+    def text(m):
+        if not m.group(0).strip():
+            return m.group(0)
+        x = _phrase_html(unescape(m.group(0)))
+        x = re.sub(r"(?<=[一-龯ァ-ヴー])([のを])(?=[一-龯ァ-ヴー][^<]{1,})", r"\1<wbr>", x)  # 「面接の|実施率」
+        for w in _CELL_WORDS:
+            x = x.replace(w.replace("|", ""), w.replace("|", "<wbr>"))
+        return x
+    return re.sub(r"<table.*?</table>", lambda t: t.group(0) if _CELL_SKIP.search(t.group(0)) else re.sub(r"(?<=>)[^<>]+(?=<)", text, t.group(0), flags=re.S), html, flags=re.S)
 
 
 def name_sections(html):
@@ -89,7 +113,7 @@ def name_sections(html):
     def one(m):
         en = SEC_NAMES.get(m.group(2), ("",))[0]
         return f'{m.group(1)}{m.group(3)}<h2 data-en="{en}"' if en else m.group(0)
-    return re.sub(r'(<section [^>]*id="([a-z-]+)"[^>]*>)((?:(?!<section |<h2).)*)<h2', one, html, flags=re.S)
+    return re.sub(r'(<section [^>]*id="([a-z-]+)"[^>]*>)((?:(?!<section |<h2).)*)<h2', one, fine_tables(html), flags=re.S)
 
 
 def st_toc(html):
@@ -109,9 +133,9 @@ def st_sheet(name, months, rows, last):
 
 
 def st_issue(title, fig, pains, end=""):
-    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（起きていること, なぜ起きるか, 当社が行うこと）を横に読む3列の表につなぐ。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
-    heads = ("起きていること", "なぜ起きるか", "当社が行うこと")
-    li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td data-h="{heads[1]}"><p>{lines_html(why)}</p></td><td data-h="{heads[2]}"><p>{lines_html(a)}</p></td></tr>' for p, why, a in pains)
+    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（起きていること, 当社が行うこと）の2列の表につなぐ。原因は書かない。1つに決めて書くと、当てはまらないお客様がいる（人の指摘 2027-01-01）。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
+    heads = ("起きていること", "当社が行うこと")
+    li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td><p>{lines_html(a)}</p></td></tr>' for p, a in pains)
     th = "".join(f'<th scope="col">{h}</th>' for h in heads)
     say = f'<p class="st-say reveal">{lines_html(end)}</p>' if end else ""
     return f"""    <section class="st-desk{"" if end else " is-tight"}" id="pains">
@@ -119,7 +143,7 @@ def st_issue(title, fig, pains, end=""):
         <h2 class="st-h reveal">{lines_html(title)}</h2>
         {fig}
         <table class="st-pains reveal"><thead><tr>{th}</tr></thead><tbody>{li}</tbody></table>
-        <p class="st-pains__any reveal">{lines_html("どれに当てはまるか分からない場合も、|ご相談ください。|無料のご相談で、原因と|適したサービスをお伝えします。")}</p>
+        <p class="st-pains__any reveal">{lines_html("当てはまる状況がない場合も、|無料でご相談いただけます。")}</p>
       </div>
       {say}
     </section>"""
@@ -133,12 +157,46 @@ def st_figure(sid, label, title, lead, body):
     </section>"""
 
 
+_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
+ZOOM_ICON = _ICON.format('<circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/>')
+DL_ICON = _ICON.format('<path d="M10 2.5v10M6 9l4 4 4-4M3 17h14"/>')
+
+
+# 1冊にまとめた書類（tools/samples/books.js の8冊。tools/samples/pdf.js が PDF を作る）。先頭に見せるページ名 → 冊の名前
+BOOK_OF = {"p-sum": "strategy", "h-sum": "hire", "a-kw": "search", "a-splan": "snsad", "a-jplan": "jobad", "g-words": "seo", "g-diag": "sns", "h-job": "rpo"}
+
+
+def book_pdf(pages):
+    """見本の書類の PDF と、そのページ数。書類の8冊は文字を選べる PDF、ホームページの画面は画像を1つにまとめる"""
+    if pages[0][2] in BOOK_OF:
+        src = open(os.path.join(OUT, "tools/samples/books.js"), encoding="utf-8").read()
+        book = json.loads(src[src.index("var BOOKS = ") + 12:].rstrip().rstrip(";"))[BOOK_OF[pages[0][2]]]
+        return f'images/samples/{book["file"]}.pdf', len(book["pages"])
+    import hashlib
+    from PIL import Image
+    src = [os.path.join(OUT, "images/samples", f"{n}.webp") for _, _, n, _ in pages]
+    mark = hashlib.md5(b"".join(open(p, "rb").read() for p in src)).hexdigest()
+    path = f"images/samples/{pages[0][2]}-all.pdf"
+    out = os.path.join(OUT, path)
+    if not (os.path.exists(out) and mark.encode() in open(out, "rb").read()):
+        ims = [Image.open(p).convert("RGB") for p in src]
+        ims = [i.resize((1600, round(i.height * 1600 / i.width)), Image.LANCZOS) if i.width > 1600 else i for i in ims]
+        ims[0].save(out, save_all=True, append_images=ims[1:], quality=82, resolution=150)
+        with open(out, "ab") as f:
+            f.write(b"\n%" + mark.encode() + b"\n")
+    return path, len(pages)
+
+
 def st_book(sid, pages, small=False):
     """計画書の閲覧枠：題と説明を読んでから、紙の束の1枚目を大きく見る。pages は [(名前, 説明, 画像, 画像の説明)]。
-    切り替えはラジオボタンと CSS だけ。狭い画面では、紙を横に送って読む（名前-sp の画像があれば、それを出す）"""
+    切り替えはラジオボタンと CSS だけ。狭い画面では、紙を横に送って読む（名前-sp の画像があれば、それを出す）。
+    押せること・保存できることは、書類のすぐ上のボタンで伝える（人の指摘 2027-01-01）。保存は、全部のページを1つにした PDF。小さい枠（small）は拡大だけ"""
     tabs = "".join(f'<label><input type="radio" name="book-{sid}"{"" if i else " checked"}><span>{e(t)}</span></label>' for i, (t, *_) in enumerate(pages)) if len(pages) > 1 else ""
     tall = lambda n: os.path.exists(os.path.join(OUT, "images/samples", n + "-sp.webp"))
-    li = "".join(f'<figure><figcaption>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{(shot2 if tall(n) else shot)(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
+    pdf, n_pages = ("", 0) if small or not pages else book_pdf(pages)
+    save = f'<a class="is-save" href="{pdf}" download="RIVIA_@@NAME@@_サンプル.pdf">{DL_ICON}サンプルを保存<small>PDF・全{n_pages}ページ</small></a>' if pdf else ""
+    act = lambda n: f'<span class="st-book__act"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{ZOOM_ICON}拡大して見る</a>{save}</span>'
+    li = "".join(f'<figure><figcaption><span>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}</span>{act(n)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{(shot2 if tall(n) else shot)(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
     head = f'<fieldset class="st-book__tabs"><legend class="visually-hidden">見るページ</legend><div>{tabs}</div></fieldset>' if tabs else ""
     return f'<div class="st-book{" is-small" if small else ""}">{head}<div class="st-book__pages">{li}</div></div>'
 
@@ -156,10 +214,10 @@ def st_plan(title, lead, points, sub, note, pages):
 # 代表の支援経験（人が確認ずみ 2026-12-26。docs/brand/experience.md）。会社の支援社数ではないので、「代表の経験」と必ず添える
 WHY_NUMS = {"web": ("100", "集客支援の経験", "代表社員 石原 佑真の、これまでの経歴を通じた累計です。"),
             "recruit": ("200", "採用支援の経験", "代表社員2名の累計です。|両名とも、リクルートでの勤務経験があります。")}
-WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、地域産業の課題解決に取り組んできました。商圏や人員体制を踏まえ、実行可能な計画を策定します。"),
-               ("最新の知見を|実務に反映", "都市部で活用されているマーケティング手法を、貴社の規模と体制に合わせて導入します。")]
+WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、商圏と人員体制に合う計画を策定します。"),
+               ("最新の知見を|実務に反映", "都市部で使われる手法を、貴社の規模に合わせて導入します。")]
 # AIの活用は、コンサルのメニュー（戦略・採用計画）だけに書く（人の確認 2026-12-26「AIの活用はものによる。コンサルメニューには入れて良い」）
-WHY_AI = ("AI活用の|推進", "導入経験がない場合も、効果を見込める業務から段階的な活用をご提案します。")
+WHY_AI = ("AI活用の|推進", "効果を見込める業務から、段階的にご提案します。")
 
 
 def st_why(key, title="集客と採用の|支援経験をもとに、|実行できる計画を|策定します。", reasons=WHY_REASONS, sid="why", people=()):
@@ -225,5 +283,5 @@ def story_sections(key):
     body = name_sections((chr(10) * 2).join(STORY[key]["secs"](key) + tail))
     return f"""{sv_css()}{css}
     <div class="st">
-{body.replace("@@NEED@@", st_need(key) + st_toc(body))}
+{body.replace("@@NEED@@", st_need(key) + st_toc(body)).replace("@@NAME@@", WEB_DETAIL[key]["name"].replace("・", ""))}
     </div>"""
