@@ -178,14 +178,15 @@
 .st-ops tbody:last-child { border-bottom: 0; }
 .st-ops :is(th, td) { padding: 18px 24px; font-size: var(--t-body); line-height: 1.8; text-align: left; vertical-align: middle; }
 .st-ops tr + tr > * { border-top: 1px solid #e0e6e1; }
+.st-ops thead th:first-child { width: 13%; }
 .st-ops thead th { padding-block: 12px; font-size: var(--t-sm); font-family: var(--font-sans); color: var(--c-sub); border-bottom: 1px solid #b9c7bd; }
 .st-ops th { width: 45%; font-size: var(--t-body); font-weight: 400; line-height: 1.55; }
-.st-ops :is(thead th:first-child, .st-ops__when) { width: 13%; }
-.st-ops .st-ops__when { font-size: var(--t-h4); color: #fff; background: linear-gradient(100deg, #2d6245, #173c26); }
+.st-ops .st-ops__when { width: 13%; font-size: var(--t-h4); color: #fff; background: linear-gradient(100deg, #2d6245, #173c26); }
 .st-ops tbody + tbody .st-ops__when { border-top: 1px solid rgba(255, 255, 255, 0.35); }
 .st-ops__link { margin-top: 20px; font-size: var(--t-sm); line-height: 1.8; }
 .st-ops__link a { text-decoration: underline; text-underline-offset: 3px; }
 
+.st table :is(th, td) { word-break: keep-all; overflow-wrap: anywhere; }
 .st-ways { padding-block: 112px; background: #fff; }
 .st-ways .container > p { margin-top: 14px; font-size: var(--t-body); line-height: 1.9; }
 .st-ways .tbl-x { margin-top: 48px; }
@@ -525,7 +526,7 @@
   .st-ops thead { display: none; }
   .st-ops tbody, .st-ops tbody + tbody .st-ops__when { border: 0; }
   .st-ops :is(th, .st-ops__when) { width: auto; padding: 10px 14px 0; }
-  .st-ops .st-ops__when { padding: 5px 14px; font-size: var(--t-note); }
+  .st-ops .st-ops__when { width: auto; padding: 5px 14px; font-size: var(--t-note); }
   .st-ops td { width: auto; padding: 1px 14px 10px; font-size: var(--t-note); line-height: 1.7; color: var(--c-sub); }
   .st-ops tr + tr > * { border-top: 0; }
   .st-ops tr + tr { border-top: 1px solid #e0e6e1; }
@@ -583,6 +584,7 @@
   :root { --t-h2: 38px; --t-h2s: 32px; }
   .st-hero__copy { font-size: 44px; }
   .st-sheet :is(th, td) { height: 48px; font-size: var(--t-body); }
+  .st-sheet:not(.hi-log) th:first-child { width: 104px; }
   .st-book:not(.is-small):has(label:nth-child(1) :checked) figure:nth-child(1):has(picture) { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 0 40px; }
   .st-free__band > img { height: 420px; }
   .st-hero .btn, .st-free .btn { width: auto; }

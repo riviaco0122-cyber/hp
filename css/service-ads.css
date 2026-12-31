@@ -11,7 +11,8 @@
 .st #price .wprice + .wprice .wprice__val { font-size: var(--t-h4); }
 .st #price .sv-fee { margin-top: 72px; }
 .st #price .sv-split i:nth-child(2), .st #price .sv-fee__key b::before { background: #e27a56; }
-.st-proc__terms > div:not(:last-child) { flex: none; }
+.st-proc__terms:has(> :nth-child(3)) { flex-wrap: wrap; }
+.st-proc__terms > div { flex: none; }
 
 /* 料金が2つあるので、相談ボタンは次の行に置く */
 .st-hero__foot { grid-template-columns: minmax(0, 1fr); }

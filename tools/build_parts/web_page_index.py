@@ -23,7 +23,7 @@ INDEX_STORY = {
         cards={"website": ("nokiba-top-card", "6ページの制作と更新を代行します。", "ホームページ、月1回の更新"),
                "map": ("m-town", "地図に掲載する情報を整備します。", "掲載情報の整備、月次報告"),
                "seo": ("d-article", "受注につながる記事を制作します。", "記事 月1本、既存ページの改善"),
-               "search-ads": ("d-serp", "Google、Yahoo!で配信します。", "広告の設計と運用、月次報告"),
+               "search-ads": ("d-serp", "GoogleとYahoo!で配信します。", "広告の設計と運用、月次報告"),
                "sns-ads": ("d-ad", "Instagramなどで配信します。", "広告の制作と運用、月次報告"),
                "sns": ("d-cal", "動画の企画から投稿まで代行します。", "週2回の投稿、月次報告")},
         case=("予約、見積もり依頼、|問い合わせが|増加しました。", "ホームページ制作と広告運用で、|当社が支援した実績です。", "成果は、業種・地域・時期により異なります。工務店の以前の件数は、別のWeb広告による問い合わせです。"),
@@ -45,13 +45,13 @@ INDEX_STORY = {
               ("採用業務に、|現場の時間が取られる", "rpo")],
         road=("当社は、求職者の行動を|4つに分けて|原因を調べます。", "求職者の行動", [
             ("認知", "求人を見つける", "求人の表示、|閲覧の回数", ["jobads"]),
-            ("応募", "条件と仕事を|見比べる", "閲覧から応募に|至る割合", ["site"]),
-            ("選考", "面接を受ける", "返信までの時間、|辞退の件数", ["rpo"]),
+            ("応募", "条件と仕事を|見比べる", "閲覧から|応募した割合", ["site"]),
+            ("選考", "面接を受ける", "返信の早さ、|辞退の件数", ["rpo"]),
             ("入社後", "働き始める", "退職の時期、|役割の習熟", ["plan", "site"])], "必要な人員と役割、募集の時期と予算を決める"),
         top=dict(id="plan", img="h-need", what="必要な人員と予算を決定します。", get="採用計画書、月1回の定例会議"),
         cards={"site": ("minamo-top-card", "仕事の実像を、6ページで伝えます。", "採用ホームページ、公開後の管理"),
                "jobads": ("d-jobsite", "求人サイトとSNSに配信します。", "広告の制作と運用、月次報告"),
-               "rpo": ("d-week", "応募者への連絡を代行します。", "専任の担当者1名による実務")},
+               "rpo": ("d-week", "採用の実務を代行します。", "専任の担当者1名による実務")},
         case=("SNS広告と|採用ホームページで、|応募を獲得しました。", "当社が支援した実績です。", "応募率と応募1件あたりの広告費は、4社以上の実績がある職種の中央値で、当社の手数料は含みません。成果は、業種・地域・時期により異なります。", ("会社・業界", "課題・傾向", "見直した内容", "成果・実績")),
         why=("採用と地域行政の経験から、|事業の成長につながる|採用を提案します。", [WHY_REASONS[0], ("入社後の定着まで|計画に反映", "入社後の受け入れ方も、採用計画の中で検討します。")]),
         people=WEB_DETAIL["recruit-plan"]["people"],
@@ -99,7 +99,7 @@ def ix_map(key):
     title, who, stages, whole = s["road"]
     menus = ix_menus(key)
     row = lambda c, h, cells: f'<tr class="is-{c}"><th scope="row">{h}</th>{"".join(f"<td>{x}</td>" for x in cells)}</tr>'
-    link = lambda m: f'<a href="{menus[m]["href"]}">{lines_html(sv_name(menus[m]["name"]))}</a>'
+    link = lambda m: f'<a href="{menus[m]["href"]}">{lines_html(sv_name(menus[m]["name"]).replace("ホームページ|制作", "ホーム|ページ制作"))}</a>'
     top = menus[s["top"]["id"]]
     return f"""    <section class="ix-map" id="road">
       <div class="container"><h2 class="st-h reveal">{lines_html(title)}</h2>

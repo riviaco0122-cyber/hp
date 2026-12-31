@@ -85,12 +85,30 @@ SEC_NAMES = {
 }
 
 
+# 表のせまい欄に入りきらない長い語の、折ってよい位置
+_CELL_WORDS = ("ホーム|ページ", "リターゲ|ティング", "営業|時間", "折込|チラシ", "サイト|改修", "されなく|なる", "ご契約|期間中")
+_CELL_SKIP = re.compile(r"st-cs|og-see__v|is-on|hi-log")  # 欄の中を grid・flex で組む表は、そのまま
+
+
+def fine_tables(html):
+    """表のせまい欄で、言葉の途中で改行しない（「契約前の確／認」。人の指摘 2027-01-01）。文節の切れ目に <wbr> を入れ、css/service-story.css の keep-all と組にする"""
+    def text(m):
+        if not m.group(0).strip():
+            return m.group(0)
+        x = _phrase_html(unescape(m.group(0)))
+        x = re.sub(r"(?<=[一-龯ァ-ヴー])([のを])(?=[一-龯ァ-ヴー][^<]{1,})", r"\1<wbr>", x)  # 「面接の|実施率」
+        for w in _CELL_WORDS:
+            x = x.replace(w.replace("|", ""), w.replace("|", "<wbr>"))
+        return x
+    return re.sub(r"<table.*?</table>", lambda t: t.group(0) if _CELL_SKIP.search(t.group(0)) else re.sub(r"(?<=>)[^<>]+(?=<)", text, t.group(0), flags=re.S), html, flags=re.S)
+
+
 def name_sections(html):
     """節の最初の見出しに、小さな英字を付ける（読み上げでは飛ばす。見た目は CSS の ::before）"""
     def one(m):
         en = SEC_NAMES.get(m.group(2), ("",))[0]
         return f'{m.group(1)}{m.group(3)}<h2 data-en="{en}"' if en else m.group(0)
-    return re.sub(r'(<section [^>]*id="([a-z-]+)"[^>]*>)((?:(?!<section |<h2).)*)<h2', one, html, flags=re.S)
+    return re.sub(r'(<section [^>]*id="([a-z-]+)"[^>]*>)((?:(?!<section |<h2).)*)<h2', one, fine_tables(html), flags=re.S)
 
 
 def st_toc(html):
@@ -183,7 +201,7 @@ def st_plan(title, lead, points, sub, note, pages):
 WHY_NUMS = {"web": ("100", "集客支援の経験", "代表社員 石原 佑真の、これまでの経歴を通じた累計です。"),
             "recruit": ("200", "採用支援の経験", "代表社員2名の累計です。|両名とも、リクルートでの勤務経験があります。")}
 WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、商圏と人員体制に合う計画を策定します。"),
-               ("最新の知見を|実務に反映", "都市部の手法を、貴社の規模に合わせて導入します。")]
+               ("最新の知見を|実務に反映", "都市部で使われる手法を、貴社の規模に合わせて導入します。")]
 # AIの活用は、コンサルのメニュー（戦略・採用計画）だけに書く（人の確認 2026-12-26「AIの活用はものによる。コンサルメニューには入れて良い」）
 WHY_AI = ("AI活用の|推進", "効果を見込める業務から、段階的にご提案します。")
 
