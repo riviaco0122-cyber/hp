@@ -223,3 +223,41 @@ Figma の `generate_image`（ファイル「アキヤド 図解リデザイン�
 | `images/illust/top-rest.webp` | お茶と手紙を手に、くつろぐ二人（切り抜き） | 同「任せる」 |
 | `images/illust/top-linen.webp` | 布類を運ぶ人（切り抜き） | 同「自分で宿にする」 |
 | `images/illust/top-people.webp` | 並んで立つ6人（切り抜き） | 相談の節。流れの面の奥に立つ |
+
+
+## Pexels の写真（2026-12-31〜。サービスページは、人も手元も写っていない写真だけを使う）
+
+Pexels ライセンス（商用利用可・クレジット表記は任意）。https://www.pexels.com/license/
+
+| ファイル | 使っている所 | 提供元 | 元のページ |
+|---|---|---|---|
+| `px-chart-papers.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/590045/ |
+| `px-chicken-skewers.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/35754630/ |
+| `px-desk-notebook.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/442574/ |
+| `px-laptop-analytics.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/34804005/ |
+| `px-laptop-charts.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/669617/ |
+| `px-laptop-graph.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/577195/ |
+| `px-laptop-report.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/12969403/ |
+| `px-meeting-chairs.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/36755512/ |
+| `px-meeting-desk.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/17739892/ |
+| `px-meeting-evening.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5869295/ |
+| `px-meeting-glass.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/260689/ |
+| `px-meeting-plants.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/22718136/ |
+| `px-meeting-sunlight.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/416320/ |
+| `px-metal-cutter.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/17180807/ |
+| `px-monitor-graphs.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8636589/ |
+| `px-notebook-coffee.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5668471/ |
+| `px-notebook-dark.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5951359/ |
+| `px-notepad-pen.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/4195499/ |
+| `px-office-blue.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8453801/ |
+| `px-office-desk.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/6044819/ |
+| `px-office-lounge.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8353767/ |
+| `px-phone-map.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5921677/ |
+| `px-phone-profile.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/7662060/ |
+| `px-resume-clipboard.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/4101343/ |
+| `px-ringlight-phone.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8799698/ |
+| `px-sashimi.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/13065181/ |
+| `px-sashimi-boat.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/28701138/ |
+| `px-sashimi-bowl.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/2871756/ |
+| `px-treatment-room.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/6560308/ |
+| `px-wood-plane.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/36678066/ |

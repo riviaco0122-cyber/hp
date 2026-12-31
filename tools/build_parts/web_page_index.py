@@ -1,18 +1,24 @@
 # -*- coding: utf-8 -*-
 # build.py の一部：WEB集客支援・WEB採用支援の一覧ページ（service-marketing.html・service-recruit.html）。単独では動かない。
-# 役目は「どのサービスを選べばよいか」を短い時間で決めてもらうこと。離脱している段階から選ぶ図 → サービス一覧 → 実績 → 想い → 体制 → 流れ → 相談。
+# 役目は「自分の会社には何が必要か」を短い時間で分かってもらうこと。自分で見て分かる状況から選ぶ表（ix_find）→ 顧客の行動と施策の全体像（ix_map）→ サービス一覧 → 実績 → 想い → 体制 → 流れ → 相談。
 # 料金は載せない（人の指摘 2026-12-25）。想いの文は web_index.py の why（言葉を変えない）。見た目は css/service-story.css と css/service-index.css（.ix-）。
 
 INDEX_STORY = {
     "marketing": dict(
         lead="ホームページ、地図、検索、広告、|SNSの中から、必要なところを|改善します。",
-        hero=("u-meeting-piechart", "机を挟み、円グラフの資料を指さして話す二人", "62% 50%"),
-        pick=("見込み顧客が離脱する|段階から、必要な施策を|選びます。", "施策を増やす前に、どの段階で顧客を失っているかを特定します。"),
-        stages=[("認知", "既存顧客と紹介に|依存し、新規顧客が|増えない", "商圏内の見込み顧客に、社名と提供価値が届いていない", ["sns-ads", "strategy"]),
-                ("検索", "検索や地図で、|競合が先に表示される", "検索語句に対応するページと、地図の掲載情報が不足している", ["map", "seo", "search-ads"]),
-                ("比較", "閲覧されても、|選ばれない", "競合との違いと、選定の判断材料が示されていない", ["website", "sns"]),
-                ("問い合わせ", "問い合わせの直前で|離脱している", "費用の目安、依頼の流れ、連絡手段が分かりにくい", ["website"])],
-        multi="複数の段階に課題がある場合や、優先順位が定まっていない場合は、戦略の策定から承ります。",
+        hero=("px-laptop-graph", "グラフを表示したノートパソコンを、真上から見たところ", "50% 50%"),
+        find=[("紹介のほかに、|新規の顧客が増えない", "まだ探していない人に、社名が届いていない", "興味関心に合わせて広告を配信", "sns-ads"),
+              ("広告費を増やしても、|問い合わせが変わらない", "依頼につながらない検索に、予算が使われている", "検索語句と予算配分を見直し", "search-ads"),
+              ("ホームページがあっても、|問い合わせが来ない", "料金や実績など、比較の材料が足りない", "比較に必要な6ページへ作り替え", "website"),
+              ("地図で検索すると、|競合ばかり表示される", "業種、写真、営業時間の登録が不足している", "掲載情報と口コミ対応を整備", "map"),
+              ("SNSを続けても、|売上につながらない", "見せ方と、予約までの案内が決まっていない", "見せ方を設計し、動画を制作", "sns"),
+              ("広告を止めると、|問い合わせも止まる", "検索から読まれるページがない", "受注に近い疑問に答える記事を制作", "seo"),
+              ("何から始めるべきか、|決まらない", "誰に何を伝えるかが定まっていない", "優先順位と予算配分を決定", "strategy")],
+        road=("当社は、顧客の行動を|4つに分けて|原因を調べます。", "顧客の行動", [
+            ("認知", "会社を知る", "存在が伝わって|いない", "広告の表示回数、|来訪者数", ["sns-ads"]),
+            ("検索", "依頼先を探す", "競合が先に|表示される", "検索順位、|地図の閲覧数", ["map", "seo", "search-ads"]),
+            ("比較", "料金や実績を|見比べる", "違いと判断材料が|分からない", "読まれたページ、|離脱した場所", ["website", "sns"]),
+            ("問い合わせ", "連絡を決める", "費用や連絡方法が|分からない", "電話と送信の|件数", ["website"])], "4つの段階の優先順位と、予算配分を決める"),
         top=dict(id="strategy", img="p-sum", what="ターゲットと訴求内容を定め、施策の優先順位と予算配分を決定します。", get="集客戦略計画書、月1回の定例会議"),
         cards={"website": ("nokiba-top-card", "比較検討の疑問に答える6ページを制作し、公開後の更新も代行します。", "ホームページ、月1回の更新"),
                "map": ("m-town", "営業時間、写真、口コミへの返信文など、地図での比較に必要な情報を整備します。", "掲載情報の整備、月次報告"),
@@ -20,33 +26,39 @@ INDEX_STORY = {
                "search-ads": ("d-serp", "依頼先を探している検索に絞り、広告を配信します。", "広告の設計と運用、月次報告"),
                "sns-ads": ("d-ad", "興味関心と来訪データをもとに、見込み顧客へ広告を配信します。", "広告の制作と運用、月次報告"),
                "sns": ("d-cal", "ショート動画を中心に、企画、編集、投稿までを代行します。", "週2回の投稿、月次報告")},
-        case=("予約、見積もり依頼、|問い合わせが|増加しました。", "ホームページ制作と広告運用で、|当社が支援した実績です。", "成果は、業種・地域・時期により異なります。地図は配信する商圏の考え方を示した図、画面は説明用の見本です。"),
+        case=("予約、見積もり依頼、|問い合わせが|増加しました。", "ホームページ制作と広告運用で、|当社が支援した実績です。", "成果は、業種・地域・時期により異なります。工務店の以前の件数は、別のWeb広告による問い合わせです。"),
         why=("代表の実務経験をもとに、|実行できる施策を|提案します。", WHY_REASONS),
         people=WEB_DETAIL["strategy"]["people"],
         start=("現在の施策と|課題を共有", "課題のある段階と、|適したサービスを|提案"),
         run=[("ご契約・|準備", "資料や写真を共有", "制作・配信の|準備", ""), ("公開・|運用開始", "内容を確認・|承認", "公開・配信を|開始", "制作物、|配信内容"), ("毎月の|見直し", "継続・変更を|判断", "実績を報告し、|改善策を提案", "月次報告")],
         cta="現在の課題を伺い、|適したサービスを|提案します。", next="集客の現状を伺い、改善が必要な段階と、適したサービスをお伝えします。",
-        band=("u-meeting-window", "50% 50%"), other="recruit"),
+        band=("px-meeting-glass", "50% 50%"), other="recruit"),
     "recruit": dict(
         lead="採用ホームページ、求人原稿、広告、|応募者への連絡の中から、|必要なところを改善します。",
-        hero=("u-interview-window", "明るい窓辺の席で、向かい合って話す二人", "42% 50%"),
-        pick=("応募者が離脱する|段階から、必要な施策を|選びます。", "入社後の定着までを含めて、どの段階に課題があるかを特定します。"),
-        stages=[("認知", "求人を掲載しても、|閲覧されない", "職種名と掲載先が、仕事を探す人の探し方に合っていない", ["jobads"]),
-                ("応募", "閲覧されても、|応募に至らない", "仕事の内容と職場の実情が、求人票だけでは伝わっていない", ["site", "rpo"]),
-                ("選考", "選考の途中で、|辞退される", "返信や日程調整に、時間を要している", ["rpo"]),
-                ("定着", "入社しても、|長く続かない", "入社前の説明と、実際の仕事に違いがある", ["plan", "site"])],
-        multi="複数の段階に課題がある場合や、生産性、教育の費用に課題がある場合は、計画の策定から承ります。",
+        hero=("px-meeting-sunlight", "朝の光が差し込む会議室に、白い机と椅子が並ぶ", "50% 50%"),
+        find=[("求人を出しても、|応募が来ない", "職種名と掲載先が、探し方に合っていない", "職種ごとに広告を設計し配信", "jobads"),
+              ("応募はあるが、|求める人材と合わない", "仕事の内容と実情が、求人票では伝わらない", "応募前の疑問に答えるページを制作", "site"),
+              ("面接の前に、|連絡が途絶える", "返信を待つ間に、ほかの会社に決まっている", "返信と日程調整を代行", "rpo"),
+              ("採用しても、|早期に退職する", "入社前の説明と、実際の仕事に違いがある", "人材の条件と受け入れ方を設計", "plan"),
+              ("採用費が増え、|売上に見合わない", "媒体ごとの、応募1件の費用が分からない", "費用を計測し、予算を配分", "jobads"),
+              ("人員はいても、|生産性が上がらない", "必要な役割と、教育の順番が決まっていない", "事業計画から必要な役割を決定", "plan"),
+              ("採用業務に、|現場の時間が取られる", "連絡、日程調整、原稿の担当者がいない", "専任の担当者が採用業務を代行", "rpo")],
+        road=("当社は、求職者の行動を|4つに分けて|原因を調べます。", "求職者の行動", [
+            ("認知", "求人を見つける", "探し方と求人が|合っていない", "求人の表示、|閲覧の回数", ["jobads"]),
+            ("応募", "条件と仕事を|見比べる", "仕事の実情が|分からない", "閲覧から応募に|至る割合", ["site"]),
+            ("選考", "面接を受ける", "連絡を待つ間に|他社に決まる", "返信までの時間、|辞退の件数", ["rpo"]),
+            ("入社後", "働き始める", "説明と仕事に|違いがある", "退職の時期、|役割の習熟", ["plan", "site"])], "必要な人員と役割、募集の時期と予算を決める"),
         top=dict(id="plan", img="h-need", what="事業に必要な人員から、募集の時期・方法・予算と、入社後の受け入れ方を決定します。", get="採用計画書、月1回の定例会議"),
         cards={"site": ("minamo-top-card", "応募前の疑問に答える6ページで、仕事の実像を伝えます。", "採用ホームページ、公開後の管理"),
                "jobads": ("d-jobsite", "職種と地域に合わせて、求人サイトとSNSに広告を配信します。", "広告の制作と運用、月次報告"),
                "rpo": ("d-week", "求人票の作成、スカウト、応募者への連絡、日程調整を代行します。", "専任の担当者1名による実務")},
-        case=("SNS広告と|採用ホームページで、|応募を獲得しました。", "当社が支援した実績です。", "応募率と応募1件あたりの広告費は、4社以上の実績がある職種の中央値で、当社の手数料は含みません。表示・閲覧・応募の件数は、この中央値から算出した目安です。成果は、業種・地域・時期により異なります。"),
+        case=("SNS広告と|採用ホームページで、|応募を獲得しました。", "当社が支援した実績です。", "応募率と応募1件あたりの広告費は、4社以上の実績がある職種の中央値で、当社の手数料は含みません。成果は、業種・地域・時期により異なります。", ("会社・業界", "課題・傾向", "見直した内容", "成果・実績")),
         why=("採用と地域行政の経験から、|事業の成長につながる|採用を提案します。", [WHY_REASONS[0], ("入社後の定着まで|計画に反映", "採用の成否を、入社した人数だけでは判断しません。入社後の受け入れ方も、採用計画の中で検討します。")]),
         people=WEB_DETAIL["recruit-plan"]["people"],
         start=("募集の状況と|課題を共有", "課題のある段階と、|適したサービスを|提案"),
         run=[("ご契約・|準備", "仕事内容や職場の|情報を共有", "原稿・ページ・|広告の準備", ""), ("募集開始", "内容を確認し、|面接を実施", "公開・配信・|応募者対応を開始", "制作物、|配信内容"), ("毎月の|見直し", "継続・変更を|判断", "実績を報告し、|改善策を提案", "月次報告")],
         cta="採用の課題を伺い、|適したサービスを|提案します。", next="募集の現状を伺い、改善が必要な段階と、適したサービスをお伝えします。",
-        band=("u-interview-clipboard", "50% 50%"), other="marketing"),
+        band=("px-office-lounge", "50% 50%"), other="marketing"),
 }
 
 
@@ -64,17 +76,34 @@ def ix_hero(key, name):
     </section>"""
 
 
-def ix_pick(key):
-    """主役の図：4つの段階（矢羽）ごとに、状況・要因・適したサービスを縦に読む"""
-    s = INDEX_STORY[key]
+def ix_find(key):
+    """自分の会社を見て分かる状況から、必要なサービスへ案内する表。どの段階に課題があるかを知らない人を、置いていかない（人の指摘 2026-12-31）。原因を特定するのは当社の役目にする"""
     menus = {m["id"]: m for m in WEB_MENU[key]["menus"]}
-    link = lambda m: f'<li><a href="{menus[m]["href"]}"><span>{lines_html(sv_name(menus[m]["name"]))}</span>{ARROW}</a></li>'
-    li = "".join(f'<li><h3><small>{i}</small>{e(t)}</h3><p class="ix-pick__now">{lines_html(now)}</p><p class="ix-pick__why"><b>主な要因</b>{e(why)}</p><div><b>適したサービス</b><ul>{"".join(map(link, ms))}</ul></div></li>' for i, (t, now, why, ms) in enumerate(s["stages"], 1))
-    top = menus[s["top"]["id"]]
-    return f"""    <section class="ix-pick" id="road">
-      <div class="container"><div class="ix-head reveal"><h2 class="st-h">{lines_html(s["pick"][0])}</h2><p>{e(s["pick"][1])}</p></div>
+    li = "".join(f'<li><a href="{menus[m]["href"]}"><b>{lines_html(now)}</b><span class="ix-find__why">{e(why)}</span><span class="ix-find__do">{e(do)}<small>{e(menus[m]["name"])}</small></span>{ARROW}</a></li>' for now, why, do, m in INDEX_STORY[key]["find"])
+    return f"""    <section class="ix-find" id="find">
+      <div class="container"><div class="ix-head reveal"><h2 class="st-h">{lines_html("どこに課題があるかは、|当社が特定します。")}</h2><p>近い状況をお選びください。原因と、最初に行うことをご案内します。</p></div>
+        <div class="ix-find__th" aria-hidden="true"><span>現在の状況</span><span>考えられる原因</span><span>最初に行うこと</span></div>
         <ol class="reveal">{li}</ol>
-        <p class="ix-pick__multi reveal"><span>{e(s["multi"])}</span><a href="{top["href"]}">{e(top["name"])} {ARROW}</a></p></div>
+        <p class="ix-find__any reveal">{lines_html("当てはまる状況がない場合も、|無料のご相談で原因を確認します。")}</p></div>
+    </section>"""
+
+
+def ix_map(key):
+    """全体像：4つの段階（矢羽）× 相手の行動・離れる理由・当社が確認する数字・支援。スマホでも4列のまま、小さな文字で1画面に収める（人の指摘 2026-12-31「多少文字が小さくても、全部の内容を見渡せるように」）"""
+    s = INDEX_STORY[key]
+    title, who, stages, whole = s["road"]
+    menus = {m["id"]: m for m in WEB_MENU[key]["menus"]}
+    row = lambda c, h, cells: f'<tr class="is-{c}"><th scope="row">{h}</th>{"".join(f"<td>{x}</td>" for x in cells)}</tr>'
+    link = lambda m: f'<a href="{menus[m]["href"]}">{lines_html(sv_name(menus[m]["name"]))}</a>'
+    top = menus[s["top"]["id"]]
+    return f"""    <section class="ix-map" id="road">
+      <div class="container"><h2 class="st-h reveal">{lines_html(title)}</h2>
+        <table class="reveal"><thead><tr><td></td>{"".join(f'<th scope="col"><span>{e(x[0])}</span></th>' for x in stages)}</tr></thead><tbody>
+          {row("act", who, (lines_html(x[1]) for x in stages))}
+          {row("lose", "離れる理由", (lines_html(x[2]) for x in stages))}
+          {row("num", "確認する数字", (lines_html(x[3]) for x in stages))}
+          {row("do", "当社の支援", ("".join(map(link, x[4])) for x in stages))}
+          <tr class="is-all"><th scope="row">全体の設計</th><td colspan="4"><a href="{top["href"]}">{e(top["name"])}</a><span>{e(whole)}</span></td></tr></tbody></table></div>
     </section>"""
 
 
@@ -107,49 +136,28 @@ def ix_flow(key):
         dict(name="ご契約後", fee="料金は各サービスのページに記載", steps=s["run"], terms=[("最低契約期間", "1か月"), ("解約", "終了希望日の1週間前までに|ご連絡ください。")])])
 
 
-# SNS採用広告の実績。1社ごとの結果は社名の都合で出せないため、職種ごとの中央値（WEB_AD_COST）を1件の実績として見せる（人の指摘 2026-12-26「なんでホームページの事例に限定してるの？」）
-AD_COST_CASE = dict(
-    data=dict(who="SNS採用広告の配信実績", num=(("", "", str(len(WEB_AD_COST)), "職種"), ("", "約", str(dict(WEB_AD_COST)["介護"]), "万円")), rows=[]),
-    menu=("求人広告・SNS採用広告", "service-recruit-ads.html"), was=("当社の支援実績", "職種の数"), now=("介護の中央値", "応募1件の広告費"), num=("", str(len(WEB_AD_COST)), "職種"),
-    h="職種ごとの実績から、|採用予算を算出",
-    rows=[("配信先", "InstagramとFacebookの広告"), ("実施内容", ["職種と通勤範囲、関心に合わせた配信", "採用ページの来訪者へのリターゲティング", "来訪と応募のデータをもとにした拡張配信"]), ("実績の活用", "応募1件の広告費と、|必要な応募数から、|採用予算をご提示します。")],
-    fig=("応募1件あたりの広告費（万円）", f"""<ol class="ix-cost">{"".join(f'<li style="--v: {v / max(y for _, y in WEB_AD_COST):.3f}"{" class=is-on" if n == "介護" else ""}><span>{e(n)}</span><b>{v}</b></li>' for n, v in WEB_AD_COST)}</ol>"""))
-
-
-# 業界ごとの配信実績（クリック率・応募率・応募1件の広告費は、4社以上ある職種の会社単位の中央値）。件数は、広告費30万円をその中央値で割った目安。出どころの記録は docs/brand/experience.md
+# 業界ごとの配信実績。1社ごとの結果は社名の都合で出せないため、応募率と応募1件の広告費は、4社以上ある職種の会社単位の中央値。出どころの記録は docs/brand/experience.md
 AD_TRENDS = {
-    "care": dict(who="介護・福祉", job="介護", case="介護職の中途採用", funnel=("約85,000", "0.8%", "約660", "1.1%", "約7"),
-                 h="広告への反応は良好。|応募率の改善を優先", trend="広告を見て求人を開く割合は、|3業界の中で最も高い水準です。|応募に至る割合は約1%です。", did=["1日の流れと夜勤の回数の明記", "来訪者へのリターゲティング"]),
-    "shop": dict(who="小売・飲食", job="店舗スタッフ（アルバイト）", case="店舗スタッフのアルバイト採用", funnel=("約180,000", "0.6%", "約1,000", "3%", "約30"),
-                 h="応募が集まりやすい職種。|面接までの早さを優先", trend="求人を開いた人のうち、|約3%が応募に至ります。|応募1件の広告費は、|10職種で最も低い水準です。", did=["店舗から通える範囲への配信", "応募当日の、面接日の調整"]),
-    "build": dict(who="建設", job="施工管理", case="施工管理の中途採用", funnel=("約165,000", "0.3%", "約540", "0.7%", "約4"),
-                  h="経験者が限られる職種。|対象者を絞り込んで配信", trend="求人を開く割合も応募率も低く、|応募1件の広告費は、|10職種で最も高い水準です。", did=["関心と来訪データによる配信対象の設計", "必要な資格と、担当する現場の明記"]),
+    "care": dict(who="介護・福祉（介護職の中途採用）", job="介護", rate="1.1", trend="広告から求人を開く割合は3業界で最も高いが、応募に至る人は約1%", did="1日の流れと夜勤の回数を明記し、来訪者に再配信"),
+    "shop": dict(who="小売・飲食（店舗のアルバイト）", job="店舗スタッフ（アルバイト）", rate="3", trend="求人を開いた人の約3%が応募。応募1件の広告費は10職種で最も低い", did="店舗から通える範囲に配信し、応募当日に面接日を調整"),
+    "build": dict(who="建設（施工管理の中途採用）", job="施工管理", rate="0.7", trend="経験者が限られ、応募1件の広告費は10職種で最も高い", did="関心と来訪のデータで対象を絞り、必要な資格と担当する現場を明記"),
 }
-
-
-def ad_trend_figure(f):
-    """事例の図：広告費30万円で、表示・閲覧・応募が何件になるか。段の間に、次へ進む割合を置く"""
-    li = "".join(f'<li><span>{t}</span><p><b>{n}</b>{u}</p></li>{f"""<li class="is-rate"><span>{r}</span><b>{v}</b></li>""" if r else ""}'
-                 for t, n, u, r, v in (("広告の表示", f[0], "回", "クリック率", f[1]), ("求人の閲覧", f[2], "回", "応募率", f[3]), ("応募", f[4], "件", "", "")))
-    return f'<ol class="st-fn">{li}</ol>'
 
 
 def ad_trend_case(key, link=False):
     x = AD_TRENDS[key]
-    return dict(data=dict(who=x["who"], num=(("", "", "", ""), ("", "約", str(dict(WEB_AD_COST)[x["job"]]), "万円")), rows=[]),
-                menu=("求人広告・SNS採用広告", "service-recruit-ads.html" if link else ""), was=("応募率", "閲覧から応募"), now=("応募1件あたり", "広告費"), num=("", x["funnel"][3].rstrip("%"), "%"),
-                h=x["h"], rows=[("対象", x["case"]), ("実績の傾向", x["trend"]), ("改善の重点", x["did"])], fig=("広告費30万円あたりの目安", ad_trend_figure(x["funnel"])))
+    return dict(who=x["who"], menu="recruit-ads", link=link, issue=x["trend"], did=x["did"], was=("応募率", ("", x["rate"], "%")), now=("応募1件の広告費", ("約", str(dict(WEB_AD_COST)[x["job"]]), "万円")), diff=True, voice="")
 
 
 def index_story_sections(key, name, faq, extra):
     s = INDEX_STORY[key]
-    cases = [c for c in STRATEGY_CASES if c["id"] != "kengakukai"] + [SITE_CASES["website"]] if key == "marketing" else [AD_COST_CASE, ad_trend_case("shop", link=True), SITE_CASES["recruit-site"]]
+    cases = [case_row(k) for k in ("seitai", "koumuten", "reform")] if key == "marketing" else [ad_trend_case("care", True), ad_trend_case("shop", True), case_row("ryokan")]
     other = s["other"]
     css = "".join(f'\n    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service-story", "service-site", "service-index"))
-    parts = [ix_hero(key, name), ix_pick(key), ix_menu(key), st_case(*s["case"][:2], cases, s["case"][2]), web_why(key),
+    parts = [ix_hero(key, name), ix_find(key), ix_map(key), ix_menu(key), st_case(*s["case"][:2], cases, *s["case"][2:]), web_why(key),
              st_why(key, *s["why"], sid="team", people=s["people"]), st_process(**ix_flow(key)), ix_band(key), sv_faq(faq, extra),
              sv_next([(f"service-{other}.html", dict(SERVICES)[other], [m["id"] for m in WEB_MENU[other]["menus"]][:5])])]
     return f"""{sv_css()}{css}
     <div class="st">
-{(chr(10) * 2).join(parts)}
+{name_sections((chr(10) * 2).join(parts))}
     </div>"""

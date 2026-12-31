@@ -3,6 +3,8 @@
 # web_detail.py の detail_page が、STORY のページをこの型で組む。見た目は css/service-story.css（.st- で始まる。このページだけで読む）。
 #
 # 決まり
+#   ・最初に全体を見せる：支援の概要・必要な理由・このページの内容を、冒頭のすぐ次に小さくまとめる。課題の場所が分からない人でも、読む所を選べるようにする（人の指摘 2026-12-31「スクロールしないと全容が分からない」）
+#   ・施策と作業には「なぜ必要か」を必ず添える（NEED・web_ops.py の行う理由）。何をするかだけでは、初めての人には要るかどうかが分からない
 #   ・節ごとに画面の組み方を変える：全面の写真 → 机の上の記録 → 余白だけの一文 → 3社の実績（web_casework.py） → 画面を占める図 → 閲覧枠 → 比べる3行 → 写真の帯 → 開く段階 → 工程表（web_casework.py）
 #   ・1ページの約束は1つ。主役の図も1つ。細かい分析は、開く段階（st_steps）に入れる
 #   ・動きは CSS だけ。js/main.js の .reveal が付ける .is-visible をきっかけにし、JS がないとき・動きを減らす設定では、はじめから全部見せる
@@ -43,8 +45,57 @@ def st_sum(title, rows):
     """支援の概要：冒頭のすぐ次に、結論と、何を・何のために・いくらでを1つの表で伝える。ここだけ読んでも検討できるようにする（人の共有 2026-12-26）。rows は [(項目, 中身, 補足)]"""
     li = "".join(f"<div><dt>{e(t)}</dt><dd><b>{lines_html(b)}</b>{f'<span>{e(x)}</span>' if x else ''}</dd></div>" for t, b, x in rows)
     return f"""    <section class="st-sum" id="summary">
-      <div class="container reveal"><div><p class="st-sum__label">支援の概要</p><h2 class="sv-h">{lines_html(title)}</h2></div><dl>{li}</dl></div>
+      <div class="container reveal"><h2 class="st-h">{lines_html(title)}</h2><dl>{li}</dl></div>
+      @@NEED@@
     </section>"""
+
+
+# この支援が必要な理由：（お客様か求職者の行動, 対策をしないと起きること, 当社が行うこと）。効果の約束は書かない
+NEED = {
+    "strategy": ("選ぶ理由は、|目的や状況によって|異なる", "全員に同じ内容を伝え、|費用をかけても選ばれない", "誰に、何を、どう伝えるかを|先に決める"),
+    "website": ("問い合わせの前に、|料金と実績を見比べる", "知りたい情報がなく、|ほかの会社が選ばれる", "比較に必要な情報を、|6ページに揃える"),
+    "map": ("地域の会社や店舗を、|地図で探して見比べる", "情報が足りず、検索しても|表示や比較で不利になる", "掲載情報を正しく整え、|更新を続ける"),
+    "seo": ("依頼先を決める前に、|費用や選び方を検索する", "答えるページがなく、|競合の記事が先に読まれる", "受注に近い疑問から、|記事で答える"),
+    "search-ads": ("困ったときに、|依頼先を検索する", "依頼につながらない検索にも、|広告費がかかる", "受注につながる検索に、|予算を集める"),
+    "sns-ads": ("必要性に気づくまで、|検索をしない", "検索の対策だけでは、|まだ探していない人に届かない", "関心と来訪データをもとに、|こちらから知らせる"),
+    "sns": ("依頼や購入の前に、|SNSで実績や雰囲気を見る", "内容が伝わる前に、|次の投稿へ移られる", "冒頭の見せ方から、|予約までの流れを設計する"),
+    "recruit-plan": ("条件だけでなく、仕事内容と|将来を見比べて応募する", "必要な人材が曖昧なままで、|費用が成果につながらない", "必要な人員と役割を、|事業計画から決める"),
+    "recruit-site": ("応募の前に、|仕事の実情を調べる", "求人票だけでは疑問が残り、|応募を見送られる", "応募前の疑問に、|6つのページで答える"),
+    "recruit-ads": ("職種名と勤務地で検索し、|条件を見比べる", "表示されない求人は、|比較の対象にならない", "職種ごとに、届ける相手と|伝える内容を変える"),
+    "recruit-rpo": ("複数の会社に応募し、|選考を並行して進める", "返信を待つ間に、|ほかの会社に決まる", "専任の担当者が、|早く返信し日程を決める"),
+}
+
+
+def st_need(key):
+    """この支援が必要な理由：相手の行動 → 起きること → 当社が行うこと を、横に1列（狭い画面では縦）に並べる"""
+    who = "求職者の行動" if WEB_DETAIL[key]["parent"] == "recruit" else "顧客の行動"
+    li = "".join(f"<li><small>{t}</small><p>{lines_html(x)}</p></li>" for t, x in zip((who, "対策をしない場合", "当社の支援"), NEED[key]))
+    return f'<div class="container st-need reveal"><h3>この支援が必要な理由</h3><ol>{li}</ol></div>'
+
+
+# 節の名前：id →（見出しの上の小さな英字。ホームページの .eyebrow と同じ役目, 「このページの内容」での呼び名。空なら出さない）
+SEC_NAMES = {
+    "summary": ("Overview", ""), "pains": ("Issue", "課題と原因"), "case": ("Results", "支援実績"), "plan": ("Plan", "最初に決めること"), "docs": ("Documents", "お渡しする資料"),
+    "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
+    "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
+    "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
+    "test": ("Test", "広告の比較"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
+    "cost": ("Budget", "採用予算の計算"), "reply": ("Reply", "返信の早さ"), "week": ("Weekly", "1週間の業務"), "find": ("Issue", ""), "road": ("Journey", ""), "menu": ("Service", ""), "team": ("Why RIVIA", ""),
+}
+
+
+def name_sections(html):
+    """節の最初の見出しに、小さな英字を付ける（読み上げでは飛ばす。見た目は CSS の ::before）"""
+    def one(m):
+        en = SEC_NAMES.get(m.group(2), ("",))[0]
+        return f'{m.group(1)}{m.group(3)}<h2 data-en="{en}"' if en else m.group(0)
+    return re.sub(r'(<section [^>]*id="([a-z-]+)"[^>]*>)((?:(?!<section |<h2).)*)<h2', one, html, flags=re.S)
+
+
+def st_toc(html):
+    """このページの内容：冒頭のすぐ次に置く小さな目次。どこに何があるかを、スクロールせずに分かるようにする"""
+    ids = [i for i in re.findall(r'<section [^>]*id="([a-z-]+)"', html) if SEC_NAMES.get(i, ("", ""))[1]]
+    return f'<nav class="container st-toc" aria-label="このページの内容"><p>このページの内容</p><ul>{"".join(f"""<li><a href="#{i}">{SEC_NAMES[i][1]}</a></li>""" for i in ids)}</ul></nav>'
 
 
 def st_sheet(name, months, rows, last):
@@ -58,8 +109,8 @@ def st_sheet(name, months, rows, last):
 
 
 def st_issue(title, fig, pains, end=""):
-    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（課題, 主な要因, 打ち手）を横に読む3列の表につなぐ。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
-    heads = ("課題", "主な要因", "打ち手")
+    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（起きていること, なぜ起きるか, 当社が行うこと）を横に読む3列の表につなぐ。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
+    heads = ("起きていること", "なぜ起きるか", "当社が行うこと")
     li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td data-h="{heads[1]}"><p>{lines_html(why)}</p></td><td data-h="{heads[2]}"><p>{lines_html(a)}</p></td></tr>' for p, why, a in pains)
     th = "".join(f'<th scope="col">{h}</th>' for h in heads)
     say = f'<p class="st-say reveal">{lines_html(end)}</p>' if end else ""
@@ -68,6 +119,7 @@ def st_issue(title, fig, pains, end=""):
         <h2 class="st-h reveal">{lines_html(title)}</h2>
         {fig}
         <table class="st-pains reveal"><thead><tr>{th}</tr></thead><tbody>{li}</tbody></table>
+        <p class="st-pains__any reveal">{lines_html("どれに当てはまるか分からない場合も、|ご相談ください。|無料のご相談で、原因と|適したサービスをお伝えします。")}</p>
       </div>
       {say}
     </section>"""
@@ -76,8 +128,8 @@ def st_issue(title, fig, pains, end=""):
 def st_figure(sid, label, title, lead, body):
     """主役の図：1ページに1つだけ。画面の幅いっぱいを使い、スクロールで組み上がる"""
     return f"""    <section class="st-main" id="{sid}">
-      <div class="st-main__head reveal"><p>{e(label)}</p><h2 class="st-h">{lines_html(title)}</h2><p>{e(lead)}</p></div>
-      <div class="st-main__fig st-play reveal">{body}</div>
+      <div class="st-main__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{e(lead)}</p></div>
+      <div class="st-main__fig st-play reveal"><p class="st-main__cap">{e(label)}</p>{body}</div>
     </section>"""
 
 
@@ -170,7 +222,8 @@ def story_sections(key):
     css = "".join(f'\n    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service-story", *STORY[key].get("css", ())))
     more = f'<a href="service-{d["parent"]}.html#menu" class="wmore">サービス一覧 {ARROW}</a>'
     tail = [sv_price(key), st_process(**STORY[key]["flow"]), sv_band(key, d["cta"]), sv_faq(d["faq"]), sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], more)]
+    body = name_sections((chr(10) * 2).join(STORY[key]["secs"](key) + tail))
     return f"""{sv_css()}{css}
     <div class="st">
-{(chr(10) * 2).join(STORY[key]["secs"](key) + tail)}
+{body.replace("@@NEED@@", st_need(key) + st_toc(body))}
     </div>"""
