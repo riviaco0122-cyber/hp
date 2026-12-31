@@ -4,7 +4,8 @@
 #
 # 決まり
 #   ・最初に全体を見せる：支援の概要・必要な理由・このページの内容を、冒頭のすぐ次に小さくまとめる。課題の場所が分からない人でも、読む所を選べるようにする（人の指摘 2026-12-31「スクロールしないと全容が分からない」）
-#   ・施策と作業には「なぜ必要か」を必ず添える（NEED・web_ops.py の行う理由）。何をするかだけでは、初めての人には要るかどうかが分からない
+#   ・施策と作業には「なぜ必要か」を短く添える（NEED・web_ops.py の行う理由）。お客様の課題の原因は、1つに決めて書かない
+#   ・同じ意味なら短い方にする。補足は、なくても判断できるなら置かない（人の指摘 2027-01-01「足し算ではなく引き算」）
 #   ・節ごとに画面の組み方を変える：全面の写真 → 机の上の記録 → 余白だけの一文 → 3社の実績（web_casework.py） → 画面を占める図 → 閲覧枠 → 比べる3行 → 写真の帯 → 開く段階 → 工程表（web_casework.py）
 #   ・1ページの約束は1つ。主役の図も1つ。細かい分析は、開く段階（st_steps）に入れる
 #   ・動きは CSS だけ。js/main.js の .reveal が付ける .is-visible をきっかけにし、JS がないとき・動きを減らす設定では、はじめから全部見せる
@@ -75,7 +76,7 @@ def st_need(key):
 
 # 節の名前：id →（見出しの上の小さな英字。ホームページの .eyebrow と同じ役目, 「このページの内容」での呼び名。空なら出さない）
 SEC_NAMES = {
-    "summary": ("Overview", ""), "pains": ("Issue", "課題と原因"), "case": ("Results", "支援実績"), "plan": ("Plan", "最初に決めること"), "docs": ("Documents", "お渡しする資料"),
+    "summary": ("Overview", ""), "pains": ("Issue", "よくある課題"), "case": ("Results", "支援実績"), "plan": ("Plan", "最初に決めること"), "docs": ("Documents", "お渡しする資料"),
     "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
     "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
     "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
@@ -109,9 +110,9 @@ def st_sheet(name, months, rows, last):
 
 
 def st_issue(title, fig, pains, end=""):
-    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（起きていること, なぜ起きるか, 当社が行うこと）を横に読む3列の表につなぐ。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
-    heads = ("起きていること", "なぜ起きるか", "当社が行うこと")
-    li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td data-h="{heads[1]}"><p>{lines_html(why)}</p></td><td data-h="{heads[2]}"><p>{lines_html(a)}</p></td></tr>' for p, why, a in pains)
+    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（起きていること, 当社が行うこと）の2列の表につなぐ。原因は書かない。1つに決めて書くと、当てはまらないお客様がいる（人の指摘 2027-01-01）。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
+    heads = ("起きていること", "当社が行うこと")
+    li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td><p>{lines_html(a)}</p></td></tr>' for p, a in pains)
     th = "".join(f'<th scope="col">{h}</th>' for h in heads)
     say = f'<p class="st-say reveal">{lines_html(end)}</p>' if end else ""
     return f"""    <section class="st-desk{"" if end else " is-tight"}" id="pains">
@@ -119,7 +120,7 @@ def st_issue(title, fig, pains, end=""):
         <h2 class="st-h reveal">{lines_html(title)}</h2>
         {fig}
         <table class="st-pains reveal"><thead><tr>{th}</tr></thead><tbody>{li}</tbody></table>
-        <p class="st-pains__any reveal">{lines_html("どれに当てはまるか分からない場合も、|ご相談ください。|無料のご相談で、原因と|適したサービスをお伝えします。")}</p>
+        <p class="st-pains__any reveal">{lines_html("当てはまる状況がない場合も、|無料でご相談いただけます。")}</p>
       </div>
       {say}
     </section>"""
@@ -133,12 +134,37 @@ def st_figure(sid, label, title, lead, body):
     </section>"""
 
 
+_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
+ZOOM_ICON = _ICON.format('<circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/>')
+DL_ICON = _ICON.format('<path d="M10 2.5v10M6 9l4 4 4-4M3 17h14"/>')
+
+
+def book_pdf(pages):
+    """見本の書類を、1つの PDF にまとめる（docs/ ではなく images/samples/ に置く）。中身が変わったときだけ作り直す"""
+    import hashlib
+    from PIL import Image
+    src = [os.path.join(OUT, "images/samples", f"{n}.webp") for _, _, n, _ in pages]
+    mark = hashlib.md5(b"".join(open(p, "rb").read() for p in src)).hexdigest()
+    path = f"images/samples/{pages[0][2]}-all.pdf"
+    out = os.path.join(OUT, path)
+    if not (os.path.exists(out) and mark.encode() in open(out, "rb").read()):
+        ims = [Image.open(p).convert("RGB") for p in src]
+        ims = [i.resize((1600, round(i.height * 1600 / i.width)), Image.LANCZOS) if i.width > 1600 else i for i in ims]
+        ims[0].save(out, save_all=True, append_images=ims[1:], quality=82, resolution=150)
+        with open(out, "ab") as f:
+            f.write(b"\n%" + mark.encode() + b"\n")
+    return path
+
+
 def st_book(sid, pages, small=False):
     """計画書の閲覧枠：題と説明を読んでから、紙の束の1枚目を大きく見る。pages は [(名前, 説明, 画像, 画像の説明)]。
-    切り替えはラジオボタンと CSS だけ。狭い画面では、紙を横に送って読む（名前-sp の画像があれば、それを出す）"""
+    切り替えはラジオボタンと CSS だけ。狭い画面では、紙を横に送って読む（名前-sp の画像があれば、それを出す）。
+    押せること・保存できることは、書類のすぐ上のボタンで伝える（人の指摘 2027-01-01）。保存は、全部のページを1つにした PDF。小さい枠（small）は拡大だけ"""
     tabs = "".join(f'<label><input type="radio" name="book-{sid}"{"" if i else " checked"}><span>{e(t)}</span></label>' for i, (t, *_) in enumerate(pages)) if len(pages) > 1 else ""
     tall = lambda n: os.path.exists(os.path.join(OUT, "images/samples", n + "-sp.webp"))
-    li = "".join(f'<figure><figcaption>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{(shot2 if tall(n) else shot)(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
+    save = "" if small or not pages else f'<a class="is-save" href="{book_pdf(pages)}" download="RIVIA_@@NAME@@_サンプル.pdf">{DL_ICON}サンプルを保存<small>PDF・{len(pages)}ページ</small></a>'
+    act = lambda n: f'<span class="st-book__act"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{ZOOM_ICON}拡大して見る</a>{save}</span>'
+    li = "".join(f'<figure><figcaption><span>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}</span>{act(n)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{(shot2 if tall(n) else shot)(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
     head = f'<fieldset class="st-book__tabs"><legend class="visually-hidden">見るページ</legend><div>{tabs}</div></fieldset>' if tabs else ""
     return f'<div class="st-book{" is-small" if small else ""}">{head}<div class="st-book__pages">{li}</div></div>'
 
@@ -156,10 +182,10 @@ def st_plan(title, lead, points, sub, note, pages):
 # 代表の支援経験（人が確認ずみ 2026-12-26。docs/brand/experience.md）。会社の支援社数ではないので、「代表の経験」と必ず添える
 WHY_NUMS = {"web": ("100", "集客支援の経験", "代表社員 石原 佑真の、これまでの経歴を通じた累計です。"),
             "recruit": ("200", "採用支援の経験", "代表社員2名の累計です。|両名とも、リクルートでの勤務経験があります。")}
-WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、地域産業の課題解決に取り組んできました。商圏や人員体制を踏まえ、実行可能な計画を策定します。"),
-               ("最新の知見を|実務に反映", "都市部で活用されているマーケティング手法を、貴社の規模と体制に合わせて導入します。")]
+WHY_REASONS = [("地域の実情に即した|計画", "静岡を拠点に、商圏と人員体制に合う計画を策定します。"),
+               ("最新の知見を|実務に反映", "都市部の手法を、貴社の規模に合わせて導入します。")]
 # AIの活用は、コンサルのメニュー（戦略・採用計画）だけに書く（人の確認 2026-12-26「AIの活用はものによる。コンサルメニューには入れて良い」）
-WHY_AI = ("AI活用の|推進", "導入経験がない場合も、効果を見込める業務から段階的な活用をご提案します。")
+WHY_AI = ("AI活用の|推進", "効果を見込める業務から、段階的にご提案します。")
 
 
 def st_why(key, title="集客と採用の|支援経験をもとに、|実行できる計画を|策定します。", reasons=WHY_REASONS, sid="why", people=()):
@@ -225,5 +251,5 @@ def story_sections(key):
     body = name_sections((chr(10) * 2).join(STORY[key]["secs"](key) + tail))
     return f"""{sv_css()}{css}
     <div class="st">
-{body.replace("@@NEED@@", st_need(key) + st_toc(body))}
+{body.replace("@@NEED@@", st_need(key) + st_toc(body)).replace("@@NAME@@", WEB_DETAIL[key]["name"].replace("・", ""))}
     </div>"""

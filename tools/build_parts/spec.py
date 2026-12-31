@@ -43,21 +43,21 @@ def spec_claim(w, key):
 def spec_web_index(w, key):
     """集客・採用の一覧のページ（正本は web_page_index.py・web_index.py・web_menu.py）"""
     d, x, s = WEB_MENU[key], WEB_INDEX[key], INDEX_STORY[key]
-    m = {m["id"]: m for m in d["menus"]}
+    m = ix_menus(key)
     what = {s["top"]["id"]: s["top"]["what"], **{k: v[1] for k, v in s["cards"].items()}}
     plain = lambda t: t.replace("|", "")
     w(f"* **冒頭の一文:** {plain(x['message'])}")
     w(f"* **冒頭の文:** {plain(s['lead'])}")
     w("")
-    w("**どこに課題があるかは、当社が特定します。**（状況から選ぶ表。現在の状況 → 考えられる原因 → 最初に行うこと）")
+    w("**どこに課題があるかは、当社が特定します。**（状況から選ぶ表。現在の状況 → 関連するサービス。原因は書かない）")
     w("")
-    for now, why, do, i in s["find"]:
-        w(f"* **{plain(now)}:** {why} → {do}（{m[i]['name']}）")
+    for now, i in s["find"]:
+        w(f"* **{plain(now)}:** {m[i]['name']}")
     w("")
-    w(f"**{plain(s['road'][0])}**（全体像の表。{s['road'][1]}・離れる理由・確認する数字・当社の支援）")
+    w(f"**{plain(s['road'][0])}**（全体像の表。{s['road'][1]}・確認する数字・当社の支援）")
     w("")
-    for name, act, lose, num, ids in s["road"][2]:
-        w(f"* **{name}:** {plain(act)}／{plain(lose)}／{plain(num)} → {'・'.join(m[i]['name'] for i in ids)}")
+    for name, act, num, ids in s["road"][2]:
+        w(f"* **{name}:** {plain(act)}／{plain(num)} → {'・'.join(m[i]['name'] for i in ids)}")
     w("")
     w("**サービス一覧**（1メニュー＝1つのリンク。料金は載せず、それぞれの詳しいページで見せる）")
     w("")
