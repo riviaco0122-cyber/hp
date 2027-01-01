@@ -5,9 +5,9 @@
 /* 書体はホームページと同じにする：見出しと札の題は細い明朝で字間を取る。強調は太さでなく、色と大きさで付ける */
 .st :where(b, strong, th, dt, h2, h3, h4, h5) { font-weight: 400; }
 .st :where(h2, h3, h4) { font-family: var(--font-serif); letter-spacing: 0.04em; }
-/* 見出しの上の小さな英字（ホームページの .eyebrow と同じ） */
-.st h2[data-en]::before { content: attr(data-en) / ""; display: block; margin-bottom: 12px; font-family: var(--font-en); font-size: 15px; font-weight: 500; line-height: 1.6; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-shu); }
-.st :is(.st-case, #price, .st-free, .sv-band, .is-deep, .hi-reply) h2[data-en]::before { color: #ff9e7d; }
+/* 見出しの上に、その節の役割を小さく出す（文字は web_story.py の SEC_NAMES） */
+.st h2[data-label]::before { content: attr(data-label); display: block; margin-bottom: 14px; font-family: var(--font-sans); font-size: 15px; font-weight: 500; line-height: 1.6; letter-spacing: 0.1em; color: #a83f20; }
+.st :is(.st-case, #price, .st-free, .sv-band, .is-deep, .hi-reply) h2[data-label]::before { color: #ff9e7d; }
 .st-h { font-family: var(--font-serif); font-weight: 300; font-size: var(--t-h2); line-height: 1.45; letter-spacing: 0.06em; }
 
 /* 1 冒頭：画面いっぱいの写真。光の当たる手元は上に残し、下と左を深い緑に沈めて文字を置く */
@@ -86,6 +86,12 @@
 .st-sheet .is-last th { font-size: var(--t-h3); }
 .st-sheet .is-last td { font-family: var(--font-serif); font-size: var(--t-fig); line-height: 1; color: #b5301f; background: #fdf1ee; }
 .st-sheet .is-last small { margin-left: 2px; font-size: var(--t-body); }
+/* 失敗例の図：どこが失敗なのかを、図の上の帯で言い切る */
+.st-bad { margin-top: 56px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.st .st-bad > :last-child { width: auto; max-width: none; margin: 0; border-radius: 0; box-shadow: none; }
+.st-bad > p { display: flex; align-items: center; gap: 8px 20px; padding: 16px 30px; color: #fff; background: #a8331a; }
+.st-bad > p b { flex: none; padding: 2px 14px 3px; font-size: var(--t-note); font-weight: 500; color: #a8331a; background: #fff; }
+.st-bad > p span { font-size: var(--t-body); font-weight: 500; line-height: 1.6; }
 .st-pains { width: 100%; margin-top: 64px; border-collapse: collapse; }
 .st-pains thead th { padding: 0 32px 14px 0; font-size: var(--t-note); font-weight: 400; text-align: left; color: #a83f20; border-bottom: 2px solid var(--c-forest); }
 .st-pains tbody :is(th, td) { width: 50%; padding: 20px 48px 20px 0; font-size: var(--t-body); line-height: 1.8; text-align: left; vertical-align: middle; border-bottom: 1px solid #ccd5ce; }
@@ -424,6 +430,9 @@
   .st-sheet .is-last th { font-size: var(--t-sm); }
   .st-sheet .is-last small { margin: 0; font-size: var(--t-sm); }
   .st-desk.is-tight { padding-bottom: 60px; }
+  .st-bad { margin-top: 28px; border-radius: 6px; }
+  .st-bad > p { align-items: flex-start; gap: 12px; padding: 13px 16px 14px; }
+  .st-bad > p b { margin-top: 2px; padding: 1px 9px 2px; font-size: var(--t-sm); }
   .st-pains { margin-top: 32px; }
   .st-pains thead { display: none; }
   .st-pains :is(tbody, tr, th, td) { display: block; }
@@ -501,7 +510,7 @@
   .st-book figcaption b { display: block; font-size: var(--t-h3); }
   .st-book figcaption { display: block; }
   .st-book__act { margin-top: 14px; }
-  .st-book__act a { flex: 1 1 auto; gap: 6px; padding: 0 10px; font-size: var(--t-sm); }
+  .st-book__act a { flex: 1 1 auto; justify-content: center; gap: 5px; padding: 0 8px; font-size: var(--t-sm); letter-spacing: 0; }
   .st-book__act a:only-child { flex: none; padding-inline: 18px; }
   .st-book__act small { font-size: 11px; }
   .st-book figcaption > small { display: block; margin-top: 10px; font-size: var(--t-sm); color: #a83f20; }

@@ -33,6 +33,11 @@ def shot2(name, alt, eager=False):
     return f'<picture><source media="(max-width: 899px)" srcset="images/samples/{name}-sp.webp" width="{w}" height="{h}">{shot(name, alt, eager=eager)}</picture>'
 
 
+def shot_duo(pc, sp, alt):
+    """ホームページの見本：パソコンの画面の右下に、スマートフォンの画面を重ねる。トップページの「私たちのメディア」と同じ見せ方（人の指摘 2027-01-01「riviaのホームページみたいな感じで、スマホとPC版を事例に」）。見た目は css/service-site.css の .hp-duo"""
+    return f'<span class="hp-duo"><span class="hp-duo__pc">{shot(pc, alt + "（パソコン表示）")}</span><span class="hp-duo__sp">{shot(sp, alt + "（スマートフォン表示）")}</span></span>'
+
+
 def fig(cls, body, label=""):
     """見本の枠。label は読み上げ用の説明。架空の会社であることは、絵ごとに書かず、ページの終わりに1行だけ書く（web_short.py の sv_next）"""
     return f'<figure class="{cls}"{f" role={chr(34)}group{chr(34)} aria-label={chr(34)}見本：{e(label)}{chr(34)}" if label else ""}>{body}</figure>'

@@ -30,20 +30,52 @@
 .hp-ga .is-worst b { font-family: var(--font-serif); font-weight: 400; font-size: var(--t-fig); line-height: 1.15; }
 .hp-ga li:last-child i::after { background: #b5431f; }
 
-/* 事例の図：構成の順番の比較 */
+/* 問い合わせの決め手：割合の棒と、載せる内容 */
+.hp-dec { padding-block: 112px; background: #fff; }
+.hp-dec__head, .hp-tr__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24em); align-items: end; gap: 20px 72px; }
+.hp-dec__head p, .hp-tr__head p { font-size: var(--t-body); line-height: 1.9; }
+.hp-dec table { width: 100%; margin: 52px 0 24px; border-collapse: collapse; }
+.hp-dec :is(th, td) { padding: 22px 32px 22px 0; text-align: left; vertical-align: middle; border-bottom: 1px solid #d3dad5; }
+.hp-dec thead th { padding-block: 0 14px; font-size: var(--t-note); color: #a83f20; border-bottom: 2px solid var(--c-forest); }
+.hp-dec tbody th { width: 25%; font-family: var(--font-serif); font-size: var(--t-h4); line-height: 1.6; }
+.hp-dec td { font-size: var(--t-body); line-height: 1.7; }
+.hp-dec__bar { position: relative; width: 38%; }
+.hp-dec__bar span { display: inline-block; vertical-align: middle; width: calc((100% - 104px) * var(--v) / 100%); height: 34px; background: linear-gradient(90deg, #2d6245, #4a7d61); }
+.hp-dec__bar b { margin-left: 14px; font-family: var(--font-serif); font-size: 30px; line-height: 1; vertical-align: middle; }
+.hp-dec__bar b small { margin-left: 2px; font-size: var(--t-note); }
+.hp-dec .is-low span { background: #b9c6bc; }
 
-/* 主役の図：1枚の画面と、配置の理由 */
-.hp-bp { max-width: 1320px; margin-inline: auto; }
-.hp-bp > li { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
-.hp-bp picture, .hp-bp img { display: block; width: 100%; height: auto; }
-.hp-bp picture { position: relative; box-shadow: 0 34px 50px -20px rgba(12, 34, 20, 0.4), 0 0 0 1px #d9ddd6; clip-path: inset(0 -60px 0 -60px); }
-.hp-bp > li:last-child picture { clip-path: inset(0 -60px -80px -60px); }
-.hp-bp > li > div { position: relative; align-self: stretch; display: grid; align-content: center; padding: 0 0 0 96px; border-top: 1px solid #d3dad5; }
+/* パソコンの画面に、スマートフォンの画面を重ねる（トップページの .mcol__shots と同じ） */
+.hp-duo { position: relative; display: block; padding: 0 5% 6% 0; }
+.hp-duo__pc { display: block; overflow: hidden; border: 1px solid #cfd8d1; border-radius: 8px; background: #fff; box-shadow: 0 24px 52px rgba(20, 30, 24, 0.2); }
+.hp-duo__sp { position: absolute; right: 0; bottom: 0; width: 22%; overflow: hidden; border: 5px solid #1f2420; border-radius: 20px; background: #fff; box-shadow: 0 18px 36px rgba(20, 30, 24, 0.32); }
+.hp-duo img { display: block; width: 100%; height: auto; }
+.st .st-page:has(.hp-duo) { overflow: visible; margin-right: 0; box-shadow: none; }
+.st .st-page a:has(.hp-duo) { width: auto; padding: 0; }
+
+/* 業種ごとの見本：1社を1行に。左に画面の組、右に設計の考え方 */
+.hp-tr { padding-block: 112px 120px; background: #e3ece5; }
+.hp-tr ol { display: grid; gap: 88px; margin-top: 64px; }
+.hp-tr li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 64px; }
+.hp-tr__kind { font-size: var(--t-body); font-weight: 500; letter-spacing: 0.1em; color: #a83f20; }
+.hp-tr h3 { margin-top: 8px; font-size: 28px; line-height: 1.6; letter-spacing: 0.06em; }
+.hp-tr dl { margin: 22px 0 28px; }
+.hp-tr dl > div { padding: 14px 0; border-top: 1px solid #b9c9bd; }
+.hp-tr dl > div:last-child { border-bottom: 1px solid #b9c9bd; }
+.hp-tr dt { font-size: var(--t-note); color: var(--c-forest); }
+.hp-tr dd { margin: 2px 0 0; font-size: var(--t-body); line-height: 1.7; }
+
+/* 主役の図：1枚の画面と、そこで答える疑問 */
+.hp-bp { max-width: 1160px; margin-inline: auto; }
+.hp-bp > li { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+.hp-bp img { display: block; width: 100%; height: auto; box-shadow: 0 34px 50px -20px rgba(12, 34, 20, 0.4), 0 0 0 1px #d9ddd6; clip-path: inset(0 -60px 0 -60px); }
+.hp-bp > li:last-child img { clip-path: inset(0 -60px -80px -60px); }
+.hp-bp > li > div { position: relative; display: grid; align-content: center; padding-left: 104px; border-top: 1px solid #d3dad5; }
 .hp-bp > li:last-child > div { border-bottom: 1px solid #d3dad5; }
 .hp-bp > li > div::before { content: ""; position: absolute; left: 0; top: 50%; width: 40px; border-top: 1px solid var(--c-forest); }
-.hp-bp b { position: absolute; left: 36px; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; translate: 0 -50%; font-family: var(--font-serif); font-weight: 400; font-size: var(--t-h3); color: #fff; background: var(--c-forest); border-radius: 50%; }
-.hp-bp h3 { font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
-.hp-bp p { margin-top: 2px; font-size: var(--t-body); line-height: 1.7; }
+.hp-bp b { position: absolute; left: 36px; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: 0 -50%; font-family: var(--font-serif); font-size: var(--t-h3); color: #fff; background: var(--c-forest); border-radius: 50%; }
+.hp-bp h3 { font-size: var(--t-h3); line-height: 1.5; }
+.hp-bp p { margin-top: 6px; font-size: var(--t-body); line-height: 1.8; }
 .hp-bp > li:last-child b { background: #b5431f; }
 
 /* 料金：3つのプランの比較表 */
@@ -272,13 +304,33 @@
   .hp-ga li:last-child { padding-bottom: 18px; }
 
 
+  .hp-dec { padding-block: 60px; }
+  .hp-dec__head, .hp-tr__head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hp-dec table { margin: 24px 0 16px; }
+  .hp-dec thead { display: none; }
+  .hp-dec :is(tbody, tr, th, td) { display: block; width: auto; padding: 0; border: 0; }
+  .hp-dec tr { padding: 14px 0 15px; border-top: 1px solid #d3dad5; }
+  .hp-dec tbody th { width: auto; }
+  .hp-dec__bar { margin: 4px 0 6px; }
+  .hp-dec__bar span { width: calc((100% - 84px) * var(--v) / 100%); height: 18px; }
+  .hp-dec__bar b { margin-left: 10px; font-size: 24px; }
+  .hp-dec td:last-child { font-size: var(--t-note); }
+
+  .hp-duo__sp { width: 27%; border-width: 4px; border-radius: 14px; }
+  .hp-tr { padding-block: 60px; }
+  .hp-tr ol { gap: 48px; margin-top: 30px; }
+  .hp-tr li { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hp-tr h3 { margin-top: 2px; font-size: 22px; }
+  .hp-tr dl { margin: 12px 0 14px; }
+  .hp-tr dl > div { padding: 9px 0 10px; }
+
   /* 画面と理由を左右に並べたまま縮め、ページ全体の構成を1画面で見せる */
   .hp-bp > li { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
-  .hp-bp > li > div { padding: 6px 0 6px 14px; }
+  .hp-bp > li > div { padding: 0 0 0 20px; }
   .hp-bp > li > div::before { display: none; }
   .hp-bp b { left: -13px; width: 26px; height: 26px; font-size: 15px; }
-  .hp-bp h3 { padding-left: 6px; font-size: var(--t-note); letter-spacing: 0; }
-  .hp-bp p { padding-left: 6px; font-size: var(--t-sm); letter-spacing: 0; line-height: 1.55; }
+  .hp-bp h3 { font-size: var(--t-note); letter-spacing: 0; }
+  .hp-bp p { margin: 0; font-size: var(--t-sm); letter-spacing: 0; line-height: 1.5; }
 
   .hp-plan { margin: 36px calc(-1 * var(--gutter)) 0 0; }
   .hp-plan table { width: 660px; }
@@ -300,9 +352,4 @@
   .st-procs:has(.is-pre > small) .is-pre li:last-child h4 { margin-right: 0; }
   .st-procs:has(.is-pre > small) .is-post { margin: 0; background: none; }
   .st .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b { width: auto; padding: 0; background: none; border: 0; }
-}
-
-@media (min-width: 600px) and (max-width: 899px) {
-  .st-book:not(.is-small) figure:not(:first-child):has(picture) figcaption { float: left; width: calc(100% - 520px); }
-  .st-book:not(.is-small) figure:not(:first-child):has(picture) .st-page { width: 480px; margin-left: auto; }
 }

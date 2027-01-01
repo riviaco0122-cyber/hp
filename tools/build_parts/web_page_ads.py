@@ -20,13 +20,13 @@ def ad_ways(title, lead, heads, rows, note):
 
 def ad_boards(title, scene, stages, fact=""):
     """扱う媒体の一覧：景色の写真の上に、検討の段階ごとの広告の画面を1枚ずつ浮かべる（人の指摘 2027-01-01「文字が多すぎる」「みづらい」「デザインがひどすぎる」）。
-    上のすりガラスの帯は右へ細くなり、人数の多さを示す。スマホは横に送り、帯が現在の段階を示す（js/main.js の .ad-stage）。扱うと人が確認した媒体だけを載せる。
+    上のすりガラスの帯は右へ細くなり、人数の多さを示す。スマホは横に送らせず、3つの層を縦に積んで、左の下向きの三角形で絞り込みを示す。扱うと人が確認した媒体だけを載せる。
     scene は背景の写真。stages は [(層, 状態, 画面, 画面の説明, 広告の役割, 配信先, [ロゴ], 媒体の名前, (リンク先, 文字))]。fact は、この図を見る理由になる事実（出典つき）"""
     li = ""
     for name, state, img, alt, role, who, logos, media, link in stages:
         icons = "".join(f'<img src="images/media/{g}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">' for g in logos)
-        li += f"""<li><h3 class="visually-hidden">{e(name)}：{e(state)}</h3><figure>{shot(img, alt)}</figure><div class="ad-shots__txt"><p class="ad-shots__role">{e(role)}</p><p class="ad-shots__who">{e(who)}</p>{f'<p class="ad-shots__logo">{icons}</p>' if icons else ""}{f"<p>{lines_html(media)}</p>" if media else ""}{f'<a href="{link[0]}">{e(link[1])}</a>' if link else ""}</div></li>"""
-    band = "".join(f'<span{" class=" + chr(34) + "is-on" + chr(34) if not i else ""}><b>{e(x[0])}</b>{e(x[1])}</span>' for i, x in enumerate(stages))
+        li += f"""<li><h3 class="visually-hidden">{e(name)}：{e(state)}</h3><figure>{shot(img, alt)}</figure><p class="ad-shots__name" aria-hidden="true"><b>{e(name)}</b>{e(state)}</p><div class="ad-shots__txt"><p class="ad-shots__role">{e(role)}</p><p class="ad-shots__who">{e(who)}</p>{f'<p class="ad-shots__logo">{icons}</p>' if icons else ""}{f"<p>{lines_html(media)}</p>" if media else ""}{f'<a href="{link[0]}">{e(link[1])}</a>' if link else ""}</div></li>"""
+    band = "".join(f'<span><b>{e(x[0])}</b>{e(x[1])}</span>' for x in stages)
     bg, w, h = webp_cover(scene, 1600)
     return f"""    <section class="ad-boards" id="boards">
       <div class="container reveal"><h2 class="sv-h">{lines_html(title)}</h2></div>
@@ -102,7 +102,7 @@ def search_ads_secs(key):
         st_issue("クリックは増えている。|受注に|つながっていない。", ad_screen("a-terms", "検索語句レポート。クリックは前月から38%増えたが、問い合わせは10件で変わらない。中古・求人・直し方など、問い合わせが0件の5つの語句に、費用の69%がかかっている", "検索広告の、検索語句レポート"),
                  [("クリックが増えても、|問い合わせが増えない", "依頼につながらない語句を、配信から除きます。"),
                   ("広告を開いた直後に|離脱される", "広告文とページの内容をそろえます。"),
-                  ("費用対効果を|判断できない", "経路ごとに問い合わせを計測します。")]),
+                  ("費用対効果を|判断できない", "経路ごとに問い合わせを計測します。")], bad="費用の69%が、|成果のない検索に使われています。"),
         st_case("配信対象の見直しで、|見積もりの依頼が|月平均9件に。", "検索広告の運用を、|当社が支援した実績です。", [case_row("koumuten", False)], "成果は、業種・地域・時期により異なります。以前の件数は別のWeb広告による問い合わせ、6か月後の件数は見積もりの依頼です。"),
         st_plan("配信の前に、|3つの条件を|確定します。", "条件ごとに、判断の基準を明記します。",
                 [("どの検索に|配信するか", "依頼につながる目的か、競合の出稿は多いか", "配信する語句と、|除外する語句"),
@@ -162,7 +162,7 @@ def sns_ads_secs(key):
         st_issue("反応は増えている。|予約は、|増えていない。", ad_screen("a-sns", "SNS広告の配信結果。いいねは前月から41%増えて1,300件になったが、相談会の予約は4件で変わらない。最適化の目標が、いいねとコメントを増やす設定になっている", "SNS広告の配信結果"),
                  [("「いいね」が増えても、|予約が増えない", "配信の目的を、予約と問い合わせに変更します。"),
                   ("配信を続けるほど、|反応が下がる", "訴求の異なる広告へ、計画的に差し替えます。"),
-                  ("来訪しても、|予約せずに離脱する", "来訪した人に、検討の材料を再度届けます。")]),
+                  ("来訪しても、|予約せずに離脱する", "来訪した人に、検討の材料を再度届けます。")], bad="「いいね」は41%増えても、|予約は4件のままです。"),
         st_case("新規予約は|月平均24件、|見学会は|月平均15組に。", "SNS広告の運用を、|当社が支援した実績です。", [case_row(k, False) for k in ("seitai", "kengakukai")], "成果は、業種・地域・時期により異なります。"),
         st_plan("制作の前に、|3つの方針を|確定します。", "届ける相手と、伝える理由を先に決めます。",
                 [("誰に|届けるか", "顧客の商圏と関心、来訪と予約のデータ", "3種類の配信対象と、|除外する対象"),
@@ -224,7 +224,7 @@ def recruit_ads_secs(key):
         st_issue("掲載を続けても、|応募が|集まらない。", ad_screen("a-jobs", "求人の管理画面。5件の求人を28日以上掲載し、表示回数は前月から24%増えたが、応募は2件で変わらない。看護師は表示、介護職は閲覧、送迎ドライバーは応募の段階で止まっている", "求人の管理画面"),
                  [("求人が、|ほとんど表示されない", "職種名を、検索される語句に合わせます。"),
                   ("閲覧されても、|応募に至らない", "1日の流れと、負担の大きい業務を明記します。"),
-                  ("採用しても、|早期の離職が続く", "入社後の声をもとに、求人を修正します。")]),
+                  ("採用しても、|早期の離職が続く", "入社後の声をもとに、求人を修正します。")], bad="表示は24%増えても、|応募は2件のままです。"),
         st_plan("配信の前に、|3つの配分を|確定します。", "職種ごとに、媒体と予算を配分します。",
                 [("どの職種に|配分するか", "欠員の影響、募集の難しさ、採用の期限", "優先する職種と、|職種ごとの予算"),
                  ("どの媒体で、|誰に届けるか", "求職者の人数、転職を考える時期、採用ページの来訪者", "求人サイトとSNSの配分、|SNSの配信対象"),
