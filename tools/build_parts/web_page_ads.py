@@ -18,10 +18,10 @@ def ad_ways(title, lead, heads, rows, note):
     return st_ways(title, lead, heads, rows).replace("<span>○ 標準で対応</span><span>△ 貴社での対応、または別途費用が必要</span>", "".join(f"<span>{e(x)}</span>" for x in note)).replace("依頼方法の比較", "広告の方法の比較")
 
 
-def ad_boards(title, scene, stages):
+def ad_boards(title, scene, stages, fact=""):
     """扱う媒体の一覧：景色の写真の上に、検討の段階ごとの広告の画面を1枚ずつ浮かべる（人の指摘 2027-01-01「文字が多すぎる」「みづらい」「デザインがひどすぎる」）。
     上のすりガラスの帯は右へ細くなり、人数の多さを示す。スマホは横に送り、帯が現在の段階を示す（js/main.js の .ad-stage）。扱うと人が確認した媒体だけを載せる。
-    scene は背景の写真。stages は [(層, 状態, 画面, 画面の説明, 広告の役割, 配信先, [ロゴ], 媒体の名前, (リンク先, 文字))]"""
+    scene は背景の写真。stages は [(層, 状態, 画面, 画面の説明, 広告の役割, 配信先, [ロゴ], 媒体の名前, (リンク先, 文字))]。fact は、この図を見る理由になる事実（出典つき）"""
     li = ""
     for name, state, img, alt, role, who, logos, media, link in stages:
         icons = "".join(f'<img src="images/media/{g}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">' for g in logos)
@@ -33,19 +33,19 @@ def ad_boards(title, scene, stages):
       <div class="ad-stage"><img class="ad-stage__bg" src="{bg}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">
         <div class="ad-band" aria-hidden="true">{band}</div>
         <ol class="ad-shots">{li}</ol></div>
-      <p class="container ad-boards__note">各ロゴは、各社の商標です。</p>
+      {f'<div class="container ad-boards__fact">{fact}</div>' if fact else ""}<p class="container ad-boards__note">各ロゴは、各社の商標です。</p>
     </section>"""
 
 
-def ad_flow(plan, ready, first):
+def ad_flow(plan, ready, first, reply="問い合わせに|早めに返信"):
     """ご支援の流れ：3ページで工程は同じ。伺うこと・設計するもの・確かめるものだけ変える"""
     return dict(title="ご契約の前に、|配信計画と費用を|確定します。", lead="",
                 phases=[dict(name="ご契約前", fee="無料", steps=[
                             ("ご相談", first, "原則24時間以内に|返信", ""),
-                            ("お見積もり", "計画と費用を|確認", plan, "お見積もり")]),
+                            ("お見積もり", "計画と費用を|確認", plan + "と|開始時期を提示", "お見積もり")]),
                         dict(name="ご契約後", fee="広告費の20%（税別）", note="ここから費用が発生します", steps=[
                             ("設計・|制作", "広告の内容を|確認・承認", ready, "広告の|設計書"),
-                            ("配信|開始", "問い合わせや|応募に対応", "配信を設定し、|初期の結果を確認", ""),
+                            ("配信|開始", reply, "配信を設定し、|初期の結果を確認", ""),
                             ("毎月の|改善", "結果を確認し、|翌月の方針を決定", "結果を分析し、|改善策を提案", "月次|レポート")],
                             terms=[("手数料の下限", "月3万円"), ("最低契約期間", "1か月"), ("解約", "終了希望日の1週間前までに|ご連絡ください。")])])
 
@@ -74,7 +74,7 @@ def ad_stages(title, lead, stages, end):
     </section>"""
 
 
-def ad_audience(title, lead, steps, loop):
+def ad_audience(title, lead, steps, loop, start):
     """配信対象の設計：左から右へ、3種類の配信を順に読む。来訪とCVのデータが右から左へ戻り、次の配信に使われることを下の線で示す（人の指摘 2026-12-26「単純なエリアターゲティングではない」）。
     steps は [(名前, 届く層, 対象, 訴求内容)]。人数の例は置かない（顧客の状況で変わり、何の数字か伝わらない）"""
     heads = ("対象となる人", "訴求内容")
@@ -82,7 +82,8 @@ def ad_audience(title, lead, steps, loop):
     return f"""    <section class="ad-diag is-deep" id="how">
       <div class="container"><div class="ad-diag__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{lines_html(lead)}</p></div>
         <ol class="ad-stages ad-aud reveal" style="--n: 3">{li}</ol>
-        <p class="ad-aud__loop reveal"><span>{lines_html(loop)}</span></p></div>
+        <p class="ad-aud__loop reveal"><span>{lines_html(loop)}</span></p>
+        <p class="ad-aud__start">{lines_html(start)}</p></div>
     </section>"""
 
 
@@ -116,7 +117,8 @@ def search_ads_secs(key):
             ("検索広告", "顕在層", "依頼先を探して|検索した人", "対応内容と|費用の目安"),
             ("リターゲティング", "準顕在層", "サイトを訪れ、|相談前の人", "施工事例、|選ばれる理由"),
             ("拡張配信", "潜在層", "相談した人と|特徴が近い人", "相談が増えた|見出しと説明")],
-            "来訪と問い合わせのデータを蓄積し、|翌月の配信に反映"),
+            "来訪と問い合わせのデータを蓄積し、|翌月の配信に反映",
+            "来訪者が少ない時期は、検索広告から始め、|データがたまり次第、配信を広げます。"),
         st_ops(key),
         st_why(key, "集客支援の経験を、|広告の設計に|活かします。", [
             ("商圏とデータを|踏まえた配信設計", "静岡を拠点に培った経験と、来訪のデータをもとに設計します。"),
@@ -174,7 +176,8 @@ def sns_ads_secs(key):
             ("興味関心セグメント", "潜在層", "関連分野に|関心のある人", "課題に気づく|きっかけ"),
             ("リターゲティング", "準顕在・顕在層", "サイトを訪れ、|予約前の人", "事例と費用、|当日の流れ"),
             ("拡張配信", "潜在層", "予約した人と|特徴が近い人", "予約が増えた|画像と見出し")],
-            "来訪と予約のデータを蓄積し、|翌月の配信に反映"),
+            "来訪と予約のデータを蓄積し、|翌月の配信に反映",
+            "来訪者が少ない時期は、興味関心から始め、|データがたまり次第、配信を広げます。"),
         st_ops(key),
         st_why(key, "集客支援の経験を、|訴求の設計に|活かします。", [
             ("既存顧客を起点にした|訴求設計", "既存の顧客が、貴社を選んだ理由をもとに設計します。"),
@@ -216,7 +219,8 @@ def recruit_ads_secs(key):
         ad_boards("転職への関心で、|媒体を選びます。", "green-hills", [
             ("潜在層", "考えていない", "v-c-reel", "縦型の動画の求人広告", "きっかけをつくる", "関心のある人へ配信", ["tiktok", "line"], "TikTok、LINE", ()),
             ("準顕在層", "条件により検討", "v-c-feed", "投稿の間に表示される求人広告", "不安に答える", "採用ページを見た人へ配信", ["instagram", "facebook", "youtube", "tiktok"], "Instagram、Facebook、|YouTube、TikTok", ()),
-            ("顕在層", "探している", "v-c-jobs", "求人サイトの検索結果", "決め手を示す", "仕事を探している人へ配信", ["google-ads", "instagram", "facebook"], "Indeed、求人ボックス、|スタンバイ、Google広告、|Instagram、Facebook", ())]),
+            ("顕在層", "探している", "v-c-jobs", "求人サイトの検索結果", "決め手を示す", "仕事を探している人へ配信", ["google-ads", "instagram", "facebook"], "Indeed、求人ボックス、|スタンバイ、Google広告、|Instagram、Facebook", ())],
+            fact=f"<p>{lines_html('転職活動をしている正社員は、|4.4%です。|まだ探していない人にも、|広告で先に知らせます。')}</p>" + proof_src("全国の20〜50代の正社員に聞いた、2026年9月の転職活動の実施率。", [("マイナビ「2026年9月度 中途採用・転職活動の定点調査」", "https://career-research.mynavi.jp/reserch/20261030_116833/")])),
         st_issue("掲載を続けても、|応募が|集まらない。", ad_screen("a-jobs", "求人の管理画面。5件の求人を28日以上掲載し、表示回数は前月から24%増えたが、応募は2件で変わらない。看護師は表示、介護職は閲覧、送迎ドライバーは応募の段階で止まっている", "求人の管理画面"),
                  [("求人が、|ほとんど表示されない", "職種名を、検索される語句に合わせます。"),
                   ("閲覧されても、|応募に至らない", "1日の流れと、負担の大きい業務を明記します。"),
@@ -256,9 +260,9 @@ def recruit_ads_secs(key):
 
 STORY.update({
     "search-ads": dict(lead="検索語句と問い合わせを照合し、|成果の出ない配信を停止します。", secs=search_ads_secs, css=("service-ads",),
-                       flow=ad_flow("配信する語句・対象・|予算案を提示", "設計書と|広告文を作成", "対象の事業と|地域を共有")),
+                       flow=ad_flow("配信する語句・対象、|予算案", "設計書と|広告文を作成", "対象の事業と|地域を共有")),
     "sns-ads": dict(lead="興味関心と来訪データで配信対象を設計し、|複数の訴求を検証します。", secs=sns_ads_secs, css=("service-ads",),
-                    flow=ad_flow("配信対象と訴求、|予算案を提示", "設計書と|広告を制作", "広めたい商品と|対象の顧客を共有")),
+                    flow=ad_flow("配信対象と訴求、|予算案", "設計書と|広告を制作", "広めたい商品と|対象の顧客を共有")),
     "recruit-ads": dict(lead="応募が止まる段階を特定し、|求人の内容、媒体、予算を見直します。", secs=recruit_ads_secs, css=("service-ads",),
-                        flow=ad_flow("職種・媒体ごとの|予算案を提示", "設計書と|広告を制作", "募集する職種と|時期を共有")),
+                        flow=ad_flow("職種・媒体ごとの|予算案", "設計書と|広告を制作", "募集する職種と|時期を共有", "応募者に|早めに返信")),
 })

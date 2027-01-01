@@ -240,9 +240,9 @@ def st_why(key, title="集客と採用の|支援経験をもとに、|実行で�
 def st_ways(title, lead, heads, rows):
     """依頼方法の比較表（人の指摘 2026-12-26「比較表の方がパッとわかりやすい」）。heads の先頭が当社。狭い画面では項目の列を固定して横に送る。ほかを下げる言い方はしない。中身の先頭の ○・△ は判定の印になる。○ は印だけを出し、△ だけ理由を添える（人の指摘 2027-01-01「文字が多すぎる」）。全部の列に同じ軸を当て、当社にも △ を付ける"""
     kind = {"○": "yes", "△": "part"}
-    mark = lambda x: f'<i class="is-{kind[x[0]]}">{x[0]}</i>{"" if x[0] == "○" else lines_html(x[1:])}' if x[0] in kind else lines_html(x)
+    mark = lambda x, own: f'<i class="is-{kind[x[0]]}">{x[0]}</i>{"" if x[0] == "○" and not own else lines_html(x[1:])}' if x[0] in kind else lines_html(x)
     th = "".join(f'<th scope="col"{" class=is-own" if i == 0 else ""}>{lines_html(h)}</th>' for i, h in enumerate(heads))
-    tr = "".join(f'<tr><th scope="row">{e(n)}</th>{"".join(f"""<td{" class=is-own" if i == 0 else ""}>{mark(x)}</td>""" for i, x in enumerate(xs))}</tr>' for n, *xs in rows)
+    tr = "".join(f'<tr><th scope="row">{e(n)}</th>{"".join(f"""<td{" class=is-own" if i == 0 else ""}>{mark(x, i == 0)}</td>""" for i, x in enumerate(xs))}</tr>' for n, *xs in rows)
     return f"""    <section class="st-ways" id="ways">
       <div class="container reveal"><h2 class="sv-h">{lines_html(title)}</h2><p>{e(lead)}</p>
         <div class="tbl-x" tabindex="0" role="region" aria-label="依頼方法の比較"><table><thead><tr><td></td>{th}</tr></thead><tbody>{tr}</tbody></table></div><p class="st-ways__note"><span>○ 標準で対応</span><span>△ 貴社での対応、または別途費用が必要</span></p></div>
