@@ -59,7 +59,7 @@ OPS = {
 
 
 def st_ops(key):
-    """実務の工程：時期ごとに、作業と行う理由（人の指摘 2026-12-31「なんで追加した方が良いのか初心者からしたら分からん」）を1行ずつ。作業名だけで中身が分かるようにし、説明の列は置かない（人の指摘 2027-01-01「引き算の思考で」）"""
+    """実務の工程（開いて読む）：時期ごとに、作業と行う理由（人の指摘 2026-12-31「なんで追加した方が良いのか初心者からしたら分からん」）を1行ずつ。作業名だけで中身が分かるようにし、説明の列は置かない（人の指摘 2027-01-01「引き算の思考で」）"""
     o = OPS[key]
     group = lambda n, xs: "".join(f'<tr>{f"""<th scope="rowgroup" rowspan="{len(xs)}" class="st-ops__when">{e(n)}</th>""" if i == 0 else ""}<th scope="row">{e(a)}</th><td>{e(w)}</td></tr>' for i, (a, w) in enumerate(xs))
     body = "".join(f"<tbody>{group(n, xs)}</tbody>" for n, xs in o["steps"])
@@ -69,5 +69,6 @@ def st_ops(key):
         src = f'<p class="st-ops__link">{e(a)}<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></p>{src}'
     return f"""    <section class="st-ops" id="ops">
       <div class="container reveal"><div class="st-ops__head"><h2 class="st-h">{lines_html(o["title"])}</h2><p>{lines_html(o["lead"])}</p></div>
-        <table><caption class="visually-hidden">時期ごとの作業と、行う理由</caption><thead><tr><th scope="col">時期</th><th scope="col">作業</th><th scope="col">行う理由</th></tr></thead>{body}</table>{src}</div>
+        <details class="st-ops__d"><summary>{"・".join(n for n, _ in o["steps"])}の作業と、行う理由<b>一覧を開く</b></summary>
+        <table><caption class="visually-hidden">時期ごとの作業と、行う理由</caption><thead><tr><th scope="col">時期</th><th scope="col">作業</th><th scope="col">行う理由</th></tr></thead>{body}</table>{src}</details></div>
     </section>"""

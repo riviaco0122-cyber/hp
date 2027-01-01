@@ -89,6 +89,17 @@ P.ad1=()=>cr('v',`${ph('u-old-house-hall','62% 60%')}<h1><span>縁側のある�
 P.ad2=()=>cr('q',`<h1>直す費用を、<br>先に知る。</h1><p>木造30坪・築45年の計算例</p><p class="yen">1,150〜1,480<small>万円</small></p><ul>${[['水回り',390],['耐震・基礎',340],['内装・電気',300],['断熱・窓',280]].map(([a,v])=>`<li>${a}<i style="width:${v/390*230}px"></i>${v}</li>`).join('')}</ul>${cf}`);
 P.ad3=()=>cr('k',`<h1>築50年。<br>直せるか、先に確かめる。</h1><div>${ph('u-old-wooden-row','18% 50%')}<i style="left:150px;top:6px">1</i><i style="left:104px;top:140px">2</i><i style="left:262px;top:232px">3</i></div><ol><li><i>1</i>屋根<span>雨もりの跡</span></li><li><i>2</i>柱<span>傾き</span></li><li><i>3</i>床下<span>湿気・腐れ</span></li></ol>${cf}`);
 
+/* ---------- SNS広告：配信結果。反応の多い広告ほど、予約が少ない */
+const SN=[['u-old-house-hall','施工事例の写真 01',24800,486,212,1,42000],['b-rain-garden-living','暮らしの写真 02',21600,412,187,1,38500],['u-old-wooden-row','現場のようす 03',18900,238,121,2,29800],['riverside-town','社長のひとこと 04',11200,164,46,0,18700]];
+const SS=[2,3,4,5,6].map(i=>sum(SN,i));
+P.sns=()=>head('のき葉工務店','SNS広告｜無料相談会','2027年4月1日〜30日')+tabs(['キャンペーン','広告セット','広告'],'広告')
+ +kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['リーチ',n(SS[0]),'前月比 +28%',[31,38,45,52,60,76]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1],['予約1件の費用','¥'+n(SS[4]/SS[3]),'前月比 +36%',[15,14,18,21,23.7,32.25]]])
+ +`<div class="flt"><span>配信中</span><span>最適化の目標：エンゲージメント（いいね・コメント）</span><p>「いいね」を増やす設定で配信中</p></div>
+ <table class="tb"><tr><th>広告</th><th class="lt">配信</th><th>リーチ</th><th>いいね</th><th>リンクのクリック</th><th>クリック率</th><th>消化金額</th><th>予約</th><th>予約1件の費用</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td class="lt"><span class="st">配信中</span></td><td>${n(r[2])}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td>${pc(r[4],r[2],2)}</td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td><td>${r[5]?'¥'+n(r[6]/r[5]):'―'}</td></tr>`).join('')}
+ <tr class="sum"><td>4件の広告の合計</td><td></td><td>${n(SS[0])}</td><td>${n(SS[1])}</td><td>${SS[2]}</td><td>${pc(SS[2],SS[0],2)}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td><td>¥${n(SS[4]/SS[3])}</td></tr></table><style>.tb td{height:62px}</style>`;
+P['sns-sp']=()=>`<div class="sp">${head('広告の配信結果','','2027年4月').replace('<i>/</i>','')}`+kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1]])
+ +`<p class="note">「いいね」を増やす設定で配信中</p><table class="tb"><tr><th>広告</th><th>いいね</th><th>金額</th><th>予約</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td><b>${r[3]}</b></td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td></tr>`).join('')}<tr class="sum"><td>合計</td><td>${n(SS[1])}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td></tr></table><style>.sp .tb td{height:56px}</style></div>`;
+
 /* ---------- SNS広告：設計書と月次レポート */
 P.splan=()=>doc('SNS広告 設計書','配信の設計','関心・来訪・予約のデータで対象を定め、3つの訴求で相談会を案内する',
  `<div><h2>1　届ける相手</h2><table class="t"><tr><td style="width:7.6em;color:var(--t)">商圏・年齢</td><td>みどり浜市と隣接3市町、45〜64歳</td></tr><tr><td style="color:var(--t)">興味関心</td><td><b>住まい、園芸、リフォーム</b></td></tr><tr><td style="color:var(--t)">再配信</td><td><b>30日以内にサイトを訪れた人</b></td></tr><tr><td style="color:var(--t)">拡張配信</td><td><b>予約者・来訪者に近い人</b></td></tr><tr><td style="color:var(--t)">除外</td><td>予約済みの方、遠方の方</td></tr></table>

@@ -1,7 +1,7 @@
 /* SNS運用のページだけの部品（tools/build_parts/web_page_sns.py）。service-story.css のあとに読む */
 .sn-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; }
 .sn-head p { font-size: var(--t-body); line-height: 1.9; }
-:is(.sn-judge, .sn-topic, .sn-use, .sn-make) { padding-block: 112px; }
+:is(.sn-judge, .sn-topic, .sn-use, .sn-make) { padding-block: 104px; }
 .sn-judge, .sn-make { background: #eaf0eb; }
 
 /* 見る人の4つの判断：スマートフォンの画面を左から右へ。番号の線がつながる */
@@ -9,36 +9,36 @@
 .sn-steps > li { position: relative; }
 .sn-ph { overflow: hidden; aspect-ratio: 390 / 620; border: 8px solid #1d2320; border-radius: 28px; box-shadow: 0 26px 40px -22px rgba(18, 48, 29, 0.5); }
 .sn-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.sn-steps h3 { display: flex; align-items: center; gap: 12px; margin-top: 28px; font: 400 var(--t-h3)/1.4 var(--font-serif); }
-.sn-steps h3 b { flex: none; display: grid; place-content: center; width: 34px; height: 34px; font: 400 18px/1 var(--font-serif); color: #fff; background: var(--c-forest); border-radius: 50%; }
+.sn-steps h3 { display: flex; align-items: center; gap: 12px; margin-top: 28px; font: 700 var(--t-h3)/1.4 var(--font-sans); }
+.sn-steps h3 b { flex: none; display: grid; place-content: center; width: 34px; height: 34px; font: 700 18px/1 var(--font-sans); color: #fff; background: var(--c-forest); border-radius: 50%; }
 .sn-steps > li + li::before { content: ""; position: absolute; left: -27px; top: 36%; width: 12px; height: 12px; border: solid var(--c-forest); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .sn-steps dl { margin: 16px 0 0; }
 .sn-steps dl > div { padding: 12px 0; border-top: 1px solid #c3cfc6; }
 .sn-steps dt { font-size: var(--t-note); font-weight: 400; color: var(--c-sub); }
 .sn-steps dd { margin: 2px 0 0; font-size: var(--t-body); line-height: 1.65; }
 .sn-steps dl > div + div :is(dt, dd) { color: #a83f20; }
-.sn-judge__end { margin-top: 44px; padding: 22px 32px; font: 400 var(--t-h3)/1.7 var(--font-serif); text-align: center; color: #fff; background: var(--c-forest); }
+.sn-judge__end { margin-top: 44px; padding: 22px 32px; font: 700 var(--t-h3)/1.7 var(--font-sans); text-align: center; color: #fff; background: var(--c-forest); }
 
 /* 題材の選び方：1行が1業種。左の言葉（薄い）が、右の題材と表紙（濃い）に変わる */
 .sn-topic { background: #fff; }
 .sn-topic ol { margin-top: 48px; border-top: 2px solid var(--c-forest); }
 .sn-topic li { display: grid; grid-template-columns: 120px 1fr 1.15fr 1.15fr 112px; gap: 0 36px; align-items: center; padding: 20px 0; border-bottom: 1px solid #ccd5ce; }
-.sn-topic h3 { font: 400 var(--t-h4)/1.5 var(--font-serif); }
+.sn-topic h3 { font: 700 var(--t-h4)/1.5 var(--font-sans); }
 .sn-topic li p { font-size: var(--t-h4); line-height: 1.65; }
 .sn-topic li small { display: block; margin-bottom: 4px; font-size: var(--t-note); color: var(--c-sub); }
 .sn-topic__a { color: var(--c-sub); }
-.sn-topic li .sn-topic__v { font-family: var(--font-serif); font-size: var(--t-h3); line-height: 1.55; color: var(--c-forest); }
+.sn-topic li .sn-topic__v { font-family: var(--font-sans); font-weight: 700; font-size: var(--t-h3); line-height: 1.55; color: var(--c-forest); }
 .sn-topic__v small { font-family: var(--font-sans); }
 .sn-topic li > img { width: 112px; height: 150px; object-fit: cover; object-position: 50% 28%; border-radius: 6px; }
 
 /* 主役の図：上が公開前の構成、下が公開後の視聴の記録 */
 .sn-cut { padding: 40px 48px 44px; color: #fff; background: var(--c-forest); }
-.sn-cut h3, .sn-keep h3 { font: 400 var(--t-h3)/1.5 var(--font-serif); }
+.sn-cut h3, .sn-keep h3 { font: 700 var(--t-h3)/1.5 var(--font-sans); }
 .sn-cut__f { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 26px; }
 .sn-cut__f li { display: grid; grid-template-columns: 46% minmax(0, 1fr); gap: 18px; align-items: end; }
 .sn-cut__f img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; }
 .sn-cut__f small { font-size: var(--t-note); color: #d5e0d8; }
-.sn-cut__f h4 { margin: 2px 0 8px; font: 400 var(--t-h4)/1.5 var(--font-serif); }
+.sn-cut__f h4 { margin: 2px 0 8px; font: 700 var(--t-h4)/1.5 var(--font-sans); }
 .sn-cut__f p { font-size: var(--t-note); line-height: 1.7; }
 .st-main#cut { background: #f1f4f1; }
 .sn-keep { padding: 40px 48px 44px; background: #fff; }
@@ -46,13 +46,13 @@
 .sn-keep__g > p { font-size: var(--t-note); color: var(--c-sub); }
 .sn-keep__p { position: relative; height: 210px; margin-top: 10px; border: solid #b9c6bd; border-width: 0 0 1px 1px; }
 .sn-keep__p svg { display: block; width: 100%; height: 100%; }
-.sn-keep__p > b, .sn-keep__f li > b { display: grid; place-content: center; width: 30px; height: 30px; font: 400 16px/1 var(--font-serif); color: #fff; background: #a83f20; border-radius: 50%; }
+.sn-keep__p > b, .sn-keep__f li > b { display: grid; place-content: center; width: 30px; height: 30px; font: 700 16px/1 var(--font-sans); color: #fff; background: #a83f20; border-radius: 50%; }
 .sn-keep__p > b { position: absolute; transform: translate(-10%, -130%); }
 .sn-keep__x { display: flex; justify-content: space-between; margin-top: 6px; }
 .sn-keep__f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
 .sn-keep__f li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
 .sn-keep__f p { font-size: var(--t-body); line-height: 1.6; color: var(--c-sub); }
-.sn-keep__f strong { display: block; margin-top: 2px; font: 400 var(--t-h4)/1.6 var(--font-serif); color: var(--c-text); }
+.sn-keep__f strong { display: block; margin-top: 2px; font: 700 var(--t-h4)/1.6 var(--font-sans); color: var(--c-text); }
 
 /* SNSの選び方：年代×利用率。濃いほど、その年代に届く */
 .sn-use { background: #fff; }
@@ -62,7 +62,7 @@
 .sn-use thead th:last-child { padding-left: 28px; }
 .sn-use tbody th { width: 176px; text-align: left; font-weight: 400; }
 .sn-use td:not(.sn-use__how) { padding: 0; }
-.sn-use td:not(.sn-use__how) > span { display: grid; place-content: center; height: 72px; font: 400 var(--t-fig)/1 var(--font-serif); color: var(--c-forest-deep); background: color-mix(in srgb, #1c472c var(--v), #fff); }
+.sn-use td:not(.sn-use__how) > span { display: grid; place-content: center; height: 72px; font: 700 var(--t-fig)/1 var(--font-sans); color: var(--c-forest-deep); background: color-mix(in srgb, #1c472c var(--v), #fff); }
 .sn-use td:not(.sn-use__how) > span:not(.is-hi) { background: color-mix(in srgb, #1c472c calc(var(--v) * 0.5), #fff); }
 .sn-use td:not(.sn-use__how) > .is-hi { color: #fff; }
 .sn-use__how { width: 220px; padding: 0 0 0 28px; font-size: var(--t-body); line-height: 1.65; }
@@ -70,7 +70,7 @@
 
 /* 素材が投稿になるまで：両端が貴社、中央の濃い面が当社 */
 .sn-make__row { display: grid; grid-template-columns: 36fr 28fr 36fr; align-items: center; margin-top: 56px; }
-.sn-make__row > li > p { margin-bottom: 16px; font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; }
+.sn-make__row > li > p { margin-bottom: 16px; font-size: var(--t-h4); font-family: var(--font-sans); font-weight: 700; }
 .sn-make__row > li > p b { display: inline-block; margin-right: 12px; padding: 3px 14px; font-size: var(--t-body); color: #fff; background: #a83f20; border-radius: 3px; }
 .sn-make__row .is-we > p b { color: var(--c-forest-deep); background: #fff; }
 .sn-mat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

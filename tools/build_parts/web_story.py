@@ -12,26 +12,42 @@
 #   ・事例は web_index.py の WEB_CASES の数字と文だけを使う。別のメニューの支援なら、どのメニューかを書いてリンクする
 
 
-def hero_photo(name, alt, pos=""):
-    """冒頭の写真。画面の幅に合う WebP（800・1200・1600・元の幅）だけを配る。元の JPEG（200〜900KB）は読ませない（人の指摘 2026-12-27「しばらく待たないと表示されない」）。
-    PC は高さに合わせて左右を切るので、見えている幅（44vw）より大きい幅の写真が要る"""
-    from PIL import Image
-    w, h = Image.open(os.path.join(OUT, "images/photos", f"{name}.jpg")).size
-    srcs = {tw: url for url, tw, _ in (webp_cover(name, x) for x in (800, 1200, 1600, w))}
-    at = f' style="object-position: {pos}"' if pos else ""
-    return (f'<img class="st-hero__ph"{at} src="{srcs[min(1200, w)]}" srcset="{", ".join(f"{u} {x}w" for x, u in sorted(srcs.items()))}" sizes="(max-width: 899px) 100vw, 72vw" '
-            f'alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high" decoding="async">')
+# 冒頭の右に置く、できあがるものの画面：（並べ方, [(見本の画像, 説明)], [媒体のロゴ]）。pair＝横長と縦長、docs＝書類2枚、trio＝縦長3枚
+HERO = {
+    "marketing": ("pair", [("t-inn-pc", "宿のホームページのトップページ"), ("x-g-kiki", "検索広告を開いた先の、料金のページ")], ["google-ads", "instagram", "tiktok", "line"]),
+    "recruit": ("pair", [("s-r-top", "旅館の採用ホームページのトップページ"), ("g-j1", "求人の広告の画面")], ["instagram", "tiktok", "linkedin", "line"]),
+    "strategy": ("docs", [("p-who", "集客戦略の計画書。優先する顧客の層を示すページ"), ("p-sum", "集客戦略の計画書の要約")], []),
+    "website": ("pair", [("s-top", "工務店のトップページ。「古い家を、これからも住める家に。」の見出しと、障子から光の入る座敷の写真"), ("s-top-sp", "同じホームページのスマートフォンの画面")], []),
+    "map": ("pair", [("m-dist", "地図に表示された店舗の位置"), ("x-m-sei", "地図で開いた店舗の情報")], []),
+    "seo": ("pair", [("g-outline", "記事の構成案"), ("d-serp", "検索結果に表示された記事")], []),
+    "search-ads": ("pair", [("a-kw", "検索広告の設計書。配信する語句と予算"), ("x-g-kiki", "検索広告を開いた先の、料金のページ")], ["google-ads", "microsoft"]),
+    "sns-ads": ("trio", [("x-a-mame", "珈琲豆の通販のSNS広告"), ("x-a-kashi", "菓子教室のSNS広告"), ("x-a-ie", "住宅の見学会のSNS広告")], ["instagram", "facebook", "tiktok", "youtube", "line"]),
+    "sns": ("trio", [("g-t1", "ショート動画の画面"), ("g-t2", "ショート動画の画面"), ("g-t3", "ショート動画の画面")], ["instagram", "tiktok", "youtube"]),
+    "recruit-plan": ("docs", [("h-who", "採用計画書。対象とする人材を示すページ"), ("h-sum", "採用計画書の要約")], []),
+    "recruit-site": ("pair", [("s-r-top", "旅館の採用ホームページのトップページ。「また来たよ」と言われる宿で働く、の見出しと、廊下・客室の写真"), ("s-r-top-sp", "同じホームページのスマートフォンの画面")], []),
+    "recruit-rpo": ("docs", [("d-week", "採用業務の1週間の予定表"), ("h-report", "採用代行の月次報告書")], []),
+}
 
 
-def st_hero(key, name="", alt="", pos="", fig="", term="税別・最低1か月"):
-    """冒頭：左に約束を1つ、右に写真（name）か、できあがるものの画面（fig の HTML）。文字の面と絵の面は重ねない"""
+def media_icons(names):
+    return "".join(f'<img src="images/media/{g}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">' for g in names)
+
+
+def hero_scene(key):
+    """冒頭の右の絵：できあがるものの画面を重ねて置く（人の指示 2027-01-01「HelloBoss Social Plus を模す」）"""
+    kind, shots, icons = HERO[key]
+    ic = f'<p class="hs__ic" aria-hidden="true">{media_icons(icons)}</p>' if icons else ""
+    return f'<div class="st-hero__fig"><div class="hs is-{kind}">{"".join(shot(n, a, eager=True) for n, a in shots)}{ic}</div></div>'
+
+
+def st_hero(key, fig="", term="税別・最低1か月"):
+    """冒頭：左に約束を1つ、右にできあがるものの画面（fig を渡せば、その絵）。文字の面と絵の面は重ねない"""
     d, s = WEB_DETAIL[key], STORY[key]
     pname = dict(SERVICES)[d["parent"]]
     price = [d["plans"][0]["price"][0][:2] + ("万円〜",)] if "plans" in d else d["price"]
-    side = f'<div class="st-hero__fig">{fig}</div>' if fig else hero_photo(name, alt, pos)
     sep = '<span class="crumbs__sep" aria-hidden="true">/</span>'
-    return f"""    <section class="st-hero{" has-fig" if fig else ""}">
-      {side}
+    return f"""    <section class="st-hero" id="hero">
+      {fig or hero_scene(key)}
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a>{sep}<a href="service-{d["parent"]}.html">{e(pname)}</a>{sep}<span aria-current="page">{e(d["name"])}</span></nav>
         <h1><span class="st-hero__label">{e(d["name"])}</span><span class="st-hero__copy">{lines_html(d["message"])}</span></h1>
@@ -47,7 +63,7 @@ def st_sum(title, rows):
     li = "".join(f"<div><dt>{e(t)}</dt><dd><b>{lines_html(b)}</b>{f'<span>{e(x)}</span>' if x else ''}</dd></div>" for t, b, x in rows)
     return f"""    <section class="st-sum" id="summary">
       <div class="container reveal"><h2 class="st-h">{lines_html(title)}</h2><dl>{li}</dl></div>
-      @@NEED@@
+      @@TOC@@
     </section>"""
 
 
@@ -56,33 +72,10 @@ def brand_logo(name, label):
     return f'<span class="blogo"><img src="images/media/{name}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">{lines_html(label)}</span>'
 
 
-# この支援が必要な理由：（お客様か求職者の行動, 対策をしないと起きること, 当社が行うこと）。効果の約束は書かない
-NEED = {
-    "strategy": ("選ぶ理由は、|目的や状況によって|異なる", "全員に同じ内容を伝え、|費用をかけても選ばれない", "誰に、何を、どう伝えるかを|先に決める"),
-    "website": ("問い合わせの前に、|料金と実績を見比べる", "知りたい情報がなく、|ほかの会社が選ばれる", "比較に必要な情報を、|6ページに揃える"),
-    "map": ("地域の会社や店舗を、|地図で探して見比べる", "情報が足りず、検索しても|表示や比較で不利になる", "掲載情報を正しく整え、|更新を続ける"),
-    "seo": ("依頼先を決める前に、|費用や選び方を検索する", "答えるページがなく、|競合の記事が先に読まれる", "受注に近い疑問から、|記事で答える"),
-    "search-ads": ("困ったときに、|依頼先を検索する", "依頼につながらない検索にも、|広告費がかかる", "受注につながる検索に、|予算を集める"),
-    "sns-ads": ("必要性に気づくまで、|検索をしない", "検索の対策だけでは、|まだ探していない人に届かない", "関心と来訪データをもとに、|こちらから知らせる"),
-    "sns": ("依頼や購入の前に、|SNSで実績や雰囲気を見る", "内容が伝わる前に、|次の投稿へ移られる", "離れる場所を特定し、|問い合わせまでを設計する"),
-    "recruit-plan": ("条件だけでなく、仕事内容と|将来を見比べて応募する", "必要な人材が曖昧なままで、|費用が成果につながらない", "必要な人員と役割を、|事業計画から決める"),
-    "recruit-site": ("応募の前に、|仕事の実情を調べる", "求人票だけでは疑問が残り、|応募を見送られる", "応募前の疑問に、|6つのページで答える"),
-    "recruit-ads": ("職種名と勤務地で検索し、|条件を見比べる", "表示されない求人は、|比較の対象にならない", "職種ごとに、届ける相手と|伝える内容を変える"),
-    "recruit-rpo": ("複数の会社に応募し、|選考を並行して進める", "返信を待つ間に、|ほかの会社に決まる", "専任の担当者が、|早く返信し日程を決める"),
-}
-
-
-def st_need(key):
-    """この支援が必要な理由：相手の行動 → 起きること → 当社が行うこと を、横に1列（狭い画面では縦）に並べる"""
-    who = "求職者の行動" if WEB_DETAIL[key]["parent"] == "recruit" else "顧客の行動"
-    li = "".join(f"<li><small>{t}</small><p>{lines_html(x)}</p></li>" for t, x in zip((who, "対策をしない場合", "当社の支援"), NEED[key]))
-    return f'<div class="container st-need reveal"><h3>この支援が必要な理由</h3><ol>{li}</ol></div>'
-
-
 # 節の名前：id → 見出しの上に付ける、その節の役割。英語にすると、何の節か伝わらない（人の指摘 2027-01-01「ISSUEの英語の意味がわからないと、失敗例と気付きづらい」）。見出しだけで役割が分かる節（よくあるご質問など）には付けない
 SEC_NAMES = {
-    "summary": "支援の概要", "pains": "よくある失敗例", "decide": "問い合わせの決め手", "trade": "業種ごとの設計", "case": "支援実績", "plan": "最初に決めること", "docs": "お渡しする資料", "how": "進め方", "ops": "作業内容と理由",
-    "scope": "業務の分担", "free": "ご相談の範囲", "why": "支援体制", "ways": "依頼方法の比較", "price": "料金", "flow": "ご契約の流れ", "ask": "無料相談", "reason": "選ばれる理由", "blueprint": "トップページの設計",
+    "summary": "支援の概要", "gap": "支援の考え方", "pains": "よくある失敗例", "decide": "問い合わせの決め手", "trade": "業種ごとの設計", "case": "支援実績", "plan": "最初に決めること", "docs": "お渡しする資料", "how": "進め方", "ops": "作業内容と理由",
+    "scope": "業務の分担", "why": "支援体制", "ways": "依頼方法の比較", "price": "料金", "flow": "ご契約の流れ", "ask": "無料相談", "reason": "選ばれる理由", "blueprint": "トップページの設計", "market": "採用市場の現状",
     "rank": "表示順位の仕組み", "pages": "標準のページ", "order": "検索語句の選び方", "cpa": "広告費の上限", "test": "広告の比較", "judge": "見る人の4つの判断", "topic": "題材の選び方", "media": "SNSの選び方", "boards": "媒体と配信方法", "cut": "見せ方の設計",
     "nine": "人材の9分類", "path": "ページの役割", "real": "書き方の違い", "cost": "採用予算の計算", "reply": "返信の早さ", "week": "1週間の業務", "find": "よくある課題", "road": "原因の調べ方", "team": "代表の経験",
 }
@@ -253,14 +246,6 @@ def st_ways(title, lead, heads, rows):
     </section>"""
 
 
-def st_free(key, title, text, name, alt, w, h):
-    """計画だけでも頼める：手元の写真の帯に、約束と相談の入口"""
-    return f"""    <section class="st-free" id="free">
-      <div class="st-free__band">{photo(name, alt=alt, width=w, height=h, big_webp=True)}
-        <div class="container reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{e(text)}</p><div class="whero__btn">{ask_btn(key)}</div></div></div>
-    </section>"""
-
-
 def st_steps(title, lead, steps, cards="", sub="策定の手順"):
     """詳しい進め方：一覧で全体を見せ、段階ごとの中身は開いて読む。steps は dict(id, no, title, out, body)。cards は、一覧の上に置く分析手法の札。no が数字の段階を大きく、前後の作業は小さく置く"""
     li = ""
@@ -278,6 +263,17 @@ def st_steps(title, lead, steps, cards="", sub="策定の手順"):
     </section>"""
 
 
+def story_order(secs, key):
+    """節の並び。全ページを、問題の解き方の順に通す（人の指示 2027-01-01「構成自体を変えないといけないなら、変えてね」）：
+    概要 → 起きている問題 → 目標との差・課題・誰に何をどう（st_gap） → そのページの設計の中身 → 実績 → 作業 → 体制 → 比較"""
+    by = {re.search(r'<section [^>]*id="([a-z-]+)"', x).group(1) if 'id="' in x[:200] else f"x{i}": x for i, x in enumerate(secs)}
+    by["gap"] = st_gap(key)
+    first = ["hero", "summary", "market", "pains", "judge"] + (["boards"] if "market" in by else []) + ["gap"]
+    last = ["case", "ops", "why", "ways"]
+    keys = [k for k in first if k in by] + [k for k in by if k not in first + last] + [k for k in last if k in by]
+    return [by[k] for k in sorted(keys, key=lambda k: k != "hero")]
+
+
 def story_sections(key):
     """この型のページの中身。冒頭からほかのサービスまで"""
     d = WEB_DETAIL[key]
@@ -286,8 +282,9 @@ def story_sections(key):
     more = f'<a href="service-{d["parent"]}.html#menu" class="wmore">サービス一覧 {ARROW}</a>'
     tail = [sv_price(key), st_process(**STORY[key]["flow"]), sv_band(key, d["cta"]), sv_faq(d["faq"]), sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], more)]
     names = STORY[key].get("names", {})
-    body = name_sections((chr(10) * 2).join(STORY[key]["secs"](key) + tail), names)
+    secs = STORY[key]["secs"](key)
+    body = name_sections((chr(10) * 2).join(story_order(secs, key) + tail), names)
     return f"""{sv_css()}{css}
     <div class="st">
-{body.replace("@@NEED@@", st_need(key) + st_toc(body, names)).replace("@@NAME@@", WEB_DETAIL[key]["name"].replace("・", ""))}
+{body.replace("@@TOC@@", st_toc(body, names)).replace("@@NAME@@", WEB_DETAIL[key]["name"].replace("・", ""))}
     </div>"""

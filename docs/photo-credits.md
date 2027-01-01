@@ -266,3 +266,7 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `px-matcha-cake-plate.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/15994959/ |
 | `px-lift-sky.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/31477214/ |
 | `px-moving-boxes.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/4246119/ |
+| `tools/samples/img/mame・kashi・ie・kiki・hikko.webp` | 広告と開いた先のページの見本の中 | 画像生成（Figma。人・文字なし） | — |
+| `images/samples/fig-iceberg.webp` | 求人広告・SNS採用広告のページの氷山の図 | 画像生成（Figma） | — |
+| `images/media/linkedin.svg` | 扱う媒体のロゴ（採用） | Simple Icons（CC0）。商標は各社 | https://simpleicons.org/ |
+| `images/media/microsoft.svg` | 扱う媒体のロゴ | 当社で描画。商標は Microsoft | — |

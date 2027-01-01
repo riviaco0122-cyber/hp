@@ -80,7 +80,7 @@ WEB_SHORT = {
 }
 
 def sv_css():
-    return "\n".join(f'    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service",))
+    return "\n".join(f'    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service", "service-gap")) + '\n    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=swap">' 
 
 
 def sv_more(label, rows):
@@ -105,9 +105,8 @@ def sv_fee(examples):
 
 
 def sv_band(key, title):
-    """相談の帯。写真の横に、相談で伝えることを置く。返事の目安は人の確認 2026-12-25（「必ず」とは書かない）"""
-    return f"""    <section class="sv-band is-photo" id="ask">
-      {pic_at(WEB_SHORT[key]["band"], "100vw", big=True)}
+    """相談の帯。全幅の緑の帯に、相談で伝えることとボタンだけを置く。返事の目安は人の確認 2026-12-25（「必ず」とは書かない）"""
+    return f"""    <section class="sv-band" id="ask">
       <div class="container reveal"><div><h2 class="sv-h">{lines_html(title)}</h2><p class="sv-band__next">{lines_html(WEB_SHORT[key]["next"])}</p></div>
         <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談・お見積もりは無料です。</span><span>原則24時間以内にご返信します。</span></p></div></div>
     </section>"""

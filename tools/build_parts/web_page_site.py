@@ -16,10 +16,6 @@ def hp_funnel():
           <ol>{li}</ol></div>"""
 
 
-def hp_hero_fig():
-    return shot("s-top", "工務店のトップページ。「古い家を、これからも住める家に。」の縦書きの見出しと、障子から光の入る座敷の写真", eager=True, cls="hp-hero__pc") + shot("s-top-sp", "同じホームページのスマートフォンの画面", eager=True, cls="hp-hero__sp")
-
-
 # 問い合わせの決め手の調査（docs/service-pages/web-marketing-notes.md 3章）。（決め手, 割合, 当社の設計）
 DECIDE = [("料金の公開", 36.3, "工事やサービスごとに、費用の目安を掲載します。"), ("専門的な記事や資料", 33.3, "検討中の疑問に、よくある質問で答えます。"),
           ("自社に近い会社の事例", 27.4, "状況、費用、期間をそろえて掲載します。"), ("大手との取引や実績の数", 9.6, "数の多さより、状況の近さを優先します。")]
@@ -123,7 +119,7 @@ def hp_flow(fee, items):
 
 def website_secs(key):
     return [
-        st_hero(key, fig=hp_hero_fig(), term="税別・保守運用は月5,000円〜"),
+        st_hero(key, term="税別・保守運用は月5,000円〜"),
         st_sum("完成イメージを、|契約前に無料で|ご確認いただけます。", [
             ("対象となる企業", "ホームページに費用をかけても、|売上につながらない企業", "新規の制作と、作り直しの両方を承ります。引き継ぐページが多い場合は、事前にお見積もりします。"),
             ("標準で含む内容", "6つのページと、問い合わせフォーム", ""),
@@ -170,10 +166,6 @@ def hp_jobs():
     return f"""<div class="hp-jobs reveal"><div class="hp-jobs__bar"><p><span>接客スタッフ</span><span>みどり浜市</span><b>検索</b></p><ul><li class="is-on">アルバイト・パート</li><li>給与</li><li>こだわり条件</li></ul></div>
           <ul class="hp-jobs__list">{li}</ul>
           <p class="hp-jobs__none"><b>5件とも記載なし</b><span>任せる仕事の範囲</span><span>働いている人</span><span>忙しい時期</span></p></div>"""
-
-
-def hp_recruit_hero():
-    return shot("s-r-people", "働く人を紹介するページ。灯りのともる客室の写真と、入社の理由、大変だったこと、続けている理由", eager=True, cls="hp-hero__back") + shot("s-r-top", "旅館の採用ホームページのトップページ。「また来たよ」と言われる宿で働く、の見出しと、廊下・客室の写真", eager=True, cls="hp-hero__front")
 
 
 def hp_path():
@@ -232,7 +224,7 @@ RECRUIT_PAGES = [
 
 def recruit_site_secs(key):
     return [
-        st_hero(key, fig=hp_recruit_hero(), term="制作費と、毎月の保守運用費（税別）"),
+        st_hero(key, term="制作費と、毎月の保守運用費（税別）"),
         st_sum("求人票では伝わらない|仕事の実像を、|応募前に示します。", [
             ("対象となる企業", "求人に費用をかけても、|自社に合う人材と出会えない企業", "会社のホームページがない場合も承ります。"),
             ("標準で含む内容", "6つのページと、応募フォーム", ""),
@@ -251,7 +243,6 @@ def recruit_site_secs(key):
         st_figure("path", "疑問と、答えるページの対応", "応募前から入社まで、|疑問に答え続けます。", "求職者は、応募を決めたあとも、会社のホームページを確認しています。", hp_path()),
         hp_real(),
         st_ops(key),
-        st_free(key, "採用ホームページ|のみのご依頼も|承ります。", "求人サイトの掲載が終わったあとも、契約期間中は応募を受け付けられます。", "px-meeting-plants", "木の長い机に観葉植物が置かれた、明るい会議室", 2000, 1333),
         st_why(key, "集客と採用の|支援経験をもとに、|貴社で働く理由を|言葉にします。", [
             ("地域の実情に即した|内容", "静岡を拠点に、商圏と人員体制に合う内容を設計します。"),
             ("ヒアリングから|文章を作成", "貴社で原稿をご用意いただく必要はありません。"),

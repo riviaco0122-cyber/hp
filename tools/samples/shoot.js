@@ -46,6 +46,7 @@ const SHOTS = [
     const [name, src, p, width, height, k] = todo.shift();
     const deviceScaleFactor = width <= 500 && height ? Math.max(k, 3) : k; // スマホで横いっぱいに出る画像は、画面の細かさ（3倍）に合わせる。2倍だと文字がにじむ（人の指摘 2026-12-26）
     const page = await b.newPage({ viewport: { width, height: height || 10 }, deviceScaleFactor });
+    page.on('pageerror', x => { console.error(`撮影に失敗：${name}（${x.message}）`); process.exit(1); }); // 元の HTML が壊れていると白い画像になる（2027-01-01 に起きた）
     await page.goto(`file://${__dirname}/${src}.html?p=${p}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
     // 文字と線だけの書類は劣化のない形式（lossless）で、写真の入った画面は高い品質（90）で保存する

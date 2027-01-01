@@ -1,7 +1,7 @@
 /* 採用戦略・計画づくりと、採用代行のページ（tools/build_parts/web_page_hire.py）。service-story.css のあとに読む */
 
 /* 課題と要因の対応表 */
-.hi-mx { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.hi-mx { margin-top: 56px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #dfe8e2, 0 18px 40px -22px rgba(18, 48, 29, 0.22); }
 .hi-mx__bar { display: flex; align-items: center; gap: 8px 28px; padding: 18px 36px; font-size: var(--t-body); color: #fff; background: var(--c-forest); }
 .hi-mx__bar b { margin-right: auto; font-size: var(--t-body); }
 .hi-mx__bar span { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
@@ -41,7 +41,7 @@
 .hi-nine__side span { display: grid; align-content: center; font-size: var(--t-note); line-height: 1.6; color: var(--c-forest); word-break: keep-all; }
 .hi-nine ol { grid-area: 2 / 2 / 5 / -1; display: grid; grid-template: subgrid / subgrid; }
 .hi-nine li { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; }
-.hi-nine h3 { padding: 6px 0; font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; text-align: center; white-space: nowrap; }
+.hi-nine h3 { padding: 6px 0; font-size: var(--t-h4); font-family: var(--font-sans); font-weight: 700; text-align: center; white-space: nowrap; }
 .hi-nine dl { grid-row: 2 / 4; display: grid; grid-template-rows: subgrid; margin: 0; }
 .hi-nine dl > div { display: grid; padding: 14px 14px 18px; border-radius: 4px; background: #e9eeea; }
 .hi-nine dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -69,16 +69,15 @@
 .hi-log__sum { display: flex; align-items: center; justify-content: flex-end; gap: 0 56px; margin: 0; padding: 26px 44px; background: #fdf1ee; border-top: 1px solid #dfe4de; }
 .hi-log__sum > div { display: flex; align-items: center; gap: 20px; }
 .hi-log__sum dt { font-size: var(--t-body); font-weight: 400; }
-.hi-log__sum dd { margin: 0; font-family: var(--font-serif); font-size: var(--t-fig); line-height: 1; }
+.hi-log__sum dd { margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: var(--t-fig); line-height: 1; }
 .hi-log__sum .is-key dd { font-size: var(--t-fig); color: #b5301f; }
 .hi-log__sum small { margin-left: 4px; font-size: var(--t-body); }
 
 /* 返信の遅れの根拠：深い緑の面に、割合と、当社が送る最初の返信 */
-.hi-reply { padding-block: 112px; color: #fff; background: radial-gradient(70% 60% at 82% 20%, #24513a, transparent 70%), var(--c-forest-deep); }
+.hi-reply { padding-block: 104px; background: #fff; }
 .hi-reply > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 88px; align-items: center; }
 .hi-reply__what { max-width: 25em; margin: 24px 0 16px; font-size: var(--t-body); line-height: 1.8; }
-.hi-reply__what b { font-weight: 400; color: #ffb08f; }
-.hi-reply :is(.wproof__src, .wproof__more) { color: rgba(255, 255, 255, 0.86); }
+.hi-reply__what b { font-weight: 400; color: #a83f20; }
 .hi-reply figure { margin: 0; }
 .hi-mail { overflow: hidden; padding: 0 36px 36px; color: var(--c-text); background: #fff; border-radius: 6px; box-shadow: 0 34px 64px -16px rgba(0, 0, 0, 0.6); }
 .hi-mail__top { display: flex; justify-content: space-between; margin: 0 -36px 28px; padding: 16px 36px; font-size: var(--t-note); background: #f1f4f1; border-bottom: 1px solid #d3dad5; }
@@ -96,7 +95,7 @@
 .hi-week__bar span { display: flex; align-items: baseline; gap: 8px; }
 .hi-week__bar span::before { content: ""; align-self: center; width: 16px; height: 16px; border-radius: 3px; background: var(--c-forest); }
 .hi-week__bar .is-you::before { background: #b5431f; }
-.hi-week__bar b { font-family: var(--font-serif); font-weight: 400; font-size: var(--t-fig); line-height: 1; }
+.hi-week__bar b { font-family: var(--font-sans); font-weight: 700; font-size: var(--t-fig); line-height: 1; }
 .hi-week__grid { --r: 74px; display: grid; grid-template-columns: 84px minmax(0, 1fr); }
 .hi-week__hours { display: grid; grid-auto-rows: var(--r); margin-top: 48px; font-size: var(--t-sm); text-align: right; color: var(--c-sub); }
 .hi-week__hours span { padding: 4px 14px 0 0; }
@@ -111,7 +110,7 @@
 .hi-week ul li small { font-size: var(--t-sm); }
 
 /* 段階ごとの分担表 */
-.hi-scope { padding-block: 112px; background: #fff; }
+.hi-scope { padding-block: 104px; background: #fff; }
 .hi-scope > .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 72px; align-items: start; }
 .hi-scope p { margin-top: 20px; font-size: var(--t-body); line-height: 1.95; }
 .hi-scope table { width: 100%; border-collapse: collapse; table-layout: fixed; }

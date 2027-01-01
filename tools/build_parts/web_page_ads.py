@@ -4,7 +4,7 @@
 # 3ページの分担（同じ型の使い回しに見せない）
 #   search-ads：検索語句レポート → 許容獲得単価の計算と、増額・継続・停止の基準（1つの図） → 配信対象の設計（検索・リターゲティング・拡張配信）
 #   sns-ads：広告の配信結果 → 訴求の検証設計（同じ相談会の3つの広告） → 配信対象の設計（興味関心・リターゲティング・拡張配信）
-#   recruit-ads：求人の管理画面 → 職種別の応募1件あたりの広告費と、予算の計算 → 応募から定着までの診断
+#   recruit-ads：採用市場の現状 → 氷山の図（求人媒体の外にいる人の多さ） → 層ごとの広告 → 職種別の応募1件あたりの広告費と、予算の計算 → 応募から定着までの診断
 # 画面・書類の見本は tools/samples/ads.html（画像は a- で始まる）。見本の数字は、見本の中だけに置く
 
 
@@ -18,21 +18,20 @@ def ad_ways(title, lead, heads, rows, note):
     return st_ways(title, lead, heads, rows).replace("<span>○ 標準で対応</span><span>△ 貴社での対応、または別途費用が必要</span>", "".join(f"<span>{e(x)}</span>" for x in note)).replace("依頼方法の比較", "広告の方法の比較")
 
 
-def ad_boards(title, scene, stages, fact=""):
-    """扱う媒体の一覧：景色の写真の上に、検討の段階ごとの広告の画面を1枚ずつ浮かべる（人の指摘 2027-01-01「文字が多すぎる」「みづらい」「デザインがひどすぎる」）。
-    上のすりガラスの帯は右へ細くなり、人数の多さを示す。スマホは横に送らせず、3つの層を縦に積んで、左の下向きの三角形で絞り込みを示す。扱うと人が確認した媒体だけを載せる。
-    scene は背景の写真。stages は [(層, 状態, 画面, 画面の説明, 広告の役割, 配信先, [ロゴ], 媒体の名前, (リンク先, 文字))]。fact は、この図を見る理由になる事実（出典つき）"""
+def ad_boards(title, stages, fact=""):
+    """扱う媒体の一覧：方眼の面に、検討の段階ごとの広告の画面を1枚ずつ並べる（人の指摘 2027-01-01「文字が多すぎる」「みづらい」「デザインがひどすぎる」）。
+    上の帯は右へ細くなり、人数の多さを示す。スマホは横に送らせず、3つの層を縦に積んで、左の下向きの三角形で絞り込みを示す。扱うと人が確認した媒体だけを載せる。
+    stages は [(層, 状態, 画面, 画面の説明, 広告の役割, 配信先, [ロゴ], 媒体の名前, (リンク先, 文字))]。fact は、この図を見る理由になる事実（出典つき）"""
     li = ""
     for name, state, img, alt, role, who, logos, media, link in stages:
         icons = "".join(f'<img src="images/media/{g}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">' for g in logos)
-        li += f"""<li><h3 class="visually-hidden">{e(name)}：{e(state)}</h3><figure>{shot(img, alt)}</figure><p class="ad-shots__name" aria-hidden="true"><b>{e(name)}</b>{e(state)}</p><div class="ad-shots__txt"><p class="ad-shots__role">{e(role)}</p><p class="ad-shots__who">{e(who)}</p>{f'<p class="ad-shots__logo">{icons}</p>' if icons else ""}{f"<p>{lines_html(media)}</p>" if media else ""}{f'<a href="{link[0]}">{e(link[1])}</a>' if link else ""}</div></li>"""
+        li += f"""<li><h3 class="visually-hidden">{e(name)}：{e(state)}</h3><figure>{shot(img, alt)}</figure><p class="ad-shots__name" aria-hidden="true"><b>{e(name)}</b>{e(state)}</p><div class="ad-shots__txt"><p class="ad-shots__role">{e(role)}</p><p class="ad-shots__who">{lines_html(who)}</p>{f'<p class="ad-shots__logo">{icons}</p>' if icons else ""}{f'<p class="ad-shots__media">{lines_html(media)}</p>' if media else ""}{f'<a href="{link[0]}">{e(link[1])}</a>' if link else ""}</div></li>"""
     band = "".join(f'<span><b>{e(x[0])}</b>{e(x[1])}</span>' for x in stages)
-    bg, w, h = webp_cover(scene, 1600)
     return f"""    <section class="ad-boards" id="boards">
-      <div class="container reveal"><h2 class="sv-h">{lines_html(title)}</h2></div>
-      <div class="ad-stage"><img class="ad-stage__bg" src="{bg}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">
+      <div class="container reveal"><h2 class="sv-h">{lines_html(title)}</h2>
+      <div class="ad-stage">
         <div class="ad-band" aria-hidden="true">{band}</div>
-        <ol class="ad-shots">{li}</ol></div>
+        <ol class="ad-shots">{li}</ol></div></div>
       {f'<div class="container ad-boards__fact">{fact}</div>' if fact else ""}<p class="container ad-boards__note">各ロゴは、各社の商標です。</p>
     </section>"""
 
@@ -79,7 +78,7 @@ def ad_audience(title, lead, steps, loop, start):
     steps は [(名前, 届く層, 対象, 訴求内容)]。人数の例は置かない（顧客の状況で変わり、何の数字か伝わらない）"""
     heads = ("対象となる人", "訴求内容")
     li = "".join(f'<li><h3><b>{i}</b><span>{e(n)}<small>{e(who)}</small></span></h3><dl>{"".join(f"<div><dt>{h}</dt><dd>{lines_html(t)}</dd></div>" for h, t in zip(heads, xs))}</dl></li>' for i, (n, who, *xs) in enumerate(steps, 1))
-    return f"""    <section class="ad-diag is-deep" id="how">
+    return f"""    <section class="ad-diag" id="how">
       <div class="container"><div class="ad-diag__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{lines_html(lead)}</p></div>
         <ol class="ad-stages ad-aud reveal" style="--n: 3">{li}</ol>
         <p class="ad-aud__loop reveal"><span>{lines_html(loop)}</span></p>
@@ -89,16 +88,16 @@ def ad_audience(title, lead, steps, loop, start):
 
 def search_ads_secs(key):
     return [
-        st_hero(key, "px-laptop-report", "暗い机で、検索の集計画面を表示しているノートパソコン"),
+        st_hero(key),
         st_sum("増額の前に、|成果の出ない|配信を停止します。", [
             ("対象となる企業", "広告費をかけても、|受注と利益が増えない企業", "初めて実施する場合も承ります。"),
-            ("支援内容", "配信の設計、広告文の作成、|設定、毎月の改善", "Google広告、LINEヤフー広告（旧Yahoo!広告）に対応します。"),
+            ("支援内容", "配信の設計、広告文の作成、|設定、毎月の改善", "Google広告、LINEヤフー広告（旧Yahoo!広告）、Microsoft広告に対応します。"),
             ("納品物", "広告の設計書と、|月次レポート", ""),
             ("費用", "手数料は、広告費の20%（税別）", "下限は月3万円。広告費は別途必要です。")]),
-        ad_boards("検索広告は、|探している人に届きます。", "fuji-lake", [
+        ad_boards("検索広告は、|探している人に届きます。", [
             ("潜在層", "気づいていない", "v-h-reel", "縦型の動画の広告", "きっかけをつくる", "関心のある人へ配信", [], "", ("service-sns-ads.html", "SNS広告を見る")),
-            ("準顕在層", "比べている", "v-h-site", "記事の途中に表示される広告", "不安に答える", "サイトに来た人へ配信", ["google-ads"], "ディスプレイ広告|（Google、Yahoo!）", ()),
-            ("顕在層", "探している", "v-h-serp", "検索結果の上に表示される広告", "決め手を示す", "検索した人へ配信", ["google-ads"], "リスティング広告|（Google、Yahoo!）", ())]),
+            ("準顕在層", "比べている", "v-h-site", "記事の途中に表示される広告", "不安に答える", "サイトに来た人へ配信", ["google-ads", "microsoft"], "ディスプレイ広告|（Google、Yahoo!、Microsoft）", ()),
+            ("顕在層", "探している", "v-h-serp", "検索結果の上に表示される広告", "決め手を示す", "検索した人へ配信", ["google-ads", "microsoft"], "リスティング広告|（Google、Yahoo!、Microsoft）", ())]),
         st_issue("クリックは増えている。|受注に|つながっていない。", ad_screen("a-terms", "検索語句レポート。クリックは前月から38%増えたが、問い合わせは10件で変わらない。中古・求人・直し方など、問い合わせが0件の5つの語句に、費用の69%がかかっている", "検索広告の、検索語句レポート"),
                  [("クリックが増えても、|問い合わせが増えない", "依頼につながらない語句を、配信から除きます。"),
                   ("広告を開いた直後に|離脱される", "広告文とページの内容をそろえます。"),
@@ -147,13 +146,13 @@ def appeal_figure():
 
 def sns_ads_secs(key):
     return [
-        st_hero(key, "px-phone-ad-desk", "白い机に置かれた、投稿の間に広告を表示したスマートフォン", "0% 50%"),
+        st_hero(key),
         st_sum("反応の数ではなく、|予約と問い合わせで|判断します。", [
             ("対象となる企業", "既存の集客だけでは、|新しい顧客が増えない企業", "初めて実施する場合も承ります。"),
             ("支援内容", "配信対象の設計、広告の制作、|配信、毎月の改善", "Instagram、Facebook、TikTok、YouTube、LINEに対応します。"),
             ("納品物", "広告の設計書と、|月次レポート", ""),
             ("費用", "手数料は、広告費の20%（税別）", "下限は月3万円。広告費は別途必要です。")]),
-        ad_boards("SNS広告は、|探す前から|決める直前まで|届きます。", "mountain-dawn", [
+        ad_boards("SNS広告は、|探す前から|決める直前まで|届きます。", [
             ("潜在層", "気づいていない", "v-s-reel", "縦型の動画の広告", "きっかけをつくる", "関心のある人へ配信", ["tiktok", "line"], "TikTok、LINE", ()),
             ("準顕在層", "比べている", "v-s-feed", "投稿の間に表示される広告", "不安に答える", "サイトや動画を見た人へ配信", ["instagram", "facebook", "youtube", "tiktok"], "Instagram、Facebook、|YouTube、TikTok", ()),
             ("顕在層", "探している", "v-s-book", "空室の日を示す、投稿の間に表示される広告", "決め手を示す", "料金や空室を見た人へ配信", ["instagram", "facebook"], "Instagram、Facebook", ())]),
@@ -204,23 +203,48 @@ def job_cost_figure():
         {note}</div>"""
 
 
+_ROUDOU = ("総務省「労働力調査（詳細集計）」2025年平均", "https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/pdf/gaiyou.pdf")
+_ROUDOU_T = ("e-Stat「転職希望者及び追加就業希望者数」", "https://www.e-stat.go.jp/dbview?sid=0002060059")
+
+
+def ra_market():
+    """物語の1つめ：多くの企業が複数の手法を併用しても、採用人数を確保できていない（人の指摘 2027-01-01）。求人媒体や人材紹介を否定しない"""
+    ways = [("転職サイト", 47.1), ("求人検索エンジン", 44.2), ("自社ホームページ", 43.6), ("人材紹介会社", 41.4), ("スカウト", 37.3), ("ハローワーク", 36.9)]
+    li = "".join(f'<li style="--v:{v * 2}%"><span>{e(t)}</span><i aria-hidden="true"></i><b>{v}%</b></li>' for t, v in ways)
+    return f"""    <section class="ra-mk" id="market"><div class="container">
+        <h2 class="st-h reveal">{lines_html("採用の手法を増やしても、|半数の企業で|人数が不足しています。")}</h2>
+        <div class="ra-mk__row reveal"><div><h3>企業が利用した採用の手法</h3><ol>{li}</ol>{proof_src("中途採用の担当者1,500名に聞いた、2025年の利用率（複数回答）。", [("マイナビ「中途採用状況調査2026年版」2025年12月調査", "https://career-research.mynavi.jp/reserch/20260327_109053")])}</div>
+          <div><h3>必要な採用人数の確保</h3><p class="ra-mk__ng"><span>確保できなかった企業</span><b>51.5<small>%</small></b></p><p class="ra-mk__bar" aria-hidden="true"><i style="width:51.5%"></i></p>{proof_src("3,933社に聞いた、2025年度下半期の中途採用の状況。", [("リクルートワークス研究所「中途採用実態調査」2026年6月", "https://www.works-i.com/surveys/item/260612_midcareer.pdf")])}</div></div>
+        <p class="ra-mk__so reveal">{lines_html("求人媒体や人材紹介が主に届くのは、|すでに仕事を探している、|働く人の約5%です。")}</p>
+      </div></section>"""
+
+
+def ra_berg():
+    """冒頭の絵：氷山の図。水面の上＝仕事を探している人、水面の下＝まだ探していない人（人の指摘 2027-01-01、参考サイトの見せ方）。絵は当社用に描き起こしたもので、人数は総務省の統計どおり"""
+    w, h = sample_size("fig-iceberg")
+    ic = lambda c, label, g: f'<p class="ra-berg__ic {c}" aria-label="{label}">{media_icons(g)}</p>'
+    return f"""<div class="st-hero__fig is-berg"><figure class="ra-berg__fig"><img class="ra-berg__ice" src="images/samples/fig-iceberg.webp" alt="氷山の図。水面の上の小さな部分が、仕事を探している顕在層。水面の下の大きな部分が、まだ探していない準顕在層と潜在層" width="{w}" height="{h}" decoding="async">
+          <div class="ra-berg__l is-top"><p><span>顕在層</span><b>360</b>万人</p><ul><li>求人媒体</li><li>人材紹介</li><li>スカウト</li></ul></div>
+          <div class="ra-berg__l is-mid"><p><span>準顕在層</span><b>663</b>万人</p></div>
+          <div class="ra-berg__l is-low"><p><span>潜在層</span><b>5,797</b>万人</p></div>
+          {ic("is-a", "準顕在層に届く媒体：Instagram、Facebook、LinkedIn", ["instagram", "facebook", "linkedin"])}{ic("is-b", "準顕在層に届く媒体：YouTube、Google広告、Microsoft広告", ["youtube", "google-ads", "microsoft"])}{ic("is-c", "潜在層に届く媒体：TikTok", ["tiktok"])}{ic("is-d", "潜在層に届く媒体：LINE", ["line"])}</figure>
+        <p class="ra-berg__src">総務省「労働力調査」2025年平均をもとに当社作成</p></div>"""
+
+
 def recruit_ads_secs(key):
     return [
-        st_hero(key, "px-office-blue", "大きな窓から光が入る、机とモニターの並ぶオフィス"),
-        st_sum("予算を増やす前に、|応募が止まる段階を|特定します。", [
-            ("対象となる企業", "採用費をかけても、|活躍する人材の採用に|つながらない企業", "初めて実施する場合も承ります。"),
+        st_hero(key, ra_berg()),
+        st_sum("求人媒体に加え、|これから転職を考える|人材にも届けます。", [
+            ("対象となる企業", "求人媒体や人材紹介を|活用しても、|採用人数が不足している企業", "初めて実施する場合も承ります。"),
             ("支援内容", "媒体の選定、広告文と画像の制作、|配信、毎月の改善", ""),
             ("納品物", "広告の設計書と、|月次レポート", ""),
             ("費用", "手数料は、広告費の20%（税別）", "下限は月3万円。広告費は別途必要です。")]),
-        ad_boards("転職への関心で、|媒体を選びます。", "green-hills", [
-            ("潜在層", "考えていない", "v-c-reel", "縦型の動画の求人広告", "きっかけをつくる", "関心のある人へ配信", ["tiktok", "line"], "TikTok、LINE", ()),
-            ("準顕在層", "条件により検討", "v-c-feed", "投稿の間に表示される求人広告", "不安に答える", "採用ページを見た人へ配信", ["instagram", "facebook", "youtube", "tiktok"], "Instagram、Facebook、|YouTube、TikTok", ()),
-            ("顕在層", "探している", "v-c-jobs", "求人サイトの検索結果", "決め手を示す", "仕事を探している人へ配信", ["google-ads", "instagram", "facebook"], "Indeed、求人ボックス、|スタンバイ、Google広告、|Instagram、Facebook", ())],
-            fact=f"<p>{lines_html('転職活動をしている正社員は、|4.4%です。|まだ探していない人にも、|広告で先に知らせます。')}</p>" + proof_src("全国の20〜50代の正社員に聞いた、2026年9月の転職活動の実施率。", [("マイナビ「2026年9月度 中途採用・転職活動の定点調査」", "https://career-research.mynavi.jp/reserch/20261030_116833/")])),
-        st_issue("掲載を続けても、|応募が|集まらない。", ad_screen("a-jobs", "求人の管理画面。5件の求人を28日以上掲載し、表示回数は前月から24%増えたが、応募は2件で変わらない。看護師は表示、介護職は閲覧、送迎ドライバーは応募の段階で止まっている", "求人の管理画面"),
-                 [("求人が、|ほとんど表示されない", "職種名を、検索される語句に合わせます。"),
-                  ("閲覧されても、|応募に至らない", "1日の流れと、負担の大きい業務を明記します。"),
-                  ("採用しても、|早期の離職が続く", "入社後の声をもとに、求人を修正します。")], bad="表示は24%増えても、|応募は2件のままです。"),
+        ra_market(),
+        ad_boards("広告で、転職への関心を|一段ずつ高めます。", [
+            ("潜在層", "考えていない", "v-c-reel", "縦型の動画の求人広告", "仕事と職場を知ってもらう", "職種に関心のある人へ配信し、|準顕在層へ", ["tiktok", "line"], "", ()),
+            ("準顕在層", "条件により検討", "v-c-feed", "投稿の間に表示される求人広告", "転職の不安に答える", "動画や採用ページを見た人へ配信し、|顕在層へ", ["instagram", "facebook", "linkedin", "youtube", "microsoft"], "", ()),
+            ("顕在層", "探している", "v-c-jobs", "求人サイトの検索結果", "応募の決め手を示す", "比較中の人へ配信し、|応募へ", [], "Indeed、求人ボックス、|スタンバイ、Google広告", ())],
+            proof_src("就業者6,820万人の内訳です。顕在層は転職などを希望し求職活動中の360万人、準顕在層は希望するが求職していない663万人、潜在層は全体から希望者1,023万人を引いた人数です。希望者には、別の仕事を追加したい人を含みます。", [_ROUDOU, _ROUDOU_T])),
         st_plan("働き方によって、|求人の決め手は|異なります。", "求職者が重視する条件を、|画面の先頭に配置します。",
                 cases_jobs(),
                 "納品物", "介護施設の作成例です。", [
@@ -237,7 +261,6 @@ def recruit_ads_secs(key):
             ("面接", "面接の|実施率", "連絡に|時間がかかる", "候補日を|当日中に連絡"),
             ("定着", "入社後の在籍率", "求人の内容と、|実際の仕事の差", "入社後の声を|求人に反映")], 1),
         st_ops(key),
-        st_free(key, "入社後の状況も、|次の求人に|反映します。", "入社された方の声をもとに、求人の内容を見直します。受け入れ方の設計は、採用戦略のメニューで承ります。", "px-office-desk", "窓辺の長い机に、モニターと椅子が並ぶ職場", 2000, 1325),
         st_why(key, "採用支援の経験を、|広告の設計に|活かします。", [
             ("職種ごとの|実績データ", "応募1件あたりの広告費の実績を、予算の根拠にします。"),
             ("地域の雇用を踏まえた|配信設計", "関心、来訪、応募のデータをもとに、配信対象を広げます。"),
@@ -257,6 +280,6 @@ STORY.update({
                        flow=ad_flow("配信する語句・対象、|予算案", "設計書と|広告文を作成", "対象の事業と|地域を共有")),
     "sns-ads": dict(names={"plan": "広告と開いた先のページ"}, lead="興味関心と来訪データで配信対象を設計し、|複数の訴求を検証します。", secs=sns_ads_secs, css=("service-ads",),
                     flow=ad_flow("配信対象と訴求、|予算案", "設計書と|広告を制作", "広めたい商品と|対象の顧客を共有")),
-    "recruit-ads": dict(names={"plan": "働き方ごとの求人"}, lead="応募が止まる段階を特定し、|求人の内容、媒体、予算を見直します。", secs=recruit_ads_secs, css=("service-ads",),
+    "recruit-ads": dict(names={"plan": "働き方ごとの求人"}, lead="転職を考え始める前から接点をつくり、|応募につなげます。", secs=recruit_ads_secs, css=("service-ads",),
                         flow=ad_flow("職種・媒体ごとの|予算案", "設計書と|広告を制作", "募集する職種と|時期を共有", "応募者に|早めに返信")),
 })

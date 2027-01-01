@@ -1,13 +1,9 @@
 /* ホームページ制作・採用ホームページ制作のページ（tools/build_parts/web_page_site.py）。service-story.css のあとに読む。 */
 
 /* 冒頭：できあがる画面。パソコンの画面は右へはみ出させ、手前にスマートフォンの画面を置く */
-.st-hero__fig:has(.hp-hero__pc) { display: block; }
-.hp-hero__pc, .hp-hero__sp { position: absolute; height: auto; }
-.hp-hero__pc { left: 9%; top: 50%; width: 112%; max-width: none; translate: 0 -56%; border-radius: 8px 0 0 8px; box-shadow: var(--sh-3); }
-.hp-hero__sp { left: 4%; bottom: 7%; width: 27%; border: 6px solid #1d1d1b; border-radius: 22px; box-shadow: 0 24px 44px -12px rgba(12, 34, 20, 0.6); }
 
 /* 記録：アクセス解析の画面。棒の高さは人数どおり */
-.hp-ga { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.hp-ga { margin-top: 56px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #dfe8e2, 0 18px 40px -22px rgba(18, 48, 29, 0.22); }
 .hp-ga__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 30px; background: #f7f8f6; border-bottom: 1px solid #d5dbd4; }
 .hp-ga__bar p { font-size: var(--t-body); font-weight: 400; }
 .hp-ga__bar small { margin-left: 16px; font-size: var(--t-note); font-weight: 400; color: var(--c-sub); }
@@ -19,7 +15,7 @@
 .hp-ga h3 { display: flex; align-items: center; gap: 10px; padding: 24px 24px 0; font-size: var(--t-body); font-weight: 400; }
 .hp-ga h3 span { display: grid; place-items: center; width: 26px; height: 26px; font-size: var(--t-sm); color: #fff; background: var(--c-forest); border-radius: 50%; }
 .hp-ga__num { padding: 6px 24px 14px; font-size: var(--t-body); }
-.hp-ga__num b { margin-right: 3px; font-family: var(--font-serif); font-weight: 400; font-size: var(--t-fig); line-height: 1.1; }
+.hp-ga__num b { margin-right: 3px; font-family: var(--font-sans); font-weight: 700; font-size: var(--t-fig); line-height: 1.1; }
 .hp-ga i { position: relative; border-bottom: 1px solid #aebcb2; background: repeating-linear-gradient(#e6ebe7 0 1px, transparent 1px 54px); }
 .hp-ga i::after { content: ""; position: absolute; inset: auto 24px 0; height: var(--v); background: linear-gradient(180deg, #4a7d61, #2d6245); }
 .hp-ga__lost { padding: 14px 24px 20px; font-size: var(--t-body); }
@@ -27,21 +23,21 @@
 .hp-ga__lost b { margin-right: 2px; font-size: var(--t-h3); }
 .hp-ga .is-worst .hp-ga__lost { font-weight: 400; color: #b5301f; background: #fdf1ee; }
 .hp-ga .is-worst small { color: inherit; }
-.hp-ga .is-worst b { font-family: var(--font-serif); font-weight: 400; font-size: var(--t-fig); line-height: 1.15; }
+.hp-ga .is-worst b { font-family: var(--font-sans); font-weight: 700; font-size: var(--t-fig); line-height: 1.15; }
 .hp-ga li:last-child i::after { background: #b5431f; }
 
 /* 問い合わせの決め手：割合の棒と、載せる内容 */
-.hp-dec { padding-block: 112px; background: #fff; }
+.hp-dec { padding-block: 104px; background: #fff; }
 .hp-dec__head, .hp-tr__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24em); align-items: end; gap: 20px 72px; }
 .hp-dec__head p, .hp-tr__head p { font-size: var(--t-body); line-height: 1.9; }
 .hp-dec table { width: 100%; margin: 52px 0 24px; border-collapse: collapse; }
 .hp-dec :is(th, td) { padding: 22px 32px 22px 0; text-align: left; vertical-align: middle; border-bottom: 1px solid #d3dad5; }
 .hp-dec thead th { padding-block: 0 14px; font-size: var(--t-note); color: #a83f20; border-bottom: 2px solid var(--c-forest); }
-.hp-dec tbody th { width: 25%; font-family: var(--font-serif); font-size: var(--t-h4); line-height: 1.6; }
+.hp-dec tbody th { width: 25%; font-family: var(--font-sans); font-weight: 700; font-size: var(--t-h4); line-height: 1.6; }
 .hp-dec td { font-size: var(--t-body); line-height: 1.7; }
 .hp-dec__bar { position: relative; width: 38%; }
 .hp-dec__bar span { display: inline-block; vertical-align: middle; width: calc((100% - 104px) * var(--v) / 100%); height: 34px; background: linear-gradient(90deg, #2d6245, #4a7d61); }
-.hp-dec__bar b { margin-left: 14px; font-family: var(--font-serif); font-size: 30px; line-height: 1; vertical-align: middle; }
+.hp-dec__bar b { margin-left: 14px; font-family: var(--font-sans); font-weight: 700; font-size: 30px; line-height: 1; vertical-align: middle; }
 .hp-dec__bar b small { margin-left: 2px; font-size: var(--t-note); }
 .hp-dec .is-low span { background: #b9c6bc; }
 
@@ -54,7 +50,7 @@
 .st .st-page a:has(.hp-duo) { width: auto; padding: 0; }
 
 /* 業種ごとの見本：1社を1行に。左に画面の組、右に設計の考え方 */
-.hp-tr { padding-block: 112px 120px; background: #e3ece5; }
+.hp-tr { padding-block: 104px 120px; background: #e3ece5; }
 .hp-tr ol { display: grid; gap: 88px; margin-top: 64px; }
 .hp-tr li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 64px; }
 .hp-tr__kind { font-size: var(--t-body); font-weight: 500; letter-spacing: 0.1em; color: #a83f20; }
@@ -73,7 +69,7 @@
 .hp-bp > li > div { position: relative; display: grid; align-content: center; padding-left: 104px; border-top: 1px solid #d3dad5; }
 .hp-bp > li:last-child > div { border-bottom: 1px solid #d3dad5; }
 .hp-bp > li > div::before { content: ""; position: absolute; left: 0; top: 50%; width: 40px; border-top: 1px solid var(--c-forest); }
-.hp-bp b { position: absolute; left: 36px; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: 0 -50%; font-family: var(--font-serif); font-size: var(--t-h3); color: #fff; background: var(--c-forest); border-radius: 50%; }
+.hp-bp b { position: absolute; left: 36px; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: 0 -50%; font-family: var(--font-sans); font-weight: 700; font-size: var(--t-h3); color: #fff; background: var(--c-forest); border-radius: 50%; }
 .hp-bp h3 { font-size: var(--t-h3); line-height: 1.5; }
 .hp-bp p { margin-top: 6px; font-size: var(--t-body); line-height: 1.8; }
 .hp-bp > li:last-child b { background: #b5431f; }
@@ -90,7 +86,7 @@
 .hp-plan thead .is-own { color: #fff; background: var(--c-forest); }
 .hp-plan tbody tr:last-child > * { border-bottom: 0; }
 .hp-plan td small { font-size: var(--t-body); }
-.hp-plan td b { margin-inline: 3px; font-family: var(--font-serif); font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.hp-plan td b { margin-inline: 3px; font-family: var(--font-sans); font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
 .hp-plan .is-make b { font-size: 54px; }
 .hp-plan .is-care b { font-size: 32px; }
 .hp-plan .is-year :is(th, td) { background: #f4f6f4; border-bottom: 2px solid var(--c-forest); }
@@ -117,16 +113,12 @@
 .st-procs:has(.is-pre > small) .is-pre li:last-child .is-get dd > b::after { display: none; }
 
 /* 採用：冒頭。2枚のページを前後にずらして見せる */
-.st-hero__fig:has(.hp-hero__front) { display: block; }
-.hp-hero__front, .hp-hero__back { position: absolute; height: auto; max-width: none; border-radius: 6px; box-shadow: var(--sh-3); }
-.hp-hero__front { left: 6%; top: 9%; width: 84%; }
-.hp-hero__back { left: 34%; top: 55%; width: 84%; }
 
 /* 採用の記録：求人サイトの検索結果 */
-.hp-jobs { margin-top: 56px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(18, 48, 29, 0.08), 0 28px 48px -20px rgba(18, 48, 29, 0.32); }
+.hp-jobs { margin-top: 56px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #dfe8e2, 0 18px 40px -22px rgba(18, 48, 29, 0.22); }
 /* 求人サイトの検索結果：検索欄・絞り込み・求人のカードという、実際の求人サイトの並びにする（人の指摘 2026-12-26） */
 .hp-jobs__bar { display: flex; align-items: center; gap: 12px 24px; padding: 20px 28px; border-bottom: 1px solid #dcdad7; }
-.hp-jobs__bar p { flex: 1; max-width: 620px; display: grid; grid-template-columns: 1fr 1fr 88px; height: 50px; border: 1.5px solid #767676; border-radius: 10px; overflow: hidden; font-size: var(--t-body); font-weight: 400; line-height: 47px; white-space: nowrap; }
+.hp-jobs__bar p { flex: 1; max-width: 620px; display: grid; grid-template-columns: 1fr 1fr 88px; height: 50px; border: 1.5px solid #767676; border-radius: 16px; overflow: hidden; font-size: var(--t-body); font-weight: 400; line-height: 47px; white-space: nowrap; }
 .hp-jobs__bar p span { padding-left: 18px; }
 .hp-jobs__bar p span + span { border-left: 1px solid #d4d2d0; }
 .hp-jobs__bar p b { text-align: center; color: #fff; background: #1b57c2; }
@@ -134,9 +126,9 @@
 .hp-jobs__bar li { padding: 5px 15px 6px; font-size: var(--t-note); line-height: 1.6; white-space: nowrap; background: #efedeb; border-radius: 99px; }
 .hp-jobs__bar .is-on { font-weight: 400; color: #1b57c2; background: #e3edfd; }
 .hp-jobs__list { display: grid; gap: 10px; padding: 20px 28px 24px; background: #f3f2f1; }
-.hp-jobs__list li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px 24px; padding: 14px 24px 15px; font-size: var(--t-body); line-height: 1.6; background: #fff; border: 1px solid #d4d2d0; border-radius: 10px; }
+.hp-jobs__list li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px 24px; padding: 14px 24px 15px; font-size: var(--t-body); line-height: 1.6; background: #fff; border: 1px solid #d4d2d0; border-radius: 16px; }
 .hp-jobs__list > li > div { display: flex; align-items: baseline; gap: 4px 18px; }
-.hp-jobs__list h3 { font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; }
+.hp-jobs__list h3 { font-size: var(--t-h4); font-family: var(--font-sans); font-weight: 700; }
 .hp-jobs__list div p { font-size: var(--t-note); color: #595959; }
 .hp-jobs__list div p span { margin-left: 10px; }
 .hp-jobs__list div p b { padding: 3px 12px 4px; color: #fff; background: #b5431f; border-radius: 3px; }
@@ -154,7 +146,7 @@
 .hp-path > li { display: grid; grid-template-rows: auto 1fr; border-top: 2px solid var(--c-forest); padding-top: 20px; }
 .hp-path > li:first-child { grid-column: span 2; }
 .hp-path__when { padding-bottom: 26px; }
-.hp-path__when h3 { font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; line-height: 1.5; }
+.hp-path__when h3 { font-size: var(--t-h4); font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.01em; line-height: 1.5; }
 .hp-path__when p { margin-top: 6px; font-size: var(--t-body); line-height: 1.7; }
 .hp-path__when b { font-weight: 400; color: #a83f20; }
 .hp-path ol { display: grid; gap: 28px; align-content: start; }
@@ -166,7 +158,7 @@
 .hp-path ~ * { max-width: 1320px; margin: 22px auto 0; }
 
 /* 採用：大変なことも伝える */
-.hp-real { padding-block: 112px; background: #eaf0eb; }
+.hp-real { padding-block: 104px; background: #eaf0eb; }
 .hp-real__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27em); align-items: end; gap: 24px 72px; }
 .hp-real__head p { font-size: var(--t-body); line-height: 1.95; }
 .hp-real__head div p + * , .hp-real__head div > :last-child { font-size: var(--t-sm); }
@@ -185,16 +177,16 @@
 .hp-fee > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hp-fee > ul > li { padding: 40px 56px 44px; }
 .hp-fee > ul > li + li { border-left: 1px solid #d3dad5; }
-.hp-fee h3 { font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; color: var(--c-forest); }
+.hp-fee h3 { font-size: var(--t-h4); font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.01em; color: var(--c-forest); }
 .hp-fee__num { margin: 14px 0 24px; padding-bottom: 26px; font-size: var(--t-h4); border-bottom: 2px solid var(--c-forest); }
-.hp-fee__num b { margin-inline: 4px; font-family: var(--font-serif); font-weight: 300; font-size: 76px; line-height: 0.95; letter-spacing: -0.03em; }
+.hp-fee__num b { margin-inline: 4px; font-family: var(--font-sans); font-weight: 700; font-size: 76px; line-height: 0.95; letter-spacing: -0.03em; }
 .hp-fee__num small { font-size: var(--t-h4); }
 .hp-fee ul ul li { position: relative; padding: 5px 0 5px 1.2em; font-size: var(--t-body); line-height: 1.7; }
 .hp-fee ul ul li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 9px; height: 1px; background: currentColor; }
-.hp-fee__year { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 56px 24px; font-size: var(--t-h4); font-family: var(--font-serif); font-weight: 400; background: #e3ece5; }
+.hp-fee__year { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 56px 24px; font-size: var(--t-h4); font-family: var(--font-sans); font-weight: 700; background: #e3ece5; }
 .hp-fee__year span:last-child { flex: none; }
 .hp-fee__year small { margin-left: 20px; font-size: var(--t-body); font-weight: 400; }
-.hp-fee__year b { margin-right: 4px; font-family: var(--font-serif); font-weight: 400; font-size: 52px; line-height: 1; }
+.hp-fee__year b { margin-right: 4px; font-family: var(--font-sans); font-weight: 700; font-size: 52px; line-height: 1; }
 .st:has(#path) .st-procs .is-pre li:last-child .is-get dd > b { padding-top: 140px; background-image: url("../images/samples/s-r-top.webp"); }
 
 @media (min-width: 900px) and (max-width: 1279px) {
@@ -206,8 +198,6 @@
   .hp-bp b { left: 14px; width: 36px; height: 36px; font-size: var(--t-h4); }
   .hp-bp h3 { font-size: var(--t-body); }
   .hp-bp p { font-size: var(--t-note); line-height: 1.6; }
-  .hp-hero__back { top: 47%; }
-  .st-hero:has(.hp-hero__pc, .hp-hero__front) .st-hero__foot { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .hp-jobs__bar { flex-wrap: wrap; }
   .hp-jobs__list li { gap: 8px 16px; padding-inline: 16px; }
   .hp-jobs__list > li > div { display: block; }
@@ -231,13 +221,7 @@
 @media (max-width: 899px) {
   .st-hero__fee:has(.wprice + .wprice) { flex-wrap: wrap; gap: 6px 16px; }
   .st-hero__fee .wfee__price:has(.wprice + .wprice) { display: flex; gap: 20px; }
-  .st-hero__fig:has(.hp-hero__pc) { position: relative; width: 100%; height: 63vw; max-height: 480px; }
-  .hp-hero__pc { left: 6%; top: 24px; width: 82%; translate: none; border-radius: 6px; }
-  .hp-hero__sp { left: auto; right: 6%; bottom: auto; top: 17%; width: 28%; border-width: 4px; border-radius: 14px; }
 
-  .st-hero__fig:has(.hp-hero__front) { position: relative; width: 100%; height: 63vw; max-height: 480px; }
-  .hp-hero__front { left: 5%; top: 22px; width: 66%; }
-  .hp-hero__back { left: 45%; top: 34%; width: 66%; }
 
   .hp-jobs { margin-top: 32px; }
   .hp-jobs__bar { flex-wrap: wrap; padding: 14px 14px 12px; gap: 10px; }

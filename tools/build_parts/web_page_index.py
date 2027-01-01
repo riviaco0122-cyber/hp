@@ -6,7 +6,6 @@
 INDEX_STORY = {
     "marketing": dict(
         lead="ホームページ、地図、検索、広告、|SNSの中から、必要なところを|改善します。",
-        hero=("px-laptop-graph", "グラフを表示したノートパソコンを、真上から見たところ", "50% 50%"),
         find=[("紹介のほかに、|新規の顧客が増えない", "ads"),
               ("広告費を増やしても、|問い合わせが変わらない", "ads"),
               ("ホームページがあっても、|問い合わせが来ない", "website"),
@@ -14,7 +13,7 @@ INDEX_STORY = {
               ("SNSを続けても、|売上につながらない", "sns"),
               ("広告を止めると、|問い合わせも止まる", "seo"),
               ("何から始めるべきか、|決まらない", "strategy")],
-        road=("当社は、顧客の行動を|4つに分けて|原因を調べます。", "顧客の行動", [
+        road=("目標との差から、|解くべき課題と|施策を決めます。", "顧客の行動", [
             ("認知", "会社を知る", "広告の表示回数、|来訪者数", ["ads"]),
             ("検索", "依頼先を探す", "検索順位、|地図の閲覧数", ["map", "seo", "search-ads"]),
             ("比較", "料金や実績を|見比べる", "読まれたページ、|離脱した場所", ["website", "sns"]),
@@ -35,7 +34,6 @@ INDEX_STORY = {
         band=("px-meeting-glass", "50% 50%"), other="recruit"),
     "recruit": dict(
         lead="採用ホームページ、求人原稿、広告、|応募者への連絡の中から、|必要なところを改善します。",
-        hero=("px-meeting-sunlight", "朝の光が差し込む会議室に、白い机と椅子が並ぶ", "50% 50%"),
         find=[("求人を出しても、|応募が来ない", "jobads"),
               ("応募はあるが、|求める人材と合わない", "site"),
               ("面接の前に、|連絡が途絶える", "rpo"),
@@ -43,7 +41,7 @@ INDEX_STORY = {
               ("採用費が増え、|売上に見合わない", "jobads"),
               ("人員はいても、|生産性が上がらない", "plan"),
               ("採用業務に、|現場の時間が取られる", "rpo")],
-        road=("当社は、求職者の行動を|4つに分けて|原因を調べます。", "求職者の行動", [
+        road=("目標との差から、|解くべき課題と|施策を決めます。", "求職者の行動", [
             ("認知", "求人を見つける", "求人の表示、|閲覧の回数", ["jobads"]),
             ("応募", "条件と仕事を|見比べる", "閲覧から|応募した割合", ["site"]),
             ("選考", "面接を受ける", "返信の早さ、|辞退の件数", ["rpo"]),
@@ -69,9 +67,8 @@ def ix_menus(key):
 
 def ix_hero(key, name):
     d, s = WEB_INDEX[key], INDEX_STORY[key]
-    ph, alt, pos = s["hero"]
     return f"""    <section class="st-hero ix-hero">
-      {hero_photo(ph, alt, pos)}
+      {hero_scene(key)}
       <div class="container">
         <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">{e(name)}</span></nav>
         <h1><span class="st-hero__label">{e(name)}</span><span class="st-hero__copy">{lines_html(d["message"])}</span></h1>
@@ -125,8 +122,7 @@ def ix_menu(key):
 
 def ix_band(key):
     s = INDEX_STORY[key]
-    return f"""    <section class="sv-band is-photo" id="ask">
-      {pic_at(s["band"], "100vw", big=True)}
+    return f"""    <section class="sv-band" id="ask">
       <div class="container reveal"><div><h2 class="sv-h">{lines_html(s["cta"])}</h2><p class="sv-band__next">{lines_html(s["next"])}</p></div>
         <div class="whero__btn">{ask_btn(key, " btn--lg")}<p><span>ご相談・お見積もりは無料です。</span><span>原則24時間以内にご返信します。</span></p></div></div>
     </section>"""
