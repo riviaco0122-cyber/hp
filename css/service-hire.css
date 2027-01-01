@@ -122,6 +122,13 @@
 .hi-scope tbody td:nth-child(2) { font-weight: 400; color: var(--c-forest); background: #edf4ee; }
 .hi-scope tbody .is-you td:last-child { font-weight: 400; color: #a83f20; background: #fdf1ee; }
 
+/* 採用計画：冒頭の、水のもれる桶の図 */
+.hi-tub { position: relative; width: min(100%, 560px); container-type: inline-size; }
+.hi-tub img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; -webkit-mask: linear-gradient(transparent, #000 5%); mask: linear-gradient(transparent, #000 5%); }
+.hi-tub li { position: absolute; transform: translate(-50%, -50%); padding: 0.45em 0.8em; font: 700 3.7cqw/1.4 var(--font-sans); white-space: nowrap; color: var(--c-forest); background: #fff; border-radius: 1.6cqw; box-shadow: 0 6px 18px -8px rgb(12 42 26 / 0.5); }
+.hi-tub .is-key { color: #fff; background: #b5431f; }
+.hi-tub .is-in { padding: 0; font-size: 4.6cqw; color: #fff; background: none; box-shadow: none; }
+
 @media (min-width: 900px) and (max-width: 1279px) {
   .hi-week ul li { padding: 8px; }
   .hi-week ul li b { font-size: var(--t-note); }

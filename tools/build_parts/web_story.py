@@ -23,7 +23,6 @@ HERO = {
     "search-ads": ("pair", [("a-kw", "検索広告の設計書。配信する語句と予算"), ("x-g-kiki", "検索広告を開いた先の、料金のページ")], ["google-ads", "microsoft"]),
     "sns-ads": ("trio", [("x-a-mame", "珈琲豆の通販のSNS広告"), ("x-a-kashi", "菓子教室のSNS広告"), ("x-a-ie", "住宅の見学会のSNS広告")], ["instagram", "facebook", "tiktok", "youtube", "line"]),
     "sns": ("trio", [("g-t1", "ショート動画の画面"), ("g-t2", "ショート動画の画面"), ("g-t3", "ショート動画の画面")], ["instagram", "tiktok", "youtube"]),
-    "recruit-plan": ("docs", [("h-who", "採用計画書。対象とする人材を示すページ"), ("h-sum", "採用計画書の要約")], []),
     "recruit-site": ("pair", [("s-r-top", "旅館の採用ホームページのトップページ。「また来たよ」と言われる宿で働く、の見出しと、廊下・客室の写真"), ("s-r-top-sp", "同じホームページのスマートフォンの画面")], []),
     "recruit-rpo": ("docs", [("d-week", "採用業務の1週間の予定表"), ("h-report", "採用代行の月次報告書")], []),
 }

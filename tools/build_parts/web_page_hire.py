@@ -101,9 +101,17 @@ HIRE_FLOW = dict(
                 terms=[("最低契約期間", "1か月"), ("解約", "終了希望日の1週間前までに|ご連絡ください。")])])
 
 
+def hire_tub():
+    """冒頭の絵：穴のあいた桶。退職の原因が残ったまま採用を増やしても、在籍する人は増えない（人の了承 2027-01-01「バケツの穴は分かりやすい」）。文字は HTML で載せる"""
+    w, h = sample_size("fig-tub")
+    labels = [(66, 14, "", "採用"), (47, 61, "is-in", "在籍する人"), (14, 59, "is-key", "ミスマッチ"), (84, 45, "is-key", "育成の課題"), (86, 79, "is-key", "環境の課題"), (49, 91, "", "退職")]
+    li = "".join(f'<li class="{c}" style="left:{x}%;top:{y}%">{e(t)}</li>' for x, y, c, t in labels)
+    return f"""<div class="st-hero__fig"><figure class="hi-tub"><img src="images/samples/fig-tub.webp" alt="水のもれる桶の図。採用で水を注いでも、退職の原因の穴から流れ出ると、在籍する人は増えない" width="{w}" height="{h}" decoding="async"><ul>{li}</ul></figure></div>"""
+
+
 def hire_plan_secs(key):
     return [
-        st_hero(key),
+        st_hero(key, hire_tub()),
         st_sum("募集の前に、|必要な人員と|受け入れ方を決めます。", [
             ("対象となる企業", "採用や教育に投資しても、|事業の成長につながらない企業", "人員が足りている場合も承ります。"),
             ("計画書で確定する内容", "採用人数、来てほしい人、|予算、入社後90日の教育", ""),
