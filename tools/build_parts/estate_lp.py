@@ -51,6 +51,25 @@ def es_ask(key):
     return f'<div class="lp-ask"><p>ご契約前は<b>無料</b></p>{es_btn(key)}</div>'
 
 
+def es_parent(key):
+    """事業の下のページ（協業）のパンくずに、親の事業を入れる"""
+    if key not in SUB_SERVICES:
+        return ""
+    parent = SUB_SERVICES[key][0]
+    return f'<a href="service-{parent}.html">{e(SERVICE_NAMES[parent])}</a><span class="crumbs__sep" aria-hidden="true">/</span>'
+
+
+def es_partner():
+    """開業・運営支援のページから、不動産会社様との協業へ進む入口（人の指示 2027-01-02：協業は開業・運営支援の一部）"""
+    pic, alt = ESTATE["partnership"]["hero"][2:]
+    url, w, h = webp_cover(pic, 1000)
+    return f"""    <section class="lp-sec lp-partner" id="partnership">
+      <div class="container reveal"><img src="{url}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+        <div><p class="lp-partner__who">不動産会社様へ</p><h2>{lines_html(ESTATE["partnership"]["copy"])}</h2><p>保有物件から宿に適した物件を選び、利回りを算出します。投資家様への販売は不動産会社様、購入後の開業と運営は当社が担当します。</p>
+          <a href="service-partnership.html" class="btn btn--ghost">不動産会社様との協業を見る {ARROW}</a></div></div>
+    </section>"""
+
+
 def es_hero(key, name):
     d = ESTATE[key]
     bg, pos, pic, alt = d["hero"]
@@ -59,7 +78,7 @@ def es_hero(key, name):
     return f"""    <section class="lp-hero" id="hero">
       <div class="lp-hero__bg"><img src="{url}" alt="" width="{w}" height="{h}" style="object-position:{pos}" fetchpriority="high" decoding="async"></div>
       <div class="container">
-        <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">{e(name)}</span></nav>
+        <nav class="crumbs" aria-label="パンくずリスト"><a href="services.html">事業内容</a><span class="crumbs__sep" aria-hidden="true">/</span>{es_parent(key)}<span aria-current="page">{e(name)}</span></nav>
         <div class="lp-hero__main"><h1><span class="lp-hero__label">{e(name)}</span><span class="lp-hero__copy">{lines_html(d["copy"])}</span></h1>
           <p class="lp-hero__lead">{lines_html(d["lead"])}</p>
           <ul class="lp-badges">{badges}</ul></div>
@@ -109,10 +128,12 @@ def estate_body(key, name):
     d = ESTATE[key]
     title, text, chain = d["back"]
     articles = [a for a in ARTICLES if key in a["services"]]
-    short = {"operation": "空き家を借りるか買い取り、宿として運営します。", "management": "宿の開業から運営までを支援します。", "partnership": "保有物件を、宿の投資物件として販売します。", "marketing": "問い合わせが増えない理由を見つけて改善します。"}
+    short = {"operation": "空き家を借りるか買い取り、宿として運営します。", "management": "宿の開業から運営までを支援します。", "marketing": "問い合わせが増えない理由を見つけて改善します。"}
     parts = [es_hero(key, name), es_pains(d), lp_back(title, text, lp_chain(chain)), es_support(key), es_why(), es_flow(d)]
     if key in PLANS:
         parts.append(plans_section(key))
+    if key == "management":
+        parts.append(es_partner())
     if key == "partnership":
         parts.append(property_send_section())
     parts.append(lp_faq(SERVICE_DATA[key]["faq"]))

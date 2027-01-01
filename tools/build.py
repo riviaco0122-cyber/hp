@@ -56,6 +56,8 @@ if __name__ == "__main__":
     services_page()
     for k, n in SERVICES:
         service_page(k, n)
+    for k, (_, n) in SUB_SERVICES.items():
+        service_page(k, n)
     for key in WEB_DETAIL:
         detail_page(key)
     careers_page()

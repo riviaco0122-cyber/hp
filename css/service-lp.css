@@ -517,6 +517,11 @@
 .lp-estate .pd__label { font-size: var(--t-sm); letter-spacing: 0; opacity: 1; }
 .lp-estate .pd__badge { font-weight: 700; color: #c2431b; background: #fff; }
 @media (min-width: 900px) { .lp-estate .pd__seg .pd__badge { top: 8px; } .lp-estate .pd__seg { padding-top: 40px; } }
+.lp-partner .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+.lp-partner img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+.lp-partner__who { margin: 0 0 12px; font-size: var(--t-body); font-weight: 700; color: var(--green); }
+.lp-partner h2 { margin: 0 0 18px; font-size: var(--t-h2); line-height: 1.42; }
+.lp-partner h2 + p { margin: 0 0 28px; font-size: var(--t-body); line-height: 1.9; }
 .lp-estate > .section { background: var(--pale); }
 .lp .btn--ghost.btn.btn { --bg: #fff; --hi: #fff; --lip: #b9cfc2; color: var(--deep); }
 .lp-estate .pd__metrics span { font-size: var(--t-note); }
@@ -735,6 +740,7 @@
   .lp-faq .faq__item { padding-inline: 16px; }
   .lp-faq .faq__q { padding-block: 15px; }
   .lp-band > .container { padding-block: 52px; }
+  .lp-partner .container { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .lp-next .lp-head { margin-bottom: 18px; }
   .lp-next ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .lp-next li a { padding: 18px 56px 20px 20px; gap: 4px; }

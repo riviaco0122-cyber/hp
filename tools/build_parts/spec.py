@@ -128,8 +128,8 @@ def spec_md():
     w("├── pages/                   すべてのHTML（公開URLは今までどおり rivia-co.com/○○.html。vercel.json で振り分け）")
     w("│   ├── index.html           トップページ")
     w("│   ├── about.html           About Us")
-    w("│   ├── services.html        事業内容（5つの事業の一覧）")
-    for k, n in SERVICES:
+    w("│   ├── services.html        事業内容（4つの事業の一覧）")
+    for k, n in SERVICE_NAMES.items():
         w(("│   ├── " + f"service-{k}.html").ljust(29) + n)
     w("│   ├── careers.html         採用情報")
     w("│   ├── contact.html         お問い合わせ")
@@ -162,7 +162,7 @@ def spec_md():
     w("* **左:** ロゴ「RIVIA&CO.」（トップへのリンク）")
     w("* **中央（横並び）:** About ／ Service（事業内容） ／ Project（トップの運営実績へ） ／ Media（自社メディア） ／ Careers")
     w("* **右:** 「無料で相談する」ボタン（黒塗りの目立つボタン。お問い合わせページへ。サービスページでは問い合わせ種別を自動選択）")
-    w("* **Service のドロップダウン:** PCはマウスを乗せると、スマホはタップすると、ヘッダー直下に5事業の一覧が開く。Escキーやメニュー外のクリックで閉じる。")
+    w("* **Service のドロップダウン:** PCはマウスを乗せると、スマホはタップすると、ヘッダー直下に4事業の一覧が開く。Escキーやメニュー外のクリックで閉じる。")
     w("* **事業は2つの軸で括って表示する**（ドロップダウン・フッター・トップのお悩み別導線・サービスページの関連サービス・お問い合わせのカテゴリ・会社概要のすべてで共通）。")
     names = dict(SERVICES)
     for g in GROUPS:
@@ -173,7 +173,7 @@ def spec_md():
     w("")
     w("### Footer（フッター）")
     w("* **フッター:** ロゴ、コピー「地域に眠る価値を、日本の活力に。」、「無料で相談する」ボタン、主要リンク1行、所在地・プライバシーポリシー・コピーライト")
-    w("* **右:** About ／ Service（2つの軸ごとに見出しを付けて5事業） ／ Project ／ Careers ／ Contact")
+    w("* **右:** About ／ Service（2つの軸ごとに見出しを付けて4事業） ／ Project ／ Careers ／ Contact")
     w("* **下部:** プライバシーポリシーへのリンク、「© 2026 合同会社RIVIA&CO. All Rights Reserved.」")
     w("")
     w("### スマホ用の固定相談ボタン（追加）")
@@ -281,7 +281,7 @@ def spec_md():
     w("    * 石原 佑真: 株式会社リクルート（新規事業開発室）→ HR Techベンチャー → サイバーセキュリティベンチャー → RIVIA&CO. 共同創業 ／ 強み: 新規事業開発・事業グロース・組織拡大・テクノロジー領域の知見")
     w("    * 代表個人のSNSリンクは現在掲載しない（会社のSNSも載せない）。")
     w("    * 片井 進太: 静岡県庁 → 大手メーカー → 株式会社リクルート → HR Techベンチャー → 位置情報データベンチャー → RIVIA&CO. 共同創業（複数企業の経営にも参画） ／ 強み: 官民両方の視点・多角的な業界知見・データ分析・企業経営")
-    w("* 会社概要に「事業内容」（2つの軸ごとに5事業）を追加。ページ末尾に相談CTAを追加。")
+    w("* 会社概要に「事業内容」（2つの軸ごとに4事業）を追加。ページ末尾に相談CTAを追加。")
     w("* **Googleマップ（追加）:** 会社概要の表の右側（スマホでは下）に本店所在地の地図を埋め込み、「Googleマップで開く」リンクを置く。APIキー不要の埋め込み（`https://www.google.com/maps?q=住所&output=embed`）を使用。")
     w("")
     w("---")
@@ -293,7 +293,7 @@ def spec_md():
     w("**WEB集客支援・WEB採用支援と、そのサービスごとのページの構成:** " + LP_ORDER)
     w("")
 
-    for k, n in SERVICES:
+    for k, n in SERVICE_NAMES.items():
         d = SERVICE_DATA[k]
         w("---")
         w("")
@@ -301,7 +301,7 @@ def spec_md():
         w("")
         es = ESTATE.get(k)
         w(f"* **トップメッセージ:** {es['copy'].replace('|', '') if es else ''.join(d['message'])}")
-        w(f"* **こんな方へ:** {PERSONAS[k]}")
+        w(f"* **こんな方へ:** {PERSONAS[k]}" if k in PERSONAS else f"* **置き場所:** {SERVICE_NAMES[SUB_SERVICES[k][0]]}の下のページ。独立した事業として数えず、メニュー・トップ・事業内容の一覧には出さない。親の事業のページの「不動産会社様へ」から進む（人の指示 2027-01-02）")
         w(f"* **サービス概要:** {(es['lead'] if es else d['overview']).replace('|', '')}")
         w("")
         if k in WEB_MENU:

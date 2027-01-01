@@ -7,7 +7,6 @@
 
 import json
 
-SERVICE_NAMES = dict(SERVICES)
 
 # 各サービスの対象者（トップの「お悩みから探す」と共通）
 # TOPの事業紹介（英語名・ひとこと説明・アイコン）
@@ -15,7 +14,6 @@ SERVICE_INTRO = {
     "operation": ("Revitalization", "地方の空き家を自社で改修し、暮らすように旅する宿へ。", "house"),
     "management": ("Management", "宿の開業から日々の運営まで、個人・法人を問わず伴走します。", "key"),
     "marketing": ("Web Marketing", "自社サイト・広告・SNSなどで、問い合わせと売上を伸ばします。", "target"),
-    "partnership": ("Partnership", "保有物件から民泊向きを選び、利回り算出と運営を担います。", "key"),
     "recruit": ("Web Recruiting", "採用計画から定着まで、地方企業の採用を支援します。", "users"),
 }
 
@@ -24,7 +22,6 @@ PERSONAS = {
     "marketing": "集客を強化して、売上を伸ばしたい",
     "recruit": "人手が足りず、採用に悩んでいる",
     "management": "民泊・小規模宿を、プロと始めたい",
-    "partnership": "保有物件を、民泊用に販売したい",
 }
 
 # トップ: ミッション（大きな絵）→ ビジョン（中期的に取り組むこと）→ バリュー（大切にする姿勢）

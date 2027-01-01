@@ -72,9 +72,7 @@ BIZ = {
     "operation": ("u-old-house-hall", "庭に面した古い木造の家の縁側",
                   "地方に眠る空き家や遊休不動産を、買取や借り上げで引き受けます。改修の企画から宿の運営までを自社で担い、暮らすように旅する宿へ変えます。"),
     "management": ("u-ryokan-table", "座卓と座椅子を整えた宿の座敷",
-                  "立地選び、許認可、開業の準備から、日々の運営と収益の管理まで、必要な範囲をお任せいただけます。個人・法人を問わず、運営中の宿も対象です。"),
-    "partnership": ("u-two-houses", "夕日の当たる瓦屋根の住宅",
-                  "保有物件の中から民泊に向く物件を選び、利回りを算出します。投資家様への販売は不動産会社様、購入後の開業と運営は当社が担います。"),
+                  "立地選び、許認可、開業の準備から、日々の運営と収益の管理まで、必要な範囲をお任せいただけます。個人・法人を問わず、運営中の宿も対象です。不動産会社様の物件を、宿の投資物件として販売する支援も行います。"),
     "marketing": ("u-laptop-notepad", "窓辺の机に開いたノートパソコンと手帳",
                   "戦略づくりからホームページ、Googleマップ、SEO、広告、SNS運用まで、1つのサービスから依頼できます。問い合わせの前にお客様が離れている段階を特定し、必要な施策を提案します。"),
     "recruit": ("px-meeting-sunlight", "日の差し込む会議室の机と椅子",
@@ -220,7 +218,7 @@ def index_page():
         for i, (en, t, tags) in enumerate(REASONS, 1)
     )
     entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
-                   ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客を伸ばしたい", "宿・地方の企業様"), ("recruit", "人材を採用したい", "宿・地方の企業様")]
+                   ("marketing", "集客を伸ばしたい", "宿・地方の企業様"), ("recruit", "人材を採用したい", "宿・地方の企業様")]
     entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)
     # 最初の画面：写真を置かず、地の色と文字の色だけで見せる（人の方針 2027-01-01）
     body = f"""    <svg width="0" height="0" class="biz-shape" aria-hidden="true" focusable="false"><clipPath id="biz-ph" clipPathUnits="objectBoundingBox"><path d="M.06 .018Q.5 -.018 .94 .018Q.98 .022 .984 .08Q1.016 .5 .984 .92Q.98 .978 .94 .982Q.5 1.018 .06 .982Q.02 .978 .016 .92Q-.016 .5 .016 .08Q.02 .022 .06 .018Z"/></clipPath></svg>
@@ -388,7 +386,7 @@ def brand_entity():
 
 
 def service_ld(name, description, url, **extra):
-    """サービスのページの Service（会社の5事業・集客と採用のメニュー・アキヤドのプランで共通）"""
+    """サービスのページの Service（会社の事業・集客と採用のメニュー・アキヤドのプランで共通）"""
     return {"@context": "https://schema.org", "@type": "Service", "name": name, "url": url, "description": description,
             "provider": org_ref(), "areaServed": {"@type": "Country", "name": "日本"}, **extra}
 
@@ -636,12 +634,14 @@ def contact_page():
     short = {"operation": "空き家再生", "management": "開業・運営支援", "partnership": "不動産協業",
              "marketing": "WEB集客", "recruit": "WEB採用"}
     # ご相談カテゴリ：まずお客様の立場（個人／法人）を選び、その立場の「〜したい」から選ぶ（ナビと同じ NAV_INTENTS）
-    names = dict(SERVICES)
+    names = SERVICE_NAMES
     who_keys = ["personal", "corporate"]
+    # 不動産会社様との協業は、メニューには出さないが、相談の内容としては選べるようにする
+    intents = [(aud, its + ([("partnership", "物件を民泊用に売りたい")] if i == 1 else [])) for i, (aud, its) in enumerate(NAV_INTENTS)]
     tabs = "".join(
         f'<button type="button" class="catpick__tab" role="tab" data-who="{who_keys[i]}" aria-selected="{"true" if i == 0 else "false"}">'
         f'<span class="catpick__tab-en">{"Personal" if i == 0 else "Business"}</span>{e(aud)}</button>'
-        for i, (aud, _its) in enumerate(NAV_INTENTS))
+        for i, (aud, _its) in enumerate(intents))
     # 物件をどうするか決まっていない相談が一番多いので、どちらの立場にも先頭に置く（値は「物件の相談」）
     property_card = {"personal": ("持っている物件について相談したい", "売る・貸す・宿にする、どれが良いかから一緒に考えます"),
                      "corporate": ("保有物件について相談したい", "活かし方・売り方・運営の任せ方から一緒に考えます")}
@@ -654,7 +654,7 @@ def contact_page():
         + card("物件の相談", "property", *property_card[who_keys[i]], extra=" catpick__card--wide")
         + "".join(card(short[k], k, t, names[k]) for k, t in its)
         + "</div>"
-        for i, (aud, its) in enumerate(NAV_INTENTS))
+        for i, (aud, its) in enumerate(intents))
     more = (card("サービス資料の請求", "document", "まずは資料がほしい", "サービス資料をメールでお送りします", extra=" catpick__card--sub")
             + card("その他", "other", "その他のご相談", "取材・ご提案・そのほかのお問い合わせ", extra=" catpick__card--sub"))
     catpick = f"""          <fieldset class="form__field form__fieldset catpick">

@@ -178,8 +178,8 @@ def property_send_section():
 
 
 def services_page():
-    """事業内容の一覧ページ。メニューの「事業内容」と同じ名前の1ページを置き、5つの事業をその下の階層として見せる"""
-    body = f"""{page_head("Service", "事業内容", '<span class="pc-only">宿泊施設の運営・開業と、WEBマーケティング支援。<br>2つの軸で、5つの事業を行っています。</span><span class="sp-only">宿の運営・開業と、WEBマーケティング支援。2つの軸で、5つの事業を行っています。</span>')}
+    """事業内容の一覧ページ。メニューの「事業内容」と同じ名前の1ページを置き、4つの事業をその下の階層として見せる"""
+    body = f"""{page_head("Service", "事業内容", '<span class="pc-only">宿泊施設の運営・開業と、WEBマーケティング支援。<br>2つの軸で、4つの事業を行っています。</span><span class="sp-only">宿の運営・開業と、WEBマーケティング支援。2つの軸で、4つの事業を行っています。</span>')}
 
     <section class="section">
       <div class="container">
@@ -195,7 +195,7 @@ def services_page():
            "mainEntity": {"@type": "ItemList", "itemListElement": [
                {"@type": "ListItem", "position": i, "name": n, "url": f"{SITE}/service-{k}.html"} for i, (k, n) in enumerate(SERVICES, 1)]}}]
     page("services.html", "事業内容",
-         "合同会社RIVIA&CO.の事業内容です。空き家再生、宿泊施設の開業・運営支援、不動産事業者様との協業、WEB集客支援、WEB採用支援の5つの事業を紹介します。",
+         "合同会社RIVIA&CO.の事業内容です。空き家再生、宿泊施設の開業・運営支援、WEB集客支援、WEB採用支援の4つの事業を紹介します。",
          body, current="services", jsonld=ld)
 
 
@@ -215,5 +215,6 @@ def service_page(key, name):
         ],
     }
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "name": "事業内容", "item": f"{SITE}/services.html"}, {"@type": "ListItem", "name": name}]}
+        {"@type": "ListItem", "name": t, **({"item": f"{SITE}/{u}"} if u else {})} for t, u in
+        [("事業内容", "services.html")] + ([(SERVICE_NAMES[SUB_SERVICES[key][0]], f"service-{SUB_SERVICES[key][0]}.html")] if key in SUB_SERVICES else []) + [(name, "")]]}
     page(f"service-{key}.html", name, d["description"], body, current=key, jsonld=[service_ld(name, d["description"], f"{SITE}/service-{key}.html"), faq_ld, crumbs])

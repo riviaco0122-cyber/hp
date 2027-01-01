@@ -63,7 +63,6 @@ TOP_VALUES = {
 SERVICE_CATCH = {
     "operation": "空き家を宿に再生・運営",
     "management": "開業から日々の運営まで伴走",
-    "partnership": "民泊向きの物件選びから運営まで",
     "marketing": "問い合わせと売上を伸ばす",
     "recruit": "地方企業の人材確保を支援",
 }
