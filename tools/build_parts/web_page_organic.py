@@ -110,7 +110,7 @@ def map_secs(key):
                 [("適した状況", "更新と返信に|時間を割けない", "整備後の更新は、|社内で担当できる", "設定から更新まで、|社内で担当できる"),
                  ("情報の整備", "○当社が設定", "○当社が設定", "△貴社で設定"),
                  ("情報の更新", "○月2回まで|当社が更新", "△貴社で更新", "△貴社で更新"),
-                 ("口コミ対応", "○文案を月1回作成。|返信は貴社", "△貴社で作成・返信", "△貴社で作成・返信"),
+                 ("口コミ対応", "○月1回、|返信文案を作成", "△貴社で作成・返信", "△貴社で作成・返信"),
                  ("効果検証", "○毎月報告", "△貴社で確認", "△貴社で確認"),
                  ("費用", "△初期3万円、|月1万円〜（税別）", "△3万円（税別）", "○委託費は不要")])]
 
@@ -154,8 +154,9 @@ def seo_article():
     li = "".join(f'<li{f" class={c}" if c else ""}><p>{e(body)}</p><div><b>{e(t)}</b><span>{e(x)}</span></div></li>' for c, t, x, body in parts)
     asks = "".join(f"<li>{e(t)}</li>" for t in ("工事を勧めなかった例はありますか。", "見積もりの前に、必ず確かめる場所はどこですか。", "依頼の前に、誤解されやすいことは何ですか。"))
     return f"""    <section class="og-see og-art" id="how">
-      <div class="container reveal"><div class="og-head"><h2 class="st-h">{lines_html("貴社への取材が、|他社の記事との|違いになります。")}</h2><p>{lines_html("検索結果に同じ説明が並ぶ中で、|違いになるのは、|貴社の経験と判断の基準です。")}</p></div>
+      <div class="container reveal"><div class="og-head"><h2 class="st-h">{lines_html("貴社への取材が、|他社の記事との|違いになります。")}</h2><p>{lines_html("AIの検索でも、|重視されるのは、|貴社にしか書けない経験です。")}</p></div>
         <div class="og-art__page"><div class="og-art__top">{shot("d-article", "完成した記事の冒頭。木の家の写真と、「古い家の冬は、なぜ寒い？ 最初に直す所を、大工が解説」という題名")}<div><h3>取材でお聞きする質問の例</h3><ul>{asks}</ul></div></div><ol>{li}</ol></div>
+        {proof_src("Googleは、独自の経験にもとづく内容を重視すると説明しています。", [("Google 検索セントラル「Google 検索の生成 AI 機能向けにウェブサイトを最適化する」", "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ja")])}
         <p class="og-art__own"><b>編集の実績</b><span>自社メディア「アキヤド」で、約{len(ARTICLES) // 10 * 10}本の記事を企画・公開しています。</span><a href="media.html" class="wmore">アキヤドの記事 {ARROW}</a></p></div>
     </section>"""
 

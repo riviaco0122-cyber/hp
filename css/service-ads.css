@@ -162,7 +162,10 @@
 .ad-shots__logo img { width: 38px; height: 38px; padding: 8px; object-fit: contain; background: #fff; border-radius: 11px; }
 .ad-shots__logo ~ p { font-size: var(--t-note); line-height: 1.7; }
 .ad-shots a { display: inline-block; margin-top: 16px; padding-bottom: 3px; color: #fff; border-bottom: 1px solid rgb(255 255 255 / 0.7); }
+.ad-boards__fact { margin-top: 28px; font-size: var(--t-body); line-height: 1.9; }
+.ad-aud__start { margin-top: 52px; text-align: center; font-size: var(--t-body); line-height: 1.9; }
 .ad-boards__note { margin-top: 20px; font-size: var(--t-sm); color: var(--c-sub); text-align: right; }
+.ad-boards__fact + .ad-boards__note { margin-top: -22px; }
 .ad-aud h3 small { display: block; margin-top: 2px; font: 400 var(--t-sm)/1.5 var(--font-sans); letter-spacing: 0; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
@@ -287,6 +290,8 @@
   .ad-stages:not(.ad-aud) li + li dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ad-aud__loop { height: auto; margin: 22px 0 0; padding: 14px 18px; border: solid #ffb08f; border-width: 0 0 0 2px; }
   .ad-aud__loop::before { display: none; }
+  .ad-aud__start { margin-top: 18px; text-align: left; }
+  .ad-boards__fact + .ad-boards__note { margin-top: 6px; text-align: left; }
   .ad-aud__loop > span { position: static; width: auto; display: block; translate: none; padding: 0; font-size: var(--t-body); line-height: 1.8; white-space: normal; background: none; }
 }
 
