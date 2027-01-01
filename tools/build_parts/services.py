@@ -250,30 +250,12 @@ def services_page():
 def issues_section(key):
     """こんなお悩みはありませんか？（空き家再生・開業支援・協業のページ）"""
     d = SERVICE_DATA[key]
-    # 個人のお客様向けのサービスは「経営」ではなく、暮らしの言葉で見せる
-    personal = key in dict((a["key"], [k for _, ks in a["groups"] for k in ks]) for a in NAV_AUDIENCES)["personal"]
-    lbl = (dict(label="お悩み", scene="よくあるお声", kpi="変わること") if personal else
-           dict(label="経営課題", scene="現場で起きていること", kpi="改善する経営指標"))
-    issues = []
-    for i, it in enumerate(d["issues"], 1):
-        solve = "".join(f'<li><span class="issue__step-num">{n}</span><p>{e(p)}</p></li>' for n, p in enumerate(it["solve"], 1))
-        kpi = "".join(f"<li>{e(k)}</li>" for k in it["kpi"])
-        # 1件＝線で区切った1行（PC：悩み｜お声｜打ち手。スマホ：横にスワイプする白い面）。箱・影・顔のアイコンは使わない（design-guide 10章）
-        issues.append(f"""          <article class="issue reveal">
-            <header class="issue__head">
-              <p class="issue__meta"><span class="issue__num">{i:02d}</span><span class="issue__label">{lbl["label"]}</span></p>
-              <h3 class="issue__title">{lines_html(it["title"])}</h3>
-            </header>
-            <div class="issue__scene">
-              <p class="issue__sub">{lbl["scene"]}</p>
-              <p class="issue__voice">{e(it["voice"])}</p>
-            </div>
-            <div class="issue__answer">
-              <p class="issue__sub issue__sub--accent">RIVIAの打ち手</p>
-              <ol class="issue__steps">{solve}</ol>
-              <div class="issue__kpi"><p class="issue__sub">{lbl["kpi"]}</p><ul>{kpi}</ul></div>
-            </div>
-          </article>""")
+    # 1件＝1枚の白い札。上にお悩み（大きく）とよくあるお声、下の緑の面に RIVIA の支援2つ。PC は2列、スマホは縦に並べて全部見せる（人の指摘 2027-01-01）
+    issues = [f"""          <li class="issue reveal">
+            <h3 class="issue__title">{lines_html(it["title"])}</h3>
+            <p class="issue__voice">{e(it["voice"])}</p>
+            <div class="issue__answer"><p>RIVIAの支援</p><ul>{"".join(f"<li>{e(p)}</li>" for p in it["solve"])}</ul></div>
+          </li>""" for it in d["issues"]]
     return f"""    <section class="section section--soft" id="{key}-issues">
       <div class="container">
         <div class="section-head reveal">
@@ -281,10 +263,9 @@ def issues_section(key):
           <h2 class="section-title">こんなお悩みはありませんか？</h2>
           <p class="section-lead">{e(d["issues_lead"])}</p>
         </div>
-        <p class="issues__hint" aria-hidden="true">全{len(d["issues"])}件・横にスワイプで続きへ →</p>
-        <div class="issues">
+        <ul class="issues">
 {chr(10).join(issues)}
-        </div>
+        </ul>
       </div>
     </section>"""
 
@@ -343,13 +324,13 @@ def service_extra(key):
 
 
 def service_body(key, name):
-    """宿・投資・提携のサービスのページの中身（集客・採用は web_short.py）"""
+    """宿・投資・提携のサービスのページの中身（集客・採用は web_lp.py）"""
     d = SERVICE_DATA[key]
 
     steps = "\n".join(
         f"""          <li class="timeline__step reveal" data-delay="{i - 1}">
-            <span class="timeline__num">STEP {i:02d}{f'<span class="timeline__for timeline__for--{"inv" if "投資家" in st[3] else "re"}">{e(st[3])}</span>' if len(st) > 3 else ""}</span>
-            <h3 class="timeline__title">{e(st[0])}</h3>
+            <h3 class="timeline__title"><span class="timeline__num">{i}</span>{lines_html(st[0].replace("・", "・|"))}</h3>
+            {f'<span class="timeline__for">{e(st[3])}</span>' if len(st) > 3 else ""}
             <span class="timeline__term">{e(st[1])}</span>
             <p class="timeline__desc">{e(st[2])}</p>
           </li>"""
@@ -394,9 +375,9 @@ def service_body(key, name):
     </section>"""
     return f"""{service_hero(key, name)}{issues_section(key)}
 
-{flow}
+{project_section()}
+{plans_section(key)}{triangle_section(key)}{flow}
 
-{plans_section(key)}{triangle_section(key)}{project_section()}
 {property_send_section() if key == "partnership" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
 
     <section class="section" id="faq">

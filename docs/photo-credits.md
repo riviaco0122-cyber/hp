@@ -271,3 +271,4 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `images/samples/fig-tub.webp` | 採用戦略・計画づくりのページの桶の図 | 画像生成（Figma） | — |
 | `images/media/linkedin.svg` | 扱う媒体のロゴ（採用） | Simple Icons（CC0）。商標は各社 | https://simpleicons.org/ |
 | `images/media/microsoft.svg` | 扱う媒体のロゴ | 当社で描画。商標は Microsoft | — |
+| `tools/samples/img/hito-katakori・nakai・yakitori・kojo・sentaku.webp` | 広告と求人の見本の中の人物（実在しない人物） | 画像生成（Canva。背景は当社で切り抜き） | — |
