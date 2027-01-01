@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # build.py の一部：同じ商材でも、業種・会社・働き方が違えば設計が変わることを、実際の画面とグラフで見せる部品。単独では動かない。
 #   ・st_plan の points に、この部品を渡す（以前の「論点1〜3」の札は、どのページも同じ形で中身が抽象的だった。人の指摘 2027-01-01「学んだ割には変化ない」）
-#   ・画面は tools/samples/trades.html。根拠と出典は docs/service-pages/web-marketing-notes.md 9章。見た目は css/service-story.css の .st-cs2
+#   ・画面は tools/samples/trades.html・lp.html。根拠と出典は docs/service-pages/web-marketing-notes.md 9章。見た目は css/service-story.css の .st-cs2
 
 
 def _rows(rows):
@@ -14,11 +14,13 @@ def st_screens(items, src=""):
     return f'<ol class="st-cs2 is-tri reveal">{li}</ol>{src}'
 
 
-def st_pairs(items, heads, src=""):
-    """広告と、開いた先のページを、1組ずつ並べる。items は（広告の画面, 開いた先の画面, 説明, 業種, 題, [(項目, 内容)]）"""
-    li = "".join(f"""<li><div class="st-cs2__pair"><figure>{shot(a, alt + "の広告")}<figcaption>{e(heads[0])}</figcaption></figure><i aria-hidden="true"></i><figure>{shot(b, alt + "の、広告から開くページ")}<figcaption>{e(heads[1])}</figcaption></figure></div>
-            <div><p class="st-cs2__kind">{e(k)}</p><h3>{lines_html(h)}</h3>{_rows(r)}</div></li>""" for a, b, alt, k, h, r in items)
-    return f'<ol class="st-cs2 is-pair reveal">{li}</ol>{src}'
+def st_flows(items, src=""):
+    """広告から、開いた先のページの下までを、4枚の画面で左から右へ見せる（スマートフォンは2枚ずつ2段）。items は（業種, 題, 名前, 説明, [広告・1〜3画面目の役割]）。画面は tools/samples/lp.html"""
+    li = ""
+    for k, h, n, alt, roles in items:
+        figs = "".join(f'<li><figure>{shot(f"x-a-{n}" if not i else f"x-l-{n}{i}", f"{alt}の" + ("広告" if not i else f"ページ、{i}画面目"))}<figcaption><b>{"広告" if not i else f"{i}画面目"}</b>{lines_html(r)}</figcaption></figure></li>' for i, r in enumerate(roles))
+        li += f"""<li><div class="st-cs2__hd"><p class="st-cs2__kind">{e(k)}</p><h3>{lines_html(h)}</h3><a class="wmore" href="images/samples/x-l-{n}.webp" target="_blank" rel="noopener">ページ全体を拡大して見る {ARROW}</a></div><ol class="st-cs2__flow">{figs}</ol></li>"""
+    return f'<ol class="st-cs2 is-flow reveal">{li}</ol>{src}'
 
 
 def st_answers(items, src=""):
@@ -76,10 +78,11 @@ def cases_search_ads():
 
 
 def cases_sns_ads():
-    return st_pairs([
-        ("x-a-mame", "x-l-mame", "珈琲豆の通販", "珈琲豆の通販", "試しやすさで、|購入につなげる", [("広告の約束", "昨日焼いた豆が届く"), ("ページの役割", "次の焙煎日と、|解約の条件を示す")]),
-        ("x-a-kashi", "x-l-kashi", "菓子づくりの教室", "体験教室", "日程の空きで、|予約につなげる", [("広告の約束", "土曜の午後に作れる"), ("ページの役割", "空いている日と、|残りの席を示す")]),
-        ("x-a-ie", "x-l-ie", "住宅の見学会", "住宅会社", "測った数字で、|来場につなげる", [("広告の約束", "涼しさを体験できる"), ("ページの役割", "前回の室温の記録で、|裏づける")])], ("広告", "開いた先のページ"))
+    return st_flows([
+        ("珈琲豆の通販", "「昨日焼いた」を、|日付で裏づける", "mame", "珈琲豆の通販", ["焙煎日を、|袋のラベルで示す", "同じ袋と、|お試しの価格", "注文から、|届くまでの日時", "1回だけと毎月の、|条件の違い"]),
+        ("菓子づくりの体験教室", "行ける日を示し、|一人の不安をなくす", "kashi", "菓子づくりの体験教室", ["作るものと、|残りの席", "空いている日を、|先に選ぶ", "当日の流れと、|作業の内容", "一人での参加と、|取り消しの条件"]),
+        ("住宅会社の見学会", "「涼しい」を、|測った数字で示す", "ie", "住宅の見学会", ["外と室内の、|気温の差", "同じ数字と、|見学できる日", "1日の記録と、|涼しい理由", "当日の内容と、|時間の予約"])],
+        proof_src("ページを見る時間の57%は、最初の画面に集まります。", [("Nielsen Norman Group「Scrolling and Attention」（2018年）", "https://www.nngroup.com/articles/scrolling-and-attention/")]))
 
 
 def cases_strategy():

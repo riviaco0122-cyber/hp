@@ -167,11 +167,16 @@
 .st-cs2.is-tri > li { display: grid; grid-template-rows: auto 1fr; gap: 28px; }
 .st-cs2.is-tri img { width: 240px; margin: 0; }
 /* 広告と、開いた先の組 */
-.st-cs2.is-pair { grid-template-columns: minmax(0, 1fr); gap: 72px; }
-.st-cs2.is-pair > li { display: grid; grid-template-columns: 560px minmax(0, 1fr); align-items: center; gap: 80px; }
-.st-cs2__pair { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 20px; }
-.st-cs2__pair figure { margin: 0; }
-.st-cs2__pair figcaption { margin-top: 12px; text-align: center; font-size: var(--t-note); }
+.st-cs2.is-flow { grid-template-columns: minmax(0, 1fr); gap: 96px; }
+.st-cs2__hd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 40px; padding-top: 22px; border-top: 1px solid var(--c-forest); }
+.st-cs2__hd .st-cs2__kind { grid-column: 1 / -1; }
+.st-cs2__hd .wmore { justify-self: start; }
+.st-cs2__flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
+.st-cs2__flow > li:first-child { position: relative; }
+.st-cs2__flow > li:first-child::after { content: ""; position: absolute; top: 32%; right: -20px; width: 11px; height: 11px; border: solid #a83f20; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.st-cs2__flow figure { margin: 0; }
+.st-cs2__flow figcaption { margin-top: 18px; font-size: var(--t-body); line-height: 1.65; }
+.st-cs2__flow figcaption b { display: block; font-size: var(--t-note); font-weight: 500; color: #a83f20; }
 .st-cs2 i[aria-hidden] { position: relative; display: block; height: 2px; background: #a83f20; }
 .st-cs2 i[aria-hidden]::after { content: ""; position: absolute; right: 0; top: 50%; width: 10px; height: 10px; border: solid #a83f20; border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
 /* 検索した言葉と、答えるページ */
@@ -575,11 +580,12 @@
   .st-cs2 dl > div { padding: 7px 0 8px; }
   .st-cs2 dt { font-size: var(--t-sm); }
   .st-cs2 dd { font-size: var(--t-note); line-height: 1.6; }
-  .st-cs2.is-pair { gap: 44px; }
-  .st-cs2.is-pair > li { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .st-cs2__pair { grid-template-columns: 1fr 18px 1fr; gap: 8px; }
-  .st-cs2__pair figcaption { margin-top: 8px; }
-  .st-cs2.is-pair dl, .is-chain dl, .is-decide dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .st-cs2.is-flow { gap: 52px; }
+  .st-cs2__hd { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 16px; }
+  .st-cs2__flow { grid-template-columns: 1fr 1fr; gap: 24px 16px; margin-top: 18px; }
+  .st-cs2__flow > li:first-child::after { right: -13px; width: 9px; height: 9px; }
+  .st-cs2__flow figcaption { margin-top: 10px; font-size: var(--t-note); line-height: 1.6; }
+  .is-chain dl, .is-decide dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
   .st-cs2.is-chain > li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 26px 0 28px; }
   .st-cs2.is-chain i[aria-hidden] { width: 2px; height: 24px; margin: 8px auto 12px; }
   .st-cs2.is-chain i[aria-hidden]::after { inset: auto auto 0 50%; transform: translateX(-50%) rotate(135deg); }

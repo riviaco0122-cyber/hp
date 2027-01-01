@@ -293,15 +293,15 @@
   .hp-ga ol { display: block; }
   .hp-ga ol > li { grid-template: "h n" auto "bar bar" 14px "lost lost" auto / minmax(0, 1fr) auto; align-items: center; padding: 14px 16px 0; border-left: 0; border-top: 1px solid #dfe4de; }
   .hp-ga ol > li:first-child { border-top: 0; }
-  .hp-ga h3 { padding: 0; font-size: var(--t-body); }
-  .hp-ga__num { padding: 0; }
+  .hp-ga h3 { padding: 0 0 8px; font-size: var(--t-body); }
+  .hp-ga__num { padding: 0 0 8px; }
   .hp-ga i { grid-area: bar; height: 14px; border: 0; background: #edf0ed; }
   .hp-ga i::after { inset: 0 auto 0 0; width: var(--v); height: auto; background: #2d6245; }
   .hp-ga__lost { grid-area: lost; display: flex; justify-content: flex-end; align-items: baseline; gap: 2px; margin-inline: -16px; padding: 8px 16px 12px; font-size: var(--t-note); }
   .hp-ga__lost small { margin-right: 8px; }
   .hp-ga__lost b { font-size: var(--t-h4); }
   .hp-ga__lost.is-end { display: none; }
-  .hp-ga li:last-child { padding-bottom: 18px; }
+  .hp-ga ol > li:last-child { padding-bottom: 18px; }
 
 
   .hp-dec { padding-block: 60px; }

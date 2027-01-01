@@ -1460,6 +1460,10 @@ body.is-media .msec--first { padding-top: 32px; }
 .fig-model__name { font-family: var(--m-font-head); font-weight: var(--m-fw-head); font-size: 15px; line-height: 1.6; }
 .fig-model__sub { font-size: 12px; line-height: 1.7; color: var(--fig-sub); }
 @media (max-width: 899px) { .fig-model__list { grid-template-columns: 1fr; } .fig-model__pin { width: 20px; height: 20px; margin: -10px 0 0 -10px; font-size: 11px; } }
+/* 円の中の数字は、文字の枠ではなく数字そのものの高さで中央に置く（書体によって枠の中の位置が違い、下にずれて見える）。点検は tools/check/badge_center.js */
+@supports (text-box: trim-both cap alphabetic) {
+  body :is(.fig-model__no, .fig-model__pin, .hp-bp b, .hp-ga h3 span, .sn-steps h3 b, .sn-keep__p > b, .sn-keep__f li > b, .st-sc mark i) { display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; }
+}
 /* 見出しつきの箇条書き（「<strong>見出し</strong>：説明」の並び）を、カード型の図にする（article_page.py の label_cards） */
 body.is-media .article__section .fig-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: var(--a-block) 0; padding: 0; list-style: none; counter-reset: fc; }
 body.is-media .article__section .fig-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

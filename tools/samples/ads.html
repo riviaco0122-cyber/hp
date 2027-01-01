@@ -21,7 +21,10 @@ b{font-weight:600}small{font-size:13px;color:var(--t)}.s{color:var(--s)}
 .sp .tb th{padding:7px 5px;font-size:13px}.sp .tb td{height:44px;padding:4px 5px;font-size:14px;line-height:1.35}.sp .tb td:first-child{white-space:normal}.sp .tb :is(th,td):first-child{padding-left:14px}.sp .tb :is(th,td):last-child{padding-right:14px}.sp .note{padding:11px 14px;font-size:14px;font-weight:600;color:var(--s)}
 .ad{display:flex;align-items:center;gap:12px}.ad img{width:42px;height:42px;border-radius:3px}.sp .ad{gap:9px}.sp .ad img{width:34px;height:34px;flex:none}
 /* 広告 */
-.cr{height:100vh;display:grid;color:#fff}.cr>img{min-height:0}.cr h1{font:500 38px/1.45 "Shippori Mincho B1";letter-spacing:.02em}.cr p{font-size:18px;line-height:1.6}.cr small{font-size:16px;color:inherit}.cr .bt{display:inline-block;padding:7px 20px 8px;font-size:17px;font-weight:600}
+.cr{position:relative;height:100vh;overflow:hidden;font-family:"Zen Kaku Gothic New";letter-spacing:.04em}.cr h1{font-size:44px;font-weight:500;line-height:1.34;letter-spacing:.05em}.cr i{font-style:normal}.cr .cf{position:absolute;left:32px;right:32px;bottom:24px;display:flex;justify-content:space-between;font-size:18px}.cr .cf b{font-weight:500}
+.cr.v{color:#3a2414;background:#fff6e6}.cr.v img{position:absolute;right:0;top:0;width:306px;height:532px;object-fit:cover;filter:brightness(1.14) saturate(1.1)}.cr.v h1{position:absolute;left:24px;top:34px;writing-mode:vertical-rl;font-size:47px;line-height:1.48}.cr.v h1 span{display:block;white-space:nowrap}.cr.v h1 span+span{margin-top:72px}
+.cr.q{padding:32px;color:#fff;background:#c5401a}.cr.q>p{margin-top:20px;font-size:19px}.cr.q .yen{margin:0;font:500 62px/1.15 Outfit,Figtree;letter-spacing:-.02em;white-space:nowrap;color:#ffe08a}.cr.q small{color:inherit;margin-left:4px;font:500 24px "Zen Kaku Gothic New"}.cr.q ul{margin-top:26px;list-style:none}.cr.q li{display:flex;align-items:center;gap:12px;height:46px;font-size:19px}.cr.q li::first-line{white-space:nowrap}.cr.q li i{height:26px;margin-left:auto;background:#ffe08a;border-radius:3px}.cr.q li{display:grid;grid-template-columns:100px 230px 1fr;text-align:right}.cr.q li i{margin:0}
+.cr.k{color:#0f3324;background:#ffd34d}.cr.k h1{padding:26px 0 18px 30px;font-size:34px;white-space:nowrap}.cr.k div{position:relative;height:288px}.cr.k div img{width:100%;height:100%;object-fit:cover;filter:brightness(1.3) saturate(1.1)}.cr.k i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:18px;font-weight:500;line-height:1;color:#fff;background:#c5401a}.cr.k div i{position:absolute;width:46px;height:46px;font-size:26px;border:3px solid #fff}.cr.k ol{display:grid;grid-template-columns:1.1fr .8fr 1.1fr;gap:0;margin:16px 30px 0;list-style:none;font-size:21px;font-weight:500}.cr.k li i{margin-right:8px}.cr.k li span{display:block;padding-left:38px;font-size:17px;font-weight:400}
 /* 書類の紙面 */
 .pos{position:absolute;left:40px;top:17px;font-size:13px;color:var(--t)}.pos b{margin-right:10px;padding-right:11px;border-right:1px solid #b9c3be;font-weight:500;color:var(--g)}
 .doc>h1{position:absolute;left:40px;right:40px;top:44px;height:46px;font-size:26px;font-weight:600;line-height:38px;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8;white-space:nowrap}
@@ -80,21 +83,11 @@ P.rep=()=>{const m=['11月','12月','1月','2月','3月','4月'],c=[16800,15900,
  '1fr','「交換を検討」の配信を停止し、月30,000円を「すぐに直したい」へ移す','注：問い合わせは、電話・フォーム・LINEの合計。金額は税別','1')};
 
 /* ---------- SNS広告：3つの広告（同じ相談会で、訴求だけを変える）。文字は写真に重ねず、無地の面に置く */
-const cr=(im,pos,bg,h,p,b,bc,rows='1fr auto')=>`<div class="cr" style="grid-template-rows:${rows};background:${bg}"><img src="${PH+im}.jpg" style="object-position:${pos}"><div style="padding:26px 32px 30px"><h1>${h}</h1><p style="margin-top:10px">${p}</p><p style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><small>のき葉工務店</small><span class="bt" style="${bc}">${b}</span></p></div></div>`;
-P.ad1=()=>cr('u-old-house-hall','40% 60%','#3a2f25','縁側のある家を、<br>残して暮らす。','祖父母の家のリノベーション<br>無料相談会','予約する','color:#3a2f25;background:#f3e9d8');
-P.ad2=()=>cr('u-calculator-pen','50% 60%','#f3efe6','<span style="color:#22302a">直す費用を、<br>先に知る。</span>','<span style="color:#22302a">広さと築年数から、概算をご提示<br>リノベーション無料相談会</span>','予約する','color:#fff;background:#b5431f').replace('<small>','<small style="color:#22302a">');
-P.ad3=()=>cr('u-old-wooden-row','30% 40%','#1f4a38','築50年。直せるか、<br>先に確かめる。','床下と柱の状態を、その場で説明<br>リノベーション無料相談会','予約する','color:#1f4a38;background:#fff');
-
-/* ---------- SNS広告：配信結果。反応の多い広告ほど、予約が少ない */
-const SN=[['u-old-house-hall','施工事例の写真 01',24800,486,212,1,42000],['b-rain-garden-living','暮らしの写真 02',21600,412,187,1,38500],['u-old-wooden-row','現場のようす 03',18900,238,121,2,29800],['riverside-town','社長のひとこと 04',11200,164,46,0,18700]];
-const SS=[2,3,4,5,6].map(i=>sum(SN,i));
-P.sns=()=>head('のき葉工務店','SNS広告｜無料相談会','2027年4月1日〜30日')+tabs(['キャンペーン','広告セット','広告'],'広告')
- +kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['リーチ',n(SS[0]),'前月比 +28%',[31,38,45,52,60,76]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1],['予約1件の費用','¥'+n(SS[4]/SS[3]),'前月比 +36%',[15,14,18,21,23.7,32.25]]])
- +`<div class="flt"><span>配信中</span><span>最適化の目標：エンゲージメント（いいね・コメント）</span><p>「いいね」を増やす設定で配信中</p></div>
- <table class="tb"><tr><th>広告</th><th class="lt">配信</th><th>リーチ</th><th>いいね</th><th>リンクのクリック</th><th>クリック率</th><th>消化金額</th><th>予約</th><th>予約1件の費用</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td class="lt"><span class="st">配信中</span></td><td>${n(r[2])}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td>${pc(r[4],r[2],2)}</td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td><td>${r[5]?'¥'+n(r[6]/r[5]):'―'}</td></tr>`).join('')}
- <tr class="sum"><td>4件の広告の合計</td><td></td><td>${n(SS[0])}</td><td>${n(SS[1])}</td><td>${SS[2]}</td><td>${pc(SS[2],SS[0],2)}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td><td>¥${n(SS[4]/SS[3])}</td></tr></table><style>.tb td{height:62px}</style>`;
-P['sns-sp']=()=>`<div class="sp">${head('広告の配信結果','','2027年4月').replace('<i>/</i>','')}`+kpi([['いいね',n(SS[1]),'前月比 +41%',[310,420,560,740,922,1300]],['相談会の予約',SS[3]+' 件','前月比 ±0件',[4,5,4,4,4,4],1]])
- +`<p class="note">「いいね」を増やす設定で配信中</p><table class="tb"><tr><th>広告</th><th>いいね</th><th>金額</th><th>予約</th></tr>${SN.map(r=>`<tr><td><span class="ad"><img src="${PH+r[0]}.jpg">${r[1]}</span></td><td><b>${r[3]}</b></td><td>¥${n(r[6])}</td><td class="s"><b>${r[5]}</b></td></tr>`).join('')}<tr class="sum"><td>合計</td><td>${n(SS[1])}</td><td>¥${n(SS[4])}</td><td class="s">${SS[3]}</td></tr></table><style>.sp .tb td{height:56px}</style></div>`;
+// 3つの訴求は、構図も変える。A 愛着＝写真が主役、B 費用＝数字が主役、C 不安＝確認する箇所が主役。画像の中に、押せないボタンを描かない
+const ph=(n,q)=>`<img src="${PH+n}.jpg" style="object-position:${q}">`,cr=(c,h)=>`<div class="cr ${c}">${h}</div>`,cf='<p class="cf"><b>のき葉工務店</b><span>リノベーション無料相談会</span></p>';
+P.ad1=()=>cr('v',`${ph('u-old-house-hall','62% 60%')}<h1><span>縁側のある家を、</span><span>残して暮らす。</span></h1>${cf}`);
+P.ad2=()=>cr('q',`<h1>直す費用を、<br>先に知る。</h1><p>木造30坪・築45年の計算例</p><p class="yen">1,150〜1,480<small>万円</small></p><ul>${[['水回り',390],['耐震・基礎',340],['内装・電気',300],['断熱・窓',280]].map(([a,v])=>`<li>${a}<i style="width:${v/390*230}px"></i>${v}</li>`).join('')}</ul>${cf}`);
+P.ad3=()=>cr('k',`<h1>築50年。<br>直せるか、先に確かめる。</h1><div>${ph('u-old-wooden-row','18% 50%')}<i style="left:150px;top:6px">1</i><i style="left:104px;top:140px">2</i><i style="left:262px;top:232px">3</i></div><ol><li><i>1</i>屋根<span>雨もりの跡</span></li><li><i>2</i>柱<span>傾き</span></li><li><i>3</i>床下<span>湿気・腐れ</span></li></ol>${cf}`);
 
 /* ---------- SNS広告：設計書と月次レポート */
 P.splan=()=>doc('SNS広告 設計書','配信の設計','関心・来訪・予約のデータで対象を定め、3つの訴求で相談会を案内する',

@@ -252,6 +252,7 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `px-office-blue.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8453801/ |
 | `px-office-desk.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/6044819/ |
 | `px-office-lounge.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8353767/ |
+| `px-phone-ad-desk.jpg` | SNS広告のサービスページの冒頭（画面が緑の合成用写真に、自作の投稿画面を映したもの。`tools/samples/phone_photo.py`） | Pexels | https://www.pexels.com/photo/7657487/ |
 | `px-phone-map.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5921677/ |
 | `px-phone-profile.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/7662060/ |
 | `px-resume-clipboard.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/4101343/ |
@@ -261,3 +262,7 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `px-sashimi-bowl.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/2871756/ |
 | `px-treatment-room.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/6560308/ |
 | `px-wood-plane.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/36678066/ |
+| `px-kraft-pouch.webp` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/12039675/ |
+| `px-matcha-cake-plate.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/15994959/ |
+| `px-lift-sky.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/31477214/ |
+| `px-moving-boxes.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/4246119/ |
