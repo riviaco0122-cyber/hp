@@ -1,18 +1,19 @@
 // 小さく並べる見本（動画のコマ g-cut・表紙 g-t）は、表示の3倍の幅まで縮めて置く（SNS運用のページが重くなるため）
 // 見本の画面を撮って images/samples/ に webp で置く。使い方: node tools/samples/shoot.js [名前の先頭]
-// 1枚＝[ファイル名, 元の HTML, ページ, 幅, 高さ, 倍率]。変えたら web_samples.py の画像の大きさも合わせる
+// 1枚＝[ファイル名, 元の HTML, ページ, 幅, 高さ（FULL は上から下まで）, 倍率]。変えたら web_samples.py の画像の大きさも合わせる
 const { chromium } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
-const NOKIBA = ['top', 'service', 'company', 'contact', 'faq', 'privacy'];
-const BANDS = [[308, 540], [84, 128], [128, 204], [164, 208], [80, 150], [76, 134]]; // トップページの設計図の6つの帯の高さ（PC・スマホ）
+const FULL = 0; // 高さの代わりに書くと、ページの上から下までを撮る
 const SHOTS = [
-  // ホームページ制作（site.html）：6つのページ（PC・スマホ）と、トップページの設計図の帯
-  ['nokiba-top-pc', 'site', 'top', 1440, 900, 1.25],
-  ...NOKIBA.flatMap(p => [[`s-${p}`, 'site', p, 1200, 800, 1.7], [`s-${p}-sp`, 'site', p, 390, 620, 2]]),
-  ...BANDS.flatMap(([h, sp], i) => [[`s-b${i + 1}`, 'site', `b${i + 1}`, 800, h, 2], [`s-b${i + 1}-sp`, 'site', `b${i + 1}`, 390, sp, 2]]),
-  ['minamo-top-sp', 'minamo', 'top', 390, 760, 2],
-  ['minamo-top-card', 'minamo', 'top', 1000, 760, 1],
-  // 採用ホームページ制作：読める大きさの6ページ（PC・スマホ）
+  // ホームページ制作（site.html）：6つのページ（PC・スマホ）、上から下までのトップページ、設計図に使う6つの帯
+  ['nokiba-top-pc', 'site', 'top', 1280, 800, 1.5], ['nokiba-top-card', 'site', 'top', 1200, 800, 1],
+  ...['top', 'service', 'company', 'contact', 'faq', 'privacy'].flatMap(p => [[`s-${p}`, 'site', p, 1280, p === 'top' ? 800 : 853, 1.6], [`s-${p}-sp`, 'site', p, 390, p === 'top' ? 640 : 700, 2]]),
+  ...[1, 2, 3, 4, 5, 6].map(i => [`s-b${i}`, 'site', `b${i}`, 1280, FULL, 1.25]),
+  // 業種ごとのトップページ：工務店（site.html）・会計事務所・貸切の宿（tops.html）。上から下まで
+  ...[['full', 'site', 'full'], ['tax', 'tops', 'tax'], ['inn', 'tops', 'inn']].flatMap(([n, f, p]) => [[`t-${n}`, f, p, 1280, FULL, 1], ...(p === 'full' ? [] : [[`t-${n}-pc`, f, p, 1280, 800, 1.25]]), [`t-${n}-sp`, f, p === 'full' ? 'top' : p, 390, 700, 2]]),
+  // 採用ホームページ制作（minamo.html）：6つのページ（PC・スマホ）と、上から下までのトップページ
+  ['minamo-top-sp', 'minamo', 'top', 390, 760, 2], ['minamo-top-card', 'minamo', 'top', 1200, 912, 1],
   ...['top', 'work', 'people', 'terms', 'faq', 'form'].flatMap(p => [[`s-r-${p}`, 'minamo', p, 1200, 912, 1.7], [`s-r-${p}-sp`, 'minamo', p, 390, 760, 2]]),
+
   // 戦略の計画書（1枚の要約と、段階ごとの3ページ）
   ...['sum', 'issue', 'lines', 'market', 'rivals', 'reason', 'strong', 'fix', 'stop', 'who', 'promise', 'later', 'order', 'budget', 'watch'].map(p => [`p-${p}`, 'plan', p, 960, 540, 2.2]), ['p-sum-sp', 'plan', 'sum-sp', 390, 588, 2],
   // 採用計画書（8枚で1つの計画）と、採用代行で届くもの3枚
@@ -36,13 +37,13 @@ const SHOTS = [
   const todo = SHOTS.filter(([n]) => !process.argv[2] || n.startsWith(process.argv[2]));
   const run = async () => { while (todo.length) { // 4枚ずつ同時に撮る
     const [name, src, p, width, height, k] = todo.shift();
-    const deviceScaleFactor = width <= 500 ? Math.max(k, 3) : k; // スマホで横いっぱいに出る画像は、画面の細かさ（3倍）に合わせる。2倍だと文字がにじむ（人の指摘 2026-12-26）
-    const page = await b.newPage({ viewport: { width, height }, deviceScaleFactor });
+    const deviceScaleFactor = width <= 500 && height ? Math.max(k, 3) : k; // スマホで横いっぱいに出る画像は、画面の細かさ（3倍）に合わせる。2倍だと文字がにじむ（人の指摘 2026-12-26）
+    const page = await b.newPage({ viewport: { width, height: height || 10 }, deviceScaleFactor });
     await page.goto(`file://${__dirname}/${src}.html?p=${p}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150);
     // 文字と線だけの書類は劣化のない形式（lossless）で、写真の入った画面は高い品質（90）で保存する
     const png = path.join(os.tmpdir(), name + '.png');
-    await page.screenshot({ path: png }); await page.close();
+    await page.screenshot({ path: png, fullPage: !height }); await page.close();
     execFileSync('python3', ['-c', 'import sys,os;from PIL import Image;i=Image.open(sys.argv[1]).convert("RGB");o=sys.argv[2];b=os.path.basename(o);W=660 if b.startswith(("g-cut","g-t")) else i.width;i=i.resize((W,round(i.height*W/i.width)),Image.LANCZOS) if W<i.width else i;i.save(o,quality=90,method=6);n=os.path.getsize(o);i.save(o+".l",format="WEBP",lossless=True,method=6);os.replace(o+".l",o) if os.path.getsize(o+".l")<n*1.7 else os.remove(o+".l")', png, path.join(out, name + '.webp')]);
     fs.unlinkSync(png);
   } };

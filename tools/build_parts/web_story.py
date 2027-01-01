@@ -79,15 +79,15 @@ def st_need(key):
     return f'<div class="container st-need reveal"><h3>この支援が必要な理由</h3><ol>{li}</ol></div>'
 
 
-# 節の名前：id →（見出しの上の小さな英字。ホームページの .eyebrow と同じ役目, 「このページの内容」での呼び名。空なら出さない）
+# 節の名前：id → 見出しの上に付ける、その節の役割。英語にすると、何の節か伝わらない（人の指摘 2027-01-01「ISSUEの英語の意味がわからないと、失敗例と気付きづらい」）。見出しだけで役割が分かる節（よくあるご質問など）には付けない
 SEC_NAMES = {
-    "summary": ("Overview", ""), "pains": ("Issue", "よくある課題"), "case": ("Results", "支援実績"), "plan": ("Plan", "最初に決めること"), "docs": ("Documents", "お渡しする資料"),
-    "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
-    "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
-    "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
-    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "媒体と配信方法"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
-    "cost": ("Budget", "採用予算の計算"), "reply": ("Reply", "返信の早さ"), "week": ("Weekly", "1週間の業務"), "find": ("Issue", ""), "road": ("Journey", ""), "menu": ("Service", ""), "team": ("Why RIVIA", ""),
+    "summary": "支援の概要", "pains": "よくある失敗例", "decide": "問い合わせの決め手", "trade": "業種ごとの設計", "case": "支援実績", "plan": "最初に決めること", "docs": "お渡しする資料", "how": "進め方", "ops": "作業内容と理由",
+    "scope": "業務の分担", "free": "ご相談の範囲", "why": "支援体制", "ways": "依頼方法の比較", "price": "料金", "flow": "ご契約の流れ", "ask": "無料相談", "reason": "選ばれる理由", "blueprint": "トップページの設計",
+    "rank": "表示順位の仕組み", "pages": "標準のページ", "order": "検索語句の選び方", "cpa": "広告費の上限", "test": "広告の比較", "judge": "見る人の4つの判断", "topic": "題材の選び方", "media": "SNSの選び方", "boards": "媒体と配信方法", "cut": "見せ方の設計",
+    "nine": "人材の9分類", "path": "ページの役割", "real": "書き方の違い", "cost": "採用予算の計算", "reply": "返信の早さ", "week": "1週間の業務", "find": "よくある課題", "road": "原因の調べ方", "team": "代表の経験",
 }
+TOC_SKIP = {"summary", "free", "ask"}  # 「このページの内容」に出さない節
+TOC_ONLY = {"faq": "よくあるご質問"}  # 見出しと同じ言葉なので、「このページの内容」にだけ出す
 
 
 # 表のせまい欄に入りきらない長い語の、折ってよい位置
@@ -108,18 +108,19 @@ def fine_tables(html):
     return re.sub(r"<table.*?</table>", lambda t: t.group(0) if _CELL_SKIP.search(t.group(0)) else re.sub(r"(?<=>)[^<>]+(?=<)", text, t.group(0), flags=re.S), html, flags=re.S)
 
 
-def name_sections(html):
-    """節の最初の見出しに、小さな英字を付ける（読み上げでは飛ばす。見た目は CSS の ::before）"""
+def name_sections(html, names={}):
+    """節の最初の見出しに、節の役割を小さく付ける（見た目は CSS の ::before）。names は、そのページだけの呼び名"""
     def one(m):
-        en = SEC_NAMES.get(m.group(2), ("",))[0]
-        return f'{m.group(1)}{m.group(3)}<h2 data-en="{en}"' if en else m.group(0)
+        label = names.get(m.group(2), SEC_NAMES.get(m.group(2)))
+        return f'{m.group(1)}{m.group(3)}<h2 data-label="{label}"' if label else m.group(0)
     return re.sub(r'(<section [^>]*id="([a-z-]+)"[^>]*>)((?:(?!<section |<h2).)*)<h2', one, fine_tables(html), flags=re.S)
 
 
-def st_toc(html):
+def st_toc(html, names={}):
     """このページの内容：冒頭のすぐ次に置く小さな目次。どこに何があるかを、スクロールせずに分かるようにする"""
-    ids = [i for i in re.findall(r'<section [^>]*id="([a-z-]+)"', html) if SEC_NAMES.get(i, ("", ""))[1]]
-    return f'<nav class="container st-toc" aria-label="このページの内容"><p>このページの内容</p><ul>{"".join(f"""<li><a href="#{i}">{SEC_NAMES[i][1]}</a></li>""" for i in ids)}</ul></nav>'
+    label = {**SEC_NAMES, **TOC_ONLY, **names}
+    li = "".join(f'<li><a href="#{i}">{label[i]}</a></li>' for i in re.findall(r'<section [^>]*id="([a-z-]+)"', html) if i in label and i not in TOC_SKIP)
+    return f'<nav class="container st-toc" aria-label="このページの内容"><p>このページの内容</p><ul>{li}</ul></nav>'
 
 
 def st_sheet(name, months, rows, last):
@@ -132,8 +133,8 @@ def st_sheet(name, months, rows, last):
           <tbody>{tr}<tr class="is-last"><th scope="row">{e(last[0])}</th>{result}</tr></tbody></table></div></div>"""
 
 
-def st_issue(title, fig, pains, end=""):
-    """自分のことか：起きていることの記録や画面（fig）を大きく置き、（起きていること, 当社が行うこと）の2列の表につなぐ。原因は書かない。1つに決めて書くと、当てはまらないお客様がいる（人の指摘 2027-01-01）。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
+def st_issue(title, fig, pains, end="", bad=""):
+    """自分のことか：よくある失敗例の記録や画面（fig）を大きく置き、どこが失敗なのかを図のすぐ上に一文で示し（bad）、（起きていること, 当社が行うこと）の2列の表につなぐ。原因は書かない。1つに決めて書くと、当てはまらないお客様がいる（人の指摘 2027-01-01）。end は、余白だけの画面に置く締めの一文（1ページに1つまで。なくてよい）"""
     heads = ("起きていること", "当社が行うこと")
     li = "".join(f'<tr><th scope="row">{lines_html(p)}</th><td><p>{lines_html(a)}</p></td></tr>' for p, a in pains)
     th = "".join(f'<th scope="col">{h}</th>' for h in heads)
@@ -141,7 +142,7 @@ def st_issue(title, fig, pains, end=""):
     return f"""    <section class="st-desk{"" if end else " is-tight"}" id="pains">
       <div class="container">
         <h2 class="st-h reveal">{lines_html(title)}</h2>
-        {fig}
+        {f'<div class="st-bad"><p><b>失敗例</b><span>{lines_html(bad)}</span></p>{fig}</div>' if bad else fig}
         <table class="st-pains reveal"><thead><tr>{th}</tr></thead><tbody>{li}</tbody></table>
         <p class="st-pains__any reveal">{lines_html("当てはまる状況がない場合も、|無料でご相談いただけます。")}</p>
       </div>
@@ -196,7 +197,9 @@ def st_book(sid, pages, small=False):
     pdf, n_pages = ("", 0) if small or not pages else book_pdf(pages)
     save = f'<a class="is-save" href="{pdf}" download="RIVIA_@@NAME@@_サンプル.pdf">{DL_ICON}サンプルを保存<small>PDF・全{n_pages}ページ</small></a>' if pdf else ""
     act = lambda n: f'<span class="st-book__act"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{ZOOM_ICON}拡大して見る</a>{save}</span>'
-    li = "".join(f'<figure><figcaption><span>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}</span>{act(n)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{(shot2 if tall(n) else shot)(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
+    site = lambda n: n.startswith("s-")  # ホームページの見本は、パソコンとスマートフォンの画面を組で見せる
+    view = lambda n, alt: shot_duo(n, n + "-sp", alt) if site(n) else (shot2 if tall(n) else shot)(n, alt)
+    li = "".join(f'<figure><figcaption><span>{f"<b>{e(t)}</b>" if tabs else ""}{e(x)}</span>{act(n)}{"" if tall(n) else "<small>横にスクロールしてご覧ください</small>"}</figcaption><div class="st-page"><a href="images/samples/{n}.webp" target="_blank" rel="noopener">{view(n, alt)}</a></div></figure>' for t, x, n, alt in pages)
     head = f'<fieldset class="st-book__tabs"><legend class="visually-hidden">見るページ</legend><div>{tabs}</div></fieldset>' if tabs else ""
     return f'<div class="st-book{" is-small" if small else ""}">{head}<div class="st-book__pages">{li}</div></div>'
 
@@ -281,8 +284,9 @@ def story_sections(key):
     css = "".join(f'\n    <link rel="stylesheet" href="css/{n}.css?v={asset_version(f"css/{n}.css")}">' for n in ("service-story", *STORY[key].get("css", ())))
     more = f'<a href="service-{d["parent"]}.html#menu" class="wmore">サービス一覧 {ARROW}</a>'
     tail = [sv_price(key), st_process(**STORY[key]["flow"]), sv_band(key, d["cta"]), sv_faq(d["faq"]), sv_next([(menus[i]["href"], menus[i]["name"], [i]) for i in d["next"]], more)]
-    body = name_sections((chr(10) * 2).join(STORY[key]["secs"](key) + tail))
+    names = STORY[key].get("names", {})
+    body = name_sections((chr(10) * 2).join(STORY[key]["secs"](key) + tail), names)
     return f"""{sv_css()}{css}
     <div class="st">
-{body.replace("@@NEED@@", st_need(key) + st_toc(body)).replace("@@NAME@@", WEB_DETAIL[key]["name"].replace("・", ""))}
+{body.replace("@@NEED@@", st_need(key) + st_toc(body, names)).replace("@@NAME@@", WEB_DETAIL[key]["name"].replace("・", ""))}
     </div>"""

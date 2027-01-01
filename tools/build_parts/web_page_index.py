@@ -163,5 +163,5 @@ def index_story_sections(key, name, faq, extra):
              sv_next([(f"service-{other}.html", dict(SERVICES)[other], [m["id"] for m in WEB_MENU[other]["menus"]][:5])])]
     return f"""{sv_css()}{css}
     <div class="st">
-{name_sections((chr(10) * 2).join(parts))}
+{name_sections((chr(10) * 2).join(parts), {"why": "私たちの想い"})}
     </div>"""
