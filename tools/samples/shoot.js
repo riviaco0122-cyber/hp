@@ -28,6 +28,8 @@ const SHOTS = [
   // 広告の3ページ：管理画面・広告・設計書・月次レポート（設計書は広告の画像を読むので、ad1〜ad3 を先に撮る）
   ...[['ad1', 480, 600, 2], ['ad2', 480, 600, 2], ['ad3', 480, 600, 2], ['terms', 1200, 732, 1.6], ['terms-sp', 350, 650, 2.4], ['sns', 1200, 614, 1.6], ['sns-sp', 350, 522, 2.4], ['jobs', 1200, 644, 1.6], ['jobs-sp', 350, 532, 2.4],
     ...['kw', 'area', 'rep', 'splan', 'srep', 'jplan', 'jrep'].map(p => [p, 960, 540, 2.2])].map(([p, w, h, k]) => [`a-${p}`, 'ads', p, w, h, k]),
+  // 広告の3ページ：広告が表示される画面
+  ...['h-reel', 'h-site', 'h-serp', 's-reel', 's-feed', 's-book', 'c-reel', 'c-feed', 'c-jobs'].map(p => [`v-${p}`, 'slots', p, 360, 480, 3]),
 ];
 (async () => {
   const out = path.join(__dirname, '../../images/samples'), b = await chromium.launch();

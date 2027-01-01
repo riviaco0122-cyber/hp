@@ -85,7 +85,7 @@ SEC_NAMES = {
     "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
     "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
     "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
-    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "対応する広告媒体"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
+    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "媒体と配信方法"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
     "cost": ("Budget", "採用予算の計算"), "reply": ("Reply", "返信の早さ"), "week": ("Weekly", "1週間の業務"), "find": ("Issue", ""), "road": ("Journey", ""), "menu": ("Service", ""), "team": ("Why RIVIA", ""),
 }
 
@@ -221,25 +221,26 @@ WHY_AI = ("AI活用の|推進", "効果を見込める業務から、段階的�
 
 
 def st_why(key, title="集客と採用の|支援経験をもとに、|実行できる計画を|策定します。", reasons=WHY_REASONS, sid="why", people=()):
-    """なぜ当社か：地方の風景（社長提供の写真。場所は確かめるまで書かない）の空に見出しを置き、代表の経験の数字2つ・理由3つ・経歴を続ける。集客のページは集客の数字が先、採用のページは採用が先"""
+    """なぜ当社か：地方の風景（社長提供の写真。場所は確かめるまで書かない）の空に見出しを置き、代表の経験の数字2つ・理由3つを続ける。経歴は一覧のページだけに出す（people）。集客のページは集客の数字が先、採用のページは採用が先"""
     first = key if key in WEB_MENU else WEB_DETAIL[key]["parent"]
     reasons = reasons + ([WHY_AI] if key in ("strategy", "recruit-plan") else [])
     nums = "".join(f'<li><p class="st-why__num"><b>{n}</b>社以上</p><h3>{e(t)}</h3><p>{lines_html(x)}</p></li>' for n, t, x in (WHY_NUMS[k] for k in sorted(WHY_NUMS, key=lambda k: k != first)))
-    people = "".join(f"<li><h3>代表社員 {e(n)}</h3><p>{e(t)}</p></li>" for n, t in people or WEB_DETAIL[key]["people"])
+    people = "".join(f"<li><h3>代表社員 {e(n)}</h3><p>{e(t)}</p></li>" for n, t in people)
+    people = f'<ul class="st-people">{people}</ul>' if people else ""
     return f"""    <section class="st-why" id="{sid}">
       <div class="st-why__ph">{photo("terraced-fields", alt="海へ続く谷の棚田と、かやぶきの小屋", width=1620, height=1080, big_webp=True)}<div class="container"><h2 class="st-h">{lines_html(title)}</h2></div></div>
       <div class="container">
         <ul class="st-why__nums reveal">{nums}</ul>
         <ul class="st-why__reasons reveal">{"".join(f"<li><h3>{lines_html(t)}</h3><p>{e(x)}</p></li>" for t, x in reasons)}</ul>
-        <div class="st-why__who reveal"><ul class="st-people">{people}</ul><a href="about.html" class="wmore">代表の紹介 {ARROW}</a></div>
+        <div class="st-why__who reveal">{people}<a href="about.html" class="wmore">代表の紹介 {ARROW}</a></div>
       </div>
     </section>"""
 
 
 def st_ways(title, lead, heads, rows):
-    """依頼方法の比較表（人の指摘 2026-12-26「比較表の方がパッとわかりやすい」）。heads の先頭が当社。狭い画面では項目の列を固定して横に送る。ほかを下げる言い方はしない。中身の先頭の ○・△ は判定の印になる。全部の列に同じ軸を当て、当社にも △ を付ける"""
+    """依頼方法の比較表（人の指摘 2026-12-26「比較表の方がパッとわかりやすい」）。heads の先頭が当社。狭い画面では項目の列を固定して横に送る。ほかを下げる言い方はしない。中身の先頭の ○・△ は判定の印になる。○ は印だけを出し、△ だけ理由を添える（人の指摘 2027-01-01「文字が多すぎる」）。全部の列に同じ軸を当て、当社にも △ を付ける"""
     kind = {"○": "yes", "△": "part"}
-    mark = lambda x: f'<i class="is-{kind[x[0]]}">{x[0]}</i>{lines_html(x[1:])}' if x[0] in kind else lines_html(x)
+    mark = lambda x: f'<i class="is-{kind[x[0]]}">{x[0]}</i>{"" if x[0] == "○" else lines_html(x[1:])}' if x[0] in kind else lines_html(x)
     th = "".join(f'<th scope="col"{" class=is-own" if i == 0 else ""}>{lines_html(h)}</th>' for i, h in enumerate(heads))
     tr = "".join(f'<tr><th scope="row">{e(n)}</th>{"".join(f"""<td{" class=is-own" if i == 0 else ""}>{mark(x)}</td>""" for i, x in enumerate(xs))}</tr>' for n, *xs in rows)
     return f"""    <section class="st-ways" id="ways">

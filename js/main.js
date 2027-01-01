@@ -1224,3 +1224,15 @@
   window.addEventListener('resize', later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(shape);
 })();
+
+// 広告の媒体の図：スマホで横に送ったとき、上の帯に今見ている段階を示す
+(function () {
+  'use strict';
+  document.querySelectorAll('.ad-stage').forEach(function (stage) {
+    var list = stage.querySelector('.ad-shots'), marks = stage.querySelectorAll('.ad-band span');
+    list.addEventListener('scroll', function () {
+      var now = Math.round(list.scrollLeft / Math.max(1, list.scrollWidth - list.clientWidth) * (marks.length - 1));
+      marks.forEach(function (m, i) { m.classList.toggle('is-on', i === now); });
+    }, { passive: true });
+  });
+})();
