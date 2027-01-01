@@ -46,62 +46,15 @@ def flow_html(key):
           <p class="sflow__note">{e(f["note"])}</p>"""
 
 
-# ---------------------------------------------------------------- 協業スキーム（三角形の図）
+# 協業の流れ（不動産会社向けの「物件の宿向き診断」で、結果のあとに順番で見せる。media_tools.py）
 TRIANGLES = {
     "partnership": dict(
-        title="協業の仕組み",
-        lead="RIVIAが物件を見極め、不動産会社様が投資家様へご案内し、購入後はRIVIAが運営を担います。",
-        nodes=dict(
-            top=("PARTNER", "RIVIA", "物件の選定・開業・運営", ["保有物件から民泊に適した物件を選定", "利回りを算出し、販売用の資料を用意", "購入後の開業準備と日々の運営"], "rivia"),
-            left=("REAL ESTATE", "不動産会社様", "投資家様へのご案内・販売", ["説明会・メールマガジンで投資家様へご案内", "物件の販売"], "owner"),
-            right=("INVESTOR", "投資家様", "物件の購入・保有", ["物件を購入し、運営をRIVIAへ", "家賃・収益を受け取る"], "investor"),
-        ),
         edges=[
             ("left", [("① 民泊に適した物件の選定・利回りの算出", "fwd")], False),
             ("bottom", [("② 説明会・メールマガジンでご案内し、販売", "fwd")], False),
             ("right", [("③ 運営をRIVIAへ", "fwd"), ("④ 家賃・収益をお返し", "rev")], False),
-        ],
-        note="※ 投資家様向けの説明会は、ご要望に応じてRIVIAも登壇・実施します。",
-        summary="不動産会社様・投資家様・RIVIAの三者それぞれにメリットのある協業です。",
-    ),
+        ]),
 }
-
-
-def triangle_section(key):
-    if key not in TRIANGLES:
-        return ""
-    t = TRIANGLES[key]
-    return f"""    <section class="section section--soft" id="scheme">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Scheme</span>
-          <h2 class="section-title">{e(t["title"])}</h2>
-          <p class="section-lead">{e(t["lead"])}</p>
-        </div>
-        <div class="scheme reveal">
-          {flow_html(key) if key in FLOWS else tri_html(t["nodes"], t["edges"])}
-        </div>
-        <p class="plans__note">{e(t["note"])}</p>
-        <p class="scheme__summary reveal">{e(t["summary"])}</p>
-      </div>
-    </section>
-
-"""
-
-
-# 対応エリア（相談は全国から。運営を伴うものは現地の体制を確かめてから。具体的な地域名は出さない）
-AREA_NOTE = {
-    "webmarketing": "オンライン対応",
-}
-
-
-def area_text(key):
-    g = next(g["key"] for g in GROUPS if key in g["services"])
-    note = AREA_NOTE.get(g)
-    if note:
-        return f'全国可・{e(note)}'
-    # 宿の運営を伴う事業は、清掃・鍵・緊急時の現地対応が要るので、全国一律の約束にしない（2026-12-05 の外部の指摘を受けて）
-    return '全国からご相談可（運営を伴うものは、現地の清掃・対応の体制を確かめてからお受けします）'
 
 
 def quick_form(key, name):
@@ -144,14 +97,13 @@ def property_send_section():
     asks = "".join(f'<label class="check"><input type="checkbox" name="ご相談の内容" value="{e(a)}"><span>{e(a)}</span></label>' for a in PSEND_ASKS)
     # 診断から来たときに、項目を先に選んでおく（選択肢の言葉の先頭が同じものを選ぶ）
     prefill = """
-            var pick = function (id, v) { var s = document.getElementById(id); if (!s || !v) return; for (var i = 0; i < s.options.length; i++) if (s.options[i].value && s.options[i].value.indexOf(v) === 0) { s.selectedIndex = i; return; } };
+            var pick = function (id, v) { var s = document.getElementById(id); if (!s || !v) return; for (var i = 0; i !== s.options.length; i++) if (s.options[i].value && s.options[i].value.indexOf(v) === 0) { s.selectedIndex = i; return; } };
             var place = document.getElementById('p-place');
             if (q && place && q.get('p_place') && !place.value) place.value = q.get('p_place');
             if (q) { pick('p-type', q.get('p_type')); pick('p-area', q.get('p_area')); pick('p-state', q.get('p_state')); }"""
     return f"""    <section class="cpage psend" id="send">
       <div class="container cpage__grid">
         <div class="cpage__head">
-          <p class="eyebrow reveal">Send a property</p>
           <h2 class="psend__title reveal" data-delay="1">{lines_html("宿に活かせる物件を、|ご紹介ください。")}</h2>
           <p class="psend__lead reveal" data-delay="2">図面・写真などの資料を添付してお送りいただけます。わかる範囲の項目だけで大丈夫です。</p>
           <ul class="assure reveal" data-delay="2">
@@ -247,167 +199,14 @@ def services_page():
          body, current="services", jsonld=ld)
 
 
-def issues_section(key):
-    """こんなお悩みはありませんか？（空き家再生・開業支援・協業のページ）"""
-    d = SERVICE_DATA[key]
-    # 1件＝1枚の白い札。上にお悩み（大きく）とよくあるお声、下の緑の面に RIVIA の支援2つ。PC は2列、スマホは縦に並べて全部見せる（人の指摘 2027-01-01）
-    issues = [f"""          <li class="issue reveal">
-            <h3 class="issue__title">{lines_html(it["title"])}</h3>
-            <p class="issue__voice">{e(it["voice"])}</p>
-            <div class="issue__answer"><p>RIVIAの支援</p><ul>{"".join(f"<li>{e(p)}</li>" for p in it["solve"])}</ul></div>
-          </li>""" for it in d["issues"]]
-    return f"""    <section class="section section--soft" id="{key}-issues">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Issues &amp; Solutions</span>
-          <h2 class="section-title">こんなお悩みはありませんか？</h2>
-          <p class="section-lead">{e(d["issues_lead"])}</p>
-        </div>
-        <ul class="issues">
-{chr(10).join(issues)}
-        </ul>
-      </div>
-    </section>"""
-
-
-def project_section():
-    return f"""    <section class="section" id="project">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Project</span>
-          <h2 class="section-title">RIVIAの運営実績</h2>
-        </div>
-{project_card(compact=True)}
-      </div>
-    </section>
-"""
-
-
-def service_hero(key, name):
-    """見出し：左に名前と事実、右に写真3枚のコラージュ"""
-    d = SERVICE_DATA[key]
-    shots = SERVICE_COLLAGE[key]
-    collage = "".join(
-        photo(n, cls=f"svc-hero__ph svc-hero__ph--{i}", width=w, height=h, sizes=("(max-width: 899px) 64vw, 420px" if i == 0 else "(max-width: 899px) 36vw, 240px"),
-              lazy=False, priority=(i == 0)).replace("<img ", f'<img style="object-position:{pos}" ', 1)
-        for i, (n, w, h, pos) in enumerate(shots))
-    no = [k for k, _ in SERVICES].index(key) + 1
-    return f"""    <section class="svc-hero">
-      <div class="container svc-hero__grid">
-        <div class="svc-hero__photos reveal" aria-hidden="true">{collage}<p class="svc-hero__v">{e(SERVICE_VERTICAL[key])}</p></div>
-        <div class="svc-hero__text">
-          <p class="eyebrow svc-hero__no reveal">Service {no:02d}</p>
-          <h1 class="svc-hero__name reveal" data-delay="1">{" ".join(f'<span class="nw">{e(w)}</span>' for w in name.split(" "))}</h1>
-          <p class="svc-hero__lead reveal" data-delay="1">{lines_html(d["overview"])}</p>
-          <dl class="svc-hero__facts reveal" data-delay="2">
-            <div><dt>こんな方へ</dt><dd>{e(PERSONAS[key])}</dd></div>
-            <div><dt>対応エリア</dt><dd>{area_text(key)}</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-"""
-
-
 # 集客のよくあるご質問のあとに置く、宿の方への案内（業種を問わないページなので、宿の記事は並べない）
 def web_yado():
     return f'<div class="container wyado"><p>宿を運営している方には、<a href="{TOOL_URL["yado"]}" data-cta="check-service-marketing">運営中の宿の伸びしろ診断</a>もあります。</p></div>'
 
 
-def service_extra(key):
-    """よくあるご質問の後ろに置く、関連する記事"""
-    articles = [a for a in ARTICLES if key in a["services"]]
-    if not articles:
-        return ""
-    return media_section(articles, eyebrow="Media", title="関連する記事", lead="このサービスに関連するテーマを、「アキヤド」で詳しく解説しています。")
-
-
-def service_body(key, name):
-    """宿・投資・提携のサービスのページの中身（集客・採用は web_lp.py）"""
-    d = SERVICE_DATA[key]
-
-    steps = "\n".join(
-        f"""          <li class="timeline__step reveal" data-delay="{i - 1}">
-            <h3 class="timeline__title"><span class="timeline__num">{i}</span>{lines_html(st[0].replace("・", "・|"))}</h3>
-            {f'<span class="timeline__for">{e(st[3])}</span>' if len(st) > 3 else ""}
-            <span class="timeline__term">{e(st[1])}</span>
-            <p class="timeline__desc">{e(st[2])}</p>
-          </li>"""
-        for i, st in enumerate(d["steps"], 1)
-    )
-
-    names = dict(SERVICES)
-    related_groups = []
-    for g in GROUPS:
-        cards = "\n".join(
-            f"""            <a href="service-{k}.html" class="related__card reveal">
-              <span class="related__worry">{e(PERSONAS[k])}</span>
-              <span class="related__name">{e(names[k])}</span>{ARROW}
-            </a>"""
-            for k in g["services"] if k != key
-        )
-        if not cards:
-            continue
-        own = key in g["services"]
-        label = g["name"]
-        related_groups.append((not own, f"""        <div class="related-group">
-          <p class="group-label"><span>{e(g["en"])}</span>{e(label)}</p>
-          <div class="related">
-{cards}
-          </div>
-        </div>"""))
-    # 同じ領域を先に表示
-    related_groups.sort(key=lambda t: t[0])
-    related = "\n".join(h for _, h in related_groups)
-
-    flow = f"""    <section class="section" id="flow">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Process</span>
-          <h2 class="section-title">ご支援の流れ（一例）</h2>
-          <p class="section-lead">内容や期間は、プランや状況によって変わります。</p>
-        </div>
-        <ol class="timeline">
-{steps}
-        </ol>
-      </div>
-    </section>"""
-    return f"""{service_hero(key, name)}{issues_section(key)}
-
-{project_section()}
-{plans_section(key)}{triangle_section(key)}{flow}
-
-{property_send_section() if key == "partnership" else cta(key, text=OPEN_MSG if key in GROUPS[0]["services"] else "")}
-
-    <section class="section" id="faq">
-      <div class="container container--narrow">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2 class="section-title">よくあるご質問</h2>
-        </div>
-        <div class="faq reveal">
-{faq_html(d["faq"])}
-        </div>
-      </div>
-    </section>
-
-{service_extra(key)}
-
-    <section class="section section--soft">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Other Services</span>
-          <h2 class="section-title">そのほかのサービス</h2>
-        </div>
-{related}
-      </div>
-    </section>"""
-
-
 def service_page(key, name):
     d = SERVICE_DATA[key]
-    body = index_story_sections(key, name, d["faq"], web_yado() if key == "marketing" else "") if key in WEB_MENU else service_body(key, name)
+    body = index_story_sections(key, name, d["faq"], web_yado() if key == "marketing" else "") if key in WEB_MENU else estate_body(key, name)
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",

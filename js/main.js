@@ -1142,7 +1142,7 @@
 (function () {
   'use strict';
   if (!document.body.classList.contains('is-corp')) return;
-  var targets = document.querySelectorAll('.timeline, .issue, .flow, .sflow, .faq__list, .overview');
+  var targets = document.querySelectorAll('.flow, .sflow, .faq__list, .overview');
   if (!('IntersectionObserver' in window)) { targets.forEach(function (t) { t.classList.add('is-in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });

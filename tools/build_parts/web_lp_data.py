@@ -30,7 +30,7 @@ LP_CORE = {  # 支援の中心（比較表。短く）
     "recruit-plan": "人材と予算の|計画", "recruit-site": "採用ページの|制作と保守", "recruit-ads": "求人の|広告配信", "recruit-rpo": "応募者への|対応の代行",
 }
 LP_CARD = {  # 一覧のページの絵
-    "strategy": ("photo", "px-chart-papers"), "website": ("art", "cd-website"), "map": ("wide", "m-dist"), "seo": ("art", "cd-seo"), "search-ads": ("art", "cd-search-ads"), "sns-ads": ("square", "bn-home"), "sns": ("art", "cd-sns"),
+    "strategy": ("photo", "px-chart-papers"), "website": ("art", "cd-website"), "map": ("wide", "m-dist"), "seo": ("art", "cd-seo"), "search-ads": ("art", "cd-search-ads"), "sns-ads": ("square", "bn-tea"), "sns": ("art", "cd-sns"),
     "recruit-plan": ("photo", "px-meeting-sunlight"), "recruit-site": ("art", "cd-recruit-site"), "recruit-ads": ("square", "bn-weld"), "recruit-rpo": ("art", "cd-recruit-rpo"),
 }
 _SNS = lambda *m: ("SNS広告", [(i, t) for i, t in (("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube"), ("linkedin", "LinkedIn"), ("tiktok", "TikTok"), ("line", "LINE")) if i in m])

@@ -478,6 +478,69 @@
 .lp-menu .arrow { position: absolute; right: 20px; bottom: 24px; }
 .lp .wwhy :is(.wwhy__title, p:last-child) { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.01em; }
 .lp .wwhy__title { font-size: clamp(38px, 4.4vw, 62px); }
+.lp .wwhy__title .ml-s > span:last-child { color: transparent; background: linear-gradient(95deg, #fff, #7fdcab); background-clip: text; -webkit-background-clip: text; }
+.lp .wwhy__text a { font-weight: 700; text-decoration: underline; text-decoration-color: #7fdcab; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.lp .wwhy__key { display: block; margin-block: 10px; line-height: 2.1; }
+.lp .wwhy__em { padding: 4px 8px; font-weight: 700; background: #fff; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.lp .wwhy__em > i { font-style: normal; color: transparent; background: linear-gradient(95deg, #0c2a1b, #1f8a52); background-clip: text; -webkit-background-clip: text; }
+
+/* 不動産関連の3ページ（tools/build_parts/estate_lp.py）。中身の部品（仕組みの図・プラン・試算・運営する宿・物件のフォーム）を、同じ書体と大きさにそろえる */
+.hs.is-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.lp-worry { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1060px; margin-inline: auto; }
+.lp-worry li { padding: 30px 34px; background: rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.34); border-radius: 14px; }
+.lp-worry h3 { display: flex; gap: 14px; font-size: var(--t-h3); line-height: 1.5; }
+.lp-worry .lp-check { margin-top: 4px; }
+.lp-worry li > p { margin-top: 10px; padding-left: 38px; font-size: var(--t-body); line-height: 1.85; color: #dcebe3; }
+.lp-scheme { margin-top: 28px; padding: 40px 48px 36px; background: #fff; border-radius: 16px; box-shadow: var(--card); }
+.lp-scheme h3 { font-size: var(--t-fig); line-height: 1.5; text-align: center; }
+.lp-estate :is(.sflow__title, .pd__value, .pd__c, .plans__h, .role__colv, .psim__colv, .role__do, .psim__v, .project__rating strong, .psend__title, .form__step-head, .form__step-head span, .media-card__title, .section-title) { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; }
+.lp-estate .sflow__node { background: var(--pale); border-color: #b9d3c4; }
+.lp-estate .sflow__node--rivia { background: #fff; border: 3px solid var(--green); }
+.lp-estate .sflow__title { font-size: var(--t-h4); }
+.lp-estate .sflow__pill { font-size: var(--t-note); font-weight: 700; background: var(--green); }
+.lp-estate :is(.sflow__fwd, .sflow__back) { font-size: var(--t-note); color: inherit; }
+.lp-estate :is(.sflow__fwd::before, .sflow__fwd::after) { background-color: var(--green); border-color: var(--green); }
+.lp-estate .sflow__fwd::after { background: none; }
+.lp-estate .sflow__role { font-size: var(--t-sm); color: inherit; }
+.lp-estate .sflow__note { font-size: var(--t-note); color: inherit; }
+.lp-estate .project { gap: 48px; padding: 20px; background: #fff; border-radius: 16px; box-shadow: var(--card); }
+.lp-estate .project__img { border-radius: 10px; }
+.lp-estate .project__badge { font-size: var(--t-sm); font-weight: 700; color: #fff; background: var(--green); border: 0; border-radius: 4px; }
+.lp-estate .project__name { font-size: 34px; font-weight: 700; letter-spacing: 0; }
+.lp-estate .project__meta { font-size: var(--t-note); letter-spacing: 0; color: inherit; }
+.lp-estate .project__desc { margin-top: 16px; font-size: var(--t-body); line-height: 1.9; color: inherit; }
+.lp-estate .project__rating { margin-top: 20px; }
+.lp-estate .project__rating span { color: inherit; }
+.lp-estate .project__rating .project__star { color: #cfa64c; }
+.lp-estate .pd { overflow: hidden; margin-top: 0; padding: 32px 32px 28px; background: #fff; border-radius: 16px; box-shadow: var(--card); }
+.lp-estate .pd__name { font-size: var(--t-note); font-weight: 700; letter-spacing: 0; }
+.lp-estate .pd__label { font-size: var(--t-sm); letter-spacing: 0; opacity: 1; }
+.lp-estate .pd__badge { font-weight: 700; color: #c2431b; background: #fff; }
+@media (min-width: 900px) { .lp-estate .pd__seg .pd__badge { top: 8px; } .lp-estate .pd__seg { padding-top: 40px; } }
+.lp-estate > .section { background: var(--pale); }
+.lp .btn--ghost.btn.btn { --bg: #fff; --hi: #fff; --lip: #b9cfc2; color: var(--deep); }
+.lp-estate .pd__metrics span { font-size: var(--t-note); }
+.lp-estate .pd__desc { font-size: var(--t-body); }
+.lp-estate .pd__cta { font-size: var(--t-note); font-weight: 700; color: var(--green); border-color: currentcolor; }
+.lp-estate :is(.role, .psim) { margin-top: 24px; padding: 44px 48px 36px; background: #fff; border: 0; border-radius: 16px; box-shadow: var(--card); }
+.lp-estate .plans__h { margin-top: 0; font-size: var(--t-fig); line-height: 1.5; }
+.lp-estate :is(.role__colv, .psim__colv) { font-size: var(--t-h3); }
+.lp-estate :is(.role__table, .psim__table) .is-rec { background: var(--pale); }
+.lp-estate :is(.role__row, .psim__row) th { font-size: var(--t-body); font-weight: 700; }
+.lp-estate .role__group th { font-size: var(--t-note); font-weight: 700; letter-spacing: 0; color: var(--green); }
+.lp-estate :is(.role__coln, .psim__coln, .role__note, .psim__note, .psim__model, .psim__ref, .psim__fold summary, .psim__fold ul, .psim__srcs, .psim__disclaim) { font-size: var(--t-sm); letter-spacing: 0; color: inherit; }
+.lp-estate .role__who { font-weight: 700; }
+.lp-estate .psim__row--future .psim__v.is-num { color: var(--green); }
+.lp-estate .psim__bar { background: linear-gradient(#2c9a62, #17663f); }
+.lp-estate .plans__note { font-size: var(--t-note); color: inherit; }
+.lp-estate .plans__advice { background: #fff; border-radius: 16px; box-shadow: var(--card); }
+.lp-estate .plans__advice-text { font-size: var(--t-body); }
+.lp-estate .psend { background: var(--wash); }
+.lp-estate .psend__title { margin-top: 0; font-size: var(--t-fig); }
+.lp-estate .psend__lead { font-size: var(--t-body); color: inherit; }
+.lp-estate .form--steps { border-radius: 16px; box-shadow: var(--card); }
+.lp-estate .section-title { font-size: var(--t-h2); }
+.lp-estate .section-head .eyebrow { display: none; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   .lp-hero > .container { grid-template-columns: minmax(0, 1fr) 360px; }
@@ -686,4 +749,21 @@
   .lp-menu h3 { text-wrap: balance; margin: 14px 12px 0; font-size: 16px; letter-spacing: 0; }
   .lp-menu a > p { margin: 6px 12px 0; font-size: 13px; line-height: 1.7; }
   .lp-menu .arrow { display: none; }
+}
+@media (max-width: 899px) {
+  .lp-worry { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lp-worry li { padding: 20px 18px; }
+  .lp-scheme { margin-top: 16px; padding: 26px 18px 22px; }
+  .lp-estate .project { gap: 20px; padding: 14px 14px 20px; }
+  .lp-estate .project__name { font-size: 26px; }
+  .lp-estate .pd { padding: 12px 12px 16px 0; }
+  .lp-estate .pd__name { font-size: 11px; }
+  .lp-estate .pd__label { font-size: 11px; }
+  .lp-estate .pd__desc { font-size: var(--t-note); }
+  .lp-estate :is(.role, .psim) { margin-top: 16px; padding: 28px 16px 22px; }
+  .lp-estate :is(.role__colv, .psim__colv) { font-size: 15px; }
+  .lp-estate :is(.psim__coln, .psim__note) { font-size: 11px; }
+  .lp-estate .role__table .is-rec { background: none; }
+  .lp-estate .psim__table thead { display: block; }
+  .lp-estate .form--steps { margin: 0; padding: 28px 18px; }
 }

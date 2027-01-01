@@ -6,9 +6,9 @@ const SHOTS = [
   // 冒頭の絵：スマートフォンで見ている、SNS（tt・ig・yt）・検索結果（gs・gq）・応募者とのメッセージ（rp）の画面
   ...['tt', 'ig', 'yt', 'gs', 'gu', 'gq', 'rp'].map(p => [`f-${p}`, 'feeds', p, 390, 844, 2]),
   // SNS広告・採用広告のバナー（正方形）
-  ...['weld', 'clean', 'inn', 'don', 'tea', 'home', 'paint', 'rent', 'satei', 'condo', 'daiku', 'yaki', 'kojo', 'okashi', 'sentaku', 'karada'].map(p => [`bn-${p}`, 'banners', p, 600, 600, 2]),
+  ...['weld', 'clean', 'inn', 'don', 'tea', 'paint', 'rent', 'satei', 'condo', 'daiku', 'yaki', 'kojo', 'okashi', 'sentaku', 'karada'].map(p => [`bn-${p}`, 'banners', p, 600, 600, 2]),
   // 横に流して見せる、業種ごとのスマートフォンのトップページ（h＝ホームページ、r＝採用ホームページ）
-  ...['fudo', 'sushi', 'seitai', 'ie', 'yado', 'kissa', 'soji', 'koum', 'r1', 'r2', 'r3', 'r4', 'r5'].map(p => [`ph-${p}`, 'phones', p, 390, 820, 2]),
+  ...['fudo', 'sushi', 'seitai', 'ie', 'yado', 'kissa', 'soji', 'r1', 'r2', 'r3', 'r4', 'r5'].map(p => [`ph-${p}`, 'phones', p, 390, 820, 2]),
   // サービス一覧のカードの絵（ph-・f- を撮ったあとに撮る。中に使っているため）
   ...['website', 'recruit-site', 'seo', 'search-ads', 'sns', 'recruit-rpo'].map(p => [`cd-${p}`, 'cards', p, 720, 530, 2]),
   // Googleマップ（map・trades）、記事（desk）、求人サイト（slots）、検索広告を開いた先（lp）

@@ -17,7 +17,7 @@ LP_HERO = {  # 冒頭：（背景の写真, 写真の位置, 札の絵の並べ�
     "map": ("u-residential-alley", "50% 55%", "pair", [("m-dist", "地図に表示された店舗の位置"), ("x-m-sei", "地図で開いた店舗の情報")], []),
     "seo": ("u-laptop-notepad", "50% 40%", "pair", [("d-article", "工務店のホームページに掲載された記事"), ("f-gq", "検索結果の先頭に表示された記事")], []),
     "search-ads": ("px-monitor-graphs", "50% 40%", "pair", [("x-g-kiki", "検索広告を開いた先のページ"), ("f-gs", "検索結果の先頭に表示された広告")], ["google-ads", "microsoft"]),
-    "sns-ads": ("px-phone-ad-desk", "50% 40%", "trio", [("bn-don", "海鮮丼のSNS広告"), ("bn-home", "住宅の見学会のSNS広告"), ("bn-tea", "抹茶の飲み物のSNS広告")], ["instagram", "facebook", "tiktok", "youtube"]),
+    "sns-ads": ("px-phone-ad-desk", "50% 40%", "trio", [("bn-don", "海鮮丼のSNS広告"), ("bn-satei", "不動産の売却査定のSNS広告"), ("bn-tea", "抹茶の飲み物のSNS広告")], ["instagram", "facebook", "tiktok", "youtube"]),
     "sns": ("px-ringlight-phone", "50% 50%", "phones", [("f-ig", "Instagramのリールで、不動産会社の動画を見ている画面"), ("f-tt", "TikTokで、焼鳥店の動画を見ている画面"), ("f-yt", "YouTubeショートで、抹茶店の動画を見ている画面")], ["instagram", "tiktok", "youtube"]),
     "recruit-plan": ("px-meeting-sunlight", "50% 50%", "", [], []),
     "recruit-site": ("px-office-blue", "50% 50%", "phones", [("ph-r4", "旅館の採用ホームページ"), ("ph-r1", "鉄工所の採用ホームページ"), ("ph-r5", "清掃会社の採用ホームページ")], []),
@@ -25,9 +25,9 @@ LP_HERO = {  # 冒頭：（背景の写真, 写真の位置, 札の絵の並べ�
     "recruit-rpo": ("px-resume-clipboard", "40% 50%", "phones", [("v-c-jobs", "求人サイトの検索結果"), ("f-rp", "応募者との、面接の日程を決めるメッセージ"), ("ph-r5", "清掃会社の採用ホームページ")], []),
 }
 LP_SHOW = {  # 制作例：暗い地の上を左右に流れる（js/show.js）。（画像, 業種）
-    "website": ("さまざまな業種の|ホームページを制作します。", [("ph-fudo", "不動産会社"), ("ph-sushi", "海鮮料理店"), ("ph-seitai", "整体院"), ("ph-ie", "設計事務所"), ("ph-yado", "旅館"), ("ph-kissa", "喫茶店"), ("ph-soji", "ハウスクリーニング"), ("ph-koum", "工務店")]),
+    "website": ("さまざまな業種の|ホームページを制作します。", [("ph-fudo", "不動産会社"), ("ph-sushi", "海鮮料理店"), ("ph-seitai", "整体院"), ("ph-ie", "設計事務所"), ("ph-yado", "旅館"), ("ph-kissa", "喫茶店"), ("ph-soji", "ハウスクリーニング")]),
     "recruit-site": ("職種ごとの魅力が伝わる|デザインを制作します。", [("ph-r1", "溶接職"), ("ph-r2", "大工"), ("ph-r3", "飲食店"), ("ph-r4", "旅館の客室係"), ("ph-r5", "清掃スタッフ")]),
-    "sns-ads": ("商品と顧客に合わせて、|表現を変えます。", [("bn-home", "住宅の見学会"), ("bn-don", "海鮮料理店"), ("bn-satei", "不動産の売却査定"), ("bn-okashi", "食品の通販"), ("bn-paint", "外壁塗装"), ("bn-karada", "整体院"), ("bn-sentaku", "洗濯代行"), ("bn-rent", "賃貸住宅"), ("bn-condo", "分譲マンション")]),
+    "sns-ads": ("商品と顧客に合わせて、|表現を変えます。", [("bn-don", "海鮮料理店"), ("bn-satei", "不動産の売却査定"), ("bn-okashi", "食品の通販"), ("bn-paint", "外壁塗装"), ("bn-karada", "整体院"), ("bn-sentaku", "洗濯代行"), ("bn-rent", "賃貸住宅"), ("bn-condo", "分譲マンション")]),
     "recruit-ads": ("職種ごとの魅力が|一目で伝わる広告を|制作します。", [("bn-weld", "溶接職"), ("bn-clean", "清掃スタッフ"), ("bn-inn", "旅館の客室係"), ("bn-kojo", "製造職"), ("bn-daiku", "大工"), ("bn-yaki", "飲食店")]),
 }
 LP_STEP_PH = {  # 流れの札の写真（人物なし）。段の名前の先頭で選び、なければ順番で選ぶ
