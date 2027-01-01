@@ -10,7 +10,7 @@
 # 中身は web_lp_data.py の LP、名前・料金・よくあるご質問は web_detail.py と web_detail_menus.py。
 
 LP_HERO = {  # 冒頭：（背景の写真, 写真の位置, 札の絵の並べ方, 画面, 媒体のロゴ）。写真は明るく、人を写さない。書類は置かない
-    "marketing": ("u-laptop-notepad", "50% 40%", "phones", [("f-gs", "検索結果の画面"), ("ph-sushi", "海鮮料理店のホームページ"), ("f-ig", "Instagramの動画を見ている画面")], []),
+    "marketing": ("u-laptop-notepad", "50% 40%", "phones", [("f-gu", "検索結果の先頭に表示された、不動産会社の広告"), ("ph-fudo", "不動産会社のホームページ"), ("ph-sushi", "海鮮料理店のホームページ")], []),
     "recruit": ("px-office-lounge", "40% 50%", "phones", [("f-rp", "応募者とのメッセージの画面"), ("ph-r1", "鉄工所の採用ホームページ"), ("ph-r4", "旅館の採用ホームページ")], []),
     "strategy": ("px-chart-papers", "40% 50%", "", [], []),
     "website": ("px-desk-notebook", "30% 60%", "phones", [("ph-ie", "設計事務所のホームページ"), ("ph-sushi", "海鮮料理店のホームページ"), ("ph-seitai", "整体院のホームページ")], []),
@@ -18,14 +18,14 @@ LP_HERO = {  # 冒頭：（背景の写真, 写真の位置, 札の絵の並べ�
     "seo": ("u-laptop-notepad", "50% 40%", "pair", [("d-article", "工務店のホームページに掲載された記事"), ("f-gq", "検索結果の先頭に表示された記事")], []),
     "search-ads": ("px-monitor-graphs", "50% 40%", "pair", [("x-g-kiki", "検索広告を開いた先のページ"), ("f-gs", "検索結果の先頭に表示された広告")], ["google-ads", "microsoft"]),
     "sns-ads": ("px-phone-ad-desk", "50% 40%", "trio", [("bn-don", "海鮮丼のSNS広告"), ("bn-home", "住宅の見学会のSNS広告"), ("bn-tea", "抹茶の飲み物のSNS広告")], ["instagram", "facebook", "tiktok", "youtube"]),
-    "sns": ("px-ringlight-phone", "50% 50%", "phones", [("f-ig", "Instagramのリールで、工務店の動画を見ている画面"), ("f-tt", "TikTokで、焼き鳥店の動画を見ている画面"), ("f-yt", "YouTubeショートで、抹茶店の動画を見ている画面")], ["instagram", "tiktok", "youtube"]),
+    "sns": ("px-ringlight-phone", "50% 50%", "phones", [("f-ig", "Instagramのリールで、不動産会社の動画を見ている画面"), ("f-tt", "TikTokで、焼鳥店の動画を見ている画面"), ("f-yt", "YouTubeショートで、抹茶店の動画を見ている画面")], ["instagram", "tiktok", "youtube"]),
     "recruit-plan": ("px-meeting-sunlight", "50% 50%", "", [], []),
     "recruit-site": ("px-office-blue", "50% 50%", "phones", [("ph-r4", "旅館の採用ホームページ"), ("ph-r1", "鉄工所の採用ホームページ"), ("ph-r5", "清掃会社の採用ホームページ")], []),
     "recruit-ads": ("px-office-lounge", "40% 50%", "trio", [("bn-clean", "清掃スタッフの求人広告"), ("bn-weld", "溶接職の求人広告"), ("bn-inn", "旅館の客室係の求人広告")], ["instagram", "facebook", "tiktok", "linkedin"]),
     "recruit-rpo": ("px-resume-clipboard", "40% 50%", "phones", [("v-c-jobs", "求人サイトの検索結果"), ("f-rp", "応募者との、面接の日程を決めるメッセージ"), ("ph-r5", "清掃会社の採用ホームページ")], []),
 }
 LP_SHOW = {  # 制作例：暗い地の上を左右に流れる（js/show.js）。（画像, 業種）
-    "website": ("さまざまな業種の|ホームページを制作します。", [("ph-sushi", "海鮮料理店"), ("ph-seitai", "整体院"), ("ph-ie", "設計事務所"), ("ph-yado", "旅館"), ("ph-kissa", "喫茶店"), ("ph-soji", "ハウスクリーニング"), ("ph-koum", "工務店")]),
+    "website": ("さまざまな業種の|ホームページを制作します。", [("ph-fudo", "不動産会社"), ("ph-sushi", "海鮮料理店"), ("ph-seitai", "整体院"), ("ph-ie", "設計事務所"), ("ph-yado", "旅館"), ("ph-kissa", "喫茶店"), ("ph-soji", "ハウスクリーニング"), ("ph-koum", "工務店")]),
     "recruit-site": ("職種ごとの魅力が伝わる|デザインを制作します。", [("ph-r1", "溶接職"), ("ph-r2", "大工"), ("ph-r3", "飲食店"), ("ph-r4", "旅館の客室係"), ("ph-r5", "清掃スタッフ")]),
     "sns-ads": ("商品と顧客に合わせて、|表現を変えます。", [("bn-home", "住宅の見学会"), ("bn-don", "海鮮料理店"), ("bn-satei", "不動産の売却査定"), ("bn-okashi", "食品の通販"), ("bn-paint", "外壁塗装"), ("bn-karada", "整体院"), ("bn-sentaku", "洗濯代行"), ("bn-rent", "賃貸住宅"), ("bn-condo", "分譲マンション")]),
     "recruit-ads": ("職種ごとの魅力が|一目で伝わる広告を|制作します。", [("bn-weld", "溶接職"), ("bn-clean", "清掃スタッフ"), ("bn-inn", "旅館の客室係"), ("bn-kojo", "製造職"), ("bn-daiku", "大工"), ("bn-yaki", "飲食店")]),
@@ -132,7 +132,7 @@ def fig_berg(hire=True):
           <div class="lp-berg__l is-top"><p><span>顕在層</span>{top}</div>
           <div class="lp-berg__l is-mid"><p><span>準顕在層</span>{mid}</div>
           <div class="lp-berg__l is-low"><p><span>潜在層</span>{low}</div>
-          {ic("is-a", "準顕在層に届く媒体", left)}{ic("is-b", "準顕在層に届く媒体", ["youtube", "google-ads"] + (["microsoft"] if hire else []))}{ic("is-c", "潜在層に届く媒体：TikTok", ["tiktok"])}{ic("is-d", "潜在層に届く媒体：LINE", ["line"])}</figure>
+          <p class="lp-berg__ad">水面の下にも、WEB広告なら届く</p>{ic("is-a", "準顕在層に届くWEB広告の媒体", left)}{ic("is-b", "準顕在層に届くWEB広告の媒体", ["youtube", "google-ads"] + (["microsoft"] if hire else []))}{ic("is-c", "潜在層に届く媒体：TikTok", ["tiktok"])}{ic("is-d", "潜在層に届く媒体：LINE", ["line"])}</figure>
         {src}</div>"""
 
 
@@ -145,20 +145,12 @@ def lp_layers(d):
     </section>"""
 
 
-def lp_methods(title, groups):
-    """コンサルの2ページ：10の分析手法を、何を決めるために使うかの順に4つに分けて見せる（人の指示 2027-01-02）"""
-    li = "".join(f'<li><h3>{e(t)}</h3><dl>{"".join(f"<div><dt>{e(n)}</dt><dd>{e(x)}</dd></div>" for n, x in ms)}</dl></li>' for t, ms in groups)
-    return f"""    <section class="lp-sec lp-methods" id="methods">
-      <div class="container">{lp_head("methods", title)}<ol class="reveal">{li}</ol></div>
-    </section>"""
-
-
 def fig_tub():
-    """採用計画の背景：穴のあいた桶。退職の要因が残ったまま採用を増やしても、在籍する人は増えない（人の了承 2027-01-01）"""
+    """採用計画の背景：穴のあいた桶。退職の要因が残ったまま採用を増やしても、在籍社員は増えない（人の了承 2027-01-01）"""
     w, h = sample_size("fig-tub")
-    labels = [(66, 14, "", "採用"), (47, 61, "is-in", "在籍する人"), (14, 59, "is-key", "ミスマッチ"), (84, 45, "is-key", "育成の課題"), (86, 79, "is-key", "環境の課題"), (49, 91, "", "退職")]
+    labels = [(48, 9, "is-flow", "採用"), (48, 61, "is-in", "在籍社員"), (14, 59, "is-key", "ミスマッチ"), (84, 45, "is-key", "育成の課題"), (86, 79, "is-key", "環境の課題"), (48, 94, "is-flow", "退職")]
     li = "".join(f'<li class="{c}" style="left:{x}%;top:{y}%">{e(t)}</li>' for x, y, c, t in labels)
-    return f"""<figure class="lp-tub"><img src="images/samples/fig-tub.webp" alt="水のもれる桶の図。採用で水を注いでも、穴から流れ出ると、在籍する人は増えない" width="{w}" height="{h}" loading="lazy" decoding="async"><ul>{li}</ul></figure>"""
+    return f"""<figure class="lp-tub"><img src="images/samples/fig-tub.webp" alt="水のもれる桶の図。採用で水を注いでも、穴から流れ出ると、在籍社員は増えない" width="{w}" height="{h}" loading="lazy" decoding="async"><ul>{li}</ul></figure>"""
 
 
 def lp_back(title, text, fig, stat=""):
@@ -176,7 +168,7 @@ def lp_support(key, d):
         more += f'<div class="lp-media reveal"><h3>対応媒体</h3><ul>{"".join(f"<li>{media_icons([g]) if g else str()}{e(t)}</li>" for g, t in names)}</ul>{f"<p>{e(others)}</p>" if others else ""}</div>'
     return f"""    <section class="lp-sec lp-support" id="support">
       <div class="container">{lp_head("support", d["support_title"])}
-        <ol class="lp-three reveal">{li}</ol>{more}{lp_ask(key)}</div>
+        <ol class="lp-three reveal">{li}</ol>{more}{d.get("support_fig", "")}{lp_ask(key)}</div>
     </section>"""
 
 
@@ -278,6 +270,7 @@ def lp_price(key, d):
     notes = [f"別途必要な費用：{d['extra']}"] + ([FROM_ONE] if any("〜" in u for p in w.get("plans", [w]) for *_, u in p["price"]) else []) + ["税別。最低契約期間は1か月です。解約は、終了希望日の1週間前までにご連絡ください。"]
     return f"""    <section class="lp-sec lp-price" id="price">
       <div class="container">{lp_head("price", title)}{body}
+        {fig_ad_fee() if key in ("search-ads", "sns-ads") else ""}
         <ul class="lp-notes">{"".join(f"<li>{x}</li>" for x in notes)}</ul>{lp_ask(key)}</div>
     </section>"""
 
