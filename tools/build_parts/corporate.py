@@ -220,7 +220,7 @@ def index_page():
         for i, (en, t, tags) in enumerate(REASONS, 1)
     )
     entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
-                   ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客・採用を伸ばしたい", "宿・地方の企業様")]
+                   ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客を伸ばしたい", "宿・地方の企業様"), ("recruit", "人材を採用したい", "宿・地方の企業様")]
     entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)
     # 最初の画面：写真を置かず、地の色と文字の色だけで見せる（人の方針 2027-01-01）
     body = f"""    <svg width="0" height="0" class="biz-shape" aria-hidden="true" focusable="false"><clipPath id="biz-ph" clipPathUnits="objectBoundingBox"><path d="M.06 .018Q.5 -.018 .94 .018Q.98 .022 .984 .08Q1.016 .5 .984 .92Q.98 .978 .94 .982Q.5 1.018 .06 .982Q.02 .978 .016 .92Q-.016 .5 .016 .08Q.02 .022 .06 .018Z"/></clipPath></svg>
