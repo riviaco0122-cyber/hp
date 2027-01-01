@@ -7,7 +7,7 @@
      費用は、サービスページに書いた料金（採用ホームページ10万円・月5,000円、広告の手数料 月3万円）と合わせる。勤務条件は minamo.html と合わせる
      出所は、月額に含む作業で得られるもの（貴社の資料・公的統計・公開された求人票）だけ。在籍者・退職者への聞き取りは別見積もりなので使わない -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：採用計画書（架空の旅館）</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="doc.css">
 <link rel="stylesheet" href="frame.css"></head><body><script src="doc.js"></script><script>
 const CH=['人員計画','採用の設計','選考・受け入れ','指標管理'],MS=[12,1,2,3,4,5,6];
@@ -76,7 +76,7 @@ const v=V[P1],B=document.body;
 if(v)page(v,CH);
 else{ // スマホ用の要旨（390×588）
  B.style.cssText='width:390px;height:588px;padding:16px 20px 0';
- B.innerHTML=`<p style="font-size:13px;line-height:18px;color:var(--t)"><span style="font-weight:500;color:var(--g)">採用計画書</span>　要旨</p><p style="margin:3px 0 12px;padding-bottom:9px;font-size:22px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8">昼から夜に働く客室係を2名迎え、<br>夕方の受け入れ体制を整える</p>
+ B.innerHTML=`<p style="font-size:13px;line-height:18px;color:var(--t)"><span style="font-weight:500;color:var(--g)">採用計画書</span>　要旨</p><p style="margin:3px 0 12px;padding-bottom:9px;font-size:22px;font-family:Shippori Mincho B1;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--d);border-bottom:1px solid #9fb0a8">昼から夜に働く客室係を2名迎え、<br>夕方の受け入れ体制を整える</p>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['入社1年後の在籍者数','2','名（前回 0名）',1],['採用人数（4月入社）','2','名'],['必要な応募数','10','名（前回 14名）'],['採用予算（7か月間）','390,000','円']].map(([a,b,c,on])=>`<div class="card" style="padding:7px 12px 6px"><small>${a}</small><p style="font-size:13px;line-height:1.25"><span class="n ${on?'s':''}" style="margin-right:3px;font-size:23px;${on?'':'color:var(--d)'}">${b}</span>${c}</p></div>`).join('')}</div>
  <dl style="margin:8px 0 8px;font-size:13.5px">${[['来てほしい人','接客の経験があり、<br>昼から夜の勤務を希望する方'],['選ばれる理由','2人1組で3部屋まで。90日間の教育計画'],['募集方法','採用ホームページと、求人広告'],['ご承認事項','12月からの制作（期限 11月30日）']].map(([a,b])=>`<div style="display:grid;grid-template-columns:92px 1fr;padding:4px 0;line-height:1.5;border-bottom:1px solid var(--r)"><dt style="font-size:13px;font-weight:600;color:var(--g)">${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${gantt([['ホームページ',[[1,1,'制作',G],[2,7,'公開',K]]],['求人広告',[[2,3,'配信',G]]],['受け入れ',[[5,7,'教育・面談',G]]]],350,86,34,[],20,MS)}

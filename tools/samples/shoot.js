@@ -31,6 +31,9 @@ const SHOTS = [
     ...['kw', 'area', 'rep', 'splan', 'srep', 'jplan', 'jrep'].map(p => [p, 960, 540, 2.2])].map(([p, w, h, k]) => [`a-${p}`, 'ads', p, w, h, k]),
   // 広告の3ページ：広告が表示される画面
   ...['h-reel', 'h-site', 'h-serp', 's-reel', 's-feed', 's-book', 'c-reel', 'c-feed', 'c-jobs'].map(p => [`v-${p}`, 'slots', p, 360, 480, 3]),
+  // 業種や働き方ごとの画面：地図の掲載、SNS広告と開いた先、求人、検索から開くページ
+  ...['m-iza', 'm-sei', 'm-ref', 'a-mame', 'l-mame', 'a-kashi', 'l-kashi', 'a-ie', 'l-ie', 'j-full', 'j-part', 'j-pro'].map(p => [`x-${p}`, 'trades', p, 240, 470, 3]),
+  ...['g-kiki', 'g-hikko', 'g-juku', 's-kako', 's-zei', 's-yado'].map(p => [`x-${p}`, 'trades', p, 400, 264, 3]),
 ];
 (async () => {
   const out = path.join(__dirname, '../../images/samples'), b = await chromium.launch();

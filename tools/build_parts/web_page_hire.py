@@ -114,10 +114,8 @@ def hire_plan_secs(key):
                   ("人員はいるが、|生産性が下がっている", "時間帯別の業務量から、配置を見直します。"),
                   ("教育に、|費用と時間がかかる", "入社後90日の教育計画を作成します。"),
                   ("入社しても、|定着しない", "勤務の実態を求人票に明記し、受け入れ方を設計します。")], "採用の目的は、|人を増やすことではなく、|事業を成長させることです。"),
-        st_plan("計画書で、|3つの経営判断を|確定します。", "採用の必要性と、入社後の体制まで定めます。",
-                [("何名を、|採用するか", "時間帯別の業務量、配置の変更で補える人数", "採用する人数と、|勤務の時間帯"),
-                 ("誰に、|何を伝えるか", "長く在籍している方の共通点、近隣の求人との違い", "来てほしい人と、|求人で伝える事実"),
-                 ("いくらで、|どう受け入れるか", "1年後に必要な在籍者数、教育を担当する人員", "募集方法と予算、|入社後90日の教育")],
+        st_plan("分析の結果、|採用しない計画も|ご提案します。", "不足する時期と時間帯を特定し、|採用の要否から判断します。",
+                cases_hire(),
                 "計画書の構成", "旅館が、4月に客室係を2名迎える策定例です。", HIRE_PAGES),
         st_figure("nine", "働く人の9分類", "相手の気持ちに合わせて、|伝える内容を|変えます。", "応募を迷う人と、退職を考える人では、必要な施策が異なります。", hire_nine()),
         st_steps("採用以外の方法から、|検討を始めます。", "人員の過不足を特定し、入社後の受け入れまでを順に設計します。", [
@@ -137,7 +135,7 @@ def hire_plan_secs(key):
                  ("費用", "△月5万円〜（税別）。|募集の費用は別途", "△掲載の費用", "○委託費は不要")])]
 
 
-STORY["recruit-plan"] = dict(names={"pains": "よくある課題"}, lead="必要な人員の算出から、|入社後の受け入れまで。|1つの計画書にまとめます。", secs=hire_plan_secs, flow=HIRE_FLOW, css=("service-hire",))
+STORY["recruit-plan"] = dict(names={"pains": "よくある課題", "plan": "会社ごとの判断"}, lead="必要な人員の算出から、|入社後の受け入れまで。|1つの計画書にまとめます。", secs=hire_plan_secs, flow=HIRE_FLOW, css=("service-hire",))
 
 
 # ---------------------------------------------------------------- 採用代行
@@ -203,8 +201,9 @@ def rpo_scope():
 
 def rpo_docs():
     return f"""    <section class="st-plan" id="docs">
-      <div class="container"><div class="st-plan__head reveal"><h2 class="st-h">{lines_html("求人票、連絡文、|辞退の理由を、|記録に残します。")}</h2><p>{lines_html("旅館の客室係を|募集する場合の例です。|契約終了後も、|社内でご活用いただけます。")}</p></div>
-        <div class="reveal">{st_book("docs", RPO_PAGES)}</div></div>
+      <div class="container"><div class="st-plan__head reveal"><h2 class="st-h">{lines_html("経歴を読み、|一人ずつ、|文面を変えます。")}</h2><p>{lines_html("返信を左右するのは、|経歴を読んだことが伝わるかどうかです。")}</p></div>
+        {cases_scout()}
+        <div class="st-plan__doc reveal"><h3>お渡しする資料</h3><p>旅館の作成例です。契約終了後も、社内でご活用いただけます。</p>{st_book("docs", RPO_PAGES)}</div></div>
     </section>"""
 
 
@@ -251,4 +250,4 @@ def rpo_secs(key):
                  ("費用", "△月20万円〜（税別）", "△給与と社会保険料", "○委託費は不要")])]
 
 
-STORY["recruit-rpo"] = dict(lead="求人票の作成から、|応募者への連絡、|面接の日程調整まで|担当します。", secs=rpo_secs, flow=RPO_FLOW, css=("service-hire",))
+STORY["recruit-rpo"] = dict(names={"docs": "スカウトの書き方"}, lead="求人票の作成から、|応募者への連絡、|面接の日程調整まで|担当します。", secs=rpo_secs, flow=RPO_FLOW, css=("service-hire",))

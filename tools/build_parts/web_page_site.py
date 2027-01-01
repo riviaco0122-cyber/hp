@@ -31,7 +31,7 @@ def hp_decide():
     return f"""    <section class="hp-dec" id="decide">
       <div class="container reveal"><div class="hp-dec__head"><h2 class="st-h">{lines_html("決め手は、|実績の数よりも、|料金と近い事例です。")}</h2><p>発注先を探した経営者に聞いた、問い合わせの決め手です。</p></div>
         <table class="st-play"><thead><tr><th scope="col">問い合わせの決め手</th><th scope="col">選んだ人の割合</th><th scope="col">当社が掲載する内容</th></tr></thead><tbody>{tr}</tbody></table>
-        {proof_src("法人向けの会社の経営者で、過去1年に自分で発注先を探した135人に聞いた調査（3つまでの複数回答）。", [("TaTap「BtoBの問い合わせの決め手1位は料金公開36.3%」", "https://tatap.jp/knowledge/btob-inquiry-decision-factors/")])}</div>
+        {proof_src("法人向けの会社の経営者で、過去1年に自分で発注先を探した135人に聞いた調査（3つまでの複数回答）。", [("TaTap「法人向けの会社の経営者の58.5%は、営業と話す前に候補を3社以内に絞っていた」", "https://tatap.jp/news/20261109-btob/")])}</div>
     </section>"""
 
 
