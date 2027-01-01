@@ -130,7 +130,7 @@ def header(current):
     service_cur = ' aria-current="page"' if category or current == "services" else ""
     return f"""  <header class="header">
     <div class="container header__inner">
-      <a href="index.html" class="logo" aria-label="RIVIA&amp;CO. トップページ"><img src="images/logo/logo.svg" alt="RIVIA&amp;CO." width="325" height="64"><img class="logo__on-photo" src="images/logo/logo-white.svg" alt="" width="325" height="64" aria-hidden="true"></a>
+      <a href="index.html" class="logo" aria-label="RIVIA&amp;CO. トップページ"><img src="images/logo/logo.svg" alt="RIVIA&amp;CO." width="325" height="64"></a>
 
       <nav class="gnav" id="gnav" aria-label="メインナビゲーション">
         <ul class="gnav__list">

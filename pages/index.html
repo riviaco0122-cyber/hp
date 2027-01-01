@@ -44,8 +44,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/style.css?v=39a04d7b">
-  <link rel="stylesheet" href="../css/buttons.css?v=6101d8b0">
+  <link rel="stylesheet" href="../css/style.css?v=d5139651">
+  <link rel="stylesheet" href="../css/buttons.css?v=4b899165">
   <script>
     // JS が有効なときだけアニメーション用の非表示を使う。
     // main.js が読み込めなかった場合は 2 秒後に全コンテンツを表示する（表示抜けの防止）。
@@ -61,7 +61,7 @@
 
   <header class="header">
     <div class="container header__inner">
-      <a href="/" class="logo" aria-label="RIVIA&amp;CO. トップページ"><img src="../images/logo/logo.svg" alt="RIVIA&amp;CO." width="325" height="64"><img class="logo__on-photo" src="../images/logo/logo-white.svg" alt="" width="325" height="64" aria-hidden="true"></a>
+      <a href="/" class="logo" aria-label="RIVIA&amp;CO. トップページ"><img src="../images/logo/logo.svg" alt="RIVIA&amp;CO." width="325" height="64"></a>
 
       <nav class="gnav" id="gnav" aria-label="メインナビゲーション">
         <ul class="gnav__list">
@@ -85,24 +85,13 @@
   </header>
 
   <main>
-    <section class="hero hero--photo hero--x">
-      <div class="hero__slides" aria-hidden="true">
-        <picture><source media="(max-width: 899px)" srcset="../images/photos/w/b-kawazu-sakura-sky-720.webp 720w, ../images/photos/w/b-kawazu-sakura-sky-1080.webp 1080w" sizes="100vw"><img class="hero__bg is-active is-first" src="../images/photos/w/b-sakura-canal-dusk-1920.webp" alt="" width="1920" height="1253" style="--pos:50% 55%" data-season="Spring" data-season-ja="春" fetchpriority="high" decoding="async"></picture>
-        <picture><source media="(max-width: 899px)" data-srcset="../images/photos/w/b-bamboo-grove-sp-720.webp 720w, ../images/photos/w/b-bamboo-grove-sp.webp 1030w" sizes="100vw"><img class="hero__bg" data-src="../images/photos/w/b-bamboo-grove-1920.webp" alt="" width="1920" height="1282" style="--pos:50% 50%" data-season="Summer" data-season-ja="夏" decoding="async"></picture>
-        <picture><source media="(max-width: 899px)" data-srcset="../images/photos/w/b-autumn-garden-stream-720.webp 720w, ../images/photos/w/b-autumn-garden-stream-1080.webp 1080w" sizes="100vw"><img class="hero__bg" data-src="../images/photos/w/b-maple-stone-path-1920.webp" alt="" width="1920" height="1278" style="--pos:50% 60%" data-season="Autumn" data-season-ja="秋" decoding="async"></picture>
-        <picture><source media="(max-width: 899px)" data-srcset="../images/photos/w/u-snow-cedar-path-720.webp 720w, ../images/photos/w/u-snow-cedar-path-1080.webp 1080w" sizes="100vw"><img class="hero__bg" data-src="../images/photos/w/b-snow-gassho-village-1920.webp" alt="" width="1920" height="1282" style="--pos:50% 55%" data-season="Winter" data-season-ja="冬" decoding="async"></picture>
-      </div>
+    <svg width="0" height="0" class="biz-shape" aria-hidden="true" focusable="false"><clipPath id="biz-ph" clipPathUnits="objectBoundingBox"><path d="M.06 .018Q.5 -.018 .94 .018Q.98 .022 .984 .08Q1.016 .5 .984 .92Q.98 .978 .94 .982Q.5 1.018 .06 .982Q.02 .978 .016 .92Q-.016 .5 .016 .08Q.02 .022 .06 .018Z"/></clipPath></svg>
+    <section class="hero">
       <div class="container hero__inner">
-        <h1 class="hero__title hero__title--x reveal"><span class="ln"><span><n-w class="h">地域に<wbr>眠る<wbr><n-b>価値を、</n-b></n-w></span></span><span class="ln"><span><n-w class="h">日本の</n-w><em><n-w class="h">活力</n-w></em><n-w class="h">に。</n-w></span></span></h1>
+        <h1 class="hero__title reveal"><span class="ln"><span><n-w class="h">地域に<wbr>眠る<wbr><n-b>価値を、</n-b></n-w></span></span><span class="ln"><span><n-w class="h">日本の</n-w><em><n-w class="h">活力</n-w></em><n-w class="h">に。</n-w></span></span></h1>
         <p class="hero__sub reveal" data-delay="2"><n-w class="h"><n-b>空き<n-b>家・遊休</n-b></n-b><wbr>不動産を<wbr>宿に<wbr><n-b>再生し、</n-b></n-w><br class="sp-only"><n-w class="h">開業から<wbr><n-b><n-b>運営・集客</n-b>までを</n-b><wbr>担<n-b>い<n-b>ます。</n-b></n-b></n-w></p>
-        <div class="hero__actions reveal" data-delay="3">
-          <a href="#service" class="btn"><n-w class="h"><n-b>事業紹介を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
-          <a href="about.html" class="btn btn--ghost btn--on-photo"><n-w class="h">私たち<n-b>について</n-b></n-w></a>
-        </div>
-      </div>
-      <div class="container hero__foot" aria-hidden="true">
-        <div class="hero__count"><span class="hero__count-n">01</span><i><b></b></i><span>04</span></div>
-        <p class="hero__season"><span class="hero__season-en">Spring</span><span class="hero__season-ja"><n-w class="h">春</n-w></span></p>
+        <p class="hero__links reveal" data-delay="3"><a href="#service" class="line-link"><n-w class="h"><n-b>事業紹介を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a><a href="about.html" class="line-link"><n-w class="h">私たち<n-b>について</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a></p>
+        <p class="hero__mark reveal" data-delay="2" aria-hidden="true"><span>RIVIA&amp;CO.</span></p>
       </div>
     </section>
 
@@ -150,44 +139,63 @@
           </div>
           <a href="services.html" class="more-link"><n-w class="h">事業内容の<wbr><n-b>一覧を見る</n-b></n-w> <span class="arrow" aria-hidden="true"></span></a>
         </div>
-        <div class="biz reveal">
-          <div class="biz__head">
-            <p class="biz__group"><span>Revive &amp; Run</span><n-w class="h">宿泊施設の<wbr><n-b><n-b>運営・開業</n-b></n-b></n-w></p>
+      </div>
+      <div class="biz">
+        <div class="container">
+          <div class="biz__head reveal">
+            <p class="biz__group"><n-w class="h">宿泊施設の<wbr><n-b><n-b>運営・開業</n-b></n-b></n-w></p>
             <p class="biz__value"><n-w class="h">眠る<wbr>空<n-b>き家を、</n-b></n-w><br><n-w class="h">稼ぐ<wbr>宿<n-b>に変える</n-b></n-w></p>
           </div>
-          <ul class="biz__list biz__list--3">
-            <li><a href="service-operation.html" class="biz__item">
-              <span class="biz__ph"><img src="../images/photos/u-old-house-hall.jpg" srcset="../images/photos/w/u-old-house-hall-800.webp 800w, ../images/photos/u-old-house-hall.jpg 1920w" sizes="(max-width: 899px) 100vw, 400px" alt="庭に面した古い木造の家の縁側" width="1600" height="1067" loading="lazy" decoding="async"></span>
-              <span class="biz__catch"><span class="biz__num">01</span><n-w class="h">空き家を<wbr>宿に<wbr><n-b><n-b>再生・運営</n-b></n-b></n-w></span>
-              <div class="biz__row"><h3 class="biz__name"><span class="ml-s"><span><n-w class="h">空き<n-b>家再生事業</n-b></n-w></span></span></h3><span class="arrow" aria-hidden="true"></span></div>
+          <ul class="biz__list">
+            <li class="reveal"><a href="service-operation.html" class="biz__item">
+              <span class="biz__ph"><img src="../images/photos/u-old-house-hall.jpg" srcset="../images/photos/w/u-old-house-hall-800.webp 800w, ../images/photos/u-old-house-hall.jpg 1920w" sizes="(max-width: 899px) 80vw, 560px" alt="庭に面した古い木造の家の縁側" width="1600" height="1067" loading="lazy" decoding="async"></span>
+              <span class="biz__body">
+                <h3 class="biz__name"><n-w class="h">空き<n-b>家再生事業</n-b></n-w></h3>
+                <span class="biz__text pc-only"><n-w>地方に<wbr>眠る<wbr>空き家や<wbr>遊休<wbr>不動産を、<wbr>買取や<wbr>借り上げで<wbr>引き受け<n-b>ます。</n-b><wbr>改修の<wbr>企画から<wbr>宿の<wbr>運営までを<wbr>自社で<wbr>担い、<wbr>暮らすように<wbr>旅する<wbr>宿へ<wbr>変<n-b>え<n-b>ます。</n-b></n-b></n-w></span><span class="biz__text sp-only"><span class="ml-s"><span><n-w class="h">地方の<wbr>空き家を<wbr>自社で<wbr><n-b>改修し、</n-b></n-w></span><span><n-w class="h">暮らすように<wbr>旅す<n-b>る宿へ。</n-b></n-w></span></span></span>
+                <span class="line-link"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+              </span>
             </a></li>
-            <li><a href="service-management.html" class="biz__item">
-              <span class="biz__ph"><img src="../images/photos/u-room-key.jpg" srcset="../images/photos/w/u-room-key-800.webp 800w, ../images/photos/u-room-key.jpg 1600w" sizes="(max-width: 899px) 50vw, 400px" alt="宿の部屋の鍵を手に持つ" width="1600" height="1067" loading="lazy" decoding="async"></span>
-              <span class="biz__catch"><span class="biz__num">02</span><n-w class="h">開業から<wbr>日々の<wbr>運営<n-b>まで伴走</n-b></n-w></span>
-              <div class="biz__row"><h3 class="biz__name"><span class="ml-s"><span><n-w class="h"><n-b><n-b>開業・運営</n-b></n-b></n-w></span><span><n-w class="h">支援事業</n-w></span></span></h3><span class="arrow" aria-hidden="true"></span></div>
+            <li class="reveal"><a href="service-management.html" class="biz__item">
+              <span class="biz__ph"><img src="../images/photos/u-ryokan-table.jpg" srcset="../images/photos/w/u-ryokan-table-800.webp 800w, ../images/photos/u-ryokan-table.jpg 1920w" sizes="(max-width: 899px) 80vw, 560px" alt="座卓と座椅子を整えた宿の座敷" width="1600" height="1067" loading="lazy" decoding="async"></span>
+              <span class="biz__body">
+                <h3 class="biz__name"><n-w class="h">開業・<n-b>運営支援事業</n-b></n-w></h3>
+                <span class="biz__text pc-only"><n-w>立地選び、<wbr>許認可、<wbr>開業の<wbr>準備から、<wbr>日々の<wbr>運営と<wbr>収益の<wbr>管理まで、<wbr>必要な<wbr>範囲を<wbr>お任せいただけ<n-b>ます。</n-b><wbr><n-b>個人・法人</n-b>を<wbr>問わず、<wbr>運営中の<wbr>宿も<wbr>対<n-b>象<n-b>です。</n-b></n-b></n-w></span><span class="biz__text sp-only"><span class="ml-s"><span><n-w class="h">宿の<wbr>開業から<wbr>日々の<wbr><n-b>運営まで、</n-b></n-w></span><span><n-w class="h"><n-b><n-b>個人・法人</n-b>を</n-b><wbr>問わず<wbr>伴走<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span></span>
+                <span class="line-link"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+              </span>
             </a></li>
-            <li><a href="service-partnership.html" class="biz__item">
-              <span class="biz__ph"><img src="../images/photos/u-floorplan-drawing.jpg" srcset="../images/photos/w/u-floorplan-drawing-800.webp 800w, ../images/photos/u-floorplan-drawing.jpg 1280w" sizes="(max-width: 899px) 50vw, 400px" alt="建物の間取り図を描く手元" width="1600" height="1067" loading="lazy" decoding="async"></span>
-              <span class="biz__catch"><span class="biz__num">03</span><n-w class="h">民泊向きの<wbr>物件選びから<wbr><n-b>運営まで</n-b></n-w></span>
-              <div class="biz__row"><h3 class="biz__name"><span class="ml-s"><span><n-w class="h"><n-b>不動産事業者様</n-b></n-w></span><span><n-w class="h">との協業</n-w></span></span></h3><span class="arrow" aria-hidden="true"></span></div>
+            <li class="reveal"><a href="service-partnership.html" class="biz__item">
+              <span class="biz__ph"><img src="../images/photos/u-two-houses.jpg" srcset="../images/photos/w/u-two-houses-800.webp 800w, ../images/photos/u-two-houses.jpg 1920w" sizes="(max-width: 899px) 80vw, 560px" alt="夕日の当たる瓦屋根の住宅" width="1600" height="1067" loading="lazy" decoding="async"></span>
+              <span class="biz__body">
+                <h3 class="biz__name"><n-w class="h">不動産事業者様<n-b>との協業</n-b></n-w></h3>
+                <span class="biz__text pc-only"><n-w>保有物件の<wbr>中から<wbr>民泊に<wbr>向く<wbr>物件を<wbr>選び、<wbr>利回りを<wbr>算出し<n-b>ます。</n-b><wbr>投資家様への<wbr>販売は<wbr>不動産会社様、<wbr>購入後の<wbr>開業と<wbr>運営は<wbr>当社が<wbr>担<n-b>い<n-b>ます。</n-b></n-b></n-w></span><span class="biz__text sp-only"><span class="ml-s"><span><n-w class="h">保有物件から<wbr>民泊向き<n-b>を選び、</n-b></n-w></span><span><n-w class="h">利回り算出と<wbr>運営を<wbr>担<n-b>い<n-b>ます。</n-b></n-b></n-w></span></span></span>
+                <span class="line-link"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+              </span>
             </a></li>
           </ul>
         </div>
-        <div class="biz reveal">
-          <div class="biz__head">
-            <p class="biz__group"><span>Reach &amp; Hire</span><n-w class="h">WEBマ<n-b>ーケティング支援</n-b></n-w></p>
+      </div>
+      <div class="biz">
+        <div class="container">
+          <div class="biz__head reveal">
+            <p class="biz__group"><n-w class="h">WEBマ<n-b>ーケティング支援</n-b></n-w></p>
             <p class="biz__value"><n-w class="h">地域の<wbr><n-b>魅力を、</n-b></n-w><br><n-w class="h">人に届ける</n-w></p>
           </div>
-          <ul class="biz__list biz__list--2">
-            <li><a href="service-marketing.html" class="biz__item">
-              <span class="biz__ph"><img src="../images/photos/u-room-shooting.jpg" srcset="../images/photos/w/u-room-shooting-800.webp 800w, ../images/photos/u-room-shooting.jpg 1600w" sizes="(max-width: 899px) 50vw, 600px" alt="撮影用の三脚とライトを置いた客室" width="1600" height="1067" loading="lazy" decoding="async"></span>
-              <span class="biz__catch"><span class="biz__num">04</span><n-w class="h">問い合わせと<wbr>売上<n-b>を伸ばす</n-b></n-w></span>
-              <div class="biz__row"><h3 class="biz__name"><span class="ml-s"><span><n-w class="h">WEB集客</n-w></span><span><n-w class="h">支援事業</n-w></span></span></h3><span class="arrow" aria-hidden="true"></span></div>
+          <ul class="biz__list">
+            <li class="reveal"><a href="service-marketing.html" class="biz__item">
+              <span class="biz__ph"><img src="../images/photos/u-laptop-notepad.jpg" srcset="../images/photos/w/u-laptop-notepad-800.webp 800w, ../images/photos/u-laptop-notepad.jpg 1920w" sizes="(max-width: 899px) 80vw, 560px" alt="窓辺の机に開いたノートパソコンと手帳" width="1600" height="1067" loading="lazy" decoding="async"></span>
+              <span class="biz__body">
+                <h3 class="biz__name"><n-w class="h">WEB<n-b>集客支援事業</n-b></n-w></h3>
+                <span class="biz__text pc-only"><n-w>戦略づくりから<wbr>ホームページ、<wbr>Googleマップ、<wbr>SEO、<wbr>広告、<wbr>SNS運用まで、<wbr><n-b>1つ</n-b><wbr>の<wbr>サービスから<wbr>依頼でき<n-b>ます。</n-b><wbr>問い合わせの<wbr>前に<wbr>お客様が<wbr>離れている<wbr>段階を<wbr>特定し、<wbr>必要な<wbr>施策を<wbr>提案<n-b>し<n-b>ます。</n-b></n-b></n-w></span><span class="biz__text sp-only"><span class="ml-s"><span><n-w class="h">自社<n-b><n-b class="num">サイト・</n-b><n-b class="num">広告・</n-b><n-b class="num">SNS</n-b></n-b><n-b>などで、</n-b></n-w></span><span><n-w class="h">問い合わせと<wbr>売上を<wbr>伸ば<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span></span>
+                <span class="line-link"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+              </span>
             </a></li>
-            <li><a href="service-recruit.html" class="biz__item">
-              <span class="biz__ph"><img src="../images/photos/u-documents-review.jpg" srcset="../images/photos/w/u-documents-review-800.webp 800w, ../images/photos/u-documents-review.jpg 1600w" sizes="(max-width: 899px) 50vw, 600px" alt="机の上で書類を一緒に確かめる二人の手元" width="1600" height="1067" loading="lazy" decoding="async"></span>
-              <span class="biz__catch"><span class="biz__num">05</span><n-w class="h">地方企業の<wbr><n-b>人材確保を支援</n-b></n-w></span>
-              <div class="biz__row"><h3 class="biz__name"><span class="ml-s"><span><n-w class="h">WEB採用</n-w></span><span><n-w class="h">支援事業</n-w></span></span></h3><span class="arrow" aria-hidden="true"></span></div>
+            <li class="reveal"><a href="service-recruit.html" class="biz__item">
+              <span class="biz__ph"><img src="../images/photos/px-meeting-sunlight.jpg" srcset="../images/photos/w/px-meeting-sunlight-800.webp 800w, ../images/photos/px-meeting-sunlight.jpg 2000w" sizes="(max-width: 899px) 80vw, 560px" alt="日の差し込む会議室の机と椅子" width="1600" height="1067" loading="lazy" decoding="async"></span>
+              <span class="biz__body">
+                <h3 class="biz__name"><n-w class="h">WEB<n-b>採用支援事業</n-b></n-w></h3>
+                <span class="biz__text pc-only"><n-w>採用計画から<wbr>採用ホームページ、<wbr>求人広告、<wbr>SNS採用広告、<wbr>採用代行まで、<wbr><n-b>1つ</n-b><wbr>の<wbr>サービスから<wbr>依頼でき<n-b>ます。</n-b><wbr>応募者が<wbr>離れている<wbr>段階を<wbr>特定し、<wbr>定着までを<wbr>見据えて<wbr>施策を<wbr>提案<n-b>し<n-b>ます。</n-b></n-b></n-w></span><span class="biz__text sp-only"><span class="ml-s"><span><n-w class="h">採用計画から<wbr><n-b>定着まで、</n-b></n-w></span><span><n-w class="h">地方企業の<wbr>採用を<wbr>支援<n-b>し<n-b>ます。</n-b></n-b></n-w></span></span></span>
+                <span class="line-link"><n-w class="h">詳しく見る</n-w> <span class="arrow" aria-hidden="true"></span></span>
+              </span>
             </a></li>
           </ul>
         </div>
@@ -337,6 +345,6 @@
     <p class="footer__mark" aria-hidden="true">RIVIA&amp;CO.</p>
   </footer>
 
-  <script src="../js/main.js?v=1e838572"></script>
+  <script src="../js/main.js?v=231dc514"></script>
 </body>
 </html>

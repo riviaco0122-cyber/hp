@@ -37,15 +37,15 @@
 | `u-calculator-pen.jpg` | minpaku-vs-rental-income | Aaron Lefler（@alefler） | https://unsplash.com/photos/Vs6ip7fsld8 |
 | `u-tea-room.jpg` | guest-review-tips | Jens F（@jensscapes） | https://unsplash.com/photos/VE11r3TJH70 |
 | `u-laptop-night.jpg` | case-owner-rental-side-business | Avtar Singh（@avtar9w） | https://unsplash.com/photos/PaCrOFNNBz4 |
-| `u-laptop-notepad.jpg` | akiyado-consultation-flow | Nick Morrison（@nickmorrison） | https://unsplash.com/photos/FHnnjk1Yj7Y |
+| `u-laptop-notepad.jpg` | akiyado-consultation-flow・ホームページ（事業紹介：WEB集客支援） | Nick Morrison（@nickmorrison） | https://unsplash.com/photos/FHnnjk1Yj7Y |
 | `u-waterside-house.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Tsuyoshi Kozu（@tsuyoshikozu） | https://unsplash.com/photos/PtS-c6NRlvM |
-| `u-snow-cedar-path.jpg` | 会社のホームページの表紙（冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
+| `u-snow-cedar-path.jpg` | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は冬・スマホ） | Ale（@goodguyale） | https://unsplash.com/photos/X2egOJdo65g |
 | `u-thatched-terraces.jpg` | アキヤドのトップ（表紙） | Victor Lu（@cazat69） | https://unsplash.com/photos/Da6XpEV2ETg |
 | `u-engawa-garden.jpg` | いまは使っていない | panpan ma（@mymphoebe） | https://unsplash.com/photos/KTRd6tbdi68 |
 | `u-irori-hearth.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
 | `u-slope-to-sea.jpg` | いまは使っていない | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
-| `u-ryokan-table.jpg` | SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
+| `u-ryokan-table.jpg` | ホームページ（事業紹介：開業・運営支援）・SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
@@ -68,12 +68,12 @@
 | `u-tatami-lowtable.jpg` | minpaku-house-guide | Alan Jiang（@alan_j） | https://unsplash.com/photos/cw0tdPDC7B4 |
 | `u-empty-tatami-garden.jpg` | アキヤド：買取プランのページの表紙 | ayumi kubo（@ayumikubo） | https://unsplash.com/photos/IAgczbi1B-M |
 | `u-guest-room-beds.jpg` | minpaku-ai-katsuyou（2026-12-07） | Clay Banks（@claybanks） | https://unsplash.com/photos/Ph2AIj8vOwo |
-| `u-room-key.jpg` | ホームページ（事業紹介：開業・運営支援） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
-| `u-floorplan-drawing.jpg` | ホームページ（事業紹介：不動産事業者様との協業。左端の定規の文字を切り落として使用） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
-| `u-room-shooting.jpg` | ホームページ（事業紹介：WEB集客支援） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
-| `u-documents-review.jpg` | ホームページ（事業紹介：WEB採用支援）・戦略のページ（計画だけでも頼める） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
+| `u-room-key.jpg` | 未使用（2027-01-01 ホームページの事業紹介を、人の写っていない内容に沿った写真に替えた） | Jon Tyson（@jontyson） | https://unsplash.com/photos/3zRxbO78J4U |
+| `u-floorplan-drawing.jpg` | 未使用（2027-01-01 ホームページの事業紹介を、人の写っていない内容に沿った写真に替えた） | SOHAM BANERJEE（@its__strange__） | https://unsplash.com/photos/4ZuD2HzSGi0 |
+| `u-room-shooting.jpg` | 未使用（2027-01-01 ホームページの事業紹介を、人の写っていない内容に沿った写真に替えた） | Caroline Badran（@___atmos） | https://unsplash.com/photos/n7u9wmBydVE |
+| `u-documents-review.jpg` | 戦略のページ（計画だけでも頼める） | Olena Kholina（@sixtynice） | https://unsplash.com/photos/MhqUBTxQ3Hw |
 | `u-laptop-charts-woman.jpg` | airdna-revenue-simulation | Apex Virtual Education（@apexvirtualeducation） | https://unsplash.com/photos/KNQUEQwTCY4 |
-| `u-two-houses.jpg` | minpaku-vs-ryokan-law | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
+| `u-two-houses.jpg` | minpaku-vs-ryokan-law・ホームページ（事業紹介：不動産事業者様との協業） | Nguyen Minh（@ngminh8895） | https://unsplash.com/photos/46r7-8b3oVE |
 | `u-laptop-window-bed.jpg` | ota-vs-direct-booking | Dave Weatherall（@thattravelblog） | https://unsplash.com/photos/1gL8fn9eZcA |
 | `u-yen-coins.jpg` | inn-startup-funding | Franck V.（@possessedphotography） | https://unsplash.com/photos/0rf8fQjnmAI |
 | `u-house-in-palm.jpg` | minpaku-hoken | Jakub Żerdzicki（@jakubzerdzicki） | https://unsplash.com/photos/Snk488INnQs |
@@ -184,17 +184,17 @@ Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元の�
 
 | ファイル | 内容 | 使う場所 |
 |---|---|---|
-| `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 会社のホームページの表紙（春・PC） |
-| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 会社のホームページの表紙（冬・PC）。スマホは集落が文字に重なるので使わない（2026-12-06） |
+| `b-sakura-canal-dusk.jpg` | 夕暮れの川沿いに咲く桜並木 | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は春・PC） |
+| `b-snow-gassho-village.jpg` | 雪に包まれた合掌造りの集落 | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は冬・PC）。スマホは集落が文字に重なるので使わない（2026-12-06） |
 | `b-ginkgo-shrine.jpg` | 神社の境内の黄色いイチョウ | 原本は未使用。上の66%（名札が入らない所）だけを切り取った `b-ginkgo-leaves.jpg` を、SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版）に使う |
-| `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 会社のホームページの表紙（秋・PC） |
+| `b-maple-stone-path.jpg` | 紅葉のトンネルの石畳の小道 | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は秋・PC） |
 | `b-autumn-stream-houses.jpg` | 秋の小川と川沿いの家並み | アキヤドのトップの表紙（スマホ） |
 | `b-red-spider-lily.jpg` | 暗い森を背にした彼岸花 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 会社のホームページの表紙（春・スマホ） |
+| `b-kawazu-sakura-sky.jpg` | 青空に咲く早咲きの桜 | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は春・スマホ） |
 | `b-deer-stone-lanterns.jpg` | 石灯籠の並ぶ森の親子の鹿 | 未使用（2026-12-06、スマホの表紙で鹿が文字に隠れたため外す。主役が上半分に来る場所なら使える） |
 | `b-fuji-rapeseed-umbrella.jpg` | 富士山と菜の花畑と赤い和傘 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
-| `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 会社のホームページの表紙（秋・スマホ） |
-| `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 会社のホームページの表紙（夏・PC。最初に出る1枚。いちばん軽い） |
+| `b-autumn-garden-stream.jpg` | 紅葉の庭を流れる渓流 | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は秋・スマホ） |
+| `b-bamboo-grove.jpg` | 空へ伸びる竹林 | 未使用（2027-01-01 会社のホームページの最初の画面を、写真なしに変えた。以前は夏・PC） |
 | `b-campfire-sparks.jpg` | 夜の焚き火と火の粉 | 未使用（2026-12-05 追加） |
 | `b-marshmallow-campfire.jpg` | 焚き火でマシュマロを焼く手元 | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） |
 | `b-firepit-marshmallow-night.jpg` | 夜のファイアピットとマシュマロ | 未使用（瓶のラベルが写る。使うときは読めないように切り取る） |
@@ -243,7 +243,7 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `px-meeting-evening.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5869295/ |
 | `px-meeting-glass.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/260689/ |
 | `px-meeting-plants.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/22718136/ |
-| `px-meeting-sunlight.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/416320/ |
+| `px-meeting-sunlight.jpg` | ホームページ（事業紹介：WEB採用支援）・集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/416320/ |
 | `px-metal-cutter.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/17180807/ |
 | `px-monitor-graphs.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8636589/ |
 | `px-notebook-coffee.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5668471/ |
