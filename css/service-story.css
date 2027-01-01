@@ -334,6 +334,7 @@
 .st-why__reasons h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.04em; font-size: var(--t-h3); line-height: 1.6; }
 .st-why__reasons p { margin-top: 14px; font-size: var(--t-body); line-height: 1.95; }
 .st-why__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 56px; align-items: end; margin-top: 72px; padding-top: 28px; border-top: 1px solid #b9b39f; }
+.st-why__who > a { justify-self: start; }
 .st-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; }
 .st-people h3 { font-size: var(--t-body); font-weight: 400; }
 .st-people p { margin-top: 4px; font-size: var(--t-body); line-height: 1.85; }

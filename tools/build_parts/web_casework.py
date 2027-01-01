@@ -64,6 +64,6 @@ def st_process(title, lead, phases):
     groups = groups.replace('<div class="st-proc__phase is-post"', '<p class="st-proc__join">内容にご納得いただけたら、ご契約</p><div class="st-proc__phase is-post"')
     side = "".join(f"<span>{r}</span>" for r in rows)
     return f"""    <section class="st-procs" id="flow">
-      <div class="container"><div class="st-procs__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{lines_html(lead)}</p></div>
+      <div class="container"><div class="st-procs__head reveal"><h2 class="st-h">{lines_html(title)}</h2>{f"<p>{lines_html(lead)}</p>" if lead else ""}</div>
         <div class="st-proc reveal" style="--n: {n}"><p class="st-proc__side" aria-hidden="true">{side}</p>{groups}</div></div>
     </section>"""

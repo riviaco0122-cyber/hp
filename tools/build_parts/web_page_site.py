@@ -3,10 +3,6 @@
 # 組む型は web_story.py・web_casework.py、見た目は css/service-site.css（.hp- で始まる）、見本の画面は tools/samples/site.html・minamo.html。
 # 文体は法人向け（docs/service-pages/briefs.md「文体」）。見本の画面の数字は、画面の中だけに置く
 
-for _k in ("website", "recruit-site"):
-    WEB_DETAIL[_k]["people"] = WEB_DETAIL["strategy"]["people"]
-
-
 # ---------------------------------------------------------------- ホームページ制作
 def hp_funnel():
     """記録：アクセス解析の画面。100人が、どのページで離れたか（見本の数字）。棒の長さは人数どおり"""
