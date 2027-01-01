@@ -143,30 +143,26 @@
 .ad-cost__note li { position: relative; padding-left: 1em; }
 .ad-cost__note li::before { content: "・"; position: absolute; left: 0; }
 
-.ad-boards { padding-block: 72px 88px; background: #e9efea; }
-/* 媒体の図：右へ細くなる面（人数）の上に、媒体の帯を、届く層の幅だけ伸ばす */
-.ad-map { position: relative; display: grid; grid-template: auto repeat(var(--n), 92px) auto auto auto / repeat(3, minmax(0, 1fr)); margin-top: 44px; }
-.ad-map::before { content: ""; grid-area: 2 / 1 / span var(--n) / -1; background: linear-gradient(90deg, #c3d8ca, #5c8f74 55%, #173c26); clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%); }
-.ad-map::after { content: ""; grid-area: 2 / 2 / span var(--n) / 3; border: dashed rgba(23, 60, 38, 0.3); border-width: 0 1px; }
-.ad-map :is(ol, ul) { display: contents; }
-.ad-map ol li { grid-row: 1; display: grid; gap: 4px; padding-bottom: 20px; text-align: center; }
-.ad-map ol b { font: 400 var(--t-h3)/1.4 var(--font-serif); letter-spacing: 0.08em; color: var(--c-forest); }
-.ad-map ol span { font-size: var(--t-body); }
-.ad-map ul li:not(.ad-map__who li) { z-index: 1; grid-area: calc(var(--r) + 2) / calc(var(--c) + 1) / auto / span var(--w); align-self: center; padding-inline: 10px; filter: drop-shadow(0 6px 10px rgba(18, 48, 30, 0.22)); }
-.ad-map li > :is(div, a) { display: flex; align-items: center; justify-content: center; gap: 14px; height: 68px; padding: 0 34px 0 18px; line-height: 1.4; background: #fff; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
-.ad-map li i { display: flex; flex: none; gap: 8px; }
-.ad-map li img { width: 28px; height: 28px; object-fit: contain; }
-.ad-map ul b { font-size: var(--t-h4); font-weight: 500; }
-.ad-map li small { display: block; font-size: var(--t-note); color: var(--c-sub); }
-.ad-map .is-to a { color: #fff; background: #b5431f; }
-.ad-map .ad-map__go { width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; }
-.ad-map__axis { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: var(--t-note); color: var(--c-sub); }
-.ad-map__axis::before { content: ""; order: 1; flex: 1; height: 1px; background: #8fae9c; }
-.ad-map__axis span + span { order: 2; }
-.ad-map h3 { grid-column: 1 / -1; margin-top: 30px; font: 400 var(--t-note)/1.5 var(--font-sans); text-align: center; color: #a83f20; }
-.ad-map__who li { margin-top: 8px; font: 400 var(--t-h4)/1.6 var(--font-serif); text-align: center; }
-.ad-map__who li + li { border-left: 1px solid #b9cbbf; }
-.ad-map__note { margin-top: 32px; font-size: var(--t-sm); color: var(--c-sub); text-align: right; }
+/* 媒体の図：景色の写真の上に、すりガラスの帯（右へ細くなる三角形＝人数）と、広告の画面のカードを浮かべる */
+.ad-boards { padding-block: 72px 40px; background: #e9efea; }
+.ad-stage { position: relative; isolation: isolate; display: grid; gap: 30px; margin-top: 44px; padding: 52px max(var(--gutter), (100% - 1120px) / 2) 64px; overflow: hidden; background: #24362d; }
+.ad-stage__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.62) saturate(0.85); }
+.ad-band { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 132px; color: #fff; }
+.ad-band::before { content: ""; position: absolute; inset: 0 0 auto; height: 112px; background: linear-gradient(90deg, rgb(250 252 250 / 0.94), rgb(250 252 250 / 0.82)); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ad-band span { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: var(--t-note); }
+.ad-band b { font: 400 var(--t-h3)/1 var(--font-serif); letter-spacing: 0.08em; }
+.ad-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.ad-shots li { display: flex; flex-direction: column; padding: 12px; color: #fff; background: rgb(14 24 19 / 0.58); border: 1px solid rgb(255 255 255 / 0.26); border-radius: 32px; -webkit-backdrop-filter: blur(24px) saturate(1.25); backdrop-filter: blur(24px) saturate(1.25); box-shadow: inset 0 1px rgb(255 255 255 / 0.22), 0 30px 60px rgb(5 14 10 / 0.34); }
+.ad-shots figure { overflow: hidden; border-radius: 21px; }
+.ad-shots figure img { display: block; width: 100%; height: auto; }
+.ad-shots__txt { padding: 20px 12px 14px; }
+.ad-shots__role { font: 400 var(--t-h3)/1.5 var(--font-serif); }
+.ad-shots__who { margin-top: 4px; font-size: var(--t-note); }
+.ad-shots__logo { display: flex; gap: 8px; margin-block: 14px 10px; }
+.ad-shots__logo img { width: 38px; height: 38px; padding: 8px; object-fit: contain; background: #fff; border-radius: 11px; }
+.ad-shots__logo ~ p { font-size: var(--t-note); line-height: 1.7; }
+.ad-shots a { display: inline-block; margin-top: 16px; padding-bottom: 3px; color: #fff; border-bottom: 1px solid rgb(255 255 255 / 0.7); }
+.ad-boards__note { margin-top: 20px; font-size: var(--t-sm); color: var(--c-sub); text-align: right; }
 .ad-aud h3 small { display: block; margin-top: 2px; font: 400 var(--t-sm)/1.5 var(--font-sans); letter-spacing: 0; }
 
 @media (min-width: 900px) and (max-width: 1279px) {
@@ -191,23 +187,28 @@
 @media (max-width: 899px) {
   .ad-stages.ad-aud h3 { padding-inline: 14px 0; font-size: 11px; letter-spacing: 0; }
   .ad-aud h3 small { font-size: 11px; }
-  .ad-boards { padding-block: 48px 52px; }
-  .ad-map { grid-template-rows: auto repeat(var(--n), 76px) auto auto auto; margin: 26px -6px 0; }
-  .ad-map ol li { gap: 0; padding-bottom: 12px; }
-  .ad-map ol b { font-size: var(--t-h4); letter-spacing: 0.04em; }
-  .ad-map ol span { font-size: 12px; letter-spacing: 0; }
-  .ad-map ul li:not(.ad-map__who li) { padding-inline: 3px; filter: drop-shadow(0 3px 5px rgba(18, 48, 30, 0.22)); }
-  .ad-map li > :is(div, a) { gap: 8px; height: 60px; padding: 0 14px 0 8px; letter-spacing: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
-  .ad-map .is-tall > div { height: 74px; }
-  .ad-map li i { gap: 5px; }
-  .ad-map .ad-map__go { width: 7px; height: 7px; }
-  .ad-map li img { width: 22px; height: 22px; }
-  .ad-map ul b { font-size: var(--t-note); }
-  .ad-map li small { font-size: 11px; }
-  .ad-map__axis { margin-top: 10px; }
-  .ad-map h3 { margin-top: 20px; }
-  .ad-map__who li { margin-top: 4px; padding-inline: 2px; font-size: var(--t-body); letter-spacing: 0; }
-  .ad-map__note { margin-top: 22px; }
+  .ad-stages.ad-aud dl > div { padding-inline: 10px 0; }
+  .ad-aud dd { font-size: 13px; letter-spacing: 0; }
+  .ad-boards { padding-block: 48px 28px; }
+  .ad-stage__bg { filter: brightness(0.48) saturate(0.85); }
+  .ad-stage { gap: 22px; margin-top: 24px; padding: 28px 0 36px; }
+  .ad-band { gap: 0; padding-top: 64px; margin-inline: var(--gutter); }
+  .ad-band::before { height: 52px; }
+  .ad-band span { flex-direction: column; gap: 7px; font-size: var(--t-sm); opacity: 0.86; transition: opacity 0.3s; }
+  .ad-band span.is-on { opacity: 1; }
+  .ad-band span::after { content: ""; width: 28px; height: 2px; border-radius: 2px; }
+  .ad-band span.is-on::after { background: #fff; }
+  .ad-band b { font-size: var(--t-h4); letter-spacing: 0.04em; }
+  .ad-shots { grid-template-columns: repeat(3, 72vw); gap: 14px; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .ad-shots::-webkit-scrollbar { display: none; }
+  .ad-shots li { padding: 9px; border-radius: 26px; scroll-snap-align: start; }
+  .ad-shots figure { border-radius: 18px; }
+  .ad-shots__txt { padding: 14px 9px 10px; }
+  .ad-shots__role { font-size: var(--t-h4); }
+  .ad-shots__logo { margin-block: 10px 8px; }
+  .ad-shots__logo img { width: 34px; height: 34px; padding: 7px; }
+  .ad-shots__logo ~ p { font-size: var(--t-sm); }
+  .ad-shots a { margin-top: 10px; font-size: var(--t-note); }
   .st-hero__fee { flex-wrap: wrap; gap: 2px 20px; }
   .st-hero__fee .wfee__price { gap: 0 20px; }
   .st-hero__fee .wprice + .wprice .wprice__num { font-size: 34px; }

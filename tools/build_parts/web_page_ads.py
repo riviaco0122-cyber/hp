@@ -18,24 +18,22 @@ def ad_ways(title, lead, heads, rows, note):
     return st_ways(title, lead, heads, rows).replace("<span>○ 標準で対応</span><span>△ 貴社での対応、または別途費用が必要</span>", "".join(f"<span>{e(x)}</span>" for x in note)).replace("依頼方法の比較", "広告の方法の比較")
 
 
-def ad_boards(title, stages, bars):
-    """扱う媒体の一覧：左から右へ細くなる図（見込み客の人数）の上に、媒体の帯を、相性の良い層の幅だけ伸ばす（人の指摘 2027-01-01「文字が多すぎる」と、先細りの図のお手本）。扱うと人が確認した媒体だけを載せる。
-    stages は [(層の名前, 状態, 配信先)]。bars は [(行, 始まりの列, 幅, [ロゴ], 名前, 配信枠, リンク先)]。リンク先のある帯は、この層を担当するほかのサービス"""
-    head = "".join(f'<li><b>{e(n)}</b><span>{lines_html(t)}</span></li>' for n, t, _ in stages)
+def ad_boards(title, scene, stages):
+    """扱う媒体の一覧：景色の写真の上に、検討の段階ごとの広告の画面を1枚ずつ浮かべる（人の指摘 2027-01-01「文字が多すぎる」「みづらい」「デザインがひどすぎる」）。
+    上のすりガラスの帯は右へ細くなり、人数の多さを示す。スマホは横に送り、帯が現在の段階を示す（js/main.js の .ad-stage）。扱うと人が確認した媒体だけを載せる。
+    scene は背景の写真。stages は [(層, 状態, 画面, 画面の説明, 広告の役割, 配信先, [ロゴ], 媒体の名前, (リンク先, 文字))]"""
     li = ""
-    for r, c, w, logos, name, slot, to in bars:
-        img = "".join(f'<img src="images/media/{g}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">' for g in logos)
-        fit = "、".join(n for n, *_ in stages[c:c + w])
-        text = f'<span><b>{lines_html(name)}</b>{f"<small>{lines_html(slot)}</small>" if slot else ""}</span><span class="visually-hidden">（{fit}）</span>'
-        text = f'<a href="{to}">{text}<i class="ad-map__go" aria-hidden="true"></i></a>' if to else f"<div>{f'<i>{img}</i>' if img else ''}{text}</div>"
-        li += f'<li class="is-w{w}{" is-to" if to else ""}{" is-tall" if slot.count("|") > 1 else ""}" style="--r: {r}; --c: {c}; --w: {w}">{text}</li>'
-    foot = "".join(f"<li>{lines_html(x)}</li>" for *_, x in stages)
+    for name, state, img, alt, role, who, logos, media, link in stages:
+        icons = "".join(f'<img src="images/media/{g}.svg" alt="" width="28" height="28" loading="lazy" decoding="async">' for g in logos)
+        li += f"""<li><h3 class="visually-hidden">{e(name)}：{e(state)}</h3><figure>{shot(img, alt)}</figure><div class="ad-shots__txt"><p class="ad-shots__role">{e(role)}</p><p class="ad-shots__who">{e(who)}</p>{f'<p class="ad-shots__logo">{icons}</p>' if icons else ""}{f"<p>{lines_html(media)}</p>" if media else ""}{f'<a href="{link[0]}">{e(link[1])}</a>' if link else ""}</div></li>"""
+    band = "".join(f'<span{" class=" + chr(34) + "is-on" + chr(34) if not i else ""}><b>{e(x[0])}</b>{e(x[1])}</span>' for i, x in enumerate(stages))
+    bg, w, h = webp_cover(scene, 1600)
     return f"""    <section class="ad-boards" id="boards">
-      <div class="container reveal"><h2 class="sv-h">{lines_html(title)}</h2>
-        <div class="ad-map" style="--n: {max(b[0] for b in bars) + 1}"><ol>{head}</ol><ul>{li}</ul>
-          <p class="ad-map__axis"><span>人数が多い</span><span>少ない</span></p>
-          <h3>配信先</h3><ul class="ad-map__who">{foot}</ul></div>
-        <p class="ad-map__note">各ロゴは、各社の商標です。</p></div>
+      <div class="container reveal"><h2 class="sv-h">{lines_html(title)}</h2></div>
+      <div class="ad-stage"><img class="ad-stage__bg" src="{bg}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">
+        <div class="ad-band" aria-hidden="true">{band}</div>
+        <ol class="ad-shots">{li}</ol></div>
+      <p class="container ad-boards__note">各ロゴは、各社の商標です。</p>
     </section>"""
 
 
@@ -96,12 +94,10 @@ def search_ads_secs(key):
             ("支援内容", "配信の設計、広告文の作成、|設定、毎月の改善", "Google広告、LINEヤフー広告（旧Yahoo!広告）に対応します。"),
             ("納品物", "広告の設計書と、|月次レポート", ""),
             ("費用", "手数料は、広告費の20%（税別）", "下限は月3万円。広告費は別途必要です。")]),
-        ad_boards("検索広告は、|準顕在層と顕在層に|届きます。", [("潜在層", "気づいていない", "関心が近い人"), ("準顕在層", "比べている", "サイトに来た人"), ("顕在層", "探している", "検索した人")], [
-            (0, 0, 2, ["google-ads"], "Google広告", "YouTube、提携サイト", ""),
-            (1, 1, 2, ["google-ads"], "Google広告", "検索結果", ""),
-            (1, 0, 1, [], "SNS広告", "", "service-sns-ads.html"),
-            (2, 1, 2, ["line"], "LINEヤフー広告", "検索結果", ""),
-            (3, 0, 2, ["line"], "LINEヤフー広告", "Yahoo! JAPAN、提携サイト", "")]),
+        ad_boards("検索広告は、|探している人に届きます。", "fuji-lake", [
+            ("潜在層", "気づいていない", "v-h-reel", "縦型の動画の広告", "きっかけをつくる", "関心のある人へ配信", [], "", ("service-sns-ads.html", "SNS広告を見る")),
+            ("準顕在層", "比べている", "v-h-site", "記事の途中に表示される広告", "不安に答える", "サイトに来た人へ配信", ["google-ads"], "ディスプレイ広告|（Google、Yahoo!）", ()),
+            ("顕在層", "探している", "v-h-serp", "検索結果の上に表示される広告", "決め手を示す", "検索した人へ配信", ["google-ads"], "リスティング広告|（Google、Yahoo!）", ())]),
         st_issue("クリックは増えている。|受注に|つながっていない。", ad_screen("a-terms", "検索語句レポート。クリックは前月から38%増えたが、問い合わせは10件で変わらない。中古・求人・直し方など、問い合わせが0件の5つの語句に、費用の69%がかかっている", "検索広告の、検索語句レポート"),
                  [("クリックが増えても、|問い合わせが増えない", "依頼につながらない語句を、配信から除きます。"),
                   ("広告を開いた直後に|離脱される", "広告文とページの内容をそろえます。"),
@@ -116,10 +112,10 @@ def search_ads_secs(key):
                     ("設計書：地域と時間帯", "移動時間と受注の実績から、配信する市町村と時間帯を限定します。", "a-area", "検索広告の設計書。市町村ごとの移動時間・受注件数・判断と、曜日と時間帯ごとの配信の強さ"),
                     ("月次レポート", "獲得単価の推移と、語句ごとの判断、翌月の予算の変更をご報告します。", "a-rep", "検索広告の月次レポート。問い合わせ単価が上限を下回るまでの推移と、増額・継続・停止の判断")]),
         st_figure("cpa", "許容できる獲得単価（CPA）の計算例", "広告費の上限は、|契約の利益から|決定します。", "上限が定まると、増額と停止を、感覚ではなく基準で判断できます。", cpa_figure()),
-        ad_audience("検索で得た来訪者を、|次の配信に|活かします。", "検索広告に2種類の配信を組み合わせ、|見込み顧客との接点を増やします。", [
-            ("検索広告", "顕在層", "依頼先を探して、|検索している人", "対応内容、|費用の目安、連絡先"),
-            ("リターゲティング", "準顕在層", "サイトを|訪れ、|問い合わせて|いない人", "施工事例、|選ばれている理由"),
-            ("拡張配信", "潜在層", "問い合わせた人と特徴が近い人、|関連分野に関心の強い人", "問い合わせにつながった|訴求")],
+        ad_audience("検索で得た来訪者を、|次の配信に活かします。", "検索広告に2種類の配信を組み合わせ、|見込み顧客との接点を増やします。", [
+            ("検索広告", "顕在層", "依頼先を探して|検索した人", "対応内容と|費用の目安"),
+            ("リターゲティング", "準顕在層", "サイトを訪れ、|相談前の人", "施工事例、|選ばれる理由"),
+            ("拡張配信", "潜在層", "相談した人と|特徴が近い人", "相談が増えた|見出しと説明")],
             "来訪と問い合わせのデータを蓄積し、|翌月の配信に反映"),
         st_ops(key),
         st_why(key, "集客支援の経験を、|広告の設計に|活かします。", [
@@ -157,12 +153,10 @@ def sns_ads_secs(key):
             ("支援内容", "配信対象の設計、広告の制作、|配信、毎月の改善", "Instagram、Facebook、TikTok、YouTube、LINEに対応します。"),
             ("納品物", "広告の設計書と、|月次レポート", ""),
             ("費用", "手数料は、広告費の20%（税別）", "下限は月3万円。広告費は別途必要です。")]),
-        ad_boards("SNS広告は、|潜在層から届きます。", [("潜在層", "気づいていない", "関心が近い人"), ("準顕在層", "比べている", "動画を見た人"), ("顕在層", "探している", "サイトに来た人")], [
-            (0, 0, 2, ["youtube"], "YouTube", "動画の再生前", ""),
-            (1, 0, 1, ["tiktok"], "TikTok", "おすすめ", ""),
-            (1, 2, 1, [], "検索広告", "", "service-search-ads.html"),
-            (2, 0, 2, ["line"], "LINE", "トークリスト、ニュース", ""),
-            (3, 0, 3, ["instagram", "facebook"], "Instagram、Facebook", "リール、ストーリーズ、フィード", "")]),
+        ad_boards("SNS広告は、|探す前から|決める直前まで|届きます。", "mountain-dawn", [
+            ("潜在層", "気づいていない", "v-s-reel", "縦型の動画の広告", "きっかけをつくる", "関心のある人へ配信", ["tiktok", "line"], "TikTok、LINE", ()),
+            ("準顕在層", "比べている", "v-s-feed", "投稿の間に表示される広告", "不安に答える", "サイトや動画を見た人へ配信", ["instagram", "facebook", "youtube", "tiktok"], "Instagram、Facebook、|YouTube、TikTok", ()),
+            ("顕在層", "探している", "v-s-book", "空室の日を示す、投稿の間に表示される広告", "決め手を示す", "料金や空室を見た人へ配信", ["instagram", "facebook"], "Instagram、Facebook", ())]),
         st_issue("反応は増えている。|予約は、|増えていない。", ad_screen("a-sns", "SNS広告の配信結果。いいねは前月から41%増えて1,300件になったが、相談会の予約は4件で変わらない。最適化の目標が、いいねとコメントを増やす設定になっている", "SNS広告の配信結果"),
                  [("「いいね」が増えても、|予約が増えない", "配信の目的を、予約と問い合わせに変更します。"),
                   ("配信を続けるほど、|反応が下がる", "訴求の異なる広告へ、計画的に差し替えます。"),
@@ -177,9 +171,9 @@ def sns_ads_secs(key):
                     ("月次レポート", "訴求ごとの予約数と費用、配信対象ごとの内訳、翌月の対応をご報告します。", "a-srep", "SNS広告の月次レポート。3つの訴求のいいね・クリック率・予約・1件の費用と、配信対象ごとの予約の内訳")]),
         st_figure("test", "訴求の検証設計（住宅リフォームの相談会の例）", "3つの訴求を、|同じ条件で|比較します。", "画像と見出しだけを変え、予約1件の費用で比べます。", appeal_figure()),
         ad_audience("来訪と予約のデータで、|配信対象の精度を|高めます。", "地域と年齢だけで絞らず、|3種類の配信を組み合わせます。", [
-            ("興味関心セグメント", "潜在層", "商圏内で、|関連分野に|関心のある人", "課題に気づく|きっかけと、|相談の内容"),
-            ("リターゲティング", "準顕在層", "サイトを|訪れ、|予約して|いない人", "事例、費用の目安、|当日の流れ"),
-            ("拡張配信", "潜在層", "予約した人や来訪者と、|特徴が近い人", "予約につながった|画像と見出し")],
+            ("興味関心セグメント", "潜在層", "関連分野に|関心のある人", "課題に気づく|きっかけ"),
+            ("リターゲティング", "準顕在・顕在層", "サイトを訪れ、|予約前の人", "事例と費用、|当日の流れ"),
+            ("拡張配信", "潜在層", "予約した人と|特徴が近い人", "予約が増えた|画像と見出し")],
             "来訪と予約のデータを蓄積し、|翌月の配信に反映"),
         st_ops(key),
         st_why(key, "集客支援の経験を、|訴求の設計に|活かします。", [
@@ -219,12 +213,10 @@ def recruit_ads_secs(key):
             ("支援内容", "媒体の選定、広告文と画像の制作、|配信、毎月の改善", ""),
             ("納品物", "広告の設計書と、|月次レポート", ""),
             ("費用", "手数料は、広告費の20%（税別）", "下限は月3万円。広告費は別途必要です。")]),
-        ad_boards("転職への関心で、|媒体を選びます。", [("潜在層", "考えていない", "関心が近い人"), ("準顕在層", "条件により検討", "採用ページに|来た人"), ("顕在層", "探している", "仕事を|検索した人")], [
-            (0, 0, 1, ["tiktok"], "TikTok", "おすすめ", ""),
-            (0, 2, 1, [], "求人サイト", "Indeed、|求人ボックス、|スタンバイ", ""),
-            (1, 0, 2, ["instagram", "facebook"], "Instagram、Facebook", "リール、フィード", ""),
-            (2, 1, 2, ["google-ads"], "Google広告", "YouTube、検索結果", ""),
-            (3, 0, 3, ["line"], "LINEヤフー広告", "トークリスト、ニュース、検索結果", "")]),
+        ad_boards("転職への関心で、|媒体を選びます。", "green-hills", [
+            ("潜在層", "考えていない", "v-c-reel", "縦型の動画の求人広告", "きっかけをつくる", "関心のある人へ配信", ["tiktok", "line"], "TikTok、LINE", ()),
+            ("準顕在層", "条件により検討", "v-c-feed", "投稿の間に表示される求人広告", "不安に答える", "採用ページを見た人へ配信", ["instagram", "facebook", "youtube", "tiktok"], "Instagram、Facebook、|YouTube、TikTok", ()),
+            ("顕在層", "探している", "v-c-jobs", "求人サイトの検索結果", "決め手を示す", "仕事を探している人へ配信", ["google-ads", "instagram", "facebook"], "Indeed、求人ボックス、|スタンバイ、Google広告、|Instagram、Facebook", ())]),
         st_issue("掲載を続けても、|応募が|集まらない。", ad_screen("a-jobs", "求人の管理画面。5件の求人を28日以上掲載し、表示回数は前月から24%増えたが、応募は2件で変わらない。看護師は表示、介護職は閲覧、送迎ドライバーは応募の段階で止まっている", "求人の管理画面"),
                  [("求人が、|ほとんど表示されない", "職種名を、検索される語句に合わせます。"),
                   ("閲覧されても、|応募に至らない", "1日の流れと、負担の大きい業務を明記します。"),
