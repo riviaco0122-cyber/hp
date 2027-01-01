@@ -85,7 +85,7 @@ SEC_NAMES = {
     "how": ("Approach", "進め方"), "ops": ("Operation", "作業内容と理由"), "scope": ("Scope", "分担"), "free": ("Consultation", ""), "why": ("Why RIVIA", "支援体制"),
     "ways": ("Comparison", "依頼方法の比較"), "price": ("Price", "料金"), "flow": ("Flow", "ご契約の流れ"), "faq": ("FAQ", "よくあるご質問"), "ask": ("Contact", ""), "next": ("Service", ""),
     "reason": ("Analysis", "選ばれる理由"), "blueprint": ("Pages", "6ページの構成"), "rank": ("Ranking", "表示順位の仕組み"), "order": ("Keyword", "検索語句の選び方"), "cpa": ("Budget", "広告費の上限"),
-    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "対応する広告媒体"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
+    "test": ("Test", "広告の比較"), "judge": ("Issue", "見る人の4つの判断"), "topic": ("Topic", "題材の選び方"), "media": ("Channel", "SNSの選び方"), "boards": ("Media", "媒体と配信方法"), "cut": ("Direction", "見せ方の設計"), "nine": ("Analysis", "人材の9分類"), "path": ("Pages", "6ページの構成"), "real": ("Expression", "書き方の違い"),
     "cost": ("Budget", "採用予算の計算"), "reply": ("Reply", "返信の早さ"), "week": ("Weekly", "1週間の業務"), "find": ("Issue", ""), "road": ("Journey", ""), "menu": ("Service", ""), "team": ("Why RIVIA", ""),
 }
 
