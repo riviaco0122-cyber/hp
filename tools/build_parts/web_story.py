@@ -205,12 +205,13 @@ def st_book(sid, pages, small=False):
 
 
 def st_plan(title, lead, points, sub, note, pages):
-    """計画書：先に、経営の論点を3つ、判断の基準・確定する内容とあわせて見せ、それが残る計画書を続ける。points は（論点の問い, 判断の基準, 確定する内容）。手法の説明だけでは、頼む理由にならない（人の指摘 2026-12-26）"""
-    li = "".join(f'<li><p class="st-judge__no">論点{i}</p><h3>{lines_html(q)}</h3><dl><dt>判断の基準</dt><dd>{lines_html(a)}</dd><dt>確定する内容</dt><dd><b>{lines_html(b)}</b></dd></dl></li>' for i, (q, a, b) in enumerate(points, 1))
+    """計画書：先に、業種や会社によって設計がどう変わるかを見せ、それが残る資料を続ける。points は web_cases.py の部品か、（論点の問い, 判断の基準, 確定する内容）の組"""
+    li = "".join(f'<li><p class="st-judge__no">論点{i}</p><h3>{lines_html(q)}</h3><dl><dt>判断の基準</dt><dd>{lines_html(a)}</dd><dt>確定する内容</dt><dd><b>{lines_html(b)}</b></dd></dl></li>' for i, (q, a, b) in enumerate([] if isinstance(points, str) else points, 1))
+    lead_in = points if isinstance(points, str) else f'<ol class="st-judge reveal">{li}</ol>'
     return f"""    <section class="st-plan" id="plan">
-      <div class="container"><div class="st-plan__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{e(lead)}</p></div>
-        <ol class="st-judge reveal">{li}</ol>
-        <div class="st-plan__doc reveal"><h3>{e(sub)}</h3><p>{e(note)}</p>{st_book("plan", pages)}</div></div>
+      <div class="container"><div class="st-plan__head reveal"><h2 class="st-h">{lines_html(title)}</h2><p>{lines_html(lead)}</p></div>
+        {lead_in}
+        <div class="st-plan__doc reveal">{f"<h3>{e(sub)}</h3>" if sub else ""}<p>{e(note)}</p>{st_book("plan", pages)}</div></div>
     </section>"""
 
 

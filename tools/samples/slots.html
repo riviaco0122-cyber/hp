@@ -2,10 +2,10 @@
 <!-- 見本：広告の3ページの #boards に置く、広告が表示される画面（360×480 のカード）。会社はすべて架空。1ページ＝1社の広告を、潜在層から顕在層まで通して見せる。
      題材は相続した実家の売却・一棟貸しの宿・宿の清掃の求人（事実と計算の根拠は docs/service-pages/realestate-stay-notes.md）。約束は1社に1つ。潜在層＝顧客の本音に触れて気づかせる、準顕在層＝いちばんの不安に証拠で答える、顕在層＝同じ約束を検索語句に合わせて示す（人の指摘 2027-01-01）。ロゴ・名前は写さない。人物は写さない。shoot.js で撮る。?p=名前 -->
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>見本：広告が表示される画面（すべて架空）</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}img{display:block;width:100%;height:100%;object-fit:cover}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-body{position:relative;width:360px;height:480px;overflow:hidden;font:400 14px/1.5 Inter,"Noto Sans JP",sans-serif;font-feature-settings:"palt";letter-spacing:.02em;color:#16201b;background:#fbfbfa}
+body{position:relative;width:360px;height:480px;overflow:hidden;font:400 14px/1.5 Figtree,"Zen Kaku Gothic New",sans-serif;font-feature-settings:"palt";letter-spacing:.02em;color:#16201b;background:#fbfbfa}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;line-height:1.35}.who small{display:block;font-size:12px;font-weight:400;opacity:.72}.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#16201b;color:#fff}.av svg{width:19px}
 /* 縦型の動画：見出しは1行ずつの白い帯（動画の上でも読める）。証拠の絵を必ず1つ置く */
 .reel{position:absolute;inset:0;color:#fff;background:#16201b}.reel>.im{position:absolute;inset:0}.reel>.im img{position:absolute;inset:0}.reel>.im::after{content:"";position:absolute;inset:0;background:var(--sh,linear-gradient(#0a120e80,transparent 24%,transparent 60%,#0a120ecc))}
@@ -18,6 +18,8 @@ body{position:relative;width:360px;height:480px;overflow:hidden;font:400 14px/1.
 .rm{display:grid;grid-template-columns:1fr 1fr;gap:20px}.rm p{margin-bottom:9px;white-space:nowrap}.rm div>span{display:flex;gap:5px;height:62px}.rm i{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:4px;border:2px solid #b9c1bc;border-radius:7px}.rm u{width:11px;height:11px;border-radius:50%;background:#8d9893}.rm .us p{color:#b4451f}.rm .us i{gap:8px;padding:4px 20px;border-color:#c8502a;background:#fdf1ea}.rm .us u{width:13px;height:13px;background:#c8502a}
 .dy{display:grid;grid-template-columns:1fr 1.9fr 1fr;gap:4px;text-align:center;font-size:13px;line-height:1.4}.dy span{padding:9px 0;border-radius:8px;color:#56605a;background:#e9ecea}.dy b{display:block;font-size:17px;font-weight:600;color:#16201b}.dy .a,.dy .a b{color:#fff;background:#23614a}
 .pl{display:block;width:100%;height:244px;padding:14px 16px 10px;background:#f1eee7;stroke-width:2;color:#5c645f}.pl text{fill:#16201b;stroke:none;font-size:12px;font-weight:500;text-anchor:middle}.pl .f{font-size:13px;font-weight:600;fill:#56605a}.pl .hi{fill:#f6d3bf;stroke:#b4451f;stroke-width:2.5}.pl .bd{fill:#fff;stroke-width:1.4}.pl .hb{font-weight:700;fill:#8f3212;font-size:13px}
+/* 見出しの書体は、会社の雰囲気に合わせる：不動産＝ゴシック、宿＝明朝 */
+.hk.m b,.feed h1,.hit.job h1{font-family:"Shippori Mincho B1";letter-spacing:.05em}.feed h1{letter-spacing:0}.bn h2{font-family:"Shippori Mincho B1";font-weight:600;letter-spacing:.05em}.hk b{letter-spacing:.05em}
 /* 投稿の間の広告 */
 .feed .who{height:58px;padding:0 20px}.feed h1{padding:14px 20px 0;font-size:22px;font-weight:700;line-height:1.4}.feed .ln{display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:14px;line-height:1.5}
 .feed .sub{padding:3px 20px 13px;font-size:14px;color:#56605a}.ln b{display:block;font-size:20px;font-weight:700;line-height:1.35}.feed .ph{height:190px}.feed .ph img{filter:brightness(1.08)}
@@ -37,7 +39,7 @@ body{position:relative;width:360px;height:480px;overflow:hidden;font:400 14px/1.
 const PH='../../images/photos/',sv=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,ar=sv('M5 12h14M13 6l6 6-6 6'),mag=sv('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4');
 const CO={h:['こはる町不動産','M4 11l8-6 8 6M7 10v9h10v-9M12 19v-5'],s:['一棟貸し ひより浜','M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0'],c:['貸切の宿 つむぎ屋','M4 20V9l8-5 8 5v11M9 20v-6h6v6']};
 const who=(c,s='広告')=>`<div class="who"><span class="av">${sv(CO[c][1])}</span><p>${CO[c][0]}<small>${s}</small></p></div>`,img=(n,pos='50% 50%')=>`<img src="${PH+n}.jpg" style="object-position:${pos}">`;
-const hk=(t,...l)=>`<h1 class="hk" style="top:${t}px">${l.map(x=>`<b>${x}</b>`).join('')}</h1>`,go=b=>`<p class="go">${b}${ar}</p>`;
+const hk=(t,...l)=>`<h1 class="hk m" style="top:${t}px">${l.map(x=>`<b>${x}</b>`).join('')}</h1>`,go=b=>`<p class="go">${b}${ar}</p>`;
 const reel=(c,im,mid,b,sh)=>`<div class="reel"${sh?` style="--sh:${sh}"`:''}><div class="im">${im}</div><span class="bar"></span>${who(c)}${mid}${go(b)}</div>`;
 const feed=(c,top,h,sub,mid,ln)=>`<div class="feed">${who(c)}${top}<h1>${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}${mid}<div class="ln">${ln}</div></div>`;
 const serp=(c,q,u,h,p,l)=>`<p class="q">${mag}${q}</p><div class="hit"><p class="tag">スポンサー</p>${who(c,u)}<h1>${h}</h1><p class="tx">${p}</p><ul class="sl">${l.map(x=>`<li>${x}${sv('M9 5l7 7-7 7')}</li>`).join('')}</ul></div>`;
@@ -54,7 +56,7 @@ const cal=`<div class="cl"><p>2027年7月</p><div>${[...'日月火水木金土']
 const P={
  'h-reel':()=>reel('h',img('irori-room','88% 20%'),hk(84,'実家の片付け、','まだ始めないで。')+pn('<p>無料の査定に必要なもの</p><ul class="ck"><li>片付け<b>要りません</b></li><li>掃除<b>要りません</b></li><li class="y">固定資産税の通知書<b>あれば早い</b></li></ul>'),'片付ける前に相談する'),
  'h-site':()=>`<div class="art"><small>暮らしと住まいの読みもの</small><h1>空き家になった実家、最初にすること</h1><i></i></div><div class="bn"><em>広告　${CO.h[0]}</em><h2>更地にする前に、<br>手元に残る額で比べる。</h2><ul class="net">${net('そのまま売る',680,647)}${net('片付けて売る',760,682,'k')}${net('更地で売る',950,607)}</ul><p><span>斜線は費用で減る分</span><span>計算例・税金は別</span></p><span class="btn">うちの場合を計算してもらう</span></div>`,
- 'h-serp':()=>serp('h','相続 実家 売却','koharu-fudosan.example','相続した実家の売却<br>片付ける前に無料査定','売り方ごとに、手元に残る額をお出しします。',['手元に残る額の計算例','兄弟で相続した家の売却','売却までの日程']),
+ 'h-serp':()=>serp('h','相続 実家 売却','koharu-fudosan.example','相続した実家の売却<br>片付ける前に無料査定','売り方ごとに、手元に残る額を示します。',['手元に残る額の計算例','兄弟で相続した家の売却','売却までの日程']),
  's-reel':()=>reel('s',img('b-dusk-engawa-house','62% 50%'),hk(84,'夕食のあとも、','みんな一緒。')+pn(`<div class="rm"><div><p>3部屋を予約</p><span>${dots(2)}${dots(2)}${dots(3)}</span></div><div class="us"><p>1棟を貸し切り</p><span>${dots(7)}</span></div></div>`),'7人で泊まれる間取りを見る'),
  's-feed':()=>feed('s',plan,'祖父母の寝室は、1階。','階段を使わず、トイレも隣です。','','<p><b>1棟 63,000円</b>7人まで・清掃料込み</p><span class="btn">空室を見る</span>'),
  's-book':()=>feed('s',cal,'海の日の連休、空いています。','10日前までは、取消料なし。','','<p><b>2泊 148,000円</b>7人まで・清掃料込み</p><span class="btn">予約する</span>'),
