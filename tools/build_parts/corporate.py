@@ -227,13 +227,13 @@ def index_page():
     <section class="hero">
       <div class="container hero__inner">
         <h1 class="hero__title reveal"><span class="ln"><span>地域に眠る価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
-        <p class="hero__sub reveal" data-delay="2">空き家・遊休不動産を宿に再生し、<br class="sp-only">開業から運営・集客までを担います。</p>
-        <p class="hero__links reveal" data-delay="3"><a href="#service" class="line-link">事業紹介を見る {ARROW}</a><a href="about.html" class="line-link">私たちについて {ARROW}</a></p>
+        <p class="hero__en reveal" data-delay="2" lang="en">Bringing the dormant value of local places<br>back to life, for a more vibrant Japan.</p>
         <p class="hero__mark reveal" data-delay="2" aria-hidden="true"><span>RIVIA&amp;CO.</span></p>
+        <a class="scroll-cue" href="#entry" aria-label="次の内容へ進む"><span aria-hidden="true">Scroll Down</span></a>
       </div>
     </section>
 
-    <nav class="entry" aria-label="ご相談の内容から選ぶ">
+    <nav class="entry" id="entry" aria-label="ご相談の内容から選ぶ">
       <div class="container entry__inner">
         <p class="entry__label">ご相談の内容から選ぶ</p>
         <ul class="entry__list">{entries}</ul>
