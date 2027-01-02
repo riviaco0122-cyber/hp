@@ -356,15 +356,15 @@ ARTICLES_SCHED2 = [
 <table class="table">
 <thead><tr><th>事例</th><th>物件と工事</th><th>初期費用</th></tr></thead>
 <tbody>
-<tr><td><a href="media/case-owner-diy-cottage.html">Bさんご夫婦</a></td><td>祖父母の別荘を、週末のDIYで改修</td><td>約80万円</td></tr>
+<tr><td><a href="media/case-owner-diy-cottage.html">Bさん</a></td><td>祖父母の別荘を、週末のDIYで改修</td><td>約80万円</td></tr>
 <tr><td><a href="media/case-owner-rental-side-business.html">Eさん</a></td><td>賃貸マンションの1室（敷金・礼金・家具家電）</td><td>約200万円</td></tr>
-<tr><td><a href="media/case-owner-satoyama-airdna.html">Iさんご夫婦</a></td><td>借りた里山の古い農家住宅。水回りの全面改修</td><td>約350万円</td></tr>
+<tr><td><a href="media/case-owner-satoyama-airdna.html">Iさん</a></td><td>借りた里山の古い農家住宅。水回りの全面改修</td><td>約350万円</td></tr>
 <tr><td><a href="media/case-owner-licensed-akiya.html">Fさん</a></td><td>相続した築45年の家。水回り・消防設備・許可申請</td><td>約400万円</td></tr>
-<tr><td><a href="media/case-owner-setouchi-cycling.html">Gさんご夫婦</a></td><td>借りた空き店舗。水回りの新設・間取りの変更</td><td>約400万円</td></tr>
+<tr><td><a href="media/case-owner-setouchi-cycling.html">Gさん</a></td><td>借りた空き店舗。水回りの新設・間取りの変更</td><td>約400万円</td></tr>
 <tr><td><a href="media/case-owner-subsidy-akiya.html">Cさん</a></td><td>購入した古民家の改装</td><td>約450万円</td></tr>
-<tr><td><a href="media/case-owner-castle-town-nagaya.html">Hさんご夫婦</a></td><td>買い受けた古い木造長屋</td><td>約450万円</td></tr>
-<tr><td><a href="media/case-owner-fishing-port.html">Dさんご夫婦</a></td><td>借りた元・仕出し屋。水回り・消防設備</td><td>約500万円（工事費）</td></tr>
-<tr><td><a href="media/case-rental-house-inn-first-year.html">創業メンバー</a></td><td>借りたアパートの一室。和室を洋室に改修</td><td>約650万円（改修約410万円、家具・家電・備品約240万円）</td></tr>
+<tr><td><a href="media/case-owner-castle-town-nagaya.html">Hさん</a></td><td>買い受けた古い木造長屋</td><td>約450万円</td></tr>
+<tr><td><a href="media/case-owner-fishing-port.html">Dさん</a></td><td>借りた元・仕出し屋。水回り・消防設備</td><td>約500万円（工事費）</td></tr>
+<tr><td><a href="media/case-rental-house-inn-first-year.html">私たちの宿</a></td><td>借りたアパートの一室。和室を洋室に改修</td><td>約650万円（改修約410万円、家具・家電・備品約240万円）</td></tr>
 </tbody>
 </table>
 <p class="table-note">※ 取材した事例の数字は、取材時点のオーナー本人の申告です。物件の購入費を含むかなど、費用の範囲は事例ごとに違い、同じ条件の比較ではありません。</p>
