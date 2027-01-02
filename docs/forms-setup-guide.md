@@ -26,7 +26,7 @@
 3. 左上の「無題のプロジェクト」という名前を押して、**`RIVIA お問い合わせフォーム`** に変えて「名前を変更」
 4. 画面中央に `function myFunction() { ... }` と書かれた欄があるので、**中身をすべて消す**（Ctrl+A（Mac は ⌘+A）で全選択 → Delete）
 5. Claude が用意したプログラム（GitHub の `tools/forms/Code.gs`）を **すべてコピーして貼り付ける**
-   - GitHub で https://github.com/riviaco0122-cyber/hp/blob/claude/charming-noether-ajeelv/tools/forms/Code.gs を開き、右上の「コピー」ボタン（二重の四角のマーク）を押すと全文をコピーできます
+   - GitHub で https://github.com/riviaco0122-cyber/hp/blob/HEAD/tools/forms/Code.gs を開き、右上の「コピー」ボタン（二重の四角のマーク）を押すと全文をコピーできます
 6. 上の **💾（プロジェクトを保存）** を押す
 
 ## 2. 一度だけ動かして、権限を許可する
