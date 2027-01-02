@@ -334,7 +334,7 @@ ARTICLES_SCHED2 = [
         slug="inn-startup-funding", related=['airdna-revenue-simulation', 'small-inn-subsidies'],
         category="kaigyo",
         date="2026-10-11",
-        updated="2026-12-19",
+        updated="2027-01-02",
         keyword="民泊 開業資金",
         title="民泊の開業資金は、自己資金でできる範囲から組む｜取材8事例と下田の数字",
         short="宿の開業資金は\n自己資金でできる範囲から組む",
@@ -354,17 +354,17 @@ ARTICLES_SCHED2 = [
 <p><strong>取材した8つの事例と私たちの宿だけでも、開業にかかったお金（初期費用）は約80万円から約650万円まで差がありました。</strong>同じ「小さな宿」でも、どんな物件にどれだけ手を入れたかで、必要な額が何倍も変わります。</p>
 <!--fig:fund-cases-->
 <table class="table">
-<thead><tr><th>事例</th><th>物件と工事</th><th>初期費用</th><th>資金の内訳</th></tr></thead>
+<thead><tr><th>事例</th><th>物件と工事</th><th>初期費用</th></tr></thead>
 <tbody>
-<tr><td><a href="media/case-owner-diy-cottage.html">Bさんご夫婦</a></td><td>祖父母の別荘を、週末のDIYで改修</td><td>約80万円</td><td>自己資金のみ</td></tr>
-<tr><td><a href="media/case-owner-rental-side-business.html">Eさん</a></td><td>賃貸マンションの1室（敷金・礼金・家具家電）</td><td>約200万円</td><td>自己資金50万円＋公庫150万円</td></tr>
-<tr><td><a href="media/case-owner-licensed-akiya.html">Fさん</a></td><td>相続した築45年の家。水回り・消防設備・許可申請</td><td>約400万円</td><td>自己資金150万円＋公庫250万円</td></tr>
-<tr><td><a href="media/case-owner-satoyama-airdna.html">Iさんご夫婦</a></td><td>借りた里山の古い農家住宅。水回りの全面改修</td><td>約350万円</td><td>自己資金100万円＋公庫250万円</td></tr>
-<tr><td><a href="media/case-owner-setouchi-cycling.html">Gさんご夫婦</a></td><td>借りた空き店舗。水回りの新設・間取りの変更</td><td>約400万円</td><td>自己資金100万円＋公庫300万円</td></tr>
-<tr><td><a href="media/case-owner-subsidy-akiya.html">Cさん</a></td><td>購入した古民家の改装</td><td>約450万円</td><td>自己資金100万円＋補助金150万円＋公庫200万円</td></tr>
-<tr><td><a href="media/case-owner-castle-town-nagaya.html">Hさんご夫婦</a></td><td>買い受けた古い木造長屋</td><td>約450万円</td><td>自己資金150万円＋公庫300万円</td></tr>
-<tr><td><a href="media/case-owner-fishing-port.html">Dさんご夫婦</a></td><td>借りた元・仕出し屋。水回り・消防設備</td><td>約500万円（工事費）</td><td>自己資金100万円＋公庫400万円</td></tr>
-<tr><td><a href="media/case-rental-house-inn-first-year.html">創業メンバー</a></td><td>借りたアパートの一室。和室を洋室に改修</td><td>約650万円（改修約410万円、家具・家電・備品約240万円）</td><td>公庫200万円＋補助金50万円＋残りは自己資金</td></tr>
+<tr><td><a href="media/case-owner-diy-cottage.html">Bさんご夫婦</a></td><td>祖父母の別荘を、週末のDIYで改修</td><td>約80万円</td></tr>
+<tr><td><a href="media/case-owner-rental-side-business.html">Eさん</a></td><td>賃貸マンションの1室（敷金・礼金・家具家電）</td><td>約200万円</td></tr>
+<tr><td><a href="media/case-owner-satoyama-airdna.html">Iさんご夫婦</a></td><td>借りた里山の古い農家住宅。水回りの全面改修</td><td>約350万円</td></tr>
+<tr><td><a href="media/case-owner-licensed-akiya.html">Fさん</a></td><td>相続した築45年の家。水回り・消防設備・許可申請</td><td>約400万円</td></tr>
+<tr><td><a href="media/case-owner-setouchi-cycling.html">Gさんご夫婦</a></td><td>借りた空き店舗。水回りの新設・間取りの変更</td><td>約400万円</td></tr>
+<tr><td><a href="media/case-owner-subsidy-akiya.html">Cさん</a></td><td>購入した古民家の改装</td><td>約450万円</td></tr>
+<tr><td><a href="media/case-owner-castle-town-nagaya.html">Hさんご夫婦</a></td><td>買い受けた古い木造長屋</td><td>約450万円</td></tr>
+<tr><td><a href="media/case-owner-fishing-port.html">Dさんご夫婦</a></td><td>借りた元・仕出し屋。水回り・消防設備</td><td>約500万円（工事費）</td></tr>
+<tr><td><a href="media/case-rental-house-inn-first-year.html">創業メンバー</a></td><td>借りたアパートの一室。和室を洋室に改修</td><td>約650万円（改修約410万円、家具・家電・備品約240万円）</td></tr>
 </tbody>
 </table>
 <p class="table-note">※ 取材した事例の数字は、取材時点のオーナー本人の申告です。物件の購入費を含むかなど、費用の範囲は事例ごとに違い、同じ条件の比較ではありません。</p>
@@ -795,7 +795,7 @@ ARTICLES_SCHED2 = [
         slug="minpaku-investment-yield", related=['case-rental-house-inn-first-year'],
         category="keiei",
         date="2026-10-11",
-        updated="2026-12-24",
+        updated="2027-01-02",
         keyword="民泊 投資 利回り",
         title="民泊の利回り、賃貸と同じに見てよい？下田の宿の実績で比べる",
         short="民泊の利回りは\n賃貸と同じに見てよい？",
@@ -827,20 +827,18 @@ ARTICLES_SCHED2 = [
 </table>
 <p class="table-note">※ どちらの場合も、土地と建物の固定資産税は持ち主が払います。</p>
 <p>物件情報の「想定利回り」が、こうした費用を引く前の数字のこともあります。売上を投資額で割っただけの、表面利回りです。これをそのまま賃貸と並べると、手元に残る額を多く見積もってしまいます。宿の利回りは、運営費を引いた収益を投資額で割った、実質の数字で見るのがおすすめです。物件を持つなら、固定資産税（家や土地を持つと毎年かかる税）・保険・修繕の積み立ても別に見ておきましょう。</p>
-<p>仮の数字で計算してみると、2つの差の大きさが分かります。</p>
+<p>仮の数字で計算してみると、表面利回りと実質利回りの差の大きさが分かります。1,000万円で物件を買って改修し、1年に300万円を売り上げる宿の例です。</p>
+<!--fig:yield-300-->
 <table class="table">
 <thead><tr><th>例：物件を買って宿にした場合</th><th>金額・割合</th></tr></thead>
 <tbody>
 <tr><td>投資額（物件と改修）</td><td>1,000万円</td></tr>
 <tr><td>1年間の売上</td><td>300万円</td></tr>
-<tr><td>1年間の運営費（清掃・予約サイトの手数料・光熱費など）</td><td>180万円</td></tr>
-<tr><td>固定資産税・保険・修繕の積み立て</td><td>20万円</td></tr>
 <tr><td>表面利回り</td><td>30%</td></tr>
 <tr><td>実質利回り</td><td>10%</td></tr>
 </tbody>
 </table>
 <p class="table-note">※ 例として置いた仮の数字で、実際の物件の数字ではありません。表面利回り＝300万円÷1,000万円、実質利回り＝（300万円−180万円−20万円）÷1,000万円で計算しています。運営する人の手間は入れていません。</p>
-<!--fig:yield-300-->
 """),
             ("actual", "試運転の3か月、私たちの宿は売上の約45%が残りました", """
 <p><strong>宿の売上は、そのまま手元に残るわけではありません。私たちが下田市で運営する宿の試運転（開業から3か月）では、半分以上が運営費に出ていきました。</strong>3か月の売上約100万円のうち、営業利益（売上から運営費を引いた残り）は約45万円でした。この宿は、創業メンバーが借りたアパートの一室に、1組ずつ貸切でゲストを泊めている宿で、個人事業として運営しています。</p>
