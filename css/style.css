@@ -631,6 +631,7 @@ a:hover .arrow { transform: translateX(6px); }
 @media (max-width: 899px) { .thanks__lead { font-size: 16px; } .thanks__actions .btn { flex: 1 1 100%; } }
 .form__error { margin-top: 16px; color: #b3261e; font-size: 13px; text-align: center; }
 .form__error:empty { display: none; }
+.form .form__error.is-info, .mform .form__error.is-info, .qform .form__error.is-info { color: inherit; } /* 送信中の案内 */
 button.is-sending { opacity: .6; pointer-events: none; }
 
 /* 相談セクションの一言（空き家・物件をお持ちの方への呼びかけ） */
@@ -1508,6 +1509,7 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .qform__field small { margin-left: 4px; font-size: 11px; color: var(--c-muted); }
 .qform input, .qform textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--c-line-strong); background: #fff; font: inherit; font-size: 15px; }
 .qform input:focus, .qform textarea:focus { outline: 2px solid var(--c-accent); outline-offset: -1px; }
+@media (max-width: 899px) { .qform input, .qform textarea { font-size: 16px; } } /* 16px 未満だと、iPhone で入力を始めたときに画面が拡大する */
 .qform textarea { resize: vertical; min-height: 72px; }
 .qform__submit { width: 100%; justify-content: center; margin-top: 4px; }
 .qform__note { font-size: 11px; line-height: 1.7; color: var(--c-muted); }
