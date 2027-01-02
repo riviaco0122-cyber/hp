@@ -2817,8 +2817,10 @@ a.line-link:hover, a:hover .line-link { color: var(--c-shu); }
 .form--steps .req { border: 0; background: var(--c-shu); color: #fff; }
 .form--steps input[type="text"], .form--steps input[type="email"], .form--steps input[type="tel"], .form--steps select, .form--steps textarea {
   border: 1.5px solid transparent; border-radius: 4px; background: #f6f4ee; padding: 16px 18px; transition: border-color .3s, background .3s, box-shadow .3s; }
-.form--steps input:hover, .form--steps select:hover, .form--steps textarea:hover { background: #f1eee5; }
-.form--steps input:focus, .form--steps select:focus, .form--steps textarea:focus { background: #fff; border-color: var(--c-forest); box-shadow: 0 0 0 4px rgba(26, 71, 42, 0.1); }
+/* 地の色を変えるのは文字の入力欄だけ。チェック欄に当てると、選んだ直後に地が白くなり、白いチェックの印が見えなくなる */
+.form--steps input:where(:not([type="checkbox"], [type="radio"])):hover, .form--steps select:hover, .form--steps textarea:hover { background: #f1eee5; }
+.form--steps input:focus, .form--steps select:focus, .form--steps textarea:focus { border-color: var(--c-forest); box-shadow: 0 0 0 4px rgba(26, 71, 42, 0.1); }
+.form--steps input:where(:not([type="checkbox"], [type="radio"])):focus, .form--steps select:focus, .form--steps textarea:focus { background: #fff; }
 .form--steps input:user-invalid, .form--steps textarea:user-invalid { border-color: var(--c-shu); }
 .form--steps .file { border: 1.5px dashed var(--c-line-strong); border-radius: 4px; background: #fbfaf6; }
 .form--steps .file:hover, .form--steps .file:focus-within { border-color: var(--c-forest); background: #f3f7f2; }
