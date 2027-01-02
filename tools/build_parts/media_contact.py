@@ -61,7 +61,7 @@ def media_contact_page():
           </div>
           <div class="mform__field">
             <label for="m-tel">電話番号 <span class="mform__opt" data-tel-mark>任意</span></label>
-            <input type="tel" id="m-tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：090-1234-5678）" data-tel-when>
+            <input type="tel" id="m-tel" name="tel" placeholder="090-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+＋\\-－ー−‐‑–—―\\(\\)（） 　]{{10,}}" title="電話番号を数字で入力してください（例：090-1234-5678）" data-tel-when>
             <p class="mform__help">お電話・オンライン面談をご希望の場合は、ご記入ください（必須になります）。</p>
           </div>
           <fieldset class="mform__field">

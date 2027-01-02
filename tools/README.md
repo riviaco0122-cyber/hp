@@ -68,6 +68,7 @@ python3 tools/build.py
 |---|---|
 | `python3 tools/build.py` | サイト全体を作り直す（記事データ・設定から HTML・sitemap・llms.txt・仕様書まで） |
 | `node tools/check/site_check.js [--no-visual] [--out ファイル]` | サイト全体の点検（表示・動作・リンク・はみ出し・本番との見た目の差分） |
+| `node tools/check/forms_check.js` | **フォームの点検**（人の指摘 2027-01-02）。全フォームを PC・スマホで実際に入力・送信し、選んだ印が見えるか・必須の確認・エラーの見え方・添付・電話番号の書き方・応答がないときを確かめる。送信先は模擬で、本物には送らない。フォーム・`js/main.js` の送信・入力欄の CSS を変えたら必ず実行し、問題0件にする |
 | `python3 tools/seo_check.py [--json]` | 全ページの SEO/AIO チェック |
 | `python3 tools/article_score.py <原稿 or HTML>` | 記事の機械採点（40点分）と重大NGのゲート判定。合格は品質管理部の60点と合わせて90点以上（playbook 5章） |
 | `python3 tools/analytics.py` | GA4/Search Console のレポート（要 `pip install -r tools/requirements.txt` と環境変数） |

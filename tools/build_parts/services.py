@@ -163,7 +163,7 @@ def property_send_section():
           </div>
           <div class="form__field">
             <label for="p-tel">電話番号 <span class="opt">任意</span></label>
-            <input type="tel" id="p-tel" name="tel" placeholder="03-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+\\-－ー\\(\\)（） ]{{10,}}" title="電話番号を数字で入力してください（例：03-1234-5678）">
+            <input type="tel" id="p-tel" name="tel" placeholder="03-1234-5678" autocomplete="tel" inputmode="tel" pattern="[0-9０-９+＋\\-－ー−‐‑–—―\\(\\)（） 　]{{10,}}" title="電話番号を数字で入力してください（例：03-1234-5678）">
           </div>
             </div>
           </div>

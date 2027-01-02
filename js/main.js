@@ -430,8 +430,8 @@
     }, { passive: true });
     toToc.addEventListener('click', function () { if (tocDetails) tocDetails.open = true; toToc.hidden = true; });
   }
-  // 会社のページ：かんたんフォームと、本文の相談ボタンが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
-  var fixedCta = document.querySelector('.fixed-cta'), qforms = document.querySelectorAll('.qform, .whero__btn, .cta__btn');
+  // 会社のページ：フォームと、本文の相談ボタンが見えている間は、下に固定した相談ボタンを隠す（重なりを防ぐ）
+  var fixedCta = document.querySelector('.fixed-cta'), qforms = document.querySelectorAll('form[data-thanks], .qform, .whero__btn, .cta__btn');
   if (qforms.length && fixedCta && 'IntersectionObserver' in window) {
     var visible = new Set();
     var io = new IntersectionObserver(function (en) {
@@ -586,7 +586,7 @@
    * ファイル添付（採用・お問い合わせ）: 選択したファイル名を表示
    */
   document.querySelectorAll('.file input[type="file"]').forEach(function (input) {
-    input.addEventListener('change', function () {
+    var show = function () {
       var box = input.closest('.file');
       var name = box.querySelector('.file__name');
       var files = input.files || [];
@@ -594,7 +594,9 @@
       name.textContent = files.length === 0 ? name.getAttribute('data-default')
         : files.length === 1 ? files[0].name
         : files[0].name + (EN ? ' and ' + (files.length - 1) + ' more' : ' ほか' + (files.length - 1) + '件');
-    });
+    };
+    input.addEventListener('change', show);
+    window.addEventListener('pageshow', show); // 戻るボタンで戻ったとき、残っている添付と表示を合わせる
   });
 
   /**
@@ -651,7 +653,23 @@
    * フォーム送信：画面を移動せずに送信し、成功したら送信完了ページ（thanks.html）へ移動する
    * （JS が使えない環境では、通常の送信にそのまま切り替わる）
    */
+  // 受け取れる添付の種類（tools/forms/Code.gs の ALLOWED_EXT と同じ。ほかの種類は受け口で保存されないので、送る前に知らせる）
+  var FILE_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'heic', 'gif', 'webp'];
+  var SEND_TIMEOUT = 120000; // 応答がこの時間（2分）ないときは、待たせ続けずに知らせる
   document.querySelectorAll('form[data-thanks]').forEach(function (form) {
+    // 送信後に戻るボタンで戻ると、送信中のまま（ボタンが押せない）の画面が復元されることがあるので、元に戻す
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var b = form.querySelector('[type="submit"]'), m = form.querySelector('.form__error');
+      if (b) { b.disabled = false; b.classList.remove('is-sending'); }
+      if (m) m.textContent = '';
+    });
+    // メールアドレスは、受け口（Code.gs）と同じ決まりで先に確かめる（ブラウザは「a@b」のような途中までのものも通すため）
+    var mail = form.querySelector('input[name="email"]');
+    if (mail && !EN) mail.addEventListener('input', function () {
+      mail.setCustomValidity('');
+      if (mail.value && mail.checkValidity() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) mail.setCustomValidity('メールアドレスを最後まで入力してください（例：your@email.com）。');
+    });
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
@@ -663,11 +681,15 @@
         err.setAttribute('role', 'alert');
         form.appendChild(err);
       }
-      err.textContent = '';
       if (btn) { btn.disabled = true; btn.classList.add('is-sending'); }
+      err.classList.add('is-info');
+      err.textContent = EN ? 'Sending…' : '送信しています。このままお待ちください。';
       var fail = function (msg) {
+        err.classList.remove('is-info');
         err.textContent = msg || (EN ? 'Your message could not be sent. Please try again later or check your entries.' : '送信できませんでした。時間をおいて再度お試しいただくか、入力内容をご確認ください。');
         if (btn) { btn.disabled = false; btn.classList.remove('is-sending'); }
+        var box = err.getBoundingClientRect(); // 理由が画面の外に出ないようにする
+        if (box.top < 0 || box.bottom > window.innerHeight) err.scrollIntoView({ block: 'center', behavior: 'instant' });
       };
       // 送信先（Google Apps Script）が受け取れる形にする：項目は文字、添付ファイルは base64
       var thanks = form.getAttribute('data-thanks') || '';
@@ -687,6 +709,8 @@
       var leadType = fields._form === 'careers' ? 'careers' : (isDoc ? 'document' : 'consult');
       var total = fileList.reduce(function (n, f) { return n + f.size; }, 0);
       if (total > 10 * 1024 * 1024) { fail('添付ファイルの合計が10MBを超えています。ファイルを減らすか、小さくしてから送信してください。'); return; }
+      var badFile = fileList.filter(function (f) { return FILE_EXT.indexOf(f.name.split('.').pop().toLowerCase()) < 0; })[0];
+      if (badFile) { fail('「' + badFile.name + '」は、お受け取りできない種類のファイルです。PDF・写真（JPG・PNG・HEIC）・Word・Excelなどでお送りください。'); return; }
       if (fileList.length > 5) { fail('添付ファイルは5つまでです。'); return; }
       Promise.all(fileList.map(function (f) {
         return new Promise(function (resolve, reject) {
@@ -698,7 +722,10 @@
       }))
         .then(function (files) {
           // text/plain で送る（ブラウザの事前確認が不要な形式。Apps Script 側で JSON として読む）
-          return fetch(form.action, { method: 'POST', body: JSON.stringify({ fields: fields, files: files }) });
+          return Promise.race([
+            fetch(form.action, { method: 'POST', body: JSON.stringify({ fields: fields, files: files }) }),
+            new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error('timeout')); }, SEND_TIMEOUT); })
+          ]);
         })
         .then(function (res) { return res.json(); })
         .then(function (data) {
@@ -711,7 +738,8 @@
           window.location.href = thanks + (thanks.indexOf('?') >= 0 ? '&' : '?') + 'lead=' + leadType;
         })
         .catch(function (e) {
-          fail(e && e.message === 'rate' ? '短い時間に続けて送信されたため、受け付けを一時停止しています。10分ほどおいてから、もう一度お試しください。' : null);
+          fail(e && e.message === 'rate' ? '短い時間に続けて送信されたため、受け付けを一時停止しています。10分ほどおいてから、もう一度お試しください。'
+            : e && e.message === 'timeout' ? '応答に時間がかかっています。受け付けのメールが届いていれば、送信は完了しています。届いていない場合は、もう一度お試しください。' : null);
         });
     });
   });
