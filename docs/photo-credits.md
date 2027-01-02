@@ -45,7 +45,7 @@
 | `u-irori-hearth.jpg` | 未使用（2026-12-23 記事の写真を中身に合うものに差し替え） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/v5tEPII1stk |
 | `u-lakeside-sakura.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Ryuta（@srtgraphy） | https://unsplash.com/photos/AoIXSTI9yT8 |
 | `u-slope-to-sea.jpg` | いまは使っていない | Tomo M（@tomom） | https://unsplash.com/photos/x8JrdiPkjuI |
-| `u-ryokan-table.jpg` | ホームページ（事業紹介：開業・運営支援）・SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
+| `u-ryokan-table.jpg` | SNS広告の詳しいページの見本（架空の会社の画面の中。軽量版） | Susann Schuster（@susannschuster） | https://unsplash.com/photos/aBv1DziNn4Y |
 | `u-gassho-paddy.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Eva Balogh（@kimaira） | https://unsplash.com/photos/yj9oDNeY83w |
 | `u-thatched-sky.jpg` | 未使用（2026-12-06 ホームページの写真の帯・写真の1枚・相談の帯を外した。人の指摘「乱雑に写真を置けば良いわけじゃない」） | Kiko K（@kskoo626） | https://unsplash.com/photos/1XoaBDBl07Q |
 | `u-mountain-house.jpg` | アキヤド：ガイド「空き家を手放したい方へ」の表紙 | Harry Angara（@theninetyfivearchive） | https://unsplash.com/photos/tLU39gmW25Y |
@@ -56,7 +56,7 @@
 | `u-forest-couple.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Muhammad Rahiman Abdulmanab（@mdrhmn） | https://unsplash.com/photos/zviDy_XHnyA |
 | `u-hearth-window.jpg` | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） | Leopold Maitre（@lm） | https://unsplash.com/photos/JClysmg6hjs |
 | `u-forest-road.jpg` | 未使用（社長提供の写真に差し替え 2026-12-05） | Tuan P.（@tuan_p） | https://unsplash.com/photos/gjr0hMVP5Rk |
-| `u-old-house-hall.jpg` | ホームページ（事業紹介：空き家再生事業） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
+| `u-old-house-hall.jpg` | 未使用（2027-01-02 人のいる写真に替えた） | Marek Okon（@marekokon） | https://unsplash.com/photos/8VT1rJqRysI |
 | `u-round-window.jpg` | 未使用（2026-12-18 清掃代行の記事に使う案を外した。京都の寺院の丸窓に見え、場所が特定できるため） | Sunao Noguchi（@fwm3u） | https://unsplash.com/photos/6aem_R8-nPw |
 | `u-sunlit-house.jpg` | minpaku-setsuzei（2026-12-07。それまで未使用） | Gab Pili（@gabpili） | https://unsplash.com/photos/MXejRdX_nSA |
 | `u-carpenter-mark.jpg` | ホームページ制作の見本（架空の工務店の会社紹介）・戦略のページの冒頭（2026-12-26） | Craft Kitties（@craftkitties） | https://unsplash.com/photos/GfYA6q5ESLI |
@@ -173,9 +173,9 @@ Unsplash（社長がアプリから取得、2026-12-25）。撮影者・元の�
 | `b-dusk-talk-kitchen.jpg` | 夕暮れの食卓で話す二人 | 戦略・ブランドづくりの詳しいページ（写真の帯） |
 | `b-woman-tea-garden.jpg` | 庭を眺めてお茶を飲む人 | SNS運用の詳しいページの見本（架空の会社の画面の中。軽量版） |
 | `b-woman-tea-sea.jpg` | 海の見える縁側で、お茶を飲む人 | SNS運用のページの冒頭・Googleマップ対策の詳しいページの見本（架空の会社の画面の中。軽量版） |
-| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | WEB集客支援の一覧（相談の節） |
+| `b-two-talk-sea-window.jpg` | 海の見える窓辺で話す二人 | ホームページ（事業紹介：WEB採用支援）・WEB集客支援の一覧（相談の節） |
 | `b-chair-sunlit-forest.jpg` | 木漏れ日の入る部屋の椅子と、森の窓 | アキヤド：ガイド「空き家を任せたい方へ」の表紙 |
-| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | アキヤド：ガイド「宿をはじめたい方へ」の表紙・SNS広告の詳しいページ（動画の見本）・戦略のページ（工務店の事例。イメージと明記） |
+| `b-kitchen-breakfast.jpg` | 朝の台所で朝食を用意する二人 | ホームページ（事業紹介：開業・運営支援）・アキヤド：ガイド「宿をはじめたい方へ」の表紙・SNS広告の詳しいページ（動画の見本）・戦略のページ（工務店の事例。イメージと明記） |
 | `b-three-talk-sea.jpg` | 海の見える食卓で語り合う人たち | アキヤド：ガイド「宿の運営を伸ばしたい方へ」の表紙・WEB採用支援の一覧（相談の節） |
 | `b-night-talk-table.jpg` | 夜の食卓で話す二人 | 未使用（予備） |
 
@@ -243,7 +243,7 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `px-meeting-evening.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5869295/ |
 | `px-meeting-glass.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/260689/ |
 | `px-meeting-plants.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/22718136/ |
-| `px-meeting-sunlight.jpg` | ホームページ（事業紹介：WEB採用支援）・集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/416320/ |
+| `px-meeting-sunlight.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/416320/ |
 | `px-metal-cutter.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/17180807/ |
 | `px-monitor-graphs.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/8636589/ |
 | `px-notebook-coffee.jpg` | 集客・採用のサービスページ（見本の画面を含む） | Pexels | https://www.pexels.com/photo/5668471/ |
@@ -272,3 +272,4 @@ Pexels ライセンス（商用利用可・クレジット表記は任意）。h
 | `images/media/linkedin.svg` | 扱う媒体のロゴ（採用） | Simple Icons（CC0）。商標は各社 | https://simpleicons.org/ |
 | `images/media/microsoft.svg` | 扱う媒体のロゴ | 当社で描画。商標は Microsoft | — |
 | `tools/samples/img/hito-katakori・nakai・yakitori・kojo・sentaku.webp` | 広告と求人の見本の中の人物（実在しない人物） | 画像生成（Canva。背景は当社で切り抜き） | — |
+| `ai-engawa-carpenter.jpg` | ホームページ（事業紹介：空き家再生事業） | 画像生成（Canva。実在しない人物・家。当社の物件・社員として見せない） | — |
