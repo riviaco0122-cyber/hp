@@ -644,17 +644,7 @@
     try { sent = sessionStorage.getItem('rv_lead_sent') === '1'; sessionStorage.removeItem('rv_lead_sent'); } catch (e) { sent = false; }
     if (!sent) return;
     var q = new URLSearchParams(location.search), form = q.get('form') || mark.getAttribute('data-lead-form');
-    // 営業・ご提案は相談の件数（generate_lead）に入れず、別のイベントで数える
-    if (q.get('lead') === 'sales') { gtag('event', 'sales_contact', { form_type: form }); return; }
     gtag('event', 'generate_lead', { form_type: form, lead_type: q.get('lead') || (form === 'careers' ? 'careers' : 'consult') });
-  })();
-
-  // 営業・ご提案を送った人の完了ページ：返事を約束しない文にする（自動返信 tools/forms/Code.gs の REPLY_SALES とそろえる）
-  (function () {
-    var sales = document.querySelector('[data-thanks-sales]');
-    if (!sales || new URLSearchParams(location.search).get('lead') !== 'sales') return;
-    sales.hidden = false;
-    document.querySelectorAll('[data-thanks-reply]').forEach(function (el) { el.hidden = true; });
   })();
 
   /**
@@ -694,9 +684,7 @@
       var isDoc = DOC_REQUEST_KEYS.some(function (k) {
         return String(fields[k] || '').split('、').some(function (v) { return DOC_REQUEST_VALUES.indexOf(v.trim()) >= 0; });
       });
-      // 営業・ご提案は相談に数えない（値は contact.html の「営業・サービスのご提案」のカードと同じ）
-      var SALES_VALUE = '営業・ご提案';
-      var leadType = fields._form === 'careers' ? 'careers' : (fields.category === SALES_VALUE ? 'sales' : (isDoc ? 'document' : 'consult'));
+      var leadType = fields._form === 'careers' ? 'careers' : (isDoc ? 'document' : 'consult');
       var total = fileList.reduce(function (n, f) { return n + f.size; }, 0);
       if (total > 10 * 1024 * 1024) { fail('添付ファイルの合計が10MBを超えています。ファイルを減らすか、小さくしてから送信してください。'); return; }
       if (fileList.length > 5) { fail('添付ファイルは5つまでです。'); return; }
