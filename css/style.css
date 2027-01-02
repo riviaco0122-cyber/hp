@@ -2251,6 +2251,7 @@ a.line-link:hover, a:hover .line-link { color: var(--c-shu); }
 .tlogo-link { display: inline-block; transition: opacity .2s; }
 .tlogo-link:hover { opacity: 0.75; }
 .tlogo .tlogo__sub { flex-basis: 100%; margin: 8px 0 0; padding: 0; border: 0; line-height: 1.6; }
+.tlogo__name, .tlogo__sub { font-weight: 400; }
 .tlogo { flex-wrap: wrap; }
 @media (max-width: 899px) {
   .amark { width: 26px; height: 26px; border-radius: 5px; }
