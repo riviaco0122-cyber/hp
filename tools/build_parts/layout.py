@@ -7,7 +7,6 @@
 
 import json
 
-SERVICE_NAMES = dict(SERVICES)
 
 # 各サービスの対象者（トップの「お悩みから探す」と共通）
 # TOPの事業紹介（英語名・ひとこと説明・アイコン）
@@ -15,7 +14,6 @@ SERVICE_INTRO = {
     "operation": ("Revitalization", "地方の空き家を自社で改修し、暮らすように旅する宿へ。", "house"),
     "management": ("Management", "宿の開業から日々の運営まで、個人・法人を問わず伴走します。", "key"),
     "marketing": ("Web Marketing", "自社サイト・広告・SNSなどで、問い合わせと売上を伸ばします。", "target"),
-    "partnership": ("Partnership", "保有物件から民泊向きを選び、利回り算出と運営を担います。", "key"),
     "recruit": ("Web Recruiting", "採用計画から定着まで、地方企業の採用を支援します。", "users"),
 }
 
@@ -24,7 +22,6 @@ PERSONAS = {
     "marketing": "集客を強化して、売上を伸ばしたい",
     "recruit": "人手が足りず、採用に悩んでいる",
     "management": "民泊・小規模宿を、プロと始めたい",
-    "partnership": "保有物件を、民泊用に販売したい",
 }
 
 # トップ: ミッション（大きな絵）→ ビジョン（中期的に取り組むこと）→ バリュー（大切にする姿勢）
@@ -93,13 +90,13 @@ FLOW = [
 
 # RIVIAが選ばれる理由（創業メンバーの経歴にもとづく。経歴は FOUNDERS と一致させる）
 REASONS_LEAD = "官・大手・ベンチャーの経験と、自ら宿を運営する現場。4つの力を、ひとつのチームで。"
-# RIVIAが選ばれる理由（人の依頼 2026-11-27：文字の羅列をやめ、短い言葉と経歴のタグで見せる）。(英語の見出し, 見出し, 経歴のタグ)
-# 2026-12-04：説明の文を外し、見出しとタグだけにした（社長の許可「言葉は削ってよい」）。経歴の中身は私たちについての創業者の欄にある
+# 札の番号・太い見出し・2〜3行の説明（人の指示 2027-01-02「プロパゲートみたいな、説明文も込みが嬉しい。文字の入れすぎは良くない」）。
+# (見出し（|で改行・{}の中が緑）, 説明, 写真, 写真の説明)
 REASONS = [
-    ("Business", "事業をつくる力", ["リクルート", "HR Tech", "サイバーセキュリティ"]),
-    ("Public", "地域と行政を知る視点", ["静岡県庁", "大手メーカー"]),
-    ("Data", "数字で見極める判断", ["位置情報データ", "複数企業の経営"]),
-    ("Field", "自ら宿を運営する現場", ["下田で宿を運営", "焼津で開業準備中"]),
+    ("事業を立ち上げ、|{伸ばしてきた経験}", "リクルートとベンチャー企業で、新規事業に携わってきました。計画づくりから実行まで担います。", "b-three-talk-sea", "海の見える食卓で話し合う3人"),
+    ("地域と行政を、|{どちらも知る視点}", "静岡県庁で、地域の課題に向き合ってきました。行政の考え方と地域の事情を踏まえて、進め方をご提案します。", "riverside-town", "川沿いの町並み"),
+    ("感覚に頼らず、|{数字で見極める判断}", "位置情報データを扱う事業に携わってきました。需要と収支の見通しを確かめてから、ご提案します。", "px-laptop-graph", "グラフを表示したノートパソコン"),
+    ("自ら宿を運営する、|{現場の知見}", "静岡県下田市の宿で、予約や清掃、価格の調整を日々行い、その経験をご支援に活かしています。", "u-folded-towels", "たたんで重ねたタオル"),
 ]
 
 
@@ -130,7 +127,7 @@ def header(current):
     service_cur = ' aria-current="page"' if category or current == "services" else ""
     return f"""  <header class="header">
     <div class="container header__inner">
-      <a href="index.html" class="logo" aria-label="RIVIA&amp;CO. トップページ"><img src="images/logo/logo.svg" alt="RIVIA&amp;CO." width="325" height="64"><img class="logo__on-photo" src="images/logo/logo-white.svg" alt="" width="325" height="64" aria-hidden="true"></a>
+      <a href="index.html" class="logo" aria-label="RIVIA&amp;CO. トップページ"><img src="images/logo/logo.svg" alt="RIVIA&amp;CO." width="325" height="64"></a>
 
       <nav class="gnav" id="gnav" aria-label="メインナビゲーション">
         <ul class="gnav__list">
@@ -202,7 +199,9 @@ FAVICON = "data:image/svg+xml," + (
 )
 
 
-FONTS_CSS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"
+FONTS_CSS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+# ロゴの字「アキヤド」だけ明朝。4文字だけを読む
+LOGO_FONT_CSS = "https://fonts.googleapis.com/css2?family=Noto+Serif+JP&text=%E3%82%A2%E3%82%AD%E3%83%A4%E3%83%89&display=swap"
 
 
 # 英語版は2026年10月に公開をやめた（ブラウザの翻訳で足りるため）。
@@ -253,8 +252,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     web_ask = ask_btn(current) if current in WEB_ASK_NAMES else f'<a href="contact.html?category={category}" class="btn">無料で相談する {ARROW}</a>'
     fixed_cta = f'  <div class="fixed-cta">{web_ask}</div>' if category else ""
     is_media = current == "media"
-    # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
-    fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700").replace("Noto+Serif+JP:wght@200;300;400", "Noto+Serif+JP:wght@400;500") if is_media else FONTS_CSS
+    # アキヤドも会社と同じ書体（見出しも本文もゴシック。2027-01-02）
     # コーポレートページは英語版（/en/）があるため、言語の対応を検索エンジンに伝え、ヘッダーに切り替えを置く
     has_en = not is_media and filename in EN_PAGES
     en_url = f"{SITE}/en/" + ("" if filename == "index.html" else filename)
@@ -318,8 +316,9 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="{fonts_css}" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{fonts_css}"></noscript>
+  <link rel="preload" as="style" href="{FONTS_CSS}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{FONTS_CSS}"></noscript>
+  <link rel="preload" as="style" href="{LOGO_FONT_CSS}" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="stylesheet" href="css/style.css?v={asset_version("css/style.css")}">{f'{chr(10)}  <link rel="stylesheet" href="css/media-depth.css?v={asset_version("css/media-depth.css")}">' if is_media else ""}
   <link rel="stylesheet" href="css/buttons.css?v={asset_version("css/buttons.css")}">
   <script>
@@ -489,34 +488,7 @@ def project_card(compact=False):
 
 SERVICE_DATA = {
     "operation": dict(
-        message=["空き家を、", "宿に再生する。"],
         description="地方に眠る空き家や遊休不動産を、自社で企画・リノベーションし、宿泊施設として運営する事業です。買取・借り上げから改修、運営までを担います。",
-        overview="地方の空き家を自社で改修し、暮らすように旅する宿にします。",
-        issues_lead="空き家は、放置するほど費用と建物の傷みが増えていきます。",
-        issues=[
-            dict(icon="yen", title="お金と手間だけがかかる実家",
-                 voice="相続した実家は空き家のまま。固定資産税と管理が重い。",
-                 solve=["RIVIAが家を借りて宿を運営し、日々の管理も担います。", "出ていくだけの維持費が、毎月の家賃収入に変わります。"],
-                 kpi=["毎年の維持費", "家賃などの収入", "管理の手間"]),
-            dict(icon="compass", title="売れない・壊せない、行き場のない家",
-                 voice="解体するには数百万円かかる。古すぎて売れず、途方に暮れる。",
-                 solve=["解体・売却・活用の収支を、現地と市場を調べて比べます。", "改修から運営まで担い、手放したい場合は買取もできます。"],
-                 kpi=["解体費用", "家から得られる収入", "家の価値"]),
-            dict(icon="heart", title="思い出の家を、地域に残したい",
-                 voice="思い出の実家は壊したくない。喜ばれる残し方が知りたい。",
-                 solve=["家はお持ちのまま、思い出を活かした宿に再生します。", "地域と旅人が集う場にし、家を次の世代へつなぎます。"],
-                 kpi=["家の保全", "地域を訪れる人", "地域とのつながり"]),
-            dict(icon="chart", title="活用してうまくいくのか分からない",
-                 voice="改修費がいくらか分からない。お客様が来るかも不安。",
-                 solve=["周辺の宿を調べ、改修費と見込める収入を試算します。", "貸す・売るの両面から、負担の小さい方法をご提案します。"],
-                 kpi=["初期費用", "元が取れるまでの期間", "宿の稼働の見込み"]),
-        ],
-        steps=[
-            ("物件調査・ポテンシャル診断", "1〜2週間", "宿にできるかを現地で判断します。"),
-            ("事業計画・コンセプト策定", "2〜3週間", "コンセプトと収支の見通しをつくります。"),
-            ("空間デザイン・リノベーション", "1〜2ヶ月", "改修から予約の仕組みまで整えます。"),
-            ("運営開始・地域連携", "継続", "地域と連携した滞在をつくります。"),
-        ],
         faq=[
             ("ボロボロで雨漏りしているような空き家でも見てもらえますか？", "はい、構造部分（柱や基礎）が生きていればリノベーション前提で再生可能です。まずは現地確認をさせていただきます。"),
             ("手放したくないのですが、所有権を残したまま借り上げてもらうことは可能ですか？", "可能です。弊社が賃貸借契約を結んで月々の家賃をお支払いするプランと、売却されるプランの双方をご提案できます。"),
@@ -560,34 +532,7 @@ SERVICE_DATA = {
         ],
     ),
     "management": dict(
-        message=["宿の開業から、", "運営までを支える。"],
         description="個人・法人を問わず、宿泊施設の開業から運営代行までを支援する事業です。立地選定・許認可・開業準備から、日々の運営・収益管理まで、必要な範囲でRIVIAが担います。",
-        overview="宿の開業から運営まで、オーナー様と一緒に育てます。",
-        issues_lead="開業前の不安から、開業後の運営の負担まで。一つの窓口で解決します。",
-        issues=[
-            dict(icon="doc", title="許可が取れるか分からず不安",
-                 voice="民泊を始めたいと考えている。何から手を付けるか分からない。",
-                 solve=["物件が法令の要件を満たすか、契約前に確認します。", "行政に事前に相談し、許可が下りないリスクを防ぎます。"],
-                 kpi=["開業までの期間", "投資の手戻り", "許可取得の確実性"]),
-            dict(icon="yen", title="いくらかかり、いつ回収できるか分からない",
-                 voice="必要な資金がまだ見えない。何年で回収できるかも不安。",
-                 solve=["買う・借りるの資金と回収期間を比べ、無理のない計画に。", "自社で運営する宿の実データで、収支を試算します。"],
-                 kpi=["必要な資金", "想定利回り", "回収までの期間"]),
-            dict(icon="clock", title="開業後の運営まで手が回るか不安",
-                 voice="本業があり、宿に手が回らない。深夜の対応や清掃が不安。",
-                 solve=["AIチャットと24時間対応で、問い合わせを仕組み化します。", "清掃や予約対応まで担い、運営の手間をなくします。"],
-                 kpi=["対応にかかる時間", "対応品質", "レビュー評価"]),
-            dict(icon="chart", title="始めても利益が残るか分からない",
-                 voice="手数料や清掃費が引かれる。手元に残る額が見えない。",
-                 solve=["稼働率・単価・コストから、利益を削る原因を特定します。", "価格の自動調整と直接予約で、手元の利益を増やします。"],
-                 kpi=["客単価・稼働率", "予約サイトの手数料", "手元に残る利益"]),
-        ],
-        steps=[
-            ("事業構想・物件診断", "2週間", "予算と、許可が取れるかを確かめます。"),
-            ("コンセプト設計・許認可サポート", "1ヶ月", "コンセプトと許可申請に伴走します。"),
-            ("開業準備・運営体制づくり", "1ヶ月", "家具・予約サイト・清掃を整えます。"),
-            ("運営開始・毎月の振り返り", "継続", "毎月のレポートと振り返りで伸ばします。"),
-        ],
         faq=[
             ("宿泊業の経験が全くなくても開業できますか？", "はい。立地選定や許認可から開業準備まで伴走し、運営の実務もお伝えします。運営をRIVIAにお任せいただくこともできます。"),
             ("すでに営業中の民泊・小規模宿でも依頼できますか？", "このサービスは、これから民泊・小規模宿を始める方向けです。営業中の施設の集客については、「WEB集客支援事業」でご相談いただけます。"),
@@ -598,34 +543,7 @@ SERVICE_DATA = {
         ],
     ),
     "partnership": dict(
-        message=["保有物件を、", "民泊用に販売する。"],
         description="不動産会社様との協業事業です。保有物件の中から民泊に適した物件をRIVIAが選定・利回りを算出し、不動産会社様が投資家様へ販売。購入後はRIVIAが開業・運営を担い、家賃や収益を投資家様へお返しします。",
-        overview="保有物件を、民泊の投資物件に。選定から運営まで担います。",
-        issues_lead="売れない理由は価格だけではありません。投資商品としての魅力を一緒につくります。",
-        issues=[
-            dict(icon="house", title="通常の賃貸・売買では、物件の魅力が伝わりにくい",
-                 voice="地方の古い物件が売れない。賃貸の利回りでは響かない。",
-                 solve=["立地と建物から、民泊で収益が見込める物件を選びます。", "「宿にすればこの利回り」で、物件の価値を伝えます。"],
-                 kpi=["販売までの期間", "販売価格", "問い合わせ数"]),
-            dict(icon="chart", title="想定利回りの根拠を示せない",
-                 voice="民泊の高利回りに裏付けがない。投資家に説明できない。",
-                 solve=["市場データと運営実績から、根拠ある利回りを出します。", "販売資料用に整え、投資家様向けの説明会にも登壇します。"],
-                 kpi=["収支計画の精度", "成約率", "投資家からの信頼"]),
-            dict(icon="key", title="購入後の運営を任せられる先がない",
-                 voice="「運営は誰が？」と聞かれる。紹介できる会社がない。",
-                 solve=["購入後は、開業準備から集客・清掃まで一括で担います。", "家賃や収益の分配、毎月の報告まで手間なくお届けします。"],
-                 kpi=["投資家の運営負担", "購入後の稼働率", "収益の安定性"]),
-            dict(icon="doc", title="許認可や改修の要否がわからない",
-                 voice="宿にできる物件か分からない。改修の範囲も見えない。",
-                 solve=["旅館業法・消防法などから、宿にできるかを判定します。", "改修の範囲と費用を整理し、実施時期の判断を支えます。"],
-                 kpi=["許認可取得の確実性", "改修費用", "開業までの期間"]),
-        ],
-        steps=[
-            ("物件の選定・利回りの算出", "2〜3週間", "根拠のある利回りを出します。", "不動産会社様へのご支援"),
-            ("販売資料・説明会のサポート", "販売期間中", "販売資料と説明会で販売を支えます。", "不動産会社様へのご支援"),
-            ("購入後の開業準備", "1〜3ヶ月", "許可・改修・予約サイトへの掲載を代行します。", "投資家様へのご支援"),
-            ("運営・収益のお返し", "開業後〜", "運営し、収益とレポートをお届けします。", "投資家様へのご支援"),
-        ],
         faq=[
             ("どのような物件が対象になりますか？", "戸建て・古民家・小規模な一棟アパートなど、宿泊施設として運営できる可能性のある物件が対象です。地方や築年数の古い物件でも、まずは一度ご相談ください。"),
             ("投資家様への販売は、どなたが行いますか？", "投資家様へのご案内と販売は、不動産会社様に説明会やメールマガジンなどで行っていただきます。RIVIAは物件の選定と利回りの算出、販売資料のご用意を担い、ご要望に応じて説明会にも登壇します。"),

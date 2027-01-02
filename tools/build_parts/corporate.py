@@ -64,46 +64,47 @@ def service_groups_html():
     return "\n".join(groups_html)
 
 
-# ホームページの事業紹介：1事業＝大きな写真1枚と名前（人の参考 2026-11-28：NOT A HOTEL の一覧）。写真は Unsplash（docs/photo-credits.md）。
-# (写真, 説明, 名前の折ってよい位置「|」。スマホの2列で「協／業」のように語の途中で折らない)
+# ホームページの事業紹介：片側へずらした生成りの面の上に、写真・名前・説明・「詳しく見る」を1事業ずつ置く
+# （人の参考 2027-01-01：ツクルバのトップ）。写真は内容に沿ったもので、人のいる場面を基本にする
+# （人の指示 2027-01-02。実在の人の素材写真は使わず、AI生成か社長提供の写真）。
+# (写真, 写真の説明, PC の説明文)。スマホの説明文は SERVICE_INTRO の1文（人の指示 2027-01-01：PC は文量を増やしてよい）。
 # 事業内容のページ（services.html）は service_groups_html() の形のまま
-BIZ_PHOTOS = {
-    "operation": ("u-old-house-hall", "庭に面した古い木造の家の縁側", "空き家|再生事業"),
-    "management": ("u-room-key", "宿の部屋の鍵を手に持つ", "開業・運営|支援事業"),
-    "partnership": ("u-floorplan-drawing", "建物の間取り図を描く手元", "不動産事業者様|との協業"),
-    "marketing": ("u-room-shooting", "撮影用の三脚とライトを置いた客室", "WEB集客|支援事業"),
-    "recruit": ("u-documents-review", "机の上で書類を一緒に確かめる二人の手元", "WEB採用|支援事業"),
+BIZ = {
+    "operation": ("ai-engawa-carpenter", "古い木造の家の縁側で、柱を確かめる大工と依頼者",
+                  "地方に眠る空き家や遊休不動産を、買取や借り上げで引き受けます。改修の企画から宿の運営までを自社で担い、暮らすように旅する宿へ変えます。"),
+    "management": ("b-kitchen-breakfast", "朝の台所で、朝食を用意する二人",
+                  "立地選び、許認可、開業の準備から、日々の運営と収益の管理まで、必要な範囲をお任せいただけます。個人・法人を問わず、運営中の宿も対象です。不動産会社様の物件を、宿の投資物件として販売する支援も行います。"),
+    "marketing": ("u-laptop-notepad", "窓辺の机に開いたノートパソコンと手帳",
+                  "戦略づくりからホームページ、Googleマップ、SEO、広告、SNS運用まで、1つのサービスから依頼できます。問い合わせの前にお客様が離れている段階を特定し、必要な施策を提案します。"),
+    "recruit": ("b-two-talk-sea-window", "窓辺の席で話す二人",
+                  "採用計画から採用ホームページ、求人広告、SNS採用広告、採用代行まで、1つのサービスから依頼できます。応募者が離れている段階を特定し、定着までを見据えて施策を提案します。"),
 }
 
 
 def biz_html():
     names = dict(SERVICES)
-    num = 0
     out = []
     for g in GROUPS:
         v = TOP_VALUES[g["key"]]
-        items = []
-        for k in g["services"]:
-            num += 1
-            ph, alt, brk = BIZ_PHOTOS[k]
-            assert brk.replace("|", "") == names[k], k  # 折る位置の目印だけで、名前は変えない
-            # スマホは3件の組の先頭だけ全幅、ほかは2列。PC は3列か2列（表示の幅を伝え、スマホで重い元の写真を読ませない）
-            sp = "100vw" if len(g["services"]) == 3 and not items else "50vw"
-            pc = "400px" if len(g["services"]) == 3 else "600px"
-            items.append(f"""            <li><a href="service-{k}.html" class="biz__item">
-              <span class="biz__ph">{photo(ph, alt=alt, width=1600, height=1067, sizes=f"(max-width: 899px) {sp}, {pc}")}</span>
-              <span class="biz__catch"><span class="biz__num">{num:02d}</span>{e(SERVICE_CATCH[k])}</span>
-              <div class="biz__row"><h3 class="biz__name">{lines_html(brk)}</h3>{ARROW}</div>
-            </a></li>""")
-        out.append(f"""        <div class="biz reveal">
-          <div class="biz__head">
-            <p class="biz__group"><span>{e(v["en"])}</span>{e(g["name"])}</p>
+        items = "\n".join(f"""            <li class="reveal"><a href="service-{k}.html" class="biz__item">
+              <span class="biz__ph">{photo(BIZ[k][0], alt=BIZ[k][1], width=1600, height=1067, sizes="(max-width: 899px) 80vw, 560px")}</span>
+              <span class="biz__body">
+                <h3 class="biz__name">{e(names[k])}</h3>
+                <span class="biz__text pc-only">{e(BIZ[k][2])}</span><span class="biz__text sp-only">{lines_html(SERVICE_INTRO[k][1])}</span>
+                <span class="line-link">詳しく見る {ARROW}</span>
+              </span>
+            </a></li>""" for k in g["services"])
+        out.append(f"""      <div class="biz">
+        <div class="container">
+          <div class="biz__head reveal">
+            <p class="biz__group">{e(g["name"])}</p>
             <p class="biz__value">{v["value"]}</p>
           </div>
-          <ul class="biz__list biz__list--{len(items)}">
-{chr(10).join(items)}
+          <ul class="biz__list">
+{items}
           </ul>
-        </div>""")
+        </div>
+      </div>""")
     return "\n".join(out)
 
 
@@ -209,48 +210,32 @@ def index_page():
         </div>
       </div>
     </section>"""
-    reasons = "\n".join(
-        f"""          <li class="why reveal" data-delay="{(i - 1) % 2}">
-            <p class="why__head"><span class="why__num">{i:02d}</span><span class="why__en">{en}</span></p>
-            <h3 class="why__title">{e(t)}</h3>
-            <ul class="why__tags">{"".join(f"<li>{e(x)}</li>" for x in tags)}</ul>
+    def why_card(i, t, text, pic, alt):
+        url, w, h = webp_cover(pic, 800)
+        first, key = t.rstrip("}").split("|{")
+        title = f'<span>{e(first)}</span><em>{e(key)}</em>'
+        return f"""          <li class="why reveal" data-delay="{(i - 1) % 2}">
+            <img src="{url}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+            <div class="why__body"><p class="why__num">POINT {i:02d}</p>
+            <h3 class="why__title">{title}</h3>
+            <p class="why__text">{e(text)}</p></div>
           </li>"""
-        for i, (en, t, tags) in enumerate(REASONS, 1)
-    )
-    # 表紙の写真：四季を1枚ずつめくる。PC とスマホで別の写真（または切り取り）を出し分ける（<picture>）。
-    # 1枚目だけ最初に読み、2枚目以降はページを読み終えてから js/main.js が読む（data-src・data-srcset）
-    def slide(i, en, ja, pc, pos, sp, box):
-        pc_url, pw, ph = webp_cover(pc, 1920)
-        sp_set = sp_cover_srcset(sp, box)
-        a = "src" if i == 0 else "data-src"
-        b = "srcset" if i == 0 else "data-srcset"
-        return (f'        <picture><source media="(max-width: 899px)" {b}="{sp_set}" sizes="100vw">'
-                f'<img class="hero__bg{" is-active is-first" if i == 0 else ""}" {a}="{pc_url}" alt="" width="{pw}" height="{ph}" style="--pos:{pos}" data-season="{en}" data-season-ja="{ja}"'
-                + (' fetchpriority="high"' if i == 0 else '') + ' decoding="async"></picture>')
-    slides = "\n".join(slide(i, *s_) for i, s_ in enumerate(HERO_SLIDES))
-    first_en, first_ja = HERO_SLIDES[0][0], HERO_SLIDES[0][1]
+    reasons = "\n".join(why_card(i, *r) for i, r in enumerate(REASONS, 1))
     entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
-                   ("partnership", "物件を民泊用に売りたい", "不動産会社様"), ("marketing", "集客・採用を伸ばしたい", "宿・地方の企業様")]
+                   ("marketing", "集客を伸ばしたい", "宿・地方の企業様"), ("recruit", "人材を採用したい", "宿・地方の企業様")]
     entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)
-    body = f"""    <section class="hero hero--photo hero--x">
-      <div class="hero__slides" aria-hidden="true">
-{slides}
-      </div>
+    # 最初の画面：写真を置かず、地の色と文字の色だけで見せる（人の方針 2027-01-01）
+    body = f"""    <svg width="0" height="0" class="biz-shape" aria-hidden="true" focusable="false"><clipPath id="biz-ph" clipPathUnits="objectBoundingBox"><path d="M.06 .018Q.5 -.018 .94 .018Q.98 .022 .984 .08Q1.016 .5 .984 .92Q.98 .978 .94 .982Q.5 1.018 .06 .982Q.02 .978 .016 .92Q-.016 .5 .016 .08Q.02 .022 .06 .018Z"/></clipPath></svg>
+    <section class="hero">
       <div class="container hero__inner">
-        <h1 class="hero__title hero__title--x reveal"><span class="ln"><span>地域に眠る価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
-        <p class="hero__sub reveal" data-delay="2">空き家・遊休不動産を宿に再生し、<br class="sp-only">開業から運営・集客までを担います。</p>
-        <div class="hero__actions reveal" data-delay="3">
-          <a href="#service" class="btn">事業紹介を見る {ARROW}</a>
-          <a href="about.html" class="btn btn--ghost btn--on-photo">私たちについて</a>
-        </div>
-      </div>
-      <div class="container hero__foot" aria-hidden="true">
-        <div class="hero__count"><span class="hero__count-n">01</span><i><b></b></i><span>{len(HERO_SLIDES):02d}</span></div>
-        <p class="hero__season"><span class="hero__season-en">{first_en}</span><span class="hero__season-ja">{first_ja}</span></p>
+        <h1 class="hero__title reveal"><span class="ln"><span>地域に眠る価値を、</span></span><span class="ln"><span>日本の<em>活力</em>に。</span></span></h1>
+        <p class="hero__en reveal" data-delay="2" lang="en">Bringing the dormant value of local places<br>back to life, for a more vibrant Japan.</p>
+        <p class="hero__mark reveal" data-delay="2" aria-hidden="true"><span>RIVIA&amp;CO.</span></p>
+        <a class="scroll-cue" href="#entry" aria-label="次の内容へ進む"><span aria-hidden="true">Scroll Down</span></a>
       </div>
     </section>
 
-    <nav class="entry" aria-label="ご相談の内容から選ぶ">
+    <nav class="entry" id="entry" aria-label="ご相談の内容から選ぶ">
       <div class="container entry__inner">
         <p class="entry__label">ご相談の内容から選ぶ</p>
         <ul class="entry__list">{entries}</ul>
@@ -269,8 +254,8 @@ def index_page():
           </div>
           <a href="services.html" class="more-link">事業内容の一覧を見る {ARROW}</a>
         </div>
-{biz_html()}
       </div>
+{biz_html()}
     </section>
 
     <section class="section section--soft reasons-sec">
@@ -405,7 +390,7 @@ def brand_entity():
 
 
 def service_ld(name, description, url, **extra):
-    """サービスのページの Service（会社の5事業・集客と採用のメニュー・アキヤドのプランで共通）"""
+    """サービスのページの Service（会社の事業・集客と採用のメニュー・アキヤドのプランで共通）"""
     return {"@context": "https://schema.org", "@type": "Service", "name": name, "url": url, "description": description,
             "provider": org_ref(), "areaServed": {"@type": "Country", "name": "日本"}, **extra}
 
@@ -653,12 +638,14 @@ def contact_page():
     short = {"operation": "空き家再生", "management": "開業・運営支援", "partnership": "不動産協業",
              "marketing": "WEB集客", "recruit": "WEB採用"}
     # ご相談カテゴリ：まずお客様の立場（個人／法人）を選び、その立場の「〜したい」から選ぶ（ナビと同じ NAV_INTENTS）
-    names = dict(SERVICES)
+    names = SERVICE_NAMES
     who_keys = ["personal", "corporate"]
+    # 不動産会社様との協業は、メニューには出さないが、相談の内容としては選べるようにする
+    intents = [(aud, its + ([("partnership", "物件を民泊用に売りたい")] if i == 1 else [])) for i, (aud, its) in enumerate(NAV_INTENTS)]
     tabs = "".join(
         f'<button type="button" class="catpick__tab" role="tab" data-who="{who_keys[i]}" aria-selected="{"true" if i == 0 else "false"}">'
         f'<span class="catpick__tab-en">{"Personal" if i == 0 else "Business"}</span>{e(aud)}</button>'
-        for i, (aud, _its) in enumerate(NAV_INTENTS))
+        for i, (aud, _its) in enumerate(intents))
     # 物件をどうするか決まっていない相談が一番多いので、どちらの立場にも先頭に置く（値は「物件の相談」）
     property_card = {"personal": ("持っている物件について相談したい", "売る・貸す・宿にする、どれが良いかから一緒に考えます"),
                      "corporate": ("保有物件について相談したい", "活かし方・売り方・運営の任せ方から一緒に考えます")}
@@ -671,7 +658,7 @@ def contact_page():
         + card("物件の相談", "property", *property_card[who_keys[i]], extra=" catpick__card--wide")
         + "".join(card(short[k], k, t, names[k]) for k, t in its)
         + "</div>"
-        for i, (aud, its) in enumerate(NAV_INTENTS))
+        for i, (aud, its) in enumerate(intents))
     more = (card("サービス資料の請求", "document", "まずは資料がほしい", "サービス資料をメールでお送りします", extra=" catpick__card--sub")
             + card("その他", "other", "その他のご相談", "取材・そのほかのお問い合わせ", extra=" catpick__card--sub")
             # 営業を相談と分けて数える。値は js/main.js の SALES_VALUE と一致させる

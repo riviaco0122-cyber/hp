@@ -67,7 +67,7 @@
 | **NODE Shimoda** | 「NODE」と「Shimoda」の間は半角スペース。所在地は「静岡県下田市」 | `index.html` 運営実績 |
 | **空き家再生事業** | サービス名 | `service-operation.html` |
 | **開業・運営支援事業** | 「宿泊施設」は付けない（2026-10-17 改称）。中黒は全角 | `service-management.html` |
-| **不動産事業者様との協業** | 「様」まで含めてサービス名 | `service-partnership.html` |
+| **不動産事業者様との協業** | 「様」まで含めて書く。独立した事業ではなく、開業・運営支援事業の一部（人の指示 2027-01-02） | `service-partnership.html` |
 | **WEB集客支援事業**／**WEB採用支援事業** | WEB は大文字 | `service-marketing.html`、`service-recruit.html` |
 | **宿泊施設の運営・開業（Hospitality）**／**WEBマーケティング支援（Web Marketing）** | 事業の2つの軸 | site-spec 2章 |
 | プラン名 | おまかせ固定家賃プラン／売上シェアプラン／買取プラン／伴走プラン／運営代行プラン／共同出資プラン／集客コンサルプラン／運用代行プラン／自社サイト構築＋運用プラン／採用コンサルプラン／求人媒体の運用プラン／採用代行（RPO）プラン | site-spec 3章、各サービスページ |

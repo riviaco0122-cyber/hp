@@ -60,7 +60,7 @@
 
 ## 9. 商材ごとの決め手（2027-01-01）
 
-同じ施策でも、比べる人の決め手は商材で変わる。見本の画面は `tools/samples/trades.html`、ページの中身は `tools/build_parts/web_cases.py`。
+同じ施策でも、比べる人の決め手は商材で変わる。見本の画面は `tools/samples/trades.html`、ページの中身は `tools/build_parts/web_lp_data.py`。
 
 | 分かったこと | 数字 | 出典 |
 |---|---|---|
