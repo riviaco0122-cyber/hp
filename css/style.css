@@ -1403,6 +1403,21 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .fig-cc__label { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.4; text-align: center; color: var(--fig-sub); }
 .fig-cc__ref { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--top) + var(--plot) * (1 - var(--ref))); border-top: 1.5px dashed var(--fig-sub); pointer-events: none; }
 
+.article__section .fig .fig__measure { margin: -12px 0 18px; font-size: 12.5px; line-height: 1.6; color: var(--fig-sub); }
+
+.article__section .fig .fig-wf { display: grid; }
+.article__section .fig .fig-wf__row { display: grid; grid-template-columns: 12em minmax(0, 1fr) 6em; align-items: center; gap: 0 14px; padding: 5px 0; }
+.fig-wf__label { font-size: 13.5px; font-weight: 500; line-height: 1.5; }
+.fig-wf__track { position: relative; height: 24px; }
+.fig-wf__bar { position: absolute; inset-block: 0; border-radius: 3px; background: #a9c7b2; }
+.fig-wf__link { position: absolute; top: 100%; height: 10px; border-left: 1.5px dashed #97a59b; } /* 前の段の終わりと、次の段の始まりをつなぐ */
+.fig-wf__row.is-top .fig-wf__bar { background: #6a9e7b; }
+.fig-wf__row.is-total .fig-wf__bar { background: #24573a; }
+.fig-wf__value { font-family: var(--font-round); font-weight: 700; font-size: 14px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fig-wf__value small { margin-left: 1px; font-size: 11px; }
+.fig-wf__row.is-total :is(.fig-wf__label, .fig-wf__value) { font-weight: 700; color: var(--fig-g); }
+.fig-wf__sub { grid-column: 2 / 4; margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: var(--c-muted); }
+
 .article__section .fig .fig-stack { display: grid; gap: 16px; }
 .article__section .fig .fig-stack__row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
 .fig-stack__label { font-size: 13.5px; font-weight: 500; line-height: 1.5; }
@@ -1431,6 +1446,10 @@ body.is-media .article__section .fig-cards__text { margin-top: 6px; font-size: 1
 .fig-ba__row.is-top .fig-ba__fill { background: var(--fig-g); }
 .fig-ba__row.is-top .fig-ba__value { font-weight: 700; color: var(--fig-ink); }
 @media (max-width: 899px) {
+  .article__section .fig .fig-wf__row { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 6px 0; }
+  .fig-wf__track { grid-column: 1 / -1; grid-row: 3; height: 18px; }
+  .fig-wf__link { display: none; } /* 段の間に項目名が入り、線が文字に重なるため */
+  .fig-wf__sub { grid-column: 1 / -1; grid-row: 2; margin-top: -2px; }
   .fig-cc { --plot: 150px; }
   .fig-cc__value { font-size: 12px; }
   .article__section .fig .fig-ba { grid-template-columns: 1fr; gap: 18px; }
