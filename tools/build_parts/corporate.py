@@ -311,7 +311,7 @@ def company_profile():
         ("設立", "2026年9月1日"),
         ("資本金", "1,000,000円"),
         ("代表社員", "片井 進太 ／ 石原 佑真"),
-        ("本店所在地", "〒121-0012<br>東京都足立区青井六丁目8番8号 Grand Maison青井201"),
+        ("本店所在地", "〒121-0012<br>東京都足立区青井六丁目8番8号"),
         ("事業内容", "".join(
             f'<span class="profile__group">{e(g["name"])}</span>' + "<br>".join("・" + e(dict(SERVICES)[k]) for k in g["services"])
             for g in GROUPS)),
@@ -418,7 +418,7 @@ def org_entity(full_founders=False):
             "postalCode": "121-0012",
             "addressRegion": "東京都",
             "addressLocality": "足立区",
-            "streetAddress": "青井六丁目8番8号 Grand Maison青井201",
+            "streetAddress": "青井六丁目8番8号",
             "addressCountry": "JP",
         },
     }
@@ -753,7 +753,7 @@ PRIVACY = [
     ("アクセス解析ツールについて", "当社ウェブサイトでは、利用状況の把握とサイト改善のため、Google LLC が提供するアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは Cookie を使用して、個人を特定しない形でトラフィックデータを収集します。この機能は、ブラウザの設定で Cookie を無効にすることで拒否できます。詳しくは <a href=\"https://marketingplatform.google.com/about/analytics/terms/jp/\" target=\"_blank\" rel=\"noopener\">Google アナリティクス利用規約</a> および <a href=\"https://policies.google.com/technologies/partner-sites?hl=ja\" target=\"_blank\" rel=\"noopener\">Google のポリシーと規約</a> をご覧ください。"),
     ("安全管理措置", "当社は、個人情報の漏えい、滅失またはき損の防止その他の安全管理のために、必要かつ適切な措置を講じます。"),
     ("開示・訂正・利用停止等", "ご本人から個人情報の開示、訂正、追加、削除、利用停止等のご請求があった場合は、ご本人であることを確認のうえ、法令に従い遅滞なく対応します。"),
-    ("お問い合わせ窓口", "個人情報の取扱いに関するお問い合わせは、<a href=\"contact.html\">お問い合わせフォーム</a>よりご連絡ください。<br>合同会社RIVIA&amp;CO.<br>〒121-0012 東京都足立区青井六丁目8番8号 Grand Maison青井201"),
+    ("お問い合わせ窓口", "個人情報の取扱いに関するお問い合わせは、<a href=\"contact.html\">お問い合わせフォーム</a>よりご連絡ください。<br>合同会社RIVIA&amp;CO.<br>〒121-0012 東京都足立区青井六丁目8番8号"),
     ("改定", "当社は、必要に応じて本ポリシーを改定することがあります。改定後の内容は、本ページに掲載した時点から効力を生じるものとします。"),
 ]
 
