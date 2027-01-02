@@ -93,5 +93,6 @@ python3 tools/build.py
 | `node tools/check/punct_center.js [--widths 390,1280] [--only ページ名]` | 中央揃え・右揃えの行で、行末の句読点のせいで見た目の中心がずれていないかを測る（0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/photo_text_contrast.js [--widths 390,1280] [--only ページ名の一部]` | 写真の上の文字の読みやすさの点検。文字を消した画面で文字の下の写真の明るさを測り、コントラスト比が足りない所を数える（大きい文字 3・それ以外 4.5。0件にする。`docs/design-guide.md` 3章） |
 | `node tools/check/short_lines.js [--all] [--widths 375,390] [--only ページ名]` | 最後の行が3文字以下の文が、続けて起きている所をスマホ幅で数える（2〜3文字の最後の行そのものは許す。`--all` で全部。`docs/design-guide.md` 3章） |
+| `node tools/check/text_overlap.js [--only ページ名] [--widths 360,390,1280]` | 別々の要素の文字どうしが重なっている所を出す。端末の字の幅の差を見込み、字間を広げた状態でも測る（人の指摘 2027-01-02） |
 | `python3 tools/gen_diff.py [基準]` | 生成物（`pages/`・`404.html`・`js/media-index.js`・`seo/`）の変化を、同じ変化をまとめて短く出す（生成物は `git diff` に本文が出ない設定） |
 | `python3 tools/page_text.py <HTML...>` | 生成された HTML を本文だけのテキストにする（見出し・段落・表・画像の alt）。記事 HTML は1ファイル10万字を超えるので、中身の確認・採点はこれで読む |

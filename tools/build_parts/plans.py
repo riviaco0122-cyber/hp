@@ -225,7 +225,7 @@ def _sim_setting(key):
         f"運営代行コースは、手数料を売上の{c['運営代行コース']['rate']:.0%}（プランの例）に置き換え、そのほかの前提は伴走コースと同じにしています。どちらのコースも、清掃は外に頼む（実費）と仮定しています。",
         "共同出資コースは、出資と利益の割合を物件ごとに決めるため、金額を出していません。"]
     return dict(title=sm["future"][0], label=f"{ms['months'] // 12}年後の手元", future=future,
-                none=("出資の割合で決まる", "物件ごとに試算"), ref="", assum=assum, srcs=sm["srcs"])
+                none=("物件ごと", "出資の割合で決まる"), ref="", assum=assum, srcs=sm["srcs"])
 
 
 def plan_sim_html(key):
@@ -244,9 +244,8 @@ def plan_sim_html(key):
 
     def val(pre, num, unit, note):
         big = num[0].isdigit()
-        long = big and len(num) >= 5  # 「1,013」など5字以上の数字は、スマホで1行に収まるよう少し小さくする
         # 数字・言葉は同じ高さの枠（psim__vbox）に下そろえで入れ、説明はその下から始める（列ごとに上下がずれないように。人の指摘 2026-12-04）
-        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}{" is-long" if long else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
+        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
                 + (f'<p class="psim__note">{e(note)}</p>' if note else ""))
     rows = []
     src = PLAN_SIM_ROWS[key]

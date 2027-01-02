@@ -199,7 +199,9 @@ FAVICON = "data:image/svg+xml," + (
 )
 
 
-FONTS_CSS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap"
+FONTS_CSS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+# ロゴの字「アキヤド」だけ明朝。4文字だけを読む
+LOGO_FONT_CSS = "https://fonts.googleapis.com/css2?family=Noto+Serif+JP&text=%E3%82%A2%E3%82%AD%E3%83%A4%E3%83%89&display=swap"
 
 
 # 英語版は2026年10月に公開をやめた（ブラウザの翻訳で足りるため）。
@@ -250,8 +252,7 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
     web_ask = ask_btn(current) if current in WEB_ASK_NAMES else f'<a href="contact.html?category={category}" class="btn">無料で相談する {ARROW}</a>'
     fixed_cta = f'  <div class="fixed-cta">{web_ask}</div>' if category else ""
     is_media = current == "media"
-    # アキヤドも会社と同じ書体（明朝の見出し・ゴシックの本文と UI）。丸ゴシックはロゴの字「アキヤド」だけを読む（2026-12-05 の統一）
-    fonts_css = FONTS_CSS.replace("Noto+Sans+JP:wght@400;500", "Noto+Sans+JP:wght@400;500;700").replace("Noto+Serif+JP:wght@200;300;400", "Noto+Serif+JP:wght@400;500") if is_media else FONTS_CSS
+    # アキヤドも会社と同じ書体（見出しも本文もゴシック。2027-01-02）
     # コーポレートページは英語版（/en/）があるため、言語の対応を検索エンジンに伝え、ヘッダーに切り替えを置く
     has_en = not is_media and filename in EN_PAGES
     en_url = f"{SITE}/en/" + ("" if filename == "index.html" else filename)
@@ -315,8 +316,9 @@ def page(filename, title, description, body, current="", jsonld=None, og_type=No
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="{fonts_css}" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{fonts_css}"></noscript>
+  <link rel="preload" as="style" href="{FONTS_CSS}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{FONTS_CSS}"></noscript>
+  <link rel="preload" as="style" href="{LOGO_FONT_CSS}" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="stylesheet" href="css/style.css?v={asset_version("css/style.css")}">{f'{chr(10)}  <link rel="stylesheet" href="css/media-depth.css?v={asset_version("css/media-depth.css")}">' if is_media else ""}
   <link rel="stylesheet" href="css/buttons.css?v={asset_version("css/buttons.css")}">
   <script>

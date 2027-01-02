@@ -360,7 +360,7 @@ def lp_next(links, more=""):
 
 
 def lp_css():
-    return '    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap">\n' + f'    <link rel="stylesheet" href="css/service-lp.css?v={asset_version("css/service-lp.css")}">'
+    return f'    <link rel="stylesheet" href="css/service-lp.css?v={asset_version("css/service-lp.css")}">'
 
 
 def lp_wrap(parts):
@@ -404,9 +404,17 @@ def lp_services(key):
     </section>"""
 
 
+def road_name(name):
+    """段階の図の、細い列に入れるサービス名の切れ目（スマホで言葉の途中で折らない。人の指摘 2027-01-02）"""
+    for a, b in (("・", "・|"), ("採用ホームページ制作", "採用ホーム|ページ制作"), ("マップ対策", "マップ|対策"), ("ページ制作", "ページ|制作")):
+        if a in name:
+            return name.replace(a, b)
+    return name
+
+
 def lp_road(title, text, stages, menus):
     """一覧ページの背景：相手の行動の4段階。どこで途切れるかによって、使うサービスが変わる"""
-    li = "".join(f'<li><h3>{e(t)}</h3><p>{lines_html(x)}</p><p class="lp-road__do">{"".join(f"""<a href="{menus[m][1]}">{e(menus[m][0])}</a>""" for m in ms)}</p></li>' for t, x, ms in stages)
+    li = "".join(f'<li><h3>{e(t)}</h3><p>{lines_html(x)}</p><p class="lp-road__do">{"".join(f"""<a href="{menus[m][1]}">{lines_html(road_name(menus[m][0]))}</a>""" for m in ms)}</p></li>' for t, x, ms in stages)
     return f"""    <section class="lp-sec lp-road" id="background">
       <div class="container">{lp_head("background", title, text)}<ol class="reveal">{li}</ol></div>
     </section>"""
