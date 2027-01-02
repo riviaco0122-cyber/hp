@@ -452,18 +452,33 @@ CV_SERVICE = {
     "marketing": ("予約サイト、掲載ページ、自社予約。アキヤドの運営会社RIVIA&CO.が、宿の集客の見直しに無料でお答えします。", "service-marketing.html"),
     "recruit": ("清掃や運営の人手、求人の出し方。アキヤドの運営会社RIVIA&CO.が、宿の採用の悩みに無料でお答えします。", "service-recruit.html"),
 }
+# よく読まれる記事の相談の案内。記事を読んだ人が次に迷うことに合わせる（ガイド・事業ごとの言葉より優先。2027-01-02）
+CV_BY_ARTICLE = {
+    "minpaku-setsuzei": "節税になるかの前に、その物件で利益が出るか。買う前、始める前の収支を、アキヤドが無料で試算します。",
+    "minpaku-ai-katsuyou": "宿の仕事のうち、どこから手間を減らせるか。自分たちも宿を運営するアキヤドが、無料で一緒に考えます。",
+    "minpaku-homepage-ai": "宿のホームページで、誰に何を伝えるか。作る前でも、作り直すときでも、アキヤドの運営会社RIVIA&CO.が無料でご相談に乗ります。",
+    "minpaku-seisou-daikou-souba": "清掃の回数を減らせるか、任せる人が見つかるか。いまの予約の入り方を伺い、無料で一緒に考えます。",
+    "minpaku-pms": "予約サイトを増やしたい、管理の手間を減らしたい。いまの運営のやり方を伺い、無料で一緒に考えます。",
+    "minpaku-keiei-senryaku": "その町で、誰に泊まってもらうか。物件の周辺の宿を調べ、収支の見込みを無料で試算します。",
+    "minpaku-hoken": "保険のほかに、許可や届出、収支の見通しは大丈夫か。始める前の確認を、アキヤドが無料でお手伝いします。",
+    "kominka-renovation-points": "どこまで直せば宿にできて、いくら残るか。物件と周辺の宿を調べ、収支の見込みを無料で試算します。",
+}
+# すでに宿を運営している人が読む記事。軽い一歩を「空き家で民泊できる？」でなく「宿の伸びしろ診断」にする
+YADO_CHECK_ARTICLES = {"minpaku-ai-katsuyou", "minpaku-seisou-daikou-souba", "minpaku-pms"}
 # ガイドごとの「サービスとプランを見る」の行き先（アキヤドのサービスがないガイド）
 GUIDE_PLAN_PAGE = {"run": "service-marketing.html"}
 
 
 def inline_cta_parts(a, g):
     """記事の途中に置く相談の案内の、文言と「サービスとプランを見る」の行き先"""
+    own = CV_BY_ARTICLE.get(a["slug"])
     if a["services"][0] in CV_SERVICE:
-        return CV_SERVICE[a["services"][0]]
+        text, href = CV_SERVICE[a["services"][0]]
+        return own or text, href
     k = g["key"] if g else ""
     href = GUIDE_PLAN_PAGE.get(k) or f'media/{MEDIA_SERVICE_BY_KEY[k or "use"]["slug"]}.html'
     # 記事の話題がガイドの言葉と合わないときは、記事データの cv_text で言い換える
-    return a.get("cv_text") or CV_MESSAGES.get(k, CV_MESSAGES[""]), href
+    return own or a.get("cv_text") or CV_MESSAGES.get(k, CV_MESSAGES[""]), href
 
 
 def guide_of(slug):
