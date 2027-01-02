@@ -188,7 +188,7 @@ def footer():
         copy="地域に眠る価値を、日本の活力に。",
         cta=f'<a href="contact.html" class="footer__cta">無料で相談する {ARROW}</a>',
         cols=cols,
-        bottom='<address class="footer__address">〒121-0012 東京都足立区青井六丁目8番8号 Grand Maison青井201</address>',
+        bottom='<address class="footer__address">〒121-0012 東京都足立区青井六丁目8番8号</address>',
         mark="RIVIA&amp;CO.")
 
 
