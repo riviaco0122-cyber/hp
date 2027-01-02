@@ -607,16 +607,19 @@ GA_ID = "G-RZVE2XBPQ2"  # Google アナリティクス 4 の測定ID
 SERVICES = [
     ("operation", "空き家再生事業"),
     ("management", "開業・運営支援事業"),
-    ("partnership", "不動産事業者様との協業"),
     ("marketing", "WEB集客支援事業"),
     ("recruit", "WEB採用支援事業"),
 ]
+
+# 事業の下に置くページ（事業として数えない。メニュー・一覧・トップには出さず、親の事業のページから進む。人の指示 2027-01-02）
+SUB_SERVICES = {"partnership": ("management", "不動産事業者様との協業")}
+SERVICE_NAMES = dict(SERVICES) | {k: n for k, (_, n) in SUB_SERVICES.items()}
 
 # 事業の2つの軸（ナビ・一覧はこの括りで表示する）
 GROUPS = [
     dict(key="hospitality", en="Hospitality", name="宿泊施設の運営・開業",
          lead="空き家の再生から既存施設の運営、これから宿を始める方の開業、不動産事業者様との協業まで。自ら宿を運営する当事者として支援します。",
-         services=["operation", "management", "partnership"]),
+         services=["operation", "management"]),
     dict(key="webmarketing", en="Web Marketing", name="WEBマーケティング支援",
          lead="地方の事業者様の「集客」と「採用」を、WEBマーケティングの力で経営課題から解決します。",
          services=["marketing", "recruit"]),
@@ -628,15 +631,14 @@ NAV_AUDIENCES = [
     dict(key="personal", name="個人のお客様", note="空き家・副業・投資",
          groups=[(None, ["operation", "management"])]),
     dict(key="business", name="法人・事業者のお客様", note="宿の運営・不動産・集客・採用",
-         groups=[("宿泊施設の開業・運営・不動産", ["management", "partnership"]),
+         groups=[("宿泊施設の開業・運営・不動産", ["management"]),
                  ("集客・採用（WEBマーケティング）", ["marketing", "recruit"])]),
 ]
 
 # ナビゲーション（Serviceメニュー）に出す「やりたいこと」
 NAV_INTENTS = [
     ("個人のお客様", [("operation", "空き家を活かしたい・売りたい"), ("management", "民泊を始めたい・任せたい")]),
-    ("法人のお客様", [("management", "民泊を始めたい・任せたい"), ("partnership", "物件を民泊用に売りたい"),
-                     ("marketing", "集客を伸ばしたい"), ("recruit", "人材を採用したい")]),
+    ("法人のお客様", [("management", "民泊を始めたい・任せたい"), ("marketing", "集客を伸ばしたい"), ("recruit", "人材を採用したい")]),
 ]
 
 # 同じサービスでも、お客様の立場によってメニューに出す「お悩み」を変える

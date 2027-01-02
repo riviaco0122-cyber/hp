@@ -3,11 +3,8 @@
 # ホームページ・採用ホームページ・SNS広告のほかの9つの中身は web_detail_menus.py にある。単独では動かない。build.py が決まった順番で読み込み、1つのファイルとして実行する。
 #
 # ページを足すとき：WEB_DETAIL にデータを足し、web_menu.py の同じメニューに href を足す。書いた項目の節だけが出る。
-#   どのページも：parent（親の事業）・name・message・lead・description・photo・price・ask・cta・steps・faq
-#   claim＝調査の数字で支える主張（1つ）。数字は web_survey.py から取る。支える数字がなければ書かない
-#   見出し・節の並び・図や見本は web_short.py の WEB_SHORT と web_scenes.py に書く（文を足す前に、絵・写真・数字で見せられないかを考える）
-#   広告・運用のページ：fit／unfit・does・examples（広告費ごとの例）／ホームページのページ：pages・spec・plans または included
-#   does がなく fit があるページは、任せる中身と流れを1つの節にまとめる（steps の3つ目に、その段階ですることを書く）
+#   どのページも：parent（親の事業）・name・title・message・description・price・cta・faq・next／あれば：plans・spec・included・common・scope・without・please・people
+#   お悩み・背景・支援内容・理由・流れの文は web_lp_data.py。作業の手順や納品物は書かない
 # 料金は web_menu.py と同じ金額にする（手数料は広告費の20%・最低 月3万円、税別、1か月から）。
 
 # ホームページのつくりと設定（会社のホームページ・採用ホームページで共通。人の決定 2026-12-23）
@@ -33,33 +30,26 @@ SITE_FAQ_CONTRACT = [
 
 
 _AD_PRICE = [("手数料", "広告費の20", "%"), ("最低", "月3", "万円")]
-_AD_EXAMPLES = [(10, 3, 13), (20, 4, 24), (30, 6, 36)]
-# 広告の3ページ（web_detail_menus.py にもある）で共通の、代表2名の経歴（どちらがどのサービスを担当するかは書かない）
 
 WEB_DETAIL = {
     "website": dict(
-        whom="ホームページからの問い合わせを増やしたい企業さまへ",
-        lead="顧客が検討する順に情報を構成し、6つのページを制作します。契約の前に、無料の見本で完成イメージをご確認いただけます。",
-        case=["reform"],
         parent="marketing", name="ホームページ制作", service="ホームページ制作",
         title="ホームページ制作（5万円から・3つのプラン）",
-        ask="見本を確認してから、|ご契約を判断いただけます。",
         cta="無料の見本で、|ご確認ください。",
         message="比較検討で選ばれ、|問い合わせを生む|ホームページ。",
         description="地方の会社・お店のホームページ制作。会社紹介や問い合わせなど6つのページが揃って5万円から、公開後の保守・運用は月5,000円からです。必要な機能に合わせて3つのプランから選べます。",
-        # プランは機能で分ける（人の決定 2026-12-23。ページ数では分けない）。構造化データもここから読む。比較表の行は web_page_site.py の hp_plans
+        # プランは機能で分ける（人の決定 2026-12-23。ページ数では分けない）。構造化データもここから読む
         plans=[
             dict(name="基本プラン", catch="会社のホームページに必要な内容を備える", fit="会社の情報を、|正確に伝えたい",
                  price=[("新規制作", "5", "万円"), ("保守・運用", "月5,000", "円")],
-                 spec=[("ページ", "6ページ"), ("文章の作成", "ご提供資料をもとに|当社が整える"), ("公開後の更新", "月1回、当社で差し替え"), ("フォーム", "1つ"), ("追加の機能", "―"), ("修正", "2回まで")]),
+                 spec=[("ページ", "6ページ"), ("文章の作成", "ご提供資料を|もとに当社が|整える"), ("公開後の更新", "月1回、当社で差し替え"), ("フォーム", "1つ"), ("追加の機能", "―"), ("修正", "2回まで")]),
             dict(name="標準プラン", rec=True, catch="自社で情報を発信し、問い合わせを増やす", fit="問い合わせを増やし、|自社でも発信したい",
                  price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")],
-                 spec=[("ページ", "6ページ"), ("文章の作成", "ヒアリングをもとに|当社が作成"), ("公開後の更新", "月1回、当社で差し替え。|お知らせと実績は|貴社でも更新"), ("フォーム", "2つ|（見積もり依頼など）"), ("追加の機能", "―"), ("修正", "3回まで")]),
+                 spec=[("ページ", "6ページ"), ("文章の作成", "ヒアリングを|もとに当社が|作成"), ("公開後の更新", "月1回、当社で差し替え。|お知らせと実績は|貴社でも更新"), ("フォーム", "2つ|（見積もり依頼など）"), ("追加の機能", "―"), ("修正", "3回まで")]),
             dict(name="機能追加プラン", catch="予約や販売まで、ホームページで受け付ける", fit="予約や販売を、|ホームページで受けたい",
                  price=[("新規制作", "20", "万円〜"), ("保守・運用", "月1", "万円〜")],
-                 spec=[("ページ", "6ページ"), ("文章の作成", "ヒアリングをもとに|当社が作成"), ("公開後の更新", "月1回、当社で差し替え。|お知らせと実績は|貴社でも更新"), ("フォーム", "2つ|（見積もり依頼など）"), ("追加の機能", "予約、ネット販売、|外国語、会員ページから|必要なもの"), ("修正", "3回まで")]),
+                 spec=[("ページ", "6ページ"), ("文章の作成", "ヒアリングを|もとに当社が|作成"), ("公開後の更新", "月1回、当社で差し替え。|お知らせと実績は|貴社でも更新"), ("フォーム", "2つ|（見積もり依頼など）"), ("追加の機能", "予約、ネット販売、|外国語、会員ページから|必要なもの"), ("修正", "3回まで")]),
         ],
-        spec_title="全プラン共通の仕様",
         spec=site_spec("電話、メール、問い合わせフォーム", "入力・確認・完了の画面と、送信のお知らせメール", "デザインと内容の修正は、基本プラン2回、標準プラン・機能追加プラン3回まで"),
         common=[
             ("ご用意いただくもの", "会社の資料と写真。会社案内や、現在のホームページでも承ります。公開前に、内容のご確認をお願いします。"),
@@ -79,25 +69,18 @@ WEB_DETAIL = {
         ],
     ),
     "recruit-site": dict(
-        whom="条件以外の理由でも選ばれる採用を目指す企業さまへ",
         parent="recruit", name="採用ホームページ制作", service="採用ホームページ制作",
         title="採用ホームページ制作（10万円・月5,000円）",
-        ask="見本を確認してから、|ご契約を判断いただけます。",
         cta="採用の課題を、|お聞かせください。",
         message="自社に合う|優秀な人材を|採用するための|ホームページ。",
-        lead="来てほしい人が応募を決めるまでの疑問に、6つのページで回答します。会社のホームページがない場合も、採用ホームページのみで承ります。",
         description="地方企業の採用ホームページ制作。仕事紹介や募集要項、応募フォームなど6ページで10万円、公開後の保守・運用は月5,000円です。契約前に、無料の見本をご確認いただけます。",
         price=[("新規制作", "10", "万円"), ("保守・運用", "月5,000", "円")],
-        fee_title="6ページの制作と、|公開後の保守の料金",
-        fee_items=[["6つのページの制作と公開", "ヒアリングをもとにした|文章の作成", "応募フォーム1つ", "公開前の修正3回まで"],
-                   ["公開の維持", "不具合の対応", "文章や写真の差し替え|（月1回、30分まで）"]],
         included=[
             ("新規制作に含むもの", "6つのページの制作と公開。文章は、ヒアリングをもとに当社が作成します。"),
             ("保守・運用に含むもの", SITE_CARE),
             ("ご用意いただくもの", "仕事の内容と職場の様子のヒアリングへのご協力と、写真。公開前に、内容のご確認をお願いします。"),
             ("別途お見積もりする内容", "撮影、ドメイン代などの実費。"),
         ],
-        spec_title="仕様",
         spec=site_spec("電話、メール、応募フォーム", "入力・確認・完了の画面と、送信のお知らせメール。プライバシーポリシーも含みます。", "デザインと内容の修正は3回まで"),
         next=["plan", "jobads", "rpo"],
         faq=[
@@ -110,19 +93,14 @@ WEB_DETAIL = {
             *SITE_FAQ_CONTRACT,
         ],
     ),
-    "sns-ads": dict(  # 文体は法人向け。冒頭から比較表までは web_page_ads.py
-        whom="地域での認知を高めたい企業さまへ", term="配信の開始までの期間は",
+    "sns-ads": dict(
         please="写真や動画のご提供と、配信前の広告のご確認をお願いしています。素材がない場合は、撮影から承ります。",
         parent="marketing", name="SNS広告", service="SNS広告の運用",
         message="まだ貴社を知らない|見込み顧客に、|必要性を届ける。",
-        lead="興味関心と来訪データで配信対象を設計し、複数の訴求を検証します。広告の制作から配信、毎月の改善まで承ります。",
         description="地域企業のSNS広告の運用を支援します。InstagramやFacebookなどの広告の制作から配信、毎月の報告と改善まで行います。手数料は広告費の20%（最低 月3万円）、最低契約期間は1か月です。",
-        ask="広告費の目安から、|ご相談いただけます。",
         cta="認知を広げたい相手を、|お聞かせください。",
         title="SNS広告の運用（手数料は広告費の20%）",
-        unfit="「水漏れ 修理」のように、緊急性の高い検索から問い合わせを獲得する場合は、検索広告が適しています。ご相談時に、適した方法をご案内します。",
-        price=_AD_PRICE, examples=_AD_EXAMPLES,
-        fee_title="広告費と、|手数料",
+        price=_AD_PRICE,
         included=[("手数料に含まれる内容", "配信対象と予算の設計、画像と文章の作成、配信の設定、毎月の報告と改善。"), ("解約後のアカウント", "広告のアカウントは、解約後も貴社でそのままご利用いただけます。")],
         next=["sns", "search-ads", "website"],
         faq=[
@@ -137,10 +115,6 @@ WEB_DETAIL = {
 
 
 # ---------------------------------------------------------------- 描画
-
-
-def dl_rows(items):
-    return "".join(f"<div><dt>{lines_html(t) if "|" in t else e(t)}</dt><dd>{lines_html(x) if "|" in x else e(x)}</dd></div>" for t, x in items)
 
 
 # 文の中のメニュー名 → 詳しいページ（長い言葉から順に当てる）
@@ -168,27 +142,12 @@ def scope_table(heads, rows):
     return f'          <table class="wscope"><thead><tr><th scope="col"><span class="visually-hidden">作業</span></th>{head}</tr></thead><tbody>{body}</tbody></table>\n'
 
 
-def plan_cards(plans):
-    """プランの比較：同じ軸（文章・更新・機能・修正）を同じ高さに並べる。スマホは1プランずつ詰めて縦に"""
-    def year(p):
-        make, care, tail = first_year(p)
-        return f'<p class="wplan__year"><span>1年目の合計</span><b>{make + care}</b>万円{tail}</p>'
-    cols = "\n".join(f"""          <li class="wplan{" wplan--rec" if p.get("rec") else ""}">
-            <h3 class="wplan__name">{e(p["name"])}{'<span class="wplan__rec">おすすめ</span>' if p.get("rec") else ""}</h3>
-            <p class="wplan__catch">{e(p["catch"])}</p>
-            <p class="wfee__price">{"".join(price_num(*x) for x in p["price"])}</p>
-            {year(p)}
-            <dl class="wplan__spec">{dl_rows(p["spec"] + [("向いている会社", p["fit"])])}</dl>
-          </li>""" for p in plans)
-    return f'        <ol class="wplans reveal">\n{cols}\n        </ol>'
-
-
 def detail_offers(d, url):
     """構造化データの Offer。「〜」の付く金額は最低価格として書く"""
     def offer(name, price, key="price", **extra):
         spec = {"@type": "UnitPriceSpecification" if extra else "PriceSpecification", key: price, "priceCurrency": "JPY", "valueAddedTaxIncluded": False, **extra}
         return {"@type": "Offer", "name": name, "url": url, "priceSpecification": spec}
-    if "examples" in d:
+    if d.get("price") is _AD_PRICE:
         return [offer("手数料（広告費の20%・最低 月3万円）", "30000", "minPrice", unitCode="MON")]
     out = []
     for p in d.get("plans") or [d]:
@@ -201,7 +160,7 @@ def detail_offers(d, url):
 
 
 def detail_page(key):
-    """節の並びと中身は STORY（web_story.py）。ここは題・説明・構造化データだけ"""
+    """節の並びは web_lp.py、お悩みや支援内容の文は web_lp_data.py。ここは題・説明・構造化データだけ"""
     d = WEB_DETAIL[key]
     url = f"{SITE}/service-{key}.html"
     parent = d["parent"]
@@ -215,4 +174,4 @@ def detail_page(key):
             {"@type": "ListItem", "name": pname, "item": f"{SITE}/service-{parent}.html"},
             {"@type": "ListItem", "name": d["name"]}]},
     ]
-    page(f"service-{key}.html", d["title"], d["description"], story_sections(key), current=key, jsonld=ld)
+    page(f"service-{key}.html", d["title"], d["description"], service_sections(key), current=key, jsonld=ld)

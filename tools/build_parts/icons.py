@@ -54,19 +54,6 @@ def icon(name):
 ARROW = '<span class="arrow" aria-hidden="true"></span>'
 
 
-# 会社のホームページの表紙：日本の四季を、1枚ずつめくる（2026-12-05 第3段。社長提供の四季の写真。docs/brand/design-system.md 2章）。
-# (季節の英字, 季節, PC の写真, PC の見せる位置, スマホの写真, スマホの切り取り)。
-# PC は横長の写真、スマホは縦長の写真（または横長の写真を原寸のまま縦に切り取ったもの）を出し分け、どちらも拡大しない（人の指摘 2026-12-04：スマホで引き伸ばされて粗かった）。
-# 風景だけで、人の顔・看板・建物の名前が写らない写真。
-# スマホでは下半分に文字が重なるので、写真の主役（動物・建物・集落）が下半分にある写真・切り取りは使わない（人の指摘 2026-12-06：鹿が文字で隠れていた）。RIVIA の宿・物件に見える写真は使わない。
-HERO_SLIDES = [  # 春夏秋冬の順にめくる（人の指摘 2026-12-06：「春夏秋冬」と言うなら春から始まってほしい）
-    ("Spring", "春", "b-sakura-canal-dusk", "50% 55%", "b-kawazu-sakura-sky", None),
-    ("Summer", "夏", "b-bamboo-grove", "50% 50%", "b-bamboo-grove", (0.3, 0, 0.7, 1)),
-    ("Autumn", "秋", "b-maple-stone-path", "50% 60%", "b-autumn-garden-stream", None),
-    ("Winter", "冬", "b-snow-gassho-village", "50% 55%", "u-snow-cedar-path", None),
-]
-
-
 # TOPの事業紹介：事業の括りごとに「届ける価値」を大きく見せる
 TOP_VALUES = {
     "hospitality": dict(en="Revive & Run", value="眠る空き家を、<br>稼ぐ宿に変える", photo="dark-room", w=1080, h=1620),
@@ -76,17 +63,8 @@ TOP_VALUES = {
 SERVICE_CATCH = {
     "operation": "空き家を宿に再生・運営",
     "management": "開業から日々の運営まで伴走",
-    "partnership": "民泊向きの物件選びから運営まで",
     "marketing": "問い合わせと売上を伸ばす",
     "recruit": "地方企業の人材確保を支援",
 }
 
 
-# サービスページの見出しで、写真に食い込ませる縦書きの言葉
-SERVICE_VERTICAL = {"operation": "空き家を、灯す。", "management": "宿を、事業に。", "partnership": "物件を、宿に。"}
-# サービスページの見出しの写真3枚（大きな横長・右上の縦長・右下）。(ファイル名, 幅, 高さ, 見せる位置)
-SERVICE_COLLAGE = {
-    "operation": [("thatched-house", 1920, 1080, "55% 55%"), ("gassho-village", 1080, 1620, "50% 40%"), ("window-garden", 1079, 1349, "50% 50%")],
-    "management": [("irori-room", 1623, 1079, "50% 55%"), ("scene-stay", 1080, 1350, "50% 50%"), ("pillow", 1619, 1079, "50% 50%")],
-    "partnership": [("riverside-town", 1620, 1080, "50% 50%"), ("old-town-street", 918, 1437, "50% 50%"), ("white-bedroom", 1620, 1080, "50% 50%")],
-}

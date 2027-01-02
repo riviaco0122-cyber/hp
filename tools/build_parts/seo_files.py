@@ -40,8 +40,8 @@ def llms_txt():
              "", f"社名の読みは「{ORG_KANA}」です。「アキヤド」は、{BRAND_DESC}記事は公的な資料と自社の宿の運営経験をもとに書き、出典と更新日を付けています。",
              "", "## 会社", f"- [会社概要]({SITE}/about.html): 2026年9月1日設立。本店は東京都足立区。ミッション・ビジョン・バリューと創業者",
              f"- [アキヤドの運営者情報]({SITE}/media/company.html): 記事の書き手と監修者、記事の作り方、運営している宿の一例",
-             f"- [お問い合わせ]({SITE}/contact.html): 無料相談の窓口", "", "## サービス", f"- [事業内容]({SITE}/services.html): 5つの事業の一覧"]
-    lines += [f"- [{n}]({SITE}/service-{k}.html): {SERVICE_DATA[k]['description']}" for k, n in SERVICES]
+             f"- [お問い合わせ]({SITE}/contact.html): 無料相談の窓口", "", "## サービス", f"- [事業内容]({SITE}/services.html): 4つの事業の一覧"]
+    lines += [f"- [{n}]({SITE}/service-{k}.html): {SERVICE_DATA[k]['description']}" for k, n in SERVICE_NAMES.items()]
     lines += [f"- [{d['name']}]({SITE}/service-{k}.html): {d['description']}" for k, d in WEB_DETAIL.items()]
     lines += ["", "## アキヤド（診断）", f"- [空き家で民泊できる？1分診断]({SITE}/media/{CHECK_SLUG}.html): 6つの質問で、旅館業・民泊新法で営業できそうか、宿としての目安の点数、事例の売上・稼働率がわかる",
               f"- [運営中の宿の伸びしろ診断]({SITE}/media/{YADO_SLUG}.html): 運営中の宿の稼働率・1泊の料金などを、同じ県の宿の稼働率（観光庁「宿泊旅行統計調査」）と比べ、伸びしろの大きい順に次の打ち手がわかる",
@@ -56,7 +56,7 @@ def llms_txt():
 
 
 def sitemap():
-    pages = ["", "about.html", "services.html"] + [f"service-{k}.html" for k, _ in SERVICES] + [f"service-{k}.html" for k in WEB_DETAIL] + \
+    pages = ["", "about.html", "services.html"] + [f"service-{k}.html" for k in SERVICE_NAMES] + [f"service-{k}.html" for k in WEB_DETAIL] + \
             ["media.html"] + [f"media/category-{k}.html" for k, _ in MEDIA_CATEGORIES] + [f"media/guide-{g['key']}.html" for g in MEDIA_GUIDES] + ["media/plans.html"] + [f"media/{sv['slug']}.html" for sv in MEDIA_SERVICES] + ["media/company.html", "media/learn.html", f"media/{CHECK_SLUG}.html", f"media/{YADO_SLUG}.html", f"media/{PROP_SLUG}.html", "media/contact.html"] + [f"media/{a['slug']}.html" for a in ARTICLES if a["date"] <= BUILD_DATE] + ["careers.html", "contact.html", "privacy.html"]
     # 公開日前の記事は sitemap に載せない（公開日を迎えて作り直すと載る）。
     # 記事ページは JS で転送しない（転送すると Google に「ページにリダイレクトがあります」と記録されるため。2026-10-22）

@@ -35,16 +35,14 @@ body.is-media .mheader__right .mheader__cta:not(:where(.mheader__cta--sub))::aft
    相談・送信・いちばん大きな行動は朱、そのほかの主なボタンは森の緑、第2のボタンは細い線 */
 body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta) { --hi: var(--bg); --lh: 0px; --up: 0; --down: 0; --sh: inset 0 0 0 1px var(--ring); --sh-h: var(--sh); --sh-a: var(--sh); --bg: var(--brand-shu); }
 body:not(.is-media) :is(.btn, .footer__cta, .gnav__link--cta):hover { --bg: var(--brand-shu-deep); }
-body:not(.is-media) .btn:not(:is(.hero--photo, .cta--side, .fixed-cta, .whero__btn, .form--steps) *) { --bg: var(--brand-forest); }
-body:not(.is-media) .btn:not(:is(.hero--photo, .cta--side, .fixed-cta, .whero__btn, .form--steps) *):hover { --bg: #12331e; }
+body:not(.is-media) .btn:not(:is(.cta--side, .fixed-cta, .whero__btn, .form--steps) *) { --bg: var(--brand-forest); }
+body:not(.is-media) .btn:not(:is(.cta--side, .fixed-cta, .whero__btn, .form--steps) *):hover { --bg: #12331e; }
 body:not(.is-media) .btn.btn--ghost.btn--ghost.btn--ghost { --bg: transparent; --ring: var(--brand-ink); color: var(--brand-ink); }
 body:not(.is-media) .btn.btn--ghost.btn--ghost.btn--ghost:hover { --ring: var(--brand-forest); color: var(--brand-forest); }
-body:not(.is-media) .btn.btn--ghost.btn--on-photo.btn--on-photo.btn--on-photo { --bg: rgba(16, 22, 18, 0.28); --ring: #fff; color: #fff; }
-body:not(.is-media) .btn.btn--ghost.btn--on-photo.btn--on-photo.btn--on-photo:hover { --bg: #fff; color: var(--brand-ink); }
 body:not(.is-media) .btn--lg.btn--lg.btn--lg { min-height: 68px; padding-left: 40px; padding-right: 24px; gap: 20px; font-size: 16px; }
 /* 長い名前のボタンも、スマホで1行に収める（「採用ホームページを無料で相談する」） */
 @media (max-width: 899px) { body:not(.is-media) .sv-band .btn--lg.btn--lg.btn--lg { min-height: 60px; padding: 8px 16px 8px 28px; gap: 12px; font-size: 15px; } }
-@media (max-width: 379px) { body:not(.is-media) :is(.st-hero, .st-free, #price, .sv-band) .btn.btn.btn.btn { padding-inline: 18px 12px; gap: 8px; font-size: 14px; letter-spacing: 0.02em; } }
+@media (max-width: 379px) { body:not(.is-media) :is(.st-hero, #price, .sv-band) .btn.btn.btn.btn { padding-inline: 18px 12px; gap: 8px; font-size: 14px; letter-spacing: 0.02em; } }
 body:not(.is-media) .gnav__link--cta.gnav__link--cta { min-height: 40px; padding: 6px 20px; font-size: 13px; }
 body:not(.is-media) .gnav__link--cta.gnav__link--cta::after { content: none; }
 body:not(.is-media) .fixed-cta.fixed-cta .btn { min-height: 42px; padding: 6px 10px 6px 18px; font-size: 14px; }

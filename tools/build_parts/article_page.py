@@ -85,7 +85,7 @@ def keypoint_sections(a):
 
 
 def article_page(a):
-    names = dict(SERVICES)
+    names = SERVICE_NAMES
     toc = "".join(f'<li><a href="#{sid}">{e(h)}</a></li>' for sid, h, _ in a["sections"])
     kp_to = keypoint_sections(a)
     def kp_item(i, k):

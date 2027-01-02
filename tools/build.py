@@ -25,22 +25,11 @@ BUILD_PARTS = [
     "web_index.py",  # WEB集客・採用支援の一覧のページ：お客様がたどる道の図・順番・料金・始め方の例
     "web_detail.py",  # メニューごとの詳しいページ（service-website・recruit-site・sns-ads）と描画
     "web_detail_menus.py",  # 同じく、残り9つのメニューの中身
-    "web_pics.py",  # 集客・採用の、文字を減らした型の絵（web_short.py が使う）
-    "web_scenes.py",  # 集客・採用の詳しいページの、ページごとの場面（見本・図・調査の見せ方）
-    "web_think.py",  # 集客・採用の詳しいページの、当社の考え方（原因の見分け方・相手の決め方・直す順番）
-    "web_story.py",  # サービスページの、読み物のように組む型（全面の写真・巨大な数字・閲覧枠・開く段階。戦略・ブランド構築が手本）
-    "web_cases.py",  # 業種・会社・働き方ごとに設計が変わることを見せる部品（web_story.py の st_plan に渡す）
-    "web_casework.py",  # その型の、事例（3社を比べて1社を読む）と、ご支援の流れの工程表
-    "web_strategy.py",  # 戦略・採用戦略のページの、分析の進め方（段階ごとの図と説明）
-    "web_ops.py",  # サービスごとの「実務の工程」と、起こりうる問題への対応（9ページ）
-    "web_page_index.py",  # 一覧の2ページ（どのサービスを選ぶか）
-    "web_page_ads.py",  # 広告の3ページ（検索広告・SNS広告・求人広告）の中身。見た目は css/service-ads.css
-    "web_page_site.py",  # ホームページ制作・採用ホームページ制作のページ
-    "web_page_hire.py",  # 採用戦略・計画づくりと、採用代行のページの中身
-    "web_page_organic.py",  # Googleマップ・SEOのページの中身
-    "web_page_sns.py",  # SNS運用のページの中身
-    "web_short.py",  # 集客・採用の、文字を減らした型（WEB_SHORT にキーがあるページだけ）
+    "web_lp_figs.py",  # 集客・採用のページの図とグラフ（分析手法・年代別の利用率・費用・分担）
+    "web_lp.py",  # 集客・採用の13ページの組み立て（お客様の判断の順に節を並べる）
+    "web_lp_data.py",  # その中身（お悩み・背景・支援内容・選ばれる理由・流れ・試算）
     "services.py",  # コーポレート：しくみの図・対応エリア・かんたんフォームと、サービス一覧・サービスごとのページ
+    "estate_lp.py",  # 空き家再生・開業運営支援・協業の3ページの組み立て（集客・採用のページと同じ部品を使う）
     "corporate.py",  # コーポレート：トップ・会社概要・採用・お問い合わせ・プライバシー・送信完了のページ
     "spec.py",  # 仕様書 docs/site-spec.md の生成
     "media_articles.py",  # アキヤド：記事データの読み込みと、写真・アイキャッチ・記事カード・ヘッダー・フッター・相談の案内
@@ -66,6 +55,8 @@ if __name__ == "__main__":
     about_page()
     services_page()
     for k, n in SERVICES:
+        service_page(k, n)
+    for k, (_, n) in SUB_SERVICES.items():
         service_page(k, n)
     for key in WEB_DETAIL:
         detail_page(key)

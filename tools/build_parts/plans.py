@@ -11,21 +11,8 @@ SPLIT_ITEMS = {
 }
 PLANS = {
     "operation": dict(
-        title="空き家の収益プラン例",
-        lead="改修から運営までRIVIAが担います。「貸す」なら2つ、「手放す」なら買取の、3つのプラン例から選べます。",
-        scheme=dict(
-            owner=("key", "オーナー様", "物件を貸す・売る", ["建物をRIVIAに貸す、または売る"]),
-            prop=("house", "空き家", "宿泊施設に再生"),
-            rivia=("sparkle", "RIVIA", "改修・運営", ["改修・家具など開業準備", "集客・予約・清掃・接客"]),
-            left="賃貸借契約", right="改修・運営",
-            money=[("users", "ゲスト（宿泊者）"), ("sparkle", "RIVIA"), ("key", "オーナー様")],
-            money_labels=["宿泊料金", "家賃（＋売上に応じた上乗せ）"],
-            summary="「貸す」か「売る」かを選ぶだけ。運営の手間はかかりません。",
-            third=("ゲスト（宿泊者）", "宿に滞在", ["暮らすように旅する滞在", "宿泊料金を支払う"]),
-            tri=[("left", [("① 物件を貸す・売る", "rev"), ("④ 家賃・売却代金", "fwd")], False),
-                 ("right", [("② 宿として運営・おもてなし", "rev"), ("③ 宿泊料金", "fwd")], False),
-                 ("bottom", [("思い出の家が、旅人の滞在先に", "none")], True)],
-        ),
+        title_lp="貸すか、売るかを、|3つのプランから選べます。",
+        lead="どのプランも、改修から運営まで当社が担当します。",
         plans=[
             dict(split=["rivia", "rivia", "rivia", "rivia", "rivia"], name="アキヤドおまかせプラン", catch="初期費用をかけず、毎月決まった家賃を受け取る",
                  owner_share=10, init="改修・家具などの初期費用は、アキヤドがほぼ全額を負担します。",
@@ -44,21 +31,8 @@ PLANS = {
         advice="相続した空き家なら「アキヤドおまかせプラン」がおすすめです。<br>ご自身で運営に関わり、より大きな利益を目指すなら<a href=\"service-management.html\">開業・運営支援事業</a>がおすすめです。",
     ),
     "management": dict(
-        title="開業・運営のプラン例",
-        lead="これから民泊・小規模宿を始める方向けに、運営の任せ方や出資の形で選べる3つのプラン例です。どのプランも開業準備から伴走します。",
-        scheme=dict(
-            owner=("key", "オーナー様", "投資家・不動産会社", ["物件の取得・改修に投資", "運営をRIVIAに委託"]),
-            prop=("house", "民泊・小規模宿", "開業・運営"),
-            rivia=("sparkle", "RIVIA", "開業準備・運営の受託", ["許認可・開業準備", "集客・運営（プランによる）"]),
-            left="運営委託", right="開業準備・運営",
-            money=[("users", "ゲスト（宿泊者）"), ("sparkle", "RIVIA"), ("key", "オーナー様")],
-            money_labels=["宿泊料金", "手数料を引いて分配"],
-            summary="売上はRIVIAが受け取り、手数料を引いてオーナー様へ分配します。",
-            third=("ゲスト（宿泊者）", "民泊に滞在", ["宿を予約・滞在", "宿泊料金を支払う"]),
-            tri=[("left", [("① 開業・運営を委託", "rev"), ("④ 売上を分配", "fwd")], False),
-                 ("right", [("② 集客・運営（プランによる）", "rev"), ("③ 宿泊料金", "fwd")], False),
-                 ("bottom", [("空いた物件が、収益を生む宿に", "none")], True)],
-        ),
+        title_lp="任せる範囲と出資の形を、|3つのコースから選べます。",
+        lead="どのコースも、開業の準備から支援します。",
         plans=[
             dict(split=["owner", "owner", "rivia", "rivia", "owner"], name="伴走コース", brand="アキヤド開業・運営プラン", catch="現場は自分で。開業準備と集客・価格はプロに任せる",
                  owner_share=0, init="",
@@ -77,17 +51,6 @@ PLANS = {
         advice="初めての民泊で、お客様との時間は自分で大切にしたいなら、開業準備と集客をプロに任せられる「アキヤド開業・運営プラン」の伴走コースがおすすめです。",
     ),
 }
-
-
-def TRI_NODES(sc, owner_name):
-    oic, otitle, orole, oitems = sc["owner"]
-    ric, rtitle, rrole, ritems = sc["rivia"]
-    gtitle, grole, gitems = sc["third"]
-    return dict(
-        top=("PARTNER", rtitle, rrole, ritems, "rivia"),
-        left=(sc.get("owner_en", "OWNER" if owner_name == "オーナー様" else "CLIENT"), otitle, orole, oitems, "owner"),
-        right=(sc.get("third_en", "GUEST"), gtitle, grole, gitems, "investor"),
-    )
 
 
 # プランの図：1本の帯が右（スマホは下）へ行くほど高く・濃くなる。帯の高さ＝ band の大きさ。
@@ -232,7 +195,6 @@ def plan_roles_html(key):
                 cells.append(f'<td class="role__c role__c--{i}{" is-rec" if p["rec"] else ""}">{who(w)}</td>')
             body.append(f'<tr class="role__row"><th scope="row">{e(name)}</th>{"".join(cells)}</tr>')
     return f"""        <div class="role reveal">
-          <p class="plans__en">Who does what</p>
           <h3 class="plans__h">{lines_html(r["title"])}</h3>
           {tabs}
           <div class="role__tabs">{labels}</div>
@@ -263,7 +225,7 @@ def _sim_setting(key):
         f"運営代行コースは、手数料を売上の{c['運営代行コース']['rate']:.0%}（プランの例）に置き換え、そのほかの前提は伴走コースと同じにしています。どちらのコースも、清掃は外に頼む（実費）と仮定しています。",
         "共同出資コースは、出資と利益の割合を物件ごとに決めるため、金額を出していません。"]
     return dict(title=sm["future"][0], label=f"{ms['months'] // 12}年後の手元", future=future,
-                none=("出資の割合で決まる", "物件ごとに試算"), ref="", assum=assum, srcs=sm["srcs"])
+                none=("物件ごと", "出資の割合で決まる"), ref="", assum=assum, srcs=sm["srcs"])
 
 
 def plan_sim_html(key):
@@ -282,9 +244,8 @@ def plan_sim_html(key):
 
     def val(pre, num, unit, note):
         big = num[0].isdigit()
-        long = big and len(num) >= 5  # 「1,013」など5字以上の数字は、スマホで1行に収まるよう少し小さくする
         # 数字・言葉は同じ高さの枠（psim__vbox）に下そろえで入れ、説明はその下から始める（列ごとに上下がずれないように。人の指摘 2026-12-04）
-        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}{" is-long" if long else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
+        return (f'<div class="psim__vbox"><p class="psim__v{" is-num" if big else ""}">{f"<small>{e(pre)}</small>" if pre else ""}{e(num)}{f"<small>{e(unit)}</small>" if unit else ""}</p></div>'
                 + (f'<p class="psim__note">{e(note)}</p>' if note else ""))
     rows = []
     src = PLAN_SIM_ROWS[key]
@@ -309,7 +270,6 @@ def plan_sim_html(key):
     a, b, c = SIM_DISCLAIMER
     ref = f'\n          <p class="psim__ref">{st["ref"]}</p>' if st["ref"] else ""
     return f"""        <div class="psim reveal">
-          <p class="plans__en">Simulation</p>
           <h3 class="plans__h">{lines_html(st["title"].replace("、", "、|"))}</h3>
           <div class="psim__model"><span class="psim__badge">モデル物件（架空）</span><ul>{specs}</ul></div>
           <table class="psim__table">
@@ -368,20 +328,9 @@ def plans_section(key):
     if key not in PLANS:
         return ""
     d = PLANS[key]
-    sc = d["scheme"]
-    return f"""    <section class="section section--soft" id="plans">
+    return f"""    <section class="lp-sec lp-price lp-estplan" id="price">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Plans</span>
-          <h2 class="section-title">{e(d["title"])}</h2>
-          <p class="section-lead">{e(d["lead"])}</p>
-        </div>
-
-        <div class="scheme reveal">
-          <p class="scheme__head">仕組み</p>
-          {flow_html(key) if key in FLOWS else tri_html(TRI_NODES(sc, d.get("owner_name", "オーナー様")), sc["tri"])}
-          <p class="scheme__summary">{e(sc["summary"])}</p>
-        </div>
+{lp_head("price", d["title_lp"], d["lead"])}
 
 {plan_diagram(key)}
 {plan_roles_html(key)}
@@ -394,77 +343,3 @@ def plans_section(key):
 """
 
 
-def tri_html(nodes, edges):
-    """三者の関係を三角形で描く。edges: (pos, [(ラベル, 向き), ...], 点線)。
-    pos: left=上→左下 / bottom=左下→右下 / right=右下→上。向き: fwd / rev / none（辺の向きに対して）。
-    1つの番号に1本の矢印を描く。同じ辺に2つの流れがあるときは、2本の矢印を平行に並べる。
-    PCは各矢印の横に説明を、スマホは矢印の上に番号だけを置き、説明は図の下に番号順で並べる。"""
-    import math
-    def node(pos):
-        en, title, role, items, cls = nodes[pos]
-        lis = "".join(f"<li>{e(x)}</li>" for x in items)
-        return f"""<div class="tri__node tri__node--{pos} tri__node--{cls}">
-              <span class="scheme__en">{e(en)}</span>
-              <p class="scheme__title">{e(title)}</p>
-              <p class="scheme__role">{e(role)}</p>
-              <ul class="scheme__list">{lis}</ul>
-            </div>"""
-    def layout(cls, W, H, T, L, R, cuts, gap, lab_out, lab_in):
-        C = ((T[0] + L[0] + R[0]) / 3, (T[1] + L[1] + R[1]) / 3)
-        ends = {"left": (T, L, cuts[0], cuts[1]), "bottom": (L, R, cuts[2], cuts[2]), "right": (R, T, cuts[1], cuts[0])}
-        lines, marks = [], []
-        for pos, flows, dashed in edges:
-            a, b, ca, cb = ends[pos]
-            dx, dy = b[0] - a[0], b[1] - a[1]; n = math.hypot(dx, dy); ux, uy = dx / n, dy / n
-            px, py = -uy, ux                      # 辺に垂直な向き（外側を正に揃える）
-            mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-            if (mx + px - C[0]) ** 2 + (my + py - C[1]) ** 2 < (mx - C[0]) ** 2 + (my - C[1]) ** 2:
-                px, py = -px, -py
-            k = len(flows)
-            for idx, (label, direction) in enumerate(flows):
-                off = 0 if k == 1 else (gap / 2 if idx == 0 else -gap / 2)   # 1本目を外側、2本目を内側に
-                x1, y1 = a[0] + ux * ca + px * off, a[1] + uy * ca + py * off
-                x2, y2 = b[0] - ux * cb + px * off, b[1] - uy * cb + py * off
-                attrs = ""
-                if direction == "fwd":
-                    attrs += f' marker-end="url(#{cls}-a)"'
-                if direction == "rev":
-                    attrs += f' marker-start="url(#{cls}-s)"'
-                if dashed:
-                    attrs += ' class="is-dashed"'
-                lines.append(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}"{attrs}/>')
-                side = 1 if (k == 1 or idx == 0) else -1
-                d = lab_out if side == 1 else lab_in
-                lx, ly = mx + px * (off + side * d), my + py * (off + side * d)
-                t = 0.5 if k == 1 else (0.36 if idx == 0 else 0.64)
-                bx, by = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
-                ax = 0 if pos == "bottom" else (1 if lx > mx + px * off else -1)   # 線の右側なら左寄せ、左側なら右寄せ
-                marks.append((pos, idx, label, dashed, lx / W * 100, ly / H * 100, bx / W * 100, by / H * 100, ax))
-        svg = f"""<svg class="tri__lines {cls}" viewBox="0 0 {W} {H}" aria-hidden="true">
-            <defs>
-              <marker id="{cls}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z"/></marker>
-              <marker id="{cls}-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10z"/></marker>
-            </defs>
-            {"".join(lines)}
-          </svg>"""
-        return svg, marks
-    pc, pc_marks = layout("tri-pc", 1000, 740, (500, 110), (200, 630), (800, 630), (125, 125, 165), 22, 26, 26)
-    sp, sp_marks = layout("tri-sp", 1000, 800, (500, 130), (190, 667), (810, 667), (160, 160, 190), 64, 0, 0)
-    labels = "".join(
-        f'<p class="tri__label{" is-soft" if dashed else ""}" style="left:{lx:.1f}%;top:{ly:.1f}%;transform:translate({ {-1: "-100%", 0: "-50%", 1: "0"}[ax]}, -50%)">{e(label)}</p>'
-        for pos, idx, label, dashed, lx, ly, _, _, ax in pc_marks)
-    nums = "".join(
-        f'<span class="tri__num" style="left:{mx:.1f}%;top:{my:.1f}%">{"①②③④⑤⑥⑦⑧⑨".index(label[:1]) + 1}</span>'
-        for pos, idx, label, dashed, _, _, mx, my, _ in sp_marks if not dashed)
-    items = sorted((label for _, flows, dashed in edges if not dashed for label, _ in flows), key=lambda t: t[:1])
-    steps = "".join(f'<li><span class="tri__step-no">{e(t[:1])}</span>{e(t[1:].strip())}</li>' for t in items)
-    return f"""<div class="tri">
-          {pc}
-          {sp}
-          {node("top")}
-          {node("left")}
-          {node("right")}
-          {labels}
-          {nums}
-        </div>
-        <ol class="tri__steps">{steps}</ol>"""

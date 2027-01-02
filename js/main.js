@@ -1102,50 +1102,6 @@
     window.addEventListener('resize', checkHints);
   }
 
-  // TOPのファーストビュー：写真をゆっくり寄りながら切り替える（動きを減らす設定のときは1枚目のまま）
-  var slides = document.querySelectorAll('.hero--x .hero__bg');
-  var count = document.querySelector('.hero__count');
-  if (slides.length) {
-    var cur = 0, ms = 6000;
-    slides[0].classList.add('is-active');
-    if (!reduce && slides.length > 1) {
-      // 2枚目以降の写真は、次に出す1枚だけを先に読む（ページを読み終えてから。見ない写真まで読まず、スマホの通信を軽くする。画質はそのまま）
-      var load = function (i) {
-        var im = slides[i], src = im.previousElementSibling, ds = src && src.getAttribute('data-srcset');
-        if (ds) { src.srcset = ds; src.removeAttribute('data-srcset'); }
-        var d = im.getAttribute('data-src'); if (d) { im.src = d; im.removeAttribute('data-src'); }
-      };
-      var later = function () { load(1); };
-      if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-      var num = count && count.querySelector('.hero__count-n');
-      var season = document.querySelector('.hero__season');
-      var run = function () {
-        if (!count) return;
-        count.classList.remove('is-running');
-        void count.offsetWidth;  // アニメーションを最初からやり直す
-        count.style.setProperty('--slide-ms', ms + 'ms');
-        count.classList.add('is-running');
-      };
-      run();
-      setInterval(function () {
-        if (document.hidden) return;
-        var next = (cur + 1) % slides.length;
-        var img = slides[next];
-        if (!img.getAttribute('src') || !img.complete) return;  // 次の写真が読み込めるまで待つ
-        slides[cur].classList.remove('is-active');
-        img.classList.add('is-active');
-        cur = next;
-        load((cur + 1) % slides.length);  // その次の1枚を読んでおく
-        if (num) num.textContent = ('0' + (cur + 1)).slice(-2);
-        if (season) {  // 季節の名前（英字と漢字）を、写真に合わせて替える
-          season.children[0].textContent = img.getAttribute('data-season');
-          season.children[1].textContent = img.getAttribute('data-season-ja');
-        }
-        run();
-      }, ms);
-    }
-  }
-
   // 数字のカウントアップ（data-count。画面に入ったら0から数える）
   // （動きを減らす設定でも数える。小さな数字の変化だけで、画面は動かないため）
   var nums = document.querySelectorAll('[data-count]');
@@ -1190,7 +1146,7 @@
 (function () {
   'use strict';
   if (!document.body.classList.contains('is-corp')) return;
-  var targets = document.querySelectorAll('.timeline, .issue, .flow, .sflow, .faq__list, .overview');
+  var targets = document.querySelectorAll('.flow, .sflow, .faq__list, .overview');
   if (!('IntersectionObserver' in window)) { targets.forEach(function (t) { t.classList.add('is-in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
