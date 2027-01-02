@@ -106,7 +106,7 @@ DESIGNS = {
     "akiya-local-resource": dict(layout="mincho", lines=["空き家は、", "地域の資源になる"], sub="まちに人の流れを生む仕組み"),
     "why-minpaku-for-akiya": dict(layout="boxes", lines=["空き家の活用で", "[なぜ民泊]が", "選ばれるのか"]),
     "kominka-stay-value": dict(layout="mincho", lines=["古い家だから", "こその価値"], sub="古民家に泊まるという体験"),
-    "kani-shukusho-kyoka-guide": dict(layout="boxes", lines=["簡易宿所の許可", "[広さ・相談先・流れ]", "をやさしく解説"]),
+    "kani-shukusho-kyoka-guide": dict(layout="boxes", lines=["民泊の許可が", "[取れる家か]を", "契約の前に確かめる"]),
     "minpaku-ryokin-kimekata": dict(layout="boxes", lines=["民泊の料金設定", "[下限・相場・季節]", "の順に決める"]),
     "minpaku-staff-atsumekata": dict(layout="boxes", lines=["民泊・宿のスタッフ集め", "[仕事を分けて]", "地域の人から頼む"]),
     "minpaku-kotei-shisanzei": dict(layout="boxes", lines=["民泊にすると", "[固定資産税]は", "上がる？"]),

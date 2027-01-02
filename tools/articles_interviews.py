@@ -106,7 +106,7 @@ ARTICLES_INTERVIEWS += [
 <li>店舗から宿にするときの手続きを、窓口に確認したか</li>
 <li>返済を引いても、自分たちの暮らしに無理のない計画か</li>
 </ul>
-<p>融資と補助金の組み合わせ方は「<a href="media/inn-startup-funding.html">小さな宿の開業資金の用意のしかた</a>」、許可の取り方は「<a href="media/kani-shukusho-kyoka-guide.html">簡易宿所の許可を取るには？</a>」にまとめています。</p>"""),
+<p>融資と補助金の組み合わせ方は「<a href="media/inn-startup-funding.html">小さな宿の開業資金の用意のしかた</a>」、許可を取れる家かの確かめ方は「<a href="media/kani-shukusho-kyoka-guide.html">民泊の許可の取り方</a>」にまとめています。</p>"""),
             ("s7", "この事例の取材について", _ABOUT_2026 + """
 <p>物件や資金の進め方に迷っているときは、<a href="contact.html">無料で相談</a>できます。</p>"""),
         ],
