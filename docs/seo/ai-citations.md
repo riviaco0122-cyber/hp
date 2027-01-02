@@ -13,6 +13,7 @@ Microsoft Copilot など Bing の AI 回答で、自社のページが引用さ�
 | 確認日 | 期間 | 引用（Total Citations） | 引用されたページ | Bing の表示・クリック | メモ |
 |---|---|---|---|---|---|
 | 2026-11-07 | 3か月 | 0 | 0 | 表示1・クリック0 | 起点。Bing に登録・IndexNow で全91件を送った日。まず Bing の索引に載ることが先 |
+| 2027-01-02 | 3か月 | 12 | 2（`media/minpaku-off-season.html` 11・`media/akiya-lease-types.html` 1） | 未確認 | 引用があったのは2日だけ（グラフの読み取りで 12/11 ごろ1回・12/29 ごろ11回）。Grounding Queries は「No data available」で、質問は不明。次は2月初めに見る |
 
 ## 毎月確かめるキーワード（2026-11-07 初版。企画・マーケ部が見直す）
 
