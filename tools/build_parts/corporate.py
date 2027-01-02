@@ -661,7 +661,7 @@ def contact_page():
         for i, (aud, its) in enumerate(intents))
     more = (card("サービス資料の請求", "document", "まずは資料がほしい", "サービス資料をメールでお送りします", extra=" catpick__card--sub")
             + card("その他", "other", "その他のご相談", "取材・そのほかのお問い合わせ", extra=" catpick__card--sub")
-            # 営業を相談と分けて数える。値は js/main.js の SALES_VALUE と一致させる
+            # 営業を相談と分けて数える。値は js/main.js と tools/forms/Code.gs の SALES_VALUE と一致させる
             + card("営業・ご提案", "sales", "営業・サービスのご提案", "内容を確認し、必要な場合のみご連絡します", extra=" catpick__card--sub catpick__card--wide"))
     catpick = f"""          <fieldset class="form__field form__fieldset catpick">
             <legend class="form__legend">ご相談カテゴリ <span class="opt">任意</span></legend>
@@ -786,8 +786,8 @@ def thanks_page():
 
     <section class="section">
       <div class="container container--narrow thanks">
-        <p class="thanks__lead reveal">送信いただき、ありがとうございます。<br>内容を確認のうえ、2営業日以内に担当者よりご連絡いたします。</p>
-        <p class="thanks__note reveal">連絡が届かない場合は、迷惑メールフォルダもご確認ください。</p>
+        <p class="thanks__lead reveal">送信いただき、ありがとうございます。<br><span data-thanks-reply>内容を確認のうえ、2営業日以内に担当者よりご連絡いたします。</span><span data-thanks-sales hidden>内容を確認し、必要な場合のみ担当者よりご連絡いたします。</span></p>
+        <p class="thanks__note reveal" data-thanks-reply>連絡が届かない場合は、迷惑メールフォルダもご確認ください。</p>
         <div class="thanks__actions reveal">
           <a href="index.html" class="btn">トップページへ戻る {ARROW}</a>
           <a href="media.html" class="btn btn--ghost">アキヤドを読む</a>

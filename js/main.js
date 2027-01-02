@@ -649,6 +649,14 @@
     gtag('event', 'generate_lead', { form_type: form, lead_type: q.get('lead') || (form === 'careers' ? 'careers' : 'consult') });
   })();
 
+  // 営業・ご提案を送った人の完了ページ：返事を約束しない文にする（自動返信 tools/forms/Code.gs の REPLY_SALES とそろえる）
+  (function () {
+    var sales = document.querySelector('[data-thanks-sales]');
+    if (!sales || new URLSearchParams(location.search).get('lead') !== 'sales') return;
+    sales.hidden = false;
+    document.querySelectorAll('[data-thanks-reply]').forEach(function (el) { el.hidden = true; });
+  })();
+
   /**
    * フォーム送信：画面を移動せずに送信し、成功したら送信完了ページ（thanks.html）へ移動する
    * （JS が使えない環境では、通常の送信にそのまま切り替わる）

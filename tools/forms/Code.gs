@@ -8,6 +8,7 @@
  *   4. 社内（NOTIFY_TO）に通知メールを送る（返信すると、お客様に直接届く）
  *   5. お客様に自動返信（お礼）メールを送る
  *   6. 「サービス資料の請求」には、ドライブ上の資料（PDF）を自動返信に添付して送る（DOC_FILE_ID）
+ *      営業・ご提案には、「必要な場合のみご連絡します」という短い自動返信を送る
  *   7. メールマガジンの受け取りの同意（newsletter）をスプレッドシートの「メルマガ」列に記録する
  *      （配信そのものはしない。今後、配信サービスにつなぐ）
  *
@@ -38,6 +39,9 @@ var CONFIG = {
 //   アキヤド（media/contact.html）：ご相談の内容（複数選択。「、」でつながる）に「サービス資料がほしい」
 var DOC_REQUEST_VALUES = ['サービス資料の請求', 'サービス資料がほしい'];
 var DOC_REQUEST_KEYS = ['category', 'ご相談の内容', 'ご相談カテゴリ'];
+
+// 「営業・ご提案」と判断するフォームの値（コーポレートの contact.html のご相談カテゴリ。js/main.js の SALES_VALUE と一致させる）
+var SALES_VALUE = '営業・ご提案';
 
 // フォームの種類ごとの自動返信の文面（{name} はお名前に置き換わる）
 var REPLY = {
@@ -79,6 +83,20 @@ var REPLY = {
       '※ このメールは、エントリーを受け付けた時点で自動でお送りしています。'
     ]
   }
+};
+// 営業・ご提案への自動返信の文面。返事を約束せず、アキヤドの案内も載せない
+var REPLY_SALES = {
+  subject: '【RIVIA&CO.】ご提案を受け付けました',
+  body: [
+    '{name} 様',
+    '',
+    'このたびは合同会社RIVIA&CO.にご提案をお送りいただき、ありがとうございます。',
+    '以下の内容で受け付けました。',
+    '内容を確認し、必要な場合のみ担当者よりご連絡いたします。',
+    '',
+    '※ このメールは、ご提案を受け付けた時点で自動でお送りしています。'
+  ],
+  noPromo: true
 };
 // 資料請求の自動返信の文面（{name} はお名前、{doc} は資料の案内の1文に置き換わる）
 // subject は資料を添付できたとき、subjectNoDoc は添付できなかったとき（お客様には失敗を見せない）
@@ -307,6 +325,11 @@ function isDocRequest(fields) {
   });
 }
 
+// 営業・ご提案か（資料の値といっしょに届くことはない。カテゴリは1つだけ選ぶ）
+function isSales(fields) {
+  return fields.category === SALES_VALUE;
+}
+
 // 資料のファイルID（CONFIG → スクリプト プロパティの順）。ドライブの URL がそのまま入っていても ID を取り出す
 function getDocFileId() {
   var id = String(CONFIG.DOC_FILE_ID || '').trim();
@@ -377,7 +400,7 @@ function autoReply(formType, fields, doc) {
 // 自動返信の件名・本文（文字の版・HTML の版）を作る。doc があれば資料請求の文面にする
 function buildReply(formType, fields, doc) {
   var isDoc = !!doc && !!REPLY_DOC[formType];
-  var t = isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact);
+  var t = isSales(fields) ? REPLY_SALES : (isDoc ? REPLY_DOC[formType] : (REPLY[formType] || REPLY.contact));
   var subject = isDoc && !doc.ok ? t.subjectNoDoc : t.subject;
   var promoTitle = t.promoTitle || PROMO.title;
   var name = String(fields.name).trim();
@@ -396,8 +419,8 @@ function buildReply(formType, fields, doc) {
   }
   var text = textLines.concat(['', '【お問い合わせ内容】'])
     .concat(pairs.map(function (p) { return p[1].indexOf('\n') >= 0 ? '・' + p[0] + '\n' + p[1] : '・' + p[0] + '：' + p[1]; }))
-    .concat(['', '――――――――――――――', '■ ' + promoTitle, PROMO.lead])
-    .concat(PROMO.links.concat([PROMO.top]).map(function (l) { return '・' + l[0] + '\n  ' + promoUrl(l[1], formType); }))
+    .concat(t.noPromo ? [] : ['', '――――――――――――――', '■ ' + promoTitle, PROMO.lead]
+      .concat(PROMO.links.concat([PROMO.top]).map(function (l) { return '・' + l[0] + '\n  ' + promoUrl(l[1], formType); })))
     .concat(SIGNATURE).join('\n');
 
   // HTML の版（スマホでも読みやすいように、段落と表で整える）
@@ -414,14 +437,14 @@ function buildReply(formType, fields, doc) {
     }).join('')
     + '</table>'
     + (notes.length ? '<p style="margin:24px 0 0;font-size:13px;color:#666;">' + notes.map(esc).join('<br>') + '</p>' : '')
-    + '<div style="margin:32px 0 0;padding:20px;background:#f6f7f5;border-radius:6px;">'
+    + (t.noPromo ? '' : '<div style="margin:32px 0 0;padding:20px;background:#f6f7f5;border-radius:6px;">'
     + '<p style="margin:0 0 6px;font-weight:bold;font-size:15px;">' + esc(promoTitle) + '</p>'
     + '<p style="margin:0 0 12px;font-size:13px;color:#555;">' + esc(PROMO.lead) + '</p>'
     + PROMO.links.map(function (l) {
       return '<a href="' + promoUrl(l[1], formType) + '" style="display:block;padding:10px 0;border-top:1px solid #e3e6e1;color:#1A472A;text-decoration:none;font-size:14px;">' + esc(l[0]) + ' &rarr;</a>';
     }).join('')
     + '<a href="' + promoUrl(PROMO.top[1], formType) + '" style="display:inline-block;margin-top:12px;padding:10px 18px;background:#1A472A;color:#fff;text-decoration:none;border-radius:4px;font-size:14px;">' + esc(PROMO.top[0]) + '</a>'
-    + '</div>'
+    + '</div>')
     + '<p style="margin:32px 0 0;padding-top:16px;border-top:1px solid #eee;font-size:13px;color:#555;">合同会社RIVIA&amp;CO.<br><a href="' + CONFIG.SITE_URL + '" style="color:#1A472A;">' + CONFIG.SITE_URL.replace('https://', '') + '</a></p>'
     + '</div>';
 
