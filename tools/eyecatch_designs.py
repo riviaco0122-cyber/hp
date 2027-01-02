@@ -64,7 +64,7 @@ DESIGNS = {
     "minpaku-vs-ryokan-law": dict(layout="duo", a="民泊新法", b="旅館業", lines=["[どちらで始める？]"]),
     "minpaku-keiei-senryaku": dict(layout="marker", lines=["民泊経営は、", "[誰と比べられるか]"]),
     "minpaku-hoken": dict(layout="marker", lines=["民泊の保険、", "[Airbnbだけで足りる？]"]),
-    "minpaku-start-steps": dict(layout="number", big="7", unit="STEP", lines=["民泊を始めるまでの", "[7ステップ]"], color="terra"),
+    "minpaku-start-steps": dict(layout="number", big="7", unit="つの手順", lines=["民泊の始め方は、", "[地域の確認が先]"], color="terra"),
     "minpaku-fire-safety": dict(layout="poster", big="消防設備", lines=["民泊・小さな宿の", "[ガイド]"], color="terra"),
     "akiyado-consultation-flow": dict(layout="frame", lines=["相談から", "[開業までの流れ]"], color="green"),
 
