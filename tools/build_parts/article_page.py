@@ -16,6 +16,8 @@ def _wants_check(a):
 
 def _second_cta(a, cta):
     """記事の最後の相談の、2つ目のボタン（診断か資料）"""
+    if a["slug"] in YADO_CHECK_ARTICLES:
+        return f'<a href="media/yado-check.html" class="mbtn mbtn--sub" data-cta="{cta}-yado">宿の伸びしろを診断 {ARROW}</a>'
     if _wants_check(a):
         return f'<a href="media/minpaku-check.html" class="mbtn mbtn--sub" data-cta="{cta}-check">1分で物件を診断 {ARROW}</a>'
     return f'<a href="contact.html?category=document&amp;from=akiyado-article" class="mbtn mbtn--sub" data-cta="{cta}-doc">資料をもらう（無料） {ARROW}</a>'
@@ -23,6 +25,8 @@ def _second_cta(a, cta):
 
 def _inline_second(a):
     """記事の途中の案内の、相談の次の軽い一歩。診断はトップの最初の画面と同じ部品（都道府県を選んで始める）、ほかは資料への文字のリンク"""
+    if a["slug"] in YADO_CHECK_ARTICLES:
+        return f'<a href="media/yado-check.html" class="msec__more" data-cta="media-inline-yado">宿の伸びしろを診断する（無料） {ARROW}</a>'
     if _wants_check(a):
         start = check_start("inline", "mstart-inline").replace('data-cta="check-inline"', 'data-cta="media-inline-check"')
         return f'<div class="inline-cta__check"><p class="inline-cta__check-title">空き家で民泊できる？1分診断</p>{start}</div>'
