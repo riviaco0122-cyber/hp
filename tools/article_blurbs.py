@@ -19,7 +19,7 @@ BLURBS = {
     "small-inn-subsidies": "開業資金にどこまで頼れるか",
     "new-build-vs-used-house-inn": "地方は中古から考える理由",
     "shizuoka-yaizu-akiya-inn": "観光地でなくても成り立つ理由",
-    "minpaku-start-steps": "物件探しの前に決めること",
+    "minpaku-start-steps": "営業できる地域かを先に調べる",
     "akiya-bank-guide": "自治体がするのは紹介まで",
     "inn-kpi-basics": "値下げで埋めると利益が減る",
     "long-stay-travel-demand": "評価された設備と滞在の理由",
