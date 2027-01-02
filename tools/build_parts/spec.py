@@ -249,8 +249,8 @@ def spec_md():
     w("")
     w("### RIVIAが選ばれる理由（追加）")
     w(f"    {REASONS_LEAD}")
-    for i, (en, t, tags) in enumerate(REASONS, 1):
-        w(f"    {i}. **{t}**（{en}） — {' ／ '.join(tags)}")
+    for i, (t, text, *_) in enumerate(REASONS, 1):
+        w(f"    {i}. **{re.sub('[|{}]', '', t)}** — {text}")
     w("")
     w("### Project（運営実績）")
     w("* トップでは、画面の幅いっぱいの宿の写真に、白い面で見出し・名前・評価を重ねる（スマホは重ねず写真の下に）。名前から下が施設サイト（https://nodeshimoda.com/）へのリンクで、別タブで開く。事業内容のページはカードの形。")

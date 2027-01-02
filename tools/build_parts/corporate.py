@@ -209,14 +209,17 @@ def index_page():
         </div>
       </div>
     </section>"""
-    reasons = "\n".join(
-        f"""          <li class="why reveal" data-delay="{(i - 1) % 2}">
-            <p class="why__head"><span class="why__num">{i:02d}</span><span class="why__en">{en}</span></p>
-            <h3 class="why__title">{e(t)}</h3>
-            <ul class="why__tags">{"".join(f"<li>{e(x)}</li>" for x in tags)}</ul>
+    def why_card(i, t, text, pic, alt):
+        url, w, h = webp_cover(pic, 800)
+        first, key = t.rstrip("}").split("|{")
+        title = f'<span>{e(first)}</span><em>{e(key)}</em>'
+        return f"""          <li class="why reveal" data-delay="{(i - 1) % 2}">
+            <img src="{url}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">
+            <div class="why__body"><p class="why__num">POINT {i:02d}</p>
+            <h3 class="why__title">{title}</h3>
+            <p class="why__text">{e(text)}</p></div>
           </li>"""
-        for i, (en, t, tags) in enumerate(REASONS, 1)
-    )
+    reasons = "\n".join(why_card(i, *r) for i, r in enumerate(REASONS, 1))
     entry_items = [("operation", "空き家を活かしたい・売りたい", "個人のお客様"), ("management", "民泊を始めたい・任せたい", "個人・法人のお客様"),
                    ("marketing", "集客を伸ばしたい", "宿・地方の企業様"), ("recruit", "人材を採用したい", "宿・地方の企業様")]
     entries = "".join(f'<li><a href="service-{k}.html" class="entry__item"><span class="entry__who">{e(w)}</span><span class="entry__what">{e(t)}</span>{ARROW}</a></li>' for k, t, w in entry_items)

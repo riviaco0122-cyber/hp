@@ -95,7 +95,7 @@
 .lp-links li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lp-links a { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 100%; padding: 22px 28px; background: rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.34); border-radius: 12px; transition: background .2s; }
 .lp-links a:hover { background: rgb(255 255 255 / 0.14); }
-.lp-links b { font-size: var(--t-h4); line-height: 1.6; }
+.lp-links b { font-weight: 500; font-size: var(--t-h4); line-height: 1.6; }
 .lp-links a > span { display: flex; flex: none; align-items: center; gap: 10px; font-size: var(--t-note); font-weight: 500; color: #a9e3c3; }
 
 /* 背景 */
@@ -436,7 +436,7 @@
 .lp-faq .faq__item { padding-inline: 26px; color: #17251d; background: #fff; border: 0; border-radius: 10px; }
 .lp-faq .faq__mark { display: grid; place-items: center; width: 32px; height: 32px; font-size: 16px; color: #c2431b; background: #fdeee7; border-radius: 50%; }
 .lp-faq .faq__a .faq__mark { color: var(--green); background: var(--pale); }
-.lp-faq .faq__q { padding-block: 20px; font-weight: 700; }
+.lp-faq .faq__q { padding-block: 20px; font-weight: 500; }
 .lp-faq .faq__a { padding-bottom: 24px; }
 .lp-band { color: #fff; background: radial-gradient(60% 420px at 80% 0, #1d6241, transparent 75%), #0b1d14; text-align: center; }
 .lp-band > .container { padding-block: 88px; }
@@ -448,7 +448,7 @@
 .lp-next ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .lp-next li a { position: relative; display: grid; align-content: start; gap: 8px; height: 100%; padding: 26px 64px 28px 28px; border: 1px solid var(--line); border-radius: 14px; transition: background .2s; }
 .lp-next li a:hover { background: var(--pale); }
-.lp-next li b { font-size: var(--t-h4); line-height: 1.5; }
+.lp-next li b { font-weight: 500; font-size: var(--t-h4); line-height: 1.5; }
 .lp-next li span { font-size: var(--t-note); line-height: 1.8; }
 .lp-next li .arrow { position: absolute; right: 24px; top: 50%; translate: 0 -50%; }
 
@@ -519,7 +519,7 @@
 .lp-partner h2 { margin: 0 0 18px; font-size: var(--t-h2); line-height: 1.42; }
 .lp-partner h2 + p { margin: 0 0 28px; font-size: var(--t-body); line-height: 1.9; }
 .lp-estate > .section { background: var(--pale); }
-.lp .btn--ghost.btn.btn { --bg: #fff; --hi: #fff; --lip: #b9cfc2; color: var(--deep); }
+.lp .btn--ghost.btn.btn { font-weight: 500; --bg: #fff; --hi: #fff; --lip: #b9cfc2; color: var(--deep); }
 .lp-estate .pd__metrics span { font-size: var(--t-note); }
 .lp-estate .pd__desc { font-size: var(--t-body); }
 .lp-estate .pd__cta { font-size: var(--t-note); font-weight: 700; color: var(--green); border-color: currentcolor; }
@@ -527,7 +527,7 @@
 .lp-estate .plans__h { margin-top: 0; font-size: var(--t-fig); line-height: 1.5; }
 .lp-estate :is(.role__colv, .psim__colv) { font-size: var(--t-h3); }
 .lp-estate :is(.role__table, .psim__table) .is-rec { background: var(--pale); }
-.lp-estate :is(.role__row, .psim__row) th { font-size: var(--t-body); font-weight: 700; }
+.lp-estate :is(.role__row, .psim__row) th { font-size: var(--t-body); font-weight: 500; }
 .lp-estate .role__group th { font-size: var(--t-note); font-weight: 700; letter-spacing: 0; color: var(--green); }
 .lp-estate :is(.role__coln, .psim__coln, .role__note, .psim__note, .psim__model, .psim__ref, .psim__fold summary, .psim__fold ul, .psim__srcs, .psim__disclaim) { font-size: var(--t-sm); letter-spacing: 0; color: inherit; }
 .lp-estate .role__who { font-weight: 700; }
